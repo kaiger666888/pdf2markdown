@@ -1,0 +1,35 @@
+@startuml
+!pragma encoding utf8
+
+' AUTOSAR COM模块超时监控流程
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam activityBorderColor black
+skinparam activityBackgroundColor lightblue
+skinparam arrowColor black
+
+title AUTOSAR COM模块超时监控流程
+
+start
+:接收I-PDU;
+:重置超时计数器;
+
+:主函数周期性检查;
+:检查超时计数器;
+if (超时?) then (是)
+  :执行超时动作;
+  :调用超时通知函数;
+else (否)
+  :继续监控;
+endif
+stop
+
+note right
+  超时监控:
+  - 针对接收I-PDU配置超时时间
+  - 通过ComRxIPduTimeout参数配置
+  - 超时时执行ComRxIPduTimeoutAction
+  - 调用ComRxIPduTimeoutNotification
+end note
+
+@enduml 

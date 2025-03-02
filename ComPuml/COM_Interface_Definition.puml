@@ -1,4 +1,5 @@
-@startuml AUTOSAR COM模块接口定义
+﻿@startuml
+!pragma encoding utf8
 
 ' AUTOSAR COM模块接口定义
 skinparam backgroundColor white
@@ -130,3 +131,4 @@ note right of ComConfig
 end note
 
 @enduml 
+

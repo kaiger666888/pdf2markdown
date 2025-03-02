@@ -1,0 +1,111 @@
+﻿@startuml
+!pragma encoding utf8
+!pragma encoding utf8 AUTOSAR COM模块交互模型
+
+' AUTOSAR COM模块交互模型
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+
+title AUTOSAR COM模块交互模型
+
+' 定义参与者
+participant "RTE" as RTE
+participant "COM模块" as COM
+participant "PDU路由器" as PduR
+participant "通信硬件抽象层" as ComHW
+
+' 发送流程
+group 发送流程
+  RTE -> COM : Com_SendSignal(SignalId, SignalDataPtr)
+  activate COM
+  
+  note over COM
+    信号处理:
+    1. 更新信号值
+    2. 检查传输属性
+    3. 触发I-PDU发送(如果需要)
+  end note
+  
+  COM -> COM : 信号打包到I-PDU
+  
+  alt 传输属性 = TRIGGERED 且 传输模式 = DIRECT/MIXED
+    COM -> COM : 立即触发I-PDU发送
+    COM -> PduR : PduR_ComTransmit(PduId, PduInfoPtr)
+    activate PduR
+    PduR -> ComHW : 发送I-PDU
+    activate ComHW
+    ComHW --> PduR : 发送确认
+    deactivate ComHW
+    PduR --> COM : 返回状态
+    deactivate PduR
+  else 传输属性 = PENDING
+    COM -> COM : 仅更新I-PDU内容，不触发发送
+  end
+  
+  COM --> RTE : 返回状态(E_OK/E_NOT_OK)
+  deactivate COM
+end
+
+' 接收流程
+group 接收流程
+  ComHW -> PduR : 接收到I-PDU
+  activate PduR
+  PduR -> COM : Com_RxIndication(PduId, PduInfoPtr)
+  activate COM
+  
+  note over COM
+    I-PDU处理:
+    1. 重置接收超时监控计时器
+    2. 检查更新位
+    3. 字节序转换
+    4. 数据无效化处理
+    5. 接收过滤
+    6. 通知处理
+  end note
+  
+  COM -> COM : 解包I-PDU到信号
+  
+  alt 配置了通知回调
+    COM -> RTE : Com_CbkRxAck(SignalId)
+    activate RTE
+    RTE --> COM
+    deactivate RTE
+  end
+  
+  COM --> PduR : 返回
+  deactivate COM
+  deactivate PduR
+  
+  RTE -> COM : Com_ReceiveSignal(SignalId, SignalDataPtr)
+  activate COM
+  COM -> COM : 从内部缓冲区复制信号数据
+  COM --> RTE : 返回信号数据
+  deactivate COM
+end
+
+' 触发传输流程
+group 触发传输流程
+  PduR -> COM : Com_TriggerTransmit(PduId, PduInfoPtr)
+  activate COM
+  COM -> COM : 填充PduInfoPtr指向的缓冲区
+  COM --> PduR : 返回状态
+  deactivate COM
+end
+
+' I-PDU组控制
+group I-PDU组控制
+  RTE -> COM : Com_IpduGroupStart(IpduGroupId)
+  activate COM
+  COM -> COM : 启动指定的I-PDU组
+  COM --> RTE : 返回
+  deactivate COM
+  
+  RTE -> COM : Com_IpduGroupStop(IpduGroupId)
+  activate COM
+  COM -> COM : 停止指定的I-PDU组
+  COM --> RTE : 返回
+  deactivate COM
+end
+
+@enduml 
+

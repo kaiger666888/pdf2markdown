@@ -1,4 +1,5 @@
-@startuml AUTOSAR COM模块架构
+﻿@startuml
+!pragma encoding utf8
 
 ' AUTOSAR COM模块架构图
 skinparam backgroundColor white
@@ -86,3 +87,4 @@ note bottom of ComAPI
 end note
 
 @enduml 
+

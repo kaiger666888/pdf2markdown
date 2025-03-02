@@ -1,4 +1,4 @@
-# AUTOSAR COM模块详解
+﻿# AUTOSAR COM模块详解
 
 ## 目录
 1. [概述](#概述)
@@ -35,7 +35,7 @@ COM模块是基于OSEK COM规范设计的,但进行了扩展以满足AUTOSAR的�
 
 ## 架构设计
 
-![AUTOSAR COM模块架构](./ComPuml/COM_Architecture.puml)
+<img src='./images/COM_Architecture.png' alt='AUTOSAR COM模块架构' width='800' />
 
 AUTOSAR COM模块在AUTOSAR分层架构中位于通信服务层,是连接RTE和PDU路由器的关键组件。
 
@@ -61,7 +61,7 @@ COM模块通过标准化的接口与其他模块交互,确保了模块间的松�
 
 ## 接口定义
 
-![AUTOSAR COM模块接口定义](./ComPuml/COM_Interface_Definition.puml)
+<img src='./images/COM_Interface_Definition.png' alt='AUTOSAR COM模块接口定义' width='800' />
 
 COM模块提供了一组标准化的API,用于信号通信和I-PDU控制。
 
@@ -133,7 +133,7 @@ COM模块定义了标准的返回值和错误代码:
 
 ## 配置模型
 
-![AUTOSAR COM模块配置模型](./ComPuml/COM_Configuration_Model.puml)
+<img src='./images/COM_Configuration_Model.png' alt='AUTOSAR COM模块配置模型' width='800' />
 
 AUTOSAR COM模块采用了一个复杂而灵活的配置模型,通过配置工具生成的配置数据结构来定义其行为。
 
@@ -194,7 +194,7 @@ AUTOSAR COM模块采用了一个复杂而灵活的配置模型,通过配置工�
 
 ## 状态机
 
-![AUTOSAR COM模块状态机](./ComPuml/COM_State_Machine.puml)
+<img src='./images/COM_State_Machine.png' alt='AUTOSAR COM模块状态机' width='800' />
 
 AUTOSAR COM模块的行为可以通过状态机来描述,包括初始化状态、I-PDU组控制状态和通信模式状态。
 
@@ -230,7 +230,7 @@ COM模块的状态机设计确保了模块在不同状态下的行为一致性,�
 
 ## 交互模型
 
-![AUTOSAR COM模块交互模型](./ComPuml/COM_Interaction_Model.puml)
+<img src='./images/COM_Interaction_Model.png' alt='AUTOSAR COM模块交互模型' width='800' />
 
 AUTOSAR COM模块与RTE、PDU路由器和通信硬件抽象层之间的交互模型描述了数据如何在这些模块之间流动。
 
@@ -271,7 +271,7 @@ AUTOSAR COM模块与RTE、PDU路由器和通信硬件抽象层之间的交互模
 
 ## 信号处理流程
 
-![AUTOSAR COM模块信号处理流程](./ComPuml/COM_Signal_Processing.puml)
+<img src='./images/COM_Signal_Processing.png' alt='AUTOSAR COM模块信号处理流程' width='800' />
 
 AUTOSAR COM模块的核心功能是信号处理,包括信号的打包、解包、过滤和通知等。
 
@@ -322,7 +322,7 @@ AUTOSAR COM模块的核心功能是信号处理,包括信号的打包、解包�
 
 ## 错误处理机制
 
-![AUTOSAR COM模块错误处理机制](./ComPuml/COM_Error_Handling.puml)
+<img src='./images/COM_Error_Handling.png' alt='AUTOSAR COM模块错误处理机制' width='800' />
 
 AUTOSAR COM模块提供了全面的错误处理机制,包括开发错误检测、运行时错误处理和超时监控。
 
@@ -371,7 +371,7 @@ COM模块的错误处理机制确保了通信的可靠性和鲁棒性,能够及�
 
 ## 典型操作序列
 
-![AUTOSAR COM模块典型操作序列](./ComPuml/COM_Sequence_Diagram.puml)
+<img src='./images/COM_Sequence_Diagram.png' alt='AUTOSAR COM模块典型操作序列' width='800' />
 
 AUTOSAR COM模块的典型操作序列展示了模块在不同场景下的行为和与其他模块的交互。
 
@@ -435,3 +435,21 @@ AUTOSAR COM模块的典型操作序列展示了模块在不同场景下的行为
 4. 去初始化完成
 
 这些典型操作序列展示了COM模块在整个通信过程中的角色和行为,帮助开发人员理解模块的工作原理。 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

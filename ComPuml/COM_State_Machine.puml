@@ -1,4 +1,5 @@
-@startuml AUTOSAR COM模块状态机
+﻿@startuml
+!pragma encoding utf8
 
 ' AUTOSAR COM模块状态机
 skinparam backgroundColor white
@@ -95,3 +96,4 @@ note right of COMM_MODE
 end note
 
 @enduml 
+

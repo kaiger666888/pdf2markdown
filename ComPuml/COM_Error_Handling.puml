@@ -1,4 +1,5 @@
-@startuml AUTOSAR COM模块错误处理机制
+﻿@startuml
+!pragma encoding utf8
 
 ' AUTOSAR COM模块错误处理机制
 skinparam backgroundColor white
@@ -31,68 +32,6 @@ package "COM错误类型" {
   }
 }
 
-' 错误处理活动图
-partition "错误检测与处理流程" {
-  (*) --> "API调用"
-  
-  if "开发错误检测开启?" then
-    -->[是] "检查参数有效性"
-    if "参数有效?" then
-      -->[是] "检查初始化状态"
-      if "已初始化?" then
-        -->[是] "执行API功能"
-        --> "返回结果"
-        --> (*)
-      else
-        -->[否] "报告COM_E_UNINIT错误"
-        --> "返回E_NOT_OK"
-        --> (*)
-      endif
-    else
-      -->[否] "报告COM_E_PARAM/COM_E_PARAM_POINTER错误"
-      --> "返回E_NOT_OK"
-      --> (*)
-    endif
-  else
-    -->[否] "执行API功能"
-    --> "返回结果"
-    --> (*)
-  endif
-}
-
-' 超时监控活动图
-partition "超时监控处理流程" {
-  (*) --> "接收I-PDU"
-  --> "重置超时计数器"
-  
-  "主函数周期性检查" --> "检查超时计数器"
-  if "超时?" then
-    -->[是] "执行超时动作"
-    --> "调用超时通知函数"
-    --> (*)
-  else
-    -->[否] "继续监控"
-    --> (*)
-  endif
-}
-
-' 错误通知活动图
-partition "错误通知流程" {
-  (*) --> "检测到错误"
-  
-  if "错误类型?" then
-    -->[开发错误] "调用Det_ReportError()"
-    --> (*)
-  else if "运行时错误" then
-    -->[运行时错误] "设置错误状态"
-    --> "调用配置的错误通知函数"
-    --> (*)
-  else
-    -->[其他错误] "记录错误"
-    --> (*)
-  endif
-}
-
 ' 错误代码表
 class "COM错误代码" as ErrorCodes {
   +COM_E_PARAM : 0x01 (参数错误)
@@ -121,19 +60,5 @@ note right of RuntimeError
   - 可能导致通信中断
 end note
 
-note bottom of "超时监控处理流程"
-  超时监控:
-  - 针对接收I-PDU配置超时时间
-  - 通过ComRxIPduTimeout参数配置
-  - 超时时执行ComRxIPduTimeoutAction
-  - 调用ComRxIPduTimeoutNotification
-end note
-
-note bottom of "错误通知流程"
-  错误通知:
-  - 开发错误通过Det模块报告
-  - 运行时错误通过配置的回调函数通知
-  - 错误处理策略可配置
-end note
-
 @enduml 
+

@@ -1,4 +1,5 @@
-@startuml AUTOSAR COM模块信号处理流程
+﻿@startuml
+!pragma encoding utf8
 
 ' AUTOSAR COM模块信号处理流程
 skinparam backgroundColor white
@@ -113,3 +114,4 @@ legend
 endlegend
 
 @enduml 
+

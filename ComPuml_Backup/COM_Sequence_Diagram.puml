@@ -1,0 +1,173 @@
+﻿@startuml
+!pragma encoding utf8
+!pragma encoding utf8 AUTOSAR COM模块典型操作序列
+
+' AUTOSAR COM模块典型操作序列
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam sequenceArrowColor black
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor lightblue
+skinparam sequenceLifeLineBorderColor gray
+
+title AUTOSAR COM模块典型操作序列
+
+' 定义参与者
+participant "应用软件组件\n(SWC)" as SWC
+participant "运行时环境\n(RTE)" as RTE
+participant "COM模块" as COM
+participant "PDU路由器\n(PduR)" as PDUR
+participant "通信驱动\n(通信硬件抽象层)" as COMDRV
+
+' 初始化序列
+group "初始化序列"
+    SWC -> RTE: 系统启动
+    RTE -> COM: Com_Init()
+    activate COM
+    COM -> COM: 初始化内部变量
+    COM -> COM: 初始化信号值
+    COM -> COM: 初始化I-PDU缓冲区
+    COM -> COM: 初始化未使用区域
+    COM -> COM: 清除更新位
+    COM --> RTE: 初始化完成
+    deactivate COM
+end
+
+' I-PDU组控制序列
+group "I-PDU组控制"
+    SWC -> RTE: 请求启动通信
+    RTE -> COM: Com_IpduGroupStart(IpduGroupId, Initialize)
+    activate COM
+    COM -> COM: 设置I-PDU组状态为活动
+    COM -> COM: 如果Initialize=TRUE，初始化相关I-PDU
+    COM --> RTE: 返回E_OK
+    deactivate COM
+end
+
+' 信号发送序列
+group "信号发送序列"
+    SWC -> RTE: Rte_Write_<p>_<o>(value)
+    RTE -> COM: Com_SendSignal(SignalId, SignalDataPtr)
+    activate COM
+    COM -> COM: 更新内部信号缓冲区
+    COM -> COM: 设置更新位(如果配置)
+    
+    alt 传输属性 = TRIGGERED
+        COM -> COM: 立即触发I-PDU发送
+    else 传输属性 = TRIGGERED_ON_CHANGE
+        COM -> COM: 检查信号值是否变化
+        COM -> COM: 如果变化，触发I-PDU发送
+    else 传输属性 = PENDING
+        COM -> COM: 标记I-PDU为待发送
+    end
+    
+    alt 需要立即发送
+        COM -> PDUR: PduR_ComTransmit(TxPduId, PduInfoPtr)
+        activate PDUR
+        PDUR -> COMDRV: <通信驱动>_Transmit(...)
+        activate COMDRV
+        COMDRV -> COMDRV: 将I-PDU放入发送队列
+        COMDRV --> PDUR: 返回发送状态
+        deactivate COMDRV
+        PDUR --> COM: 返回发送状态
+        deactivate PDUR
+    end
+    
+    COM --> RTE: 返回E_OK
+    deactivate COM
+    RTE --> SWC: 返回RTE_E_OK
+end
+
+' 信号接收序列
+group "信号接收序列"
+    COMDRV -> PDUR: PduR_<通信驱动>RxIndication(RxPduId, PduInfoPtr)
+    activate PDUR
+    PDUR -> COM: Com_RxIndication(RxPduId, PduInfoPtr)
+    activate COM
+    
+    COM -> COM: 检查I-PDU组是否活动
+    COM -> COM: 重置超时计数器
+    COM -> COM: 解包I-PDU，提取信号值
+    
+    loop 对I-PDU中的每个信号
+        COM -> COM: 更新内部信号缓冲区
+        
+        alt 配置了接收通知
+            COM -> RTE: <接收通知回调>()
+            RTE -> SWC: 通知信号接收
+        end
+    end
+    
+    COM --> PDUR: 返回
+    deactivate COM
+    PDUR --> COMDRV: 返回
+    deactivate PDUR
+end
+
+' 信号读取序列
+group "信号读取序列"
+    SWC -> RTE: Rte_Read_<p>_<o>(&value)
+    RTE -> COM: Com_ReceiveSignal(SignalId, SignalDataPtr)
+    activate COM
+    COM -> COM: 从内部缓冲区复制信号值
+    COM --> RTE: 返回E_OK
+    deactivate COM
+    RTE --> SWC: 返回RTE_E_OK
+end
+
+' 超时监控序列
+group "超时监控序列"
+    COM -> COM: Com_MainFunctionRx()
+    activate COM
+    
+    loop 对每个配置了超时的接收I-PDU
+        COM -> COM: 检查超时计数器
+        
+        alt 超时发生
+            COM -> COM: 执行配置的超时动作
+            COM -> RTE: <超时通知回调>()
+            RTE -> SWC: 通知超时
+        end
+    end
+    
+    deactivate COM
+end
+
+' 触发传输序列
+group "触发传输序列"
+    COM -> COM: Com_MainFunctionTx()
+    activate COM
+    
+    loop 对每个待发送的I-PDU
+        alt 传输模式 = DIRECT 或 MIXED
+            COM -> PDUR: PduR_ComTransmit(TxPduId, PduInfoPtr)
+            activate PDUR
+            PDUR -> COMDRV: <通信驱动>_Transmit(...)
+            activate COMDRV
+            COMDRV -> COMDRV: 将I-PDU放入发送队列
+            COMDRV --> PDUR: 返回发送状态
+            deactivate COMDRV
+            PDUR --> COM: 返回发送状态
+            deactivate PDUR
+        else 传输模式 = PERIODIC
+            COM -> COM: 检查周期计数器
+            COM -> COM: 如果达到周期，触发发送
+        end
+    end
+    
+    deactivate COM
+end
+
+' 去初始化序列
+group "去初始化序列"
+    SWC -> RTE: 系统关闭
+    RTE -> COM: Com_DeInit()
+    activate COM
+    COM -> COM: 重置内部变量
+    COM -> COM: 清除缓冲区
+    COM --> RTE: 去初始化完成
+    deactivate COM
+end
+
+@enduml 
+

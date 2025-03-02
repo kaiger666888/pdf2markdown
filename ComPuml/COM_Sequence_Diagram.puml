@@ -1,4 +1,5 @@
-@startuml AUTOSAR COM模块典型操作序列
+﻿@startuml
+!pragma encoding utf8
 
 ' AUTOSAR COM模块典型操作序列
 skinparam backgroundColor white
@@ -168,3 +169,4 @@ group "去初始化序列"
 end
 
 @enduml 
+
