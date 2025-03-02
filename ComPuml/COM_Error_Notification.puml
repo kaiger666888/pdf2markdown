@@ -8,7 +8,7 @@ skinparam activityBorderColor black
 skinparam activityBackgroundColor lightblue
 skinparam arrowColor black
 
-title AUTOSAR COM模块错误通知流程
+title 8.4 AUTOSAR COM模块错误通知流程
 
 start
 :检测到错误;
@@ -24,7 +24,7 @@ endif
 stop
 
 note right
-  错误通知:
+  8.4 错误通知:
   - 开发错误通过Det模块报告
   - 运行时错误通过配置的回调函数通知
   - 错误处理策略可配置

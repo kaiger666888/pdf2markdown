@@ -6,10 +6,10 @@ skinparam backgroundColor white
 skinparam defaultFontName Microsoft YaHei
 skinparam classAttributeIconSize 0
 
-title AUTOSAR COM模块接口定义
+title 3. AUTOSAR COM模块接口定义
 
 ' 定义接口类
-class "COM模块API" as ComAPI {
+class "3.1 COM模块API" as ComAPI {
   ' 初始化和反初始化
   +void Com_Init(const void* config)
   +void Com_DeInit(void)
@@ -43,7 +43,7 @@ class "COM模块API" as ComAPI {
   +Std_ReturnType Com_TriggerIPDUSendWithMetaData(PduIdType PduId, const uint8* MetaData)
 }
 
-class "COM回调函数" as ComCallbacks {
+class "3.2 COM回调函数" as ComCallbacks {
   ' PDU路由器调用的回调
   +void Com_RxIndication(PduIdType PduId, const PduInfoType* PduInfoPtr)
   +void Com_TxConfirmation(PduIdType PduId)
@@ -88,14 +88,13 @@ class "COM配置参数" as ComConfig {
   +ComTimeoutFactor
 }
 
-class "COM返回值" as ComReturnValues {
+class "3.3 COM返回值和错误代码" as ComReturnValues {
   +E_OK : 0x00 (服务已接受)
   +COM_SERVICE_NOT_AVAILABLE : 0x80 (对应的I-PDU组已停止)
   +COM_BUSY : 0x81 (TP缓冲区被锁定)
   +E_NOT_OK : 0x01 (一般错误)
-}
-
-class "COM错误代码" as ComErrorCodes {
+  
+  ' 错误代码
   +COM_E_PARAM : 0x01 (API参数错误)
   +COM_E_UNINIT : 0x02 (模块未初始化)
   +COM_E_SKIPPED_TRANSMISSION : 0x03 (跳过传输)
@@ -104,11 +103,10 @@ class "COM错误代码" as ComErrorCodes {
 ' 定义关系
 ComAPI -- ComCallbacks : 相互调用
 ComAPI -- ComConfig : 使用
-ComAPI -- ComReturnValues : 返回
-ComAPI -- ComErrorCodes : 报告
+ComAPI -- ComReturnValues : 返回/报告
 
 note bottom of ComAPI
-  COM模块主要API:
+  3.1 主要API类别:
   - 初始化/反初始化函数
   - 信号发送/接收函数
   - 信号组发送/接收函数
@@ -117,17 +115,17 @@ note bottom of ComAPI
 end note
 
 note bottom of ComCallbacks
-  COM回调函数:
+  3.2 回调函数:
   - 由PDU路由器调用的回调
   - 由RTE实现的通知回调
   - 超时监控回调
 end note
 
-note right of ComConfig
-  COM配置参数:
-  - 通过配置工具生成
-  - 定义信号和I-PDU的属性
-  - 控制传输行为和过滤条件
+note right of ComReturnValues
+  3.3 返回值和错误代码:
+  - 标准返回值
+  - 开发错误代码
+  - 运行时错误代码
 end note
 
 @enduml 

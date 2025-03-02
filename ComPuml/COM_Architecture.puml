@@ -6,7 +6,7 @@ skinparam backgroundColor white
 skinparam componentStyle uml2
 skinparam defaultFontName Microsoft YaHei
 
-title AUTOSAR COM模块架构
+title 2. AUTOSAR COM模块架构
 
 ' 定义组件
 package "应用层" as AppLayer {
@@ -19,13 +19,13 @@ package "运行时环境" as RTE {
 
 package "通信服务层" as ComServices {
   component "COM模块" as COM {
-    component "信号处理" as SignalProcessing
-    component "I-PDU处理" as IPDUProcessing
-    component "传输模式管理" as TransmissionMode
-    component "信号网关" as SignalGateway
-    component "接收过滤" as RxFiltering
-    component "超时监控" as TimeoutMonitoring
-    component "大数据处理" as LargeDataProcessing
+    component "2.1.1 信号处理" as SignalProcessing
+    component "2.1.2 I-PDU处理" as IPDUProcessing
+    component "2.1.3 传输模式管理" as TransmissionMode
+    component "2.1.4 信号网关" as SignalGateway
+    component "2.1.5 接收过滤" as RxFiltering
+    component "2.1.6 超时监控" as TimeoutMonitoring
+    component "2.1.7 大数据处理" as LargeDataProcessing
   }
   
   component "PDU路由器" as PduR
@@ -69,7 +69,7 @@ SignalGateway --> SignalProcessing
 LargeDataProcessing --> IPDUProcessing
 
 note right of COM
-  COM模块功能:
+  2.1 COM模块架构组成:
   - 信号打包/解包
   - 传输模式管理
   - 信号网关
@@ -79,11 +79,10 @@ note right of COM
 end note
 
 note bottom of ComAPI
-  COM API接口:
-  - 信号发送/接收
-  - 信号组发送/接收
-  - I-PDU组控制
-  - 信号无效化
+  2.2 与其他模块的关系:
+  - 上行接口: 与RTE交互
+  - 下行接口: 与PDU路由器交互
+  - 水平接口: 与ComM交互
 end note
 
 @enduml 

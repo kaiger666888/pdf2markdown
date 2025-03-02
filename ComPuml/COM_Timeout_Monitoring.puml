@@ -8,7 +8,7 @@ skinparam activityBorderColor black
 skinparam activityBackgroundColor lightblue
 skinparam arrowColor black
 
-title AUTOSAR COM模块超时监控流程
+title 8.3 AUTOSAR COM模块超时监控流程
 
 start
 :接收I-PDU;
@@ -25,7 +25,7 @@ endif
 stop
 
 note right
-  超时监控:
+  8.3 超时监控:
   - 针对接收I-PDU配置超时时间
   - 通过ComRxIPduTimeout参数配置
   - 超时时执行ComRxIPduTimeoutAction
