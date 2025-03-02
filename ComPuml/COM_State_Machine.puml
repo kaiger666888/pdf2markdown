@@ -1,0 +1,97 @@
+@startuml AUTOSAR COM模块状态机
+
+' AUTOSAR COM模块状态机
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam stateBorderColor black
+skinparam stateBackgroundColor lightblue
+skinparam arrowColor black
+
+title AUTOSAR COM模块状态机
+
+' 定义状态
+[*] --> COM_UNINIT : 系统启动
+
+state COM_UNINIT : 未初始化状态\n所有API调用返回COM_E_UNINIT
+COM_UNINIT --> COM_INIT : Com_Init()
+
+state COM_INIT {
+  state INITIALIZATION : 初始化过程
+  state INITIALIZED : 初始化完成
+  
+  [*] --> INITIALIZATION
+  INITIALIZATION --> INITIALIZED : 完成初始化
+  
+  state INITIALIZATION {
+    state "初始化COM内部变量" as INIT_VARS
+    state "初始化信号值" as INIT_SIGNALS
+    state "初始化I-PDU缓冲区" as INIT_IPDU
+    state "初始化未使用区域" as INIT_UNUSED
+    state "清除更新位" as CLEAR_UPDATE
+    
+    [*] --> INIT_VARS
+    INIT_VARS --> INIT_SIGNALS
+    INIT_SIGNALS --> INIT_IPDU
+    INIT_IPDU --> INIT_UNUSED
+    INIT_UNUSED --> CLEAR_UPDATE
+    CLEAR_UPDATE --> [*]
+  }
+}
+
+state "I-PDU组控制" as IPDU_GROUP_CONTROL {
+  state "I-PDU组停止" as IPDU_STOPPED : 不处理相关I-PDU
+  state "I-PDU组启动" as IPDU_STARTED : 正常处理相关I-PDU
+  
+  [*] --> IPDU_STOPPED
+  IPDU_STOPPED --> IPDU_STARTED : Com_IpduGroupStart()
+  IPDU_STARTED --> IPDU_STOPPED : Com_IpduGroupStop()
+}
+
+state "通信模式" as COMM_MODE {
+  state "静默模式" as SILENT_MODE : 不发送I-PDU
+  state "完全通信模式" as FULL_COMM_MODE : 正常发送I-PDU
+  
+  [*] --> SILENT_MODE
+  SILENT_MODE --> FULL_COMM_MODE : Com_EnableReceptionDM()/\nCom_EnableTransmitDM()
+  FULL_COMM_MODE --> SILENT_MODE : Com_DisableReceptionDM()/\nCom_DisableTransmitDM()
+}
+
+COM_INIT --> [*] : Com_DeInit()
+
+' 嵌套状态
+COM_INIT -down-> IPDU_GROUP_CONTROL : 初始化完成
+COM_INIT -down-> COMM_MODE : 初始化完成
+
+' 注释
+note right of COM_UNINIT
+  未初始化状态:
+  - 模块尚未初始化
+  - 所有API调用返回COM_E_UNINIT错误
+  - 只有Com_Init()可以调用
+end note
+
+note right of COM_INIT
+  初始化状态:
+  - 初始化COM内部变量
+  - 初始化所有信号值
+  - 初始化I-PDU缓冲区
+  - 初始化未使用区域
+  - 清除所有更新位
+end note
+
+note right of IPDU_GROUP_CONTROL
+  I-PDU组控制:
+  - 通过Com_IpduGroupStart()启动I-PDU组
+  - 通过Com_IpduGroupStop()停止I-PDU组
+  - 控制I-PDU的处理状态
+end note
+
+note right of COMM_MODE
+  通信模式控制:
+  - 静默模式: 不发送I-PDU
+  - 完全通信模式: 正常发送I-PDU
+  - 通过Com_EnableReceptionDM()启用接收
+  - 通过Com_EnableTransmitDM()启用发送
+end note
+
+@enduml 

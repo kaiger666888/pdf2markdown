@@ -1,0 +1,115 @@
+@startuml AUTOSAR COM模块信号处理流程
+
+' AUTOSAR COM模块信号处理流程
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+
+title AUTOSAR COM模块信号处理流程
+
+' 定义活动图
+start
+
+' 发送流程
+partition "信号发送处理" {
+  :应用程序调用Com_SendSignal;
+  
+  :更新信号值到COM内部缓冲区;
+  
+  if (信号配置了更新位?) then (是)
+    :设置更新位;
+  endif
+  
+  :检查信号传输属性;
+  
+  if (传输属性 = TRIGGERED?) then (是)
+    :触发I-PDU发送;
+  elseif (传输属性 = TRIGGERED_ON_CHANGE?) then (是)
+    if (信号值已改变?) then (是)
+      :触发I-PDU发送;
+    else (否)
+      :不触发发送;
+    endif
+  elseif (传输属性 = PENDING?) then (是)
+    :不触发发送;
+  endif
+  
+  if (需要触发I-PDU发送?) then (是)
+    :检查I-PDU传输模式;
+    
+    if (传输模式 = DIRECT 或 MIXED?) then (是)
+      :立即触发I-PDU发送;
+      :调用PduR_ComTransmit;
+    elseif (传输模式 = PERIODIC?) then (是)
+      :在下一个周期发送;
+    elseif (传输模式 = NONE?) then (是)
+      :不发送;
+    endif
+  endif
+}
+
+' 接收流程
+partition "信号接收处理" {
+  :PDU路由器调用Com_RxIndication;
+  
+  :重置I-PDU接收超时监控计时器;
+  
+  :检查I-PDU更新位;
+  
+  :执行字节序转换;
+  
+  :执行数据无效化处理;
+  
+  :执行接收过滤;
+  
+  :重置信号接收超时监控计时器;
+  
+  :执行通知处理;
+  
+  :应用程序调用Com_ReceiveSignal;
+  
+  :从COM内部缓冲区复制信号值到应用程序;
+}
+
+' 信号组处理
+partition "信号组处理" {
+  :应用程序更新影子缓冲区中的组信号;
+  
+  :应用程序调用Com_SendSignalGroup;
+  
+  :将影子缓冲区内容复制到I-PDU;
+  
+  :根据传输属性触发I-PDU发送;
+  
+  :PDU路由器调用Com_RxIndication;
+  
+  :应用程序调用Com_ReceiveSignalGroup;
+  
+  :将I-PDU内容复制到影子缓冲区;
+  
+  :应用程序从影子缓冲区读取组信号;
+}
+
+' 大数据处理
+partition "大数据处理" {
+  :应用程序调用Com_SendDynSignal;
+  
+  :更新动态长度信号值和长度;
+  
+  :根据传输属性触发I-PDU发送;
+  
+  :应用程序调用Com_ReceiveDynSignal;
+  
+  :从COM内部缓冲区复制动态长度信号值和长度到应用程序;
+}
+
+stop
+
+legend
+  信号处理关键点:
+  * 信号传输属性决定何时触发I-PDU发送
+  * I-PDU传输模式决定如何发送I-PDU
+  * 信号组使用影子缓冲区机制
+  * 动态长度信号需要额外处理长度信息
+endlegend
+
+@enduml 

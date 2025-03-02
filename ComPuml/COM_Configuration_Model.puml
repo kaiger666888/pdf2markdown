@@ -1,0 +1,169 @@
+@startuml AUTOSAR COM模块配置模型
+
+' AUTOSAR COM模块配置模型
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam classAttributeIconSize 0
+
+title AUTOSAR COM模块配置模型
+
+' 定义配置类
+class "ComConfig" as ComConfig {
+  +ComGeneral
+  +ComIPdu[]
+  +ComSignal[]
+  +ComSignalGroup[]
+  +ComGroupSignal[]
+}
+
+class "ComGeneral" as ComGeneral {
+  +ComSupportedIPduGroups : uint16
+  +ComVersionInfoApi : boolean
+  +ComDevErrorDetect : boolean
+  +ComEnableSignalGroupArrayApi : boolean
+}
+
+class "ComIPdu" as ComIPdu {
+  +ComIPduDirection : enum {SEND, RECEIVE}
+  +ComIPduSignalProcessing : enum {IMMEDIATE, DEFERRED}
+  +ComIPduHandleId : uint16
+  +ComIPduType : enum {NORMAL, TP}
+  +ComIPduGroupRef[] : reference
+  +ComIPduSignalRef[] : reference
+  +ComIPduSignalGroupRef[] : reference
+  +ComIPduCallout : function
+  +ComIPduTriggerTransmitCallout : function
+  +ComIPduCancellationSupport : boolean
+  +ComTxIPduUnusedAreasDefault : uint8
+  +ComTxIPduClearUpdateBit : enum {NONE, CONFIRMATION, TRIGGERTRANSMIT}
+}
+
+class "ComTxIPdu" as ComTxIPdu {
+  +ComTxIPduMinimumDelayTime : float
+  +ComTxIPduClearUpdateBit : enum {NONE, CONFIRMATION, TRIGGERTRANSMIT}
+  +ComTxIPduCounter : ComTxIPduCounterRef
+  +ComTxModeTrue : ComTxMode
+  +ComTxModeFalse : ComTxMode
+}
+
+class "ComRxIPdu" as ComRxIPdu {
+  +ComRxIPduTimeout : float
+  +ComRxIPduTimeoutAction : function
+  +ComRxIPduTimeoutNotification : function
+  +ComRxIPduDataTimeoutAction : function
+}
+
+class "ComTxMode" as ComTxMode {
+  +ComTxModeMode : enum {DIRECT, MIXED, NONE, PERIODIC}
+  +ComTxModeNumberOfRepetitions : uint16
+  +ComTxModeRepetitionPeriod : float
+  +ComTxModeTimePeriod : float
+}
+
+class "ComSignal" as ComSignal {
+  +ComBitPosition : uint16
+  +ComBitSize : uint16
+  +ComHandleId : uint16
+  +ComSignalEndianness : enum {BIG_ENDIAN, LITTLE_ENDIAN, OPAQUE}
+  +ComSignalInitValue : uint32
+  +ComSignalType : enum {UINT8, UINT16, UINT32, SINT8, SINT16, SINT32, UINT8_N, UINT8_DYN, BOOLEAN, FLOAT32, FLOAT64}
+  +ComTransferProperty : enum {PENDING, TRIGGERED, TRIGGERED_ON_CHANGE, TRIGGERED_WITHOUT_REPETITION, TRIGGERED_ON_CHANGE_WITHOUT_REPETITION}
+  +ComUpdateBitPosition : uint16
+  +ComSignalDataInvalidValue : uint32
+  +ComTimeoutFactor : uint16
+  +ComFirstTimeoutFactor : uint16
+  +ComTimeoutNotification : function
+  +ComErrorNotification : function
+  +ComInvalidNotification : function
+  +ComRxDataTimeoutAction : function
+  +ComNotification : function
+}
+
+class "ComSignalGroup" as ComSignalGroup {
+  +ComHandleId : uint16
+  +ComTransferProperty : enum {PENDING, TRIGGERED, TRIGGERED_ON_CHANGE, TRIGGERED_WITHOUT_REPETITION, TRIGGERED_ON_CHANGE_WITHOUT_REPETITION}
+  +ComUpdateBitPosition : uint16
+  +ComTimeoutFactor : uint16
+  +ComFirstTimeoutFactor : uint16
+  +ComNotification : function
+  +ComTimeoutNotification : function
+  +ComErrorNotification : function
+  +ComInvalidNotification : function
+}
+
+class "ComGroupSignal" as ComGroupSignal {
+  +ComBitPosition : uint16
+  +ComBitSize : uint16
+  +ComHandleId : uint16
+  +ComSignalEndianness : enum {BIG_ENDIAN, LITTLE_ENDIAN, OPAQUE}
+  +ComSignalInitValue : uint32
+  +ComSignalType : enum {UINT8, UINT16, UINT32, SINT8, SINT16, SINT32, UINT8_N, UINT8_DYN, BOOLEAN, FLOAT32, FLOAT64}
+  +ComTransferProperty : enum {PENDING, TRIGGERED, TRIGGERED_ON_CHANGE, TRIGGERED_WITHOUT_REPETITION, TRIGGERED_ON_CHANGE_WITHOUT_REPETITION}
+  +ComSignalDataInvalidValue : uint32
+}
+
+class "ComFilter" as ComFilter {
+  +ComFilterAlgorithm : enum {ALWAYS, NEVER, MASKED_NEW_DIFFERS_MASKED_OLD, MASKED_NEW_DIFFERS_X, MASKED_NEW_EQUALS_X, NEW_IS_OUTSIDE, NEW_IS_WITHIN, ONE_EVERY_N}
+  +ComFilterMask : uint32
+  +ComFilterX : uint32
+  +ComFilterMax : uint32
+  +ComFilterMin : uint32
+  +ComFilterOffset : uint32
+  +ComFilterPeriod : uint32
+  +ComFilterArcN : uint32
+}
+
+class "ComIPduGroup" as ComIPduGroup {
+  +ComIPduGroupHandleId : uint16
+}
+
+' 定义关系
+ComConfig "1" *-- "1" ComGeneral : 包含
+ComConfig "1" *-- "*" ComIPdu : 包含
+ComConfig "1" *-- "*" ComSignal : 包含
+ComConfig "1" *-- "*" ComSignalGroup : 包含
+ComConfig "1" *-- "*" ComGroupSignal : 包含
+ComConfig "1" *-- "*" ComIPduGroup : 包含
+
+ComIPdu <|-- ComTxIPdu : 继承
+ComIPdu <|-- ComRxIPdu : 继承
+
+ComTxIPdu "1" *-- "2" ComTxMode : 包含 {ComTxModeTrue, ComTxModeFalse}
+ComSignal "1" *-- "0..1" ComFilter : 包含
+ComGroupSignal "1" *-- "0..1" ComFilter : 包含
+
+ComIPdu "1" o-- "*" ComSignal : 引用
+ComIPdu "1" o-- "*" ComSignalGroup : 引用
+ComSignalGroup "1" o-- "*" ComGroupSignal : 包含
+ComIPdu "*" o-- "*" ComIPduGroup : 引用
+
+note bottom of ComIPdu
+  I-PDU配置:
+  - 定义PDU的基本属性
+  - 关联信号和信号组
+  - 配置传输行为
+end note
+
+note right of ComSignal
+  信号配置:
+  - 定义信号的位置和大小
+  - 配置信号类型和初始值
+  - 设置传输属性和通知
+end note
+
+note right of ComFilter
+  过滤配置:
+  - 定义信号过滤算法
+  - 用于传输模式选择
+  - 控制何时触发信号发送
+end note
+
+note bottom of ComTxMode
+  传输模式配置:
+  - DIRECT: 立即发送
+  - PERIODIC: 周期性发送
+  - MIXED: 立即发送后周期性发送
+  - NONE: 不自动发送
+end note
+
+@enduml 

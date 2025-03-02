@@ -1,0 +1,88 @@
+@startuml AUTOSAR COM模块架构
+
+' AUTOSAR COM模块架构图
+skinparam backgroundColor white
+skinparam componentStyle uml2
+skinparam defaultFontName Microsoft YaHei
+
+title AUTOSAR COM模块架构
+
+' 定义组件
+package "应用层" as AppLayer {
+  component "软件组件\n(SWCs)" as SWCs
+}
+
+package "运行时环境" as RTE {
+  component "RTE" as RTEComp
+}
+
+package "通信服务层" as ComServices {
+  component "COM模块" as COM {
+    component "信号处理" as SignalProcessing
+    component "I-PDU处理" as IPDUProcessing
+    component "传输模式管理" as TransmissionMode
+    component "信号网关" as SignalGateway
+    component "接收过滤" as RxFiltering
+    component "超时监控" as TimeoutMonitoring
+    component "大数据处理" as LargeDataProcessing
+  }
+  
+  component "PDU路由器" as PduR
+  component "通信管理器\n(ComM)" as ComM
+}
+
+package "ECU抽象层" as ECUAbstraction {
+  component "通信硬件抽象" as ComHWAbstraction
+}
+
+package "微控制器抽象层" as MCUAbstraction {
+  component "通信驱动" as ComDrivers
+}
+
+' 定义接口
+interface "Com_SendSignal\nCom_ReceiveSignal\nCom_SendSignalGroup\nCom_ReceiveSignalGroup" as ComAPI
+interface "Com_TxConfirmation\nCom_RxIndication" as ComCallbacks
+interface "PduR_ComTransmit" as PduRAPI
+interface "Com_TriggerTransmit" as TriggerAPI
+
+' 定义关系
+SWCs --> RTEComp
+RTEComp --> ComAPI
+COM -- ComAPI
+COM -- ComCallbacks
+PduR --> ComCallbacks
+COM --> PduRAPI
+PduR -- PduRAPI
+PduR --> TriggerAPI
+COM -- TriggerAPI
+ComM --> COM : 启动/停止I-PDU组
+ComHWAbstraction --> PduR
+ComDrivers --> ComHWAbstraction
+
+' 内部关系
+SignalProcessing --> IPDUProcessing
+TransmissionMode --> IPDUProcessing
+RxFiltering --> SignalProcessing
+TimeoutMonitoring --> SignalProcessing
+SignalGateway --> SignalProcessing
+LargeDataProcessing --> IPDUProcessing
+
+note right of COM
+  COM模块功能:
+  - 信号打包/解包
+  - 传输模式管理
+  - 信号网关
+  - 接收过滤
+  - 超时监控
+  - 大数据处理
+end note
+
+note bottom of ComAPI
+  COM API接口:
+  - 信号发送/接收
+  - 信号组发送/接收
+  - I-PDU组控制
+  - 信号无效化
+end note
+
+@enduml 
