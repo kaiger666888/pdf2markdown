@@ -1,0 +1,22 @@
+# PDF转Markdown配置文件
+
+# 虚拟环境设置
+venv:
+  path: ".venv"  # 虚拟环境路径
+
+# 目录设置
+directories:
+  input: "input"   # 输入PDF文件目录
+  output: "output" # 输出Markdown文件目录
+
+# 转换参数
+conversion:
+  # 基本参数
+  batch_size: 1           # 批处理大小，影响内存使用量，较小的值适合低内存设备
+  workers: 1              # 并行处理的工作线程数，建议设置为CPU核心数
+  languages: "eng"    # 文档语言，中文设置为chi_sim，英文设置为eng
+  output_format: "markdown"  # 输出格式，可选markdown、html或json
+  
+  # 高级选项
+  force_ocr: false        # 是否强制使用OCR，即使PDF包含文本
+  strip_existing_ocr: false  # 是否移除PDF中已有的OCR文本 
