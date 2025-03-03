@@ -1,42 +1,56 @@
 ﻿# AUTOSAR COM模块详解
 
+<div style='text-align:center; font-style:italic; color:#666;'>AUTOSAR通信栈核心组件详细解析</div>
+
+<div style='text-align:center; font-style:italic; color:#666;'>AUTOSAR通信栈核心组件详细解析</div>
+
 ## 目录
-1. [概述](#概述)
-2. [架构设计](#架构设计)
-   2.1. [架构组成](#架构组成)
-   2.2. [与其他模块的关系](#与其他模块的关系)
-3. [接口定义](#接口定义)
-   3.1. [主要API类别](#主要api类别)
-   3.2. [回调函数](#回调函数)
-   3.3. [返回值和错误代码](#返回值和错误代码)
-4. [配置模型](#配置模型)
-   4.1. [配置结构](#配置结构)
-   4.2. [配置关系](#配置关系)
-5. [状态机](#状态机)
-   5.1. [主要状态](#主要状态)
-   5.2. [状态转换](#状态转换)
-6. [交互模型](#交互模型)
-   6.1. [主要交互流程](#主要交互流程)
-   6.2. [交互特点](#交互特点)
-7. [信号处理流程](#信号处理流程)
-   7.1. [信号发送处理](#信号发送处理)
-   7.2. [信号接收处理](#信号接收处理)
-   7.3. [信号组处理](#信号组处理)
-   7.4. [大数据处理](#大数据处理)
-8. [错误处理机制](#错误处理机制)
-   8.1. [错误类型](#错误类型)
-   8.2. [错误检测与处理流程](#错误检测与处理流程)
-   8.3. [超时监控处理流程](#超时监控处理流程)
-   8.4. [错误通知流程](#错误通知流程)
-9. [典型操作序列](#典型操作序列)
-   9.1. [初始化序列](#初始化序列)
-   9.2. [I-PDU组控制序列](#i-pdu组控制序列)
-   9.3. [信号发送序列](#信号发送序列)
-   9.4. [信号接收序列](#信号接收序列)
-   9.5. [信号读取序列](#信号读取序列)
-   9.6. [超时监控序列](#超时监控序列)
-   9.7. [触发传输序列](#触发传输序列)
-   9.8. [去初始化序列](#去初始化序列)
+- [AUTOSAR COM模块详解](#autosar-com模块详解)
+  - [目录](#目录)
+  - [1. 概述](#1-概述)
+  - [2. 架构设计](#2-架构设计)
+    - [2.1. 架构组成](#21-架构组成)
+    - [2.2. 与其他模块的关系](#22-与其他模块的关系)
+  - [3. 接口定义](#3-接口定义)
+    - [3.1. 主要API类别](#31-主要api类别)
+    - [3.2. 回调函数](#32-回调函数)
+    - [3.3. 返回值和错误代码](#33-返回值和错误代码)
+  - [4. 配置模型](#4-配置模型)
+    - [4.1. 配置结构](#41-配置结构)
+    - [4.2. 配置关系](#42-配置关系)
+  - [5. 状态机](#5-状态机)
+    - [5.1. 主要状态](#51-主要状态)
+    - [5.2. 状态转换](#52-状态转换)
+  - [6. 交互模型](#6-交互模型)
+    - [6.1. 主要交互流程](#61-主要交互流程)
+    - [6.2. 交互特点](#62-交互特点)
+  - [7. 信号处理流程](#7-信号处理流程)
+    - [7.1. 信号发送处理](#71-信号发送处理)
+    - [7.2. 信号接收处理](#72-信号接收处理)
+    - [7.3. 信号组处理](#73-信号组处理)
+    - [7.4. 大数据处理](#74-大数据处理)
+  - [8. 错误处理机制](#8-错误处理机制)
+    - [8.1. 错误类型](#81-错误类型)
+    - [8.2. 错误检测与处理流程](#82-错误检测与处理流程)
+    - [8.3. 超时监控处理流程](#83-超时监控处理流程)
+    - [8.4. 错误通知流程](#84-错误通知流程)
+  - [9. 典型操作序列](#9-典型操作序列)
+    - [9.1. 初始化序列](#91-初始化序列)
+    - [9.2. I-PDU组控制序列](#92-i-pdu组控制序列)
+    - [9.3. 信号发送序列](#93-信号发送序列)
+    - [9.4. 信号接收序列](#94-信号接收序列)
+    - [9.5. 信号读取序列](#95-信号读取序列)
+    - [9.6. 超时监控序列](#96-超时监控序列)
+    - [9.7. 触发传输序列](#97-触发传输序列)
+    - [9.8. 去初始化序列](#98-去初始化序列)
+
+---
+
+
+---
+
+
+---
 
 ## 1. 概述
 
@@ -60,9 +74,17 @@ COM模块的主要功能包括:
 
 COM模块是基于OSEK COM规范设计的,但进行了扩展以满足AUTOSAR的需求。
 
+---
+
+
+---
+
+
+---
+
 ## 2. 架构设计
 
-<img src='./images/COM_Architecture.png' alt='AUTOSAR COM模块架构' width='800' />
+<img src='./images/COM_Architecture.png' alt='AUTOSAR COM模块架构' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
 
 AUTOSAR COM模块在AUTOSAR分层架构中位于通信服务层,是连接RTE和PDU路由器的关键组件。
 
@@ -86,9 +108,17 @@ COM模块的架构主要包含以下组件:
 
 COM模块通过标准化的接口与其他模块交互,确保了模块间的松耦合和可替换性。
 
+---
+
+
+---
+
+
+---
+
 ## 3. 接口定义
 
-<img src='./images/COM_Interface_Definition.png' alt='AUTOSAR COM模块接口定义' width='800' />
+<img src='./images/COM_Interface_Definition.png' alt='AUTOSAR COM模块接口定义' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
 
 COM模块提供了一组标准化的API,用于信号通信和I-PDU控制。
 
@@ -158,9 +188,17 @@ COM模块定义了标准的返回值和错误代码:
 - `COM_E_UNINIT`: 模块未初始化(0x02)
 - `COM_E_SKIPPED_TRANSMISSION`: 跳过传输(0x03)
 
+---
+
+
+---
+
+
+---
+
 ## 4. 配置模型
 
-<img src='./images/COM_Configuration_Model.png' alt='AUTOSAR COM模块配置模型' width='800' />
+<img src='./images/COM_Configuration_Model.png' alt='AUTOSAR COM模块配置模型' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
 
 AUTOSAR COM模块采用了一个复杂而灵活的配置模型,通过配置工具生成的配置数据结构来定义其行为。
 
@@ -219,9 +257,17 @@ AUTOSAR COM模块采用了一个复杂而灵活的配置模型,通过配置工�
 
 配置模型的灵活性使COM模块能够适应各种通信需求,从简单的点对点通信到复杂的网关功能。
 
+---
+
+
+---
+
+
+---
+
 ## 5. 状态机
 
-<img src='./images/COM_State_Machine.png' alt='AUTOSAR COM模块状态机' width='800' />
+<img src='./images/COM_State_Machine.png' alt='AUTOSAR COM模块状态机' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
 
 AUTOSAR COM模块的行为可以通过状态机来描述,包括初始化状态、I-PDU组控制状态和通信模式状态。
 
@@ -255,9 +301,17 @@ AUTOSAR COM模块的行为可以通过状态机来描述,包括初始化状态�
 
 COM模块的状态机设计确保了模块在不同状态下的行为一致性,并提供了清晰的状态转换路径。
 
+---
+
+
+---
+
+
+---
+
 ## 6. 交互模型
 
-<img src='./images/COM_Interaction_Model.png' alt='AUTOSAR COM模块交互模型' width='800' />
+<img src='./images/COM_Interaction_Model.png' alt='AUTOSAR COM模块交互模型' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
 
 AUTOSAR COM模块与RTE、PDU路由器和通信硬件抽象层之间的交互模型描述了数据如何在这些模块之间流动。
 
@@ -296,9 +350,17 @@ AUTOSAR COM模块与RTE、PDU路由器和通信硬件抽象层之间的交互模
 
 交互模型清晰地定义了COM模块与其他模块的协作方式,确保了通信栈的正确功能。
 
+---
+
+
+---
+
+
+---
+
 ## 7. 信号处理流程
 
-<img src='./images/COM_Signal_Processing.png' alt='AUTOSAR COM模块信号处理流程' width='800' />
+<img src='./images/COM_Signal_Processing.png' alt='AUTOSAR COM模块信号处理流程' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
 
 AUTOSAR COM模块的核心功能是信号处理,包括信号的打包、解包、过滤和通知等。
 
@@ -347,9 +409,17 @@ AUTOSAR COM模块的核心功能是信号处理,包括信号的打包、解包�
 
 信号处理流程是COM模块的核心,它实现了从应用层信号到网络层I-PDU的转换,并处理各种特殊情况(如过滤、超时等)。
 
+---
+
+
+---
+
+
+---
+
 ## 8. 错误处理机制
 
-<img src='./images/COM_Error_Handling.png' alt='AUTOSAR COM模块错误处理机制' width='800' />
+<img src='./images/COM_Error_Handling.png' alt='AUTOSAR COM模块错误处理机制' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
 
 AUTOSAR COM模块提供了全面的错误处理机制,包括开发错误检测、运行时错误处理和超时监控。
 
@@ -370,6 +440,8 @@ AUTOSAR COM模块提供了全面的错误处理机制,包括开发错误检测�
 
 ### 8.2. 错误检测与处理流程
 
+<img src='./images/COM_Error_Handling_Activities.png' alt='AUTOSAR COM模块错误检测流程' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
+
 1. API调用进入
 2. 如果开发错误检测开启:
    - 检查参数有效性
@@ -380,6 +452,8 @@ AUTOSAR COM模块提供了全面的错误处理机制,包括开发错误检测�
 
 ### 8.3. 超时监控处理流程
 
+<img src='./images/COM_Timeout_Monitoring.png' alt='AUTOSAR COM模块超时监控流程' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
+
 1. 接收I-PDU时重置超时计数器
 2. 主函数周期性检查超时计数器
 3. 如果超时:
@@ -387,6 +461,8 @@ AUTOSAR COM模块提供了全面的错误处理机制,包括开发错误检测�
    - 调用超时通知函数
 
 ### 8.4. 错误通知流程
+
+<img src='./images/COM_Error_Notification.png' alt='AUTOSAR COM模块错误通知流程' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
 
 1. 检测到错误
 2. 根据错误类型:
@@ -396,9 +472,17 @@ AUTOSAR COM模块提供了全面的错误处理机制,包括开发错误检测�
 
 COM模块的错误处理机制确保了通信的可靠性和鲁棒性,能够及时检测和处理各种错误情况。
 
+---
+
+
+---
+
+
+---
+
 ## 9. 典型操作序列
 
-<img src='./images/COM_Sequence_Diagram.png' alt='AUTOSAR COM模块典型操作序列' width='800' />
+<img src='./images/COM_Sequence_Diagram.png' alt='AUTOSAR COM模块典型操作序列' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
 
 AUTOSAR COM模块的典型操作序列展示了模块在不同场景下的行为和与其他模块的交互。
 
@@ -462,6 +546,10 @@ AUTOSAR COM模块的典型操作序列展示了模块在不同场景下的行为
 4. 去初始化完成
 
 这些典型操作序列展示了COM模块在整个通信过程中的角色和行为,帮助开发人员理解模块的工作原理。 
+
+
+
+
 
 
 

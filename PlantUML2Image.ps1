@@ -11,6 +11,7 @@ $imageDir = "images"  # 图片输出目录
 $plantumlJarPath = "plantuml.jar"  # PlantUML jar文件路径
 $imageFormat = "png"  # 图片格式(png, svg, pdf等)
 $maxWidth = "800"  # Markdown中图片最大宽度(像素)
+$dpi = "300"  # 图片DPI，提高分辨率
 
 # 创建输出目录(如果不存在)
 if (-not (Test-Path -Path $imageDir)) {
@@ -41,8 +42,8 @@ foreach ($pumlFile in $pumlFiles) {
     
     Write-Host "正在处理: $($pumlFile.Name) -> $baseName.$imageFormat"
     
-    # 使用PlantUML生成图片 - 简化命令行参数
-    java -jar $plantumlJarPath -charset UTF-8 "$($pumlFile.FullName)" -o "$((Get-Item $imageDir).FullName)"
+    # 使用PlantUML生成图片 - 增加DPI参数提高图片质量
+    java -jar $plantumlJarPath -charset UTF-8 -Sdpi=$dpi "$($pumlFile.FullName)" -o "$((Get-Item $imageDir).FullName)"
     
     # 检查是否成功生成图片
     if (Test-Path -Path $outputPath) {
@@ -52,7 +53,7 @@ foreach ($pumlFile in $pumlFiles) {
         
         # 尝试使用备用方法
         Write-Host "  尝试使用备用方法..." -ForegroundColor Yellow
-        java -jar $plantumlJarPath "$($pumlFile.FullName)" -o "$((Get-Item $imageDir).FullName)"
+        java -jar $plantumlJarPath -charset UTF-8 -Sdpi=$dpi "$($pumlFile.FullName)" -o "$((Get-Item $imageDir).FullName)"
         
         # 检查生成的图片文件
         $generatedFiles = Get-ChildItem -Path $imageDir -Filter "*.png" | Where-Object { $_.CreationTime -gt (Get-Date).AddMinutes(-1) }
@@ -84,20 +85,46 @@ foreach ($pumlFile in $pumlFiles) {
 $markdownFile = "AUTOSAR_COM_详解.md"
 if (Test-Path -Path $markdownFile) {
     Write-Host "`n正在更新Markdown文件中的图片引用..." -ForegroundColor Cyan
+    
+    # 读取文件内容
     $content = Get-Content -Path $markdownFile -Encoding UTF8 -Raw
     
-    # 替换图片引用为HTML标签，控制宽度
-    $content = $content -replace '!\[AUTOSAR COM模块架构\]\(\.\/images\/.*?\)', "<img src='./images/COM_Architecture.png' alt='AUTOSAR COM模块架构' width='$maxWidth' />"
-    $content = $content -replace '!\[AUTOSAR COM模块配置模型\]\(\.\/images\/.*?\)', "<img src='./images/COM_Configuration_Model.png' alt='AUTOSAR COM模块配置模型' width='$maxWidth' />"
-    $content = $content -replace '!\[AUTOSAR COM模块接口定义\]\(\.\/images\/.*?\)', "<img src='./images/COM_Interface_Definition.png' alt='AUTOSAR COM模块接口定义' width='$maxWidth' />"
-    $content = $content -replace '!\[AUTOSAR COM模块状态机\]\(\.\/images\/.*?\)', "<img src='./images/COM_State_Machine.png' alt='AUTOSAR COM模块状态机' width='$maxWidth' />"
-    $content = $content -replace '!\[AUTOSAR COM模块交互模型\]\(\.\/images\/.*?\)', "<img src='./images/COM_Interaction_Model.png' alt='AUTOSAR COM模块交互模型' width='$maxWidth' />"
-    $content = $content -replace '!\[AUTOSAR COM模块信号处理流程\]\(\.\/images\/.*?\)', "<img src='./images/COM_Signal_Processing.png' alt='AUTOSAR COM模块信号处理流程' width='$maxWidth' />"
-    $content = $content -replace '!\[AUTOSAR COM模块错误处理机制\]\(\.\/images\/.*?\)', "<img src='./images/COM_Error_Handling.png' alt='AUTOSAR COM模块错误处理机制' width='$maxWidth' />"
-    $content = $content -replace '!\[AUTOSAR COM模块错误检测流程\]\(\.\/images\/.*?\)', "<img src='./images/COM_Error_Handling_Activities.png' alt='AUTOSAR COM模块错误检测流程' width='$maxWidth' />"
-    $content = $content -replace '!\[AUTOSAR COM模块超时监控流程\]\(\.\/images\/.*?\)', "<img src='./images/COM_Timeout_Monitoring.png' alt='AUTOSAR COM模块超时监控流程' width='$maxWidth' />"
-    $content = $content -replace '!\[AUTOSAR COM模块错误通知流程\]\(\.\/images\/.*?\)', "<img src='./images/COM_Error_Notification.png' alt='AUTOSAR COM模块错误通知流程' width='$maxWidth' />"
-    $content = $content -replace '!\[AUTOSAR COM模块典型操作序列\]\(\.\/images\/.*?\)', "<img src='./images/COM_Sequence_Diagram.png' alt='AUTOSAR COM模块典型操作序列' width='$maxWidth' />"
+    # 定义图片样式
+    $imgStyle = "style='max-width:$maxWidth"+"px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;'"
+    
+    # 创建图片替换映射
+    $imageMap = @{
+        "COM_Architecture" = "AUTOSAR COM模块架构"
+        "COM_Configuration_Model" = "AUTOSAR COM模块配置模型"
+        "COM_Interface_Definition" = "AUTOSAR COM模块接口定义"
+        "COM_State_Machine" = "AUTOSAR COM模块状态机"
+        "COM_Interaction_Model" = "AUTOSAR COM模块交互模型"
+        "COM_Signal_Processing" = "AUTOSAR COM模块信号处理流程"
+        "COM_Error_Handling" = "AUTOSAR COM模块错误处理机制"
+        "COM_Error_Handling_Activities" = "AUTOSAR COM模块错误检测流程"
+        "COM_Timeout_Monitoring" = "AUTOSAR COM模块超时监控流程"
+        "COM_Error_Notification" = "AUTOSAR COM模块错误通知流程"
+        "COM_Sequence_Diagram" = "AUTOSAR COM模块典型操作序列"
+    }
+    
+    # 替换所有图片引用
+    foreach ($key in $imageMap.Keys) {
+        $alt = $imageMap[$key]
+        
+        # 替换Markdown格式的图片引用 - 使用单引号避免转义问题
+        $content = $content -replace '!\[' + $alt + '\]\(\.\/images\/.*?\)', "<img src='./images/$key.png' alt='$alt' $imgStyle />"
+        
+        # 替换HTML格式的图片引用 - 使用单引号避免转义问题
+        $content = $content -replace '<img src=''\.\/images\/' + $key + '\.png''.*?\/>', "<img src='./images/$key.png' alt='$alt' $imgStyle />"
+        $content = $content -replace '<img src="\.\/images\/' + $key + '\.png".*?\/>', "<img src='./images/$key.png' alt='$alt' $imgStyle />"
+    }
+    
+    # 优化Markdown排版
+    # 添加水平分割线在每个主要章节前
+    $content = $content -replace '(## \d+\. [^\r\n]+)', "`n---`n`n`$1"
+    
+    # 增强标题样式
+    $content = $content -replace '(# AUTOSAR COM模块详解)', "`$1`n`n<div style='text-align:center; font-style:italic; color:#666;'>AUTOSAR通信栈核心组件详细解析</div>"
     
     # 保存更新后的内容
     $content | Set-Content -Path $markdownFile -Encoding UTF8
@@ -106,7 +133,7 @@ if (Test-Path -Path $markdownFile) {
 
 Write-Host "`n转换完成! 共处理 $($pumlFiles.Count) 个文件" -ForegroundColor Cyan
 Write-Host "图片保存在: $((Get-Item $imageDir).FullName)" -ForegroundColor Cyan
-Write-Host "图片在Markdown中限制最大宽度为 ${maxWidth}px" -ForegroundColor Cyan
+Write-Host "图片在Markdown中限制最大宽度为 ${maxWidth}px，DPI设置为 ${dpi}" -ForegroundColor Cyan
 
 # 显示生成的图片文件
 Write-Host "`n生成的图片文件:"
