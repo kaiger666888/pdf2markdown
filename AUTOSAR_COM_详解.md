@@ -2,8 +2,6 @@
 
 <div style='text-align:center; font-style:italic; color:#666;'>AUTOSAR通信栈核心组件详细解析</div>
 
-<div style='text-align:center; font-style:italic; color:#666;'>AUTOSAR通信栈核心组件详细解析</div>
-
 ## 目录
 - [AUTOSAR COM模块详解](#autosar-com模块详解)
   - [目录](#目录)
@@ -46,12 +44,6 @@
 
 ---
 
-
----
-
-
----
-
 ## 1. 概述
 
 AUTOSAR COM (Communication)模块是AUTOSAR通信栈的核心组件,位于通信服务层。它为上层的RTE(运行时环境)提供信号导向的数据接口,并负责将AUTOSAR信号打包成I-PDU(交互层协议数据单元)以便通过底层通信网络传输。
@@ -74,11 +66,7 @@ COM模块的主要功能包括:
 
 COM模块是基于OSEK COM规范设计的,但进行了扩展以满足AUTOSAR的需求。
 
----
-
-
----
-
+[返回目录](#目录)
 
 ---
 
@@ -109,12 +97,6 @@ COM模块的架构主要包含以下组件:
 COM模块通过标准化的接口与其他模块交互,确保了模块间的松耦合和可替换性。
 
 [返回目录](#目录)
-
----
-
-
----
-
 
 ---
 
@@ -194,12 +176,6 @@ COM模块定义了标准的返回值和错误代码:
 
 ---
 
-
----
-
-
----
-
 ## 4. 配置模型
 
 <img src='./images/COM_Configuration_Model.png' alt='AUTOSAR COM模块配置模型' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
@@ -265,12 +241,6 @@ AUTOSAR COM模块采用了一个复杂而灵活的配置模型,通过配置工�
 
 ---
 
-
----
-
-
----
-
 ## 5. 状态机
 
 <img src='./images/COM_State_Machine.png' alt='AUTOSAR COM模块状态机' style='max-width:800px; border:1px solid #ddd; border-radius:4px; padding:5px; display:block; margin:20px auto;' />
@@ -308,12 +278,6 @@ AUTOSAR COM模块的行为可以通过状态机来描述,包括初始化状态�
 COM模块的状态机设计确保了模块在不同状态下的行为一致性,并提供了清晰的状态转换路径。
 
 [返回目录](#目录)
-
----
-
-
----
-
 
 ---
 
@@ -359,12 +323,6 @@ AUTOSAR COM模块与RTE、PDU路由器和通信硬件抽象层之间的交互模
 交互模型清晰地定义了COM模块与其他模块的协作方式,确保了通信栈的正确功能。
 
 [返回目录](#目录)
-
----
-
-
----
-
 
 ---
 
@@ -420,12 +378,6 @@ AUTOSAR COM模块的核心功能是信号处理,包括信号的打包、解包�
 信号处理流程是COM模块的核心,它实现了从应用层信号到网络层I-PDU的转换,并处理各种特殊情况(如过滤、超时等)。
 
 [返回目录](#目录)
-
----
-
-
----
-
 
 ---
 
@@ -485,12 +437,6 @@ AUTOSAR COM模块提供了全面的错误处理机制,包括开发错误检测�
 COM模块的错误处理机制确保了通信的可靠性和鲁棒性,能够及时检测和处理各种错误情况。
 
 [返回目录](#目录)
-
----
-
-
----
-
 
 ---
 
