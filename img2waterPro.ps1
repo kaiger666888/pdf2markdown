@@ -11,7 +11,7 @@ try {
 }
 
 # 检查必要的Python包
-$requiredPackages = @("Pillow")
+$requiredPackages = @("Pillow", "piexif")
 foreach ($package in $requiredPackages) {
     python -c "import $package" 2>$null
     if ($LASTEXITCODE -ne 0) {
@@ -26,6 +26,9 @@ from PIL import Image, ImageDraw, ImageFont
 import os
 import math
 import random
+import piexif
+from datetime import datetime
+from PIL.ExifTags import TAGS
 
 def create_rotated_watermark(img_size, text, font, angle, opacity=0.25):
     txt_img = Image.new('RGBA', img_size, (255, 255, 255, 0))
@@ -43,7 +46,39 @@ def create_rotated_watermark(img_size, text, font, angle, opacity=0.25):
     
     return rotated_txt, text_width, text_height
 
-def add_watermark(image_path, output_path, watermark_text="CSDN@KaiGer666"):
+def add_copyright_metadata(image_path, output_path, copyright_info="© CSDN@KaiGer666"):
+    """添加版权信息到图片元数据"""
+    try:
+        # 尝试读取现有的EXIF数据
+        exif_dict = piexif.load(image_path)
+    except:
+        # 如果没有EXIF数据，创建一个新的
+        exif_dict = {"0th": {}, "Exif": {}, "GPS": {}, "1st": {}, "thumbnail": None}
+    
+    # 添加版权信息
+    exif_dict["0th"][piexif.ImageIFD.Copyright] = copyright_info.encode('utf-8')
+    
+    # 添加创建时间
+    current_time = datetime.now().strftime("%Y:%m:%d %H:%M:%S")
+    exif_dict["0th"][piexif.ImageIFD.DateTime] = current_time
+    exif_dict["Exif"][piexif.ExifIFD.DateTimeOriginal] = current_time
+    exif_dict["Exif"][piexif.ExifIFD.DateTimeDigitized] = current_time
+    
+    # 添加作者信息
+    exif_dict["0th"][piexif.ImageIFD.Artist] = "张凯".encode('utf-8')
+    
+    # 添加软件信息
+    exif_dict["0th"][piexif.ImageIFD.Software] = "WatermarkPro".encode('utf-8')
+    
+    # 添加图片描述
+    exif_dict["0th"][piexif.ImageIFD.ImageDescription] = "Protected by copyright".encode('utf-8')
+    
+    # 转换EXIF数据为二进制
+    exif_bytes = piexif.dump(exif_dict)
+    
+    return exif_bytes
+
+def add_watermark(image_path, output_path, watermark_text="CSDN@KaiGer666", copyright_info="© CSDN@KaiGer666"):
     img = Image.open(image_path).convert('RGBA')
     width, height = img.size
     
@@ -94,18 +129,33 @@ def add_watermark(image_path, output_path, watermark_text="CSDN@KaiGer666"):
         watermark = Image.alpha_composite(watermark, temp)
     
     result = Image.alpha_composite(img, watermark)
-    result.save(output_path, 'PNG')
+    
+    # 准备保存为JPG并添加元数据
+    result_rgb = result.convert('RGB')
+    
+    # 添加版权元数据
+    try:
+        exif_bytes = add_copyright_metadata(image_path, output_path, copyright_info)
+        result_rgb.save(output_path, "JPEG", quality=95, exif=exif_bytes)
+        print(f"已处理并添加版权信息: {os.path.basename(image_path)}")
+    except Exception as e:
+        # 如果添加元数据失败，仍然保存图片但不包含元数据
+        result.save(output_path, "PNG")
+        print(f"已处理(无元数据): {os.path.basename(image_path)} - {str(e)}")
 
 def main():
     if not os.path.exists("image_water"):
         os.makedirs("image_water")
     
+    copyright_info = "© CSDN@KaiGer666 " + datetime.now().strftime("%Y")
+    watermark_text = "CSDN@KaiGer666"
+    
     for filename in os.listdir("images"):
         if filename.endswith((".png", ".jpg", ".jpeg")):
             input_path = os.path.join("images", filename)
-            output_path = os.path.join("image_water", os.path.splitext(filename)[0] + ".png")
-            add_watermark(input_path, output_path)
-            print(f"已处理: {filename}")
+            # 使用jpg格式以支持EXIF
+            output_path = os.path.join("image_water", os.path.splitext(filename)[0] + ".jpg")
+            add_watermark(input_path, output_path, watermark_text, copyright_info)
 
 if __name__ == "__main__":
     main()
