@@ -1,13 +1,13 @@
 # PlantUML2Image.ps1
-# 将ComPuml目录中的puml文件转换为图片并保存到images目录中
+# 将build/puml目录中的puml文件转换为图片并保存到images目录中
 
 # 设置PowerShell使用UTF-8编码
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
 
 # 配置参数
-$pumlDir = "ComPuml"  # puml文件所在目录
-$imageDir = "images"  # 图片输出目录
+$pumlDir = "build/puml"  # puml文件所在目录
+$imageDir = "build/images"  # 图片输出目录
 $plantumlJarPath = "plantuml.jar"  # PlantUML jar文件路径
 $imageFormat = "png"  # 图片格式(png, svg, pdf等)
 $maxWidth = "800"  # Markdown中图片最大宽度(像素)
@@ -112,11 +112,15 @@ if (Test-Path -Path $markdownFile) {
         $alt = $imageMap[$key]
         
         # 替换Markdown格式的图片引用 - 使用单引号避免转义问题
-        $content = $content -replace '!\[' + $alt + '\]\(\.\/images\/.*?\)', "<img src='./images/$key.png' alt='$alt' $imgStyle />"
+        $content = $content -replace '!\[' + $alt + '\]\(\.\/images\/.*?\)', "<img src='./build/images/$key.png' alt='$alt' $imgStyle />"
         
         # 替换HTML格式的图片引用 - 使用单引号避免转义问题
-        $content = $content -replace '<img src=''\.\/images\/' + $key + '\.png''.*?\/>', "<img src='./images/$key.png' alt='$alt' $imgStyle />"
-        $content = $content -replace '<img src="\.\/images\/' + $key + '\.png".*?\/>', "<img src='./images/$key.png' alt='$alt' $imgStyle />"
+        $content = $content -replace '<img src=''\.\/images\/' + $key + '\.png''.*?\/>', "<img src='./build/images/$key.png' alt='$alt' $imgStyle />"
+        $content = $content -replace '<img src="\.\/images\/' + $key + '\.png".*?\/>', "<img src='./build/images/$key.png' alt='$alt' $imgStyle />"
+        
+        # 替换image_water目录中的图片引用
+        $content = $content -replace '<img src=''\.\/image_water\/' + $key + '\.png''.*?\/>', "<img src='./build/image_water/$key.png' alt='$alt' $imgStyle />"
+        $content = $content -replace '<img src=''\.\/image_water\/' + $key + '\.jpg''.*?\/>', "<img src='./build/image_water/$key.png' alt='$alt' $imgStyle />"
     }
     
     # 优化Markdown排版

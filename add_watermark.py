@@ -114,17 +114,17 @@ def add_watermark(image_path, output_path, watermark_text="CSDN@KaiGer666", copy
         print(f"处理失败: {os.path.basename(image_path)} - {str(e)}")
 
 def main():
-    if not os.path.exists("image_water"):
-        os.makedirs("image_water")
+    if not os.path.exists("build/image_water"):
+        os.makedirs("build/image_water")
     
     copyright_info = "© CSDN@KaiGer666 " + datetime.now().strftime("%Y")
     watermark_text = "CSDN@KaiGer666"
     
-    for filename in os.listdir("images"):
+    for filename in os.listdir("build/images"):
         if filename.endswith((".png", ".jpg", ".jpeg")):
-            input_path = os.path.join("images", filename)
+            input_path = os.path.join("build/images", filename)
             # 保持原始格式为PNG
-            output_path = os.path.join("image_water", os.path.splitext(filename)[0] + ".png")
+            output_path = os.path.join("build/image_water", os.path.splitext(filename)[0] + ".png")
             add_watermark(input_path, output_path, watermark_text, copyright_info)
 
 if __name__ == "__main__":
