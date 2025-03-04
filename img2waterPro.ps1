@@ -130,18 +130,12 @@ def add_watermark(image_path, output_path, watermark_text="CSDN@KaiGer666", copy
     
     result = Image.alpha_composite(img, watermark)
     
-    # 准备保存为JPG并添加元数据
-    result_rgb = result.convert('RGB')
-    
-    # 添加版权元数据
+    # 保存为PNG格式
     try:
-        exif_bytes = add_copyright_metadata(image_path, output_path, copyright_info)
-        result_rgb.save(output_path, "JPEG", quality=95, exif=exif_bytes)
-        print(f"已处理并添加版权信息: {os.path.basename(image_path)}")
-    except Exception as e:
-        # 如果添加元数据失败，仍然保存图片但不包含元数据
         result.save(output_path, "PNG")
-        print(f"已处理(无元数据): {os.path.basename(image_path)} - {str(e)}")
+        print(f"已处理: {os.path.basename(image_path)}")
+    except Exception as e:
+        print(f"处理失败: {os.path.basename(image_path)} - {str(e)}")
 
 def main():
     if not os.path.exists("image_water"):
@@ -153,8 +147,8 @@ def main():
     for filename in os.listdir("images"):
         if filename.endswith((".png", ".jpg", ".jpeg")):
             input_path = os.path.join("images", filename)
-            # 使用jpg格式以支持EXIF
-            output_path = os.path.join("image_water", os.path.splitext(filename)[0] + ".jpg")
+            # 保持原始格式为PNG
+            output_path = os.path.join("image_water", os.path.splitext(filename)[0] + ".png")
             add_watermark(input_path, output_path, watermark_text, copyright_info)
 
 if __name__ == "__main__":
