@@ -13,6 +13,11 @@
 ' 图表标题和描述
 skinparam backgroundColor white
 skinparam defaultFontName Microsoft YaHei
+skinparam titleBorderRoundCorner 15
+skinparam titleBorderThickness 2
+skinparam titleBorderColor black
+skinparam titleBackgroundColor LightBlue
+skinparam arrowColor #4D4D4D
 ' 其他样式设置...
 
 title 图表标题
@@ -27,8 +32,31 @@ title 图表标题
 - 使用 `!pragma encoding utf8` 确保正确处理中文字符
 - 设置白色背景 `skinparam backgroundColor white`
 - 使用微软雅黑字体 `skinparam defaultFontName Microsoft YaHei`
+- 标题样式美化：
+  - 圆角边框 `skinparam titleBorderRoundCorner 15`
+  - 边框粗细 `skinparam titleBorderThickness 2`
+  - 边框颜色 `skinparam titleBorderColor black`
+  - 背景颜色 `skinparam titleBackgroundColor LightBlue`
+- 箭头颜色统一为深灰色 `skinparam arrowColor #4D4D4D`
 - 为每个图表添加清晰的标题 `title 图表标题`
 - 使用注释说明图表的主要部分和功能
+- 在图表末尾添加图例说明 `legend right ... endlegend`
+
+### 1.2 色彩方案
+
+AUTOSAR 图表使用一致的色彩方案，主要包括：
+
+- **蓝色系**：用于主要元素
+  - 浅蓝色背景 `#DAE8FC`，蓝色边框 `#6C8EBF`：类、组件等主要元素
+  - 更浅的蓝色 `#E1F5FE`，浅蓝边框 `#81D4FA`：包、分组等容器元素
+- **黄色系**：用于注释
+  - 浅黄色背景 `#FFF2CC`，黄色边框 `#D6B656`：注释框
+- **绿色系**：用于特定层或模块
+  - 浅绿色背景 `#E8F5E9`：基础模块或底层组件
+- **紫色系**：用于特定层或模块
+  - 浅紫色背景 `#F3E5F5`：网络层或特殊组件
+- **米色系**：用于特定层或模块
+  - 浅米色背景 `#FFFDE7`：应用层或顶层组件
 
 ## 2. 类图模板
 
@@ -42,21 +70,46 @@ title 图表标题
 skinparam backgroundColor white
 skinparam defaultFontName Microsoft YaHei
 skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam titleBorderRoundCorner 15
+skinparam titleBorderThickness 2
+skinparam titleBorderColor black
+skinparam titleBackgroundColor LightBlue
+skinparam classBorderColor #6C8EBF
+skinparam classFontStyle bold
+skinparam classBackgroundColor #DAE8FC
+skinparam noteBackgroundColor #FFF2CC
+skinparam noteBorderColor #D6B656
+skinparam packageBackgroundColor #E1F5FE
+skinparam packageBorderColor #81D4FA
+skinparam arrowColor #4D4D4D
 
 title AUTOSAR XXX模块配置模型
 
-' 定义配置类
-class "MainClass" as MainClass {
-  +属性1 : 类型
-  +属性2 : 类型
-  +属性3[] : 类型
-}
-
-class "SubClass" as SubClass {
-  +属性1 : 类型
-  +属性2 : enum {值1, 值2, 值3}
-  +属性3 : 类型
-  +引用属性[] : reference
+package "模块包" {
+  ' 可以使用 together 将相关类放在一起
+  together {
+    class "MainClass" as MainClass {
+      +属性1 : 类型
+      +属性2 : 类型
+      +属性3[] : 类型
+    }
+    
+    class "SubClass" as SubClass {
+      +属性1 : 类型
+      +属性2 : enum {值1, 值2, 值3}
+      +属性3 : 类型
+      +引用属性[] : reference
+    }
+  }
+  
+  ' 另一组相关类
+  together {
+    class "OtherClass" as OtherClass {
+      +属性1 : 类型
+      +属性2 : 类型
+    }
+  }
 }
 
 ' 定义关系
@@ -79,7 +132,19 @@ end note
 ### 2.1 类图样式特点
 
 - 使用 `skinparam classAttributeIconSize 0` 隐藏属性图标
-- 类名使用引号包围 `"ClassName"`
+- 类样式设置：
+  - 蓝色边框 `skinparam classBorderColor #6C8EBF`
+  - 粗体字体 `skinparam classFontStyle bold`
+  - 浅蓝背景 `skinparam classBackgroundColor #DAE8FC`
+- 包样式设置：
+  - 矩形样式 `skinparam packageStyle rectangle`
+  - 浅蓝背景 `skinparam packageBackgroundColor #E1F5FE`
+  - 蓝色边框 `skinparam packageBorderColor #81D4FA`
+- 注释样式：
+  - 浅黄背景 `skinparam noteBackgroundColor #FFF2CC`
+  - 黄色边框 `skinparam noteBorderColor #D6B656`
+- 使用 `together` 关键字将相关类分组排列
+- 类名使用引号包围 `"ClassName"` 并设置别名 `as ClassName`
 - 属性格式为 `+属性名 : 类型`
 - 枚举类型使用 `enum {值1, 值2, 值3}` 格式
 - 关系使用明确的基数表示 `"1" *-- "*"`
@@ -97,15 +162,28 @@ end note
 skinparam backgroundColor white
 skinparam componentStyle uml2
 skinparam defaultFontName Microsoft YaHei
+skinparam packageStyle rectangle
+skinparam titleBorderRoundCorner 15
+skinparam titleBorderThickness 2
+skinparam titleBorderColor black
+skinparam titleBackgroundColor LightBlue
+skinparam componentBackgroundColor #DAE8FC
+skinparam componentBorderColor #6C8EBF
+skinparam packageBackgroundColor #E1F5FE
+skinparam packageBorderColor #81D4FA
+skinparam noteBackgroundColor #FFF2CC
+skinparam noteBorderColor #D6B656
+skinparam arrowColor #4D4D4D
+skinparam linetype ortho
 
 title AUTOSAR XXX模块架构
 
 ' 定义组件
-package "上层包" as TopPackage {
+package "上层包" as TopPackage #FFFDE7 {
   component "组件1\n(别名)" as Component1
 }
 
-package "中间层" as MiddleLayer {
+package "中间层" as MiddleLayer #E8F5E9 {
   component "主模块" as MainModule {
     component "子组件1" as SubComponent1
     component "子组件2" as SubComponent2
@@ -115,7 +193,7 @@ package "中间层" as MiddleLayer {
   component "其他组件" as OtherComponent
 }
 
-package "底层包" as BottomPackage {
+package "底层包" as BottomPackage #F3E5F5 {
   component "底层组件" as BottomComponent
 }
 
@@ -143,17 +221,32 @@ note right of MainModule
   - 功能3
 end note
 
+' 添加图例
+legend right
+  <b>AUTOSAR模块架构</b>
+  ——— 依赖关系
+  ——— 接口关系
+endlegend
+
 @enduml
 ```
 
 ### 3.1 组件图样式特点
 
 - 使用 `skinparam componentStyle uml2` 设置组件样式
+- 组件样式设置：
+  - 蓝色边框 `skinparam componentBorderColor #6C8EBF`
+  - 浅蓝背景 `skinparam componentBackgroundColor #DAE8FC`
+- 包样式设置：
+  - 矩形样式 `skinparam packageStyle rectangle`
+  - 可以为不同层次的包设置不同背景色 `#FFFDE7`, `#E8F5E9`, `#F3E5F5`
+- 线型设置为正交 `skinparam linetype ortho`，使连接线更整齐
 - 使用包 `package` 对组件进行分组
 - 组件名称可以使用 `\n` 添加换行
 - 接口定义使用 `interface` 关键字
 - 使用箭头表示组件间的依赖关系
 - 使用注释说明主要组件的功能
+- 添加图例说明不同线条的含义
 
 ## 4. 序列图模板
 
@@ -168,16 +261,31 @@ skinparam backgroundColor white
 skinparam defaultFontName Microsoft YaHei
 skinparam sequenceArrowColor black
 skinparam sequenceParticipantBorderColor black
-skinparam sequenceParticipantBackgroundColor lightblue
+skinparam sequenceParticipantBackgroundColor #DAE8FC
 skinparam sequenceLifeLineBorderColor gray
+skinparam sequenceGroupBackgroundColor #E1F5FE
+skinparam sequenceGroupBorderColor #81D4FA
+skinparam noteBackgroundColor #FFF2CC
+skinparam noteBorderColor #D6B656
+skinparam sequenceBoxBorderColor #6C8EBF
+skinparam sequenceBoxBackgroundColor #F5F5F5
+skinparam maxMessageSize 150
 
 title AUTOSAR XXX模块操作序列
 
-' 定义参与者
-participant "参与者1\n(别名)" as Actor1
-participant "参与者2" as Actor2
-participant "主模块" as MainModule
-participant "其他模块" as OtherModule
+' 使用box对参与者进行分组
+box "应用层" #FFFDE7
+    participant "参与者1\n(别名)" as Actor1
+    participant "参与者2" as Actor2
+end box
+
+box "中间层" #E8F5E9
+    participant "主模块" as MainModule
+end box
+
+box "底层" #F3E5F5
+    participant "其他模块" as OtherModule
+end box
 
 ' 操作序列组
 group "操作组1"
@@ -186,6 +294,8 @@ group "操作组1"
     activate MainModule
     
     MainModule -> MainModule: 内部处理1
+    note right: 使用特定数据结构
+    
     MainModule -> MainModule: 内部处理2
     
     alt 条件1
@@ -212,25 +322,44 @@ group "操作组2"
         
         alt 满足条件
             MainModule -> Actor1: 通知
+            activate Actor1
             Actor1 -> Actor1: 处理通知
+            deactivate Actor1
         end
     end
     
     deactivate MainModule
 end
 
+' 添加图例
+legend right
+  <b>AUTOSAR模块操作序列</b>
+  ——> 同步调用
+  ---> 返回/回调
+endlegend
+
 @enduml
 ```
 
 ### 4.1 序列图样式特点
 
-- 使用特定的序列图样式参数
+- 序列图样式设置：
+  - 参与者背景色 `skinparam sequenceParticipantBackgroundColor #DAE8FC`
+  - 生命线颜色 `skinparam sequenceLifeLineBorderColor gray`
+  - 分组背景色 `skinparam sequenceGroupBackgroundColor #E1F5FE`
+  - 分组边框色 `skinparam sequenceGroupBorderColor #81D4FA`
+  - 盒子边框色 `skinparam sequenceBoxBorderColor #6C8EBF`
+  - 盒子背景色 `skinparam sequenceBoxBackgroundColor #F5F5F5`
+  - 最大消息长度 `skinparam maxMessageSize 150`
+- 使用 `box` 对参与者进行分组，并设置不同的背景色
 - 参与者名称可以使用 `\n` 添加换行
 - 使用 `activate` 和 `deactivate` 显示活动状态
 - 使用 `group` 对相关操作进行分组
 - 使用 `alt`/`else` 表示条件分支
 - 使用 `loop` 表示循环操作
+- 使用 `note right/left` 添加说明
 - 箭头样式：实线箭头 `->` 表示同步调用，虚线箭头 `-->` 表示返回
+- 添加图例说明不同箭头的含义
 
 ## 5. 状态图模板
 
@@ -243,8 +372,15 @@ end
 ' AUTOSAR 模块状态机
 skinparam backgroundColor white
 skinparam defaultFontName Microsoft YaHei
-skinparam stateBorderColor black
-skinparam stateBackgroundColor lightblue
+skinparam stateBorderColor #6C8EBF
+skinparam stateBackgroundColor #DAE8FC
+skinparam titleBorderRoundCorner 15
+skinparam titleBorderThickness 2
+skinparam titleBorderColor black
+skinparam titleBackgroundColor LightBlue
+skinparam noteBackgroundColor #FFF2CC
+skinparam noteBorderColor #D6B656
+skinparam arrowColor #4D4D4D
 
 title AUTOSAR XXX模块状态机
 
@@ -278,16 +414,27 @@ note right of 运行状态
   - 处理中：正在处理请求
 end note
 
+' 添加图例
+legend right
+  <b>AUTOSAR模块状态转换</b>
+  ——— 状态转换
+endlegend
+
 @enduml
 ```
 
 ### 5.1 状态图样式特点
 
-- 使用特定的状态图样式参数
+- 状态图样式设置：
+  - 状态边框颜色 `skinparam stateBorderColor #6C8EBF`
+  - 状态背景颜色 `skinparam stateBackgroundColor #DAE8FC`
+  - 注释背景色 `skinparam noteBackgroundColor #FFF2CC`
+  - 注释边框色 `skinparam noteBorderColor #D6B656`
 - 使用 `[*]` 表示初始和结束点
 - 使用嵌套状态表示状态层次
 - 在转换线上标注事件和条件
 - 使用注释说明复杂状态的含义
+- 添加图例说明状态转换的含义
 
 ## 6. 活动图模板
 
@@ -300,8 +447,17 @@ end note
 ' AUTOSAR 模块活动图
 skinparam backgroundColor white
 skinparam defaultFontName Microsoft YaHei
-skinparam activityBorderColor black
-skinparam activityBackgroundColor lightblue
+skinparam activityBorderColor #6C8EBF
+skinparam activityBackgroundColor #DAE8FC
+skinparam titleBorderRoundCorner 15
+skinparam titleBorderThickness 2
+skinparam titleBorderColor black
+skinparam titleBackgroundColor LightBlue
+skinparam partitionBackgroundColor #E1F5FE
+skinparam partitionBorderColor #81D4FA
+skinparam noteBackgroundColor #FFF2CC
+skinparam noteBorderColor #D6B656
+skinparam arrowColor #4D4D4D
 
 title AUTOSAR XXX模块处理流程
 
@@ -319,6 +475,7 @@ endif
 
 partition "子流程" {
   :子流程步骤1;
+  note right: 步骤说明
   :子流程步骤2;
 }
 
@@ -336,18 +493,32 @@ repeat while (继续循环?) is (是)
 
 stop
 
+' 添加图例
+legend right
+  <b>AUTOSAR模块处理流程</b>
+  ——— 流程路径
+endlegend
+
 @enduml
 ```
 
 ### 6.1 活动图样式特点
 
-- 使用特定的活动图样式参数
+- 活动图样式设置：
+  - 活动边框颜色 `skinparam activityBorderColor #6C8EBF`
+  - 活动背景颜色 `skinparam activityBackgroundColor #DAE8FC`
+  - 分区背景颜色 `skinparam partitionBackgroundColor #E1F5FE`
+  - 分区边框颜色 `skinparam partitionBorderColor #81D4FA`
+  - 注释背景色 `skinparam noteBackgroundColor #FFF2CC`
+  - 注释边框色 `skinparam noteBorderColor #D6B656`
 - 使用 `start` 和 `stop` 表示开始和结束
 - 使用 `:活动名称;` 定义活动
 - 使用 `if`/`then`/`else`/`endif` 表示条件分支
 - 使用 `partition` 对活动进行分组
 - 使用 `fork`/`fork again`/`end fork` 表示并行活动
 - 使用 `repeat`/`repeat while` 表示循环
+- 使用 `note right/left` 添加说明
+- 添加图例说明流程路径的含义
 
 ## 7. 最佳实践
 
@@ -363,12 +534,25 @@ stop
    - 保持图表简洁，避免过多元素
    - 相关元素放在一起，使用包或分区组织
    - 使用适当的关系线，避免交叉
+   - 使用 `together` 关键字将相关元素分组排列
+   - 使用 `box` 对序列图参与者进行分组
 
 4. **样式一致性**：
-   - 在所有图表中使用一致的样式设置
+   - 在所有图表中使用一致的色彩方案
    - 为不同类型的图表创建样式模板
+   - 保持标题、注释和图例的一致风格
 
-5. **版本控制**：
+5. **色彩使用**：
+   - 使用蓝色系（#DAE8FC, #6C8EBF）作为主要元素的颜色
+   - 使用浅蓝色系（#E1F5FE, #81D4FA）作为容器元素的颜色
+   - 使用黄色系（#FFF2CC, #D6B656）作为注释的颜色
+   - 使用不同的背景色区分不同的层次或模块组
+
+6. **图例添加**：
+   - 在复杂图表中添加图例说明
+   - 图例应包含图表标题和关键元素的解释
+
+7. **版本控制**：
    - 在图表中标注版本信息
    - 记录重要的修改历史
 
