@@ -520,7 +520,127 @@ endlegend
 - 使用 `note right/left` 添加说明
 - 添加图例说明流程路径的含义
 
-## 7. 最佳实践
+## 7. 紧凑布局指南
+
+当需要控制图表宽度，创建更紧凑的布局时，可以应用以下技巧和参数设置。
+
+### 7.1 通用紧凑布局参数
+
+以下参数可以应用于所有类型的 PlantUML 图表，以实现更紧凑的布局：
+
+```plantuml
+' 紧凑布局通用参数
+skinparam nodesep 40          ' 控制节点之间的水平间距
+skinparam ranksep 40          ' 控制节点之间的垂直间距
+skinparam maxMessageSize 150  ' 控制消息文本的最大宽度
+skinparam wrapWidth 150       ' 控制文本自动换行的宽度
+skinparam linetype polyline   ' 使用折线而非正交线，可以节省空间
+skinparam padding 2           ' 减少内部填充
+skinparam defaultTextAlignment center ' 文本居中对齐
+```
+
+### 7.2 垂直布局优先
+
+当需要限制图表宽度时，应优先考虑垂直布局：
+
+```plantuml
+' 使用方向箭头控制布局方向
+A -down-> B    ' 强制 A 在 B 上方
+B -down-> C    ' 强制 B 在 C 上方
+D -up-> B      ' 强制 D 在 B 下方
+A -right-> E   ' 仅在必要时使用水平方向
+```
+
+### 7.3 组件图紧凑布局示例
+
+```plantuml
+@startuml
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam linetype polyline
+
+package "上层" {
+  component "组件A" as A
+}
+
+package "中层" {
+  component "组件B" as B
+  component "组件C" as C
+}
+
+package "下层" {
+  component "组件D" as D
+}
+
+' 垂直方向的连接
+A -down-> B
+B -down-> D
+A -down-> C
+C -down-> D
+
+@enduml
+```
+
+### 7.4 状态图紧凑布局示例
+
+```plantuml
+@startuml
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam wrapWidth 150
+
+' 主要状态垂直排列
+state "状态A" as A
+state "状态B" as B
+state "状态C" as C
+
+' 垂直方向的转换
+A -down-> B : 事件1
+B -down-> C : 事件2
+C -up-> A : 事件3
+
+' 嵌套状态
+state "主状态" as Main {
+  state "子状态1" as Sub1
+  state "子状态2" as Sub2
+  
+  ' 子状态垂直排列
+  Sub1 -down-> Sub2 : 内部事件
+}
+
+@enduml
+```
+
+### 7.5 紧凑布局最佳实践
+
+1. **使用垂直布局**：
+   - 优先使用垂直方向的连接和排列
+   - 使用 `-down->` 和 `-up->` 控制连接方向
+
+2. **控制间距参数**：
+   - 使用 `nodesep` 和 `ranksep` 控制节点间距
+   - 使用 `padding` 减少内部填充
+
+3. **文本处理**：
+   - 使用 `maxMessageSize` 和 `wrapWidth` 控制文本宽度
+   - 长文本使用 `\n` 手动换行
+   - 使用注释代替长标签
+
+4. **分组和嵌套**：
+   - 使用包、分组和嵌套状态减少水平空间
+   - 相关元素放在一起，减少交叉连接
+
+5. **简化表示**：
+   - 使用别名简化长名称
+   - 使用注释提供详细信息
+   - 减少不必要的元素和连接
+
+6. **连接线优化**：
+   - 使用 `linetype polyline` 代替 `ortho`
+   - 明确指定连接方向
+   - 减少交叉连接
+
+## 8. 最佳实践
 
 1. **命名规范**：
    - 文件名使用模块名称和图表类型，如 `XXX_Architecture.puml`
@@ -555,5 +675,11 @@ endlegend
 7. **版本控制**：
    - 在图表中标注版本信息
    - 记录重要的修改历史
+
+8. **宽度控制**：
+   - 当需要控制图表宽度时，应用紧凑布局技巧
+   - 优先使用垂直布局而非水平布局
+   - 使用方向箭头明确指定连接方向
+   - 调整间距参数以获得更紧凑的布局
 
 按照以上模板和最佳实践，可以创建清晰、一致且专业的 AUTOSAR 模块 PlantUML 图表。 
