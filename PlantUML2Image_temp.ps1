@@ -6,6 +6,7 @@ $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
 $pumlDir = "./build/puml"  # puml文件所在目录
 $imageDir = "./build/images"  # 图片输出目录
 $plantumlJarPath = "./plantuml.jar"  # PlantUML jar文件路径
+$dpi = 450  # 设置图片DPI值，提高清晰度
 
 # 创建输出目录(如果不存在)
 if (-not (Test-Path -Path $imageDir)) {
@@ -34,8 +35,8 @@ foreach ($pumlFile in $pumlFiles) {
     $baseName = $pumlFile.BaseName
     Write-Host "正在处理: $($pumlFile.Name)"
     
-    # 使用PlantUML生成图片
-    $cmd = "java -jar `"$plantumlJarPath`" -charset UTF-8 -tpng `"$($pumlFile.FullName)`" -o `"$((Get-Item $imageDir).FullName)`""
+    # 使用PlantUML生成图片，添加-Dpixel.scale参数提高清晰度
+    $cmd = "java -jar `"$plantumlJarPath`" -charset UTF-8 -Dpixel.scale=2 -Dplantuml.dpi=$dpi -tpng `"$($pumlFile.FullName)`" -o `"$((Get-Item $imageDir).FullName)`""
     Write-Host "执行命令: $cmd"
     Invoke-Expression $cmd
     
@@ -48,4 +49,4 @@ foreach ($pumlFile in $pumlFiles) {
     }
 }
 
-Write-Host "`n转换完成! 共处理 $($pumlFiles.Count) 个文件" -ForegroundColor Cyan 
+Write-Host "`n转换完成! 共处理 $($pumlFiles.Count) 个文件，图片DPI: $dpi" -ForegroundColor Cyan 
