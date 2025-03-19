@@ -29,4 +29,19 @@ if not exist "build\image_water" (
     echo build\image_water文件夹已存在
 )
 
+if not exist "build\finalMarkdown" (
+    mkdir "build\finalMarkdown"
+    echo 已创建build\finalMarkdown文件夹
+) else (
+    echo build\finalMarkdown文件夹已存在
+)
+
+if not exist "build\finalMarkdownModified" (
+    mkdir "build\finalMarkdownModified"
+    echo 已创建build\finalMarkdownModified文件夹
+) else (
+    echo build\finalMarkdownModified文件夹已存在
+)
+
+
 echo 文件夹创建完成！ 
