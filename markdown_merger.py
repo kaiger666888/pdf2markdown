@@ -2,6 +2,7 @@ import os
 import re
 import shutil
 from pathlib import Path
+import argparse
 
 def extract_number_from_filename(filename):
     """从文件名中提取数字以用于排序"""
@@ -246,87 +247,197 @@ def fix_image_paths(content, source_dir, output_dir):
     
     return re.sub(image_pattern, replace_path, content)
 
+def clean_title_numbers(markdown_text):
+    """
+    清理标题中的所有数字前缀，如 "1.2 标题" -> "标题"
+    """
+    # 匹配标题行（# 开头）中的数字和点的组合并删除
+    # 例如：## 1.2.3 标题 -> ## 标题
+    pattern = r'(#+)\s+(?:\d+\.)*\d+\.?\s+'
+    return re.sub(pattern, r'\1 ', markdown_text)
+
+def normalize_header_levels(markdown_text, base_level=1):
+    """
+    规范化标题级别，使顶级标题从指定的base_level开始
+    """
+    lines = markdown_text.split('\n')
+    min_level = 6  # Markdown支持的最大标题级别是6
+    
+    # 首先找到文档中的最小标题级别（即#最少的标题）
+    for line in lines:
+        if line.startswith('#'):
+            level = len(re.match(r'^(#+)', line).group(1))
+            min_level = min(min_level, level)
+    
+    # 如果最小级别已经等于base_level，无需调整
+    if min_level == base_level:
+        return markdown_text
+    
+    # 计算需要调整的级别差
+    level_diff = min_level - base_level
+    
+    # 调整所有标题的级别
+    new_lines = []
+    for line in lines:
+        if line.startswith('#'):
+            level = len(re.match(r'^(#+)', line).group(1))
+            new_level = max(1, level - level_diff)  # 确保级别至少为1
+            new_lines.append('#' * new_level + line[level:])
+        else:
+            new_lines.append(line)
+    
+    return '\n'.join(new_lines)
+
+def add_section_numbers(markdown_text):
+    """
+    为标题添加章节编号，如 "## 标题" -> "## 1.1 标题"
+    """
+    lines = markdown_text.split('\n')
+    section_counters = [0] * 6  # 支持6级标题
+    result_lines = []
+    
+    for line in lines:
+        # 检查是否是标题行
+        header_match = re.match(r'^(#+)\s+(.*)', line)
+        if header_match:
+            level = len(header_match.group(1))
+            title = header_match.group(2)
+            
+            # 重置当前级别后面的所有计数器
+            for i in range(level, 6):
+                section_counters[i] = 0
+            
+            # 增加当前级别的计数器
+            section_counters[level-1] += 1
+            
+            # 构建章节编号
+            section_number = '.'.join(str(section_counters[i]) for i in range(level))
+            
+            # 添加章节编号到标题
+            result_lines.append(f"{header_match.group(1)} {section_number} {title}")
+        else:
+            result_lines.append(line)
+    
+    return '\n'.join(result_lines)
+
+def update_image_paths(content, image_dir):
+    """
+    更新Markdown文件中的图片路径，将它们指向image_dir目录
+    """
+    def replace_path(match):
+        alt_text = match.group(1)
+        path = match.group(2)
+        if not path.startswith(('http://', 'https://')):
+            # 获取图片文件名
+            img_filename = Path(path).name
+            # 构建新路径
+            new_path = f"{image_dir}/{img_filename}"
+            return f"![{alt_text}]({new_path})"
+        return match.group(0)
+    
+    image_pattern = r'!\[(.*?)\]\((.*?)\)'
+    return re.sub(image_pattern, replace_path, content)
+
 def merge_markdown_files():
     """合并markdown文件并处理"""
-    # 配置参数
-    source_dir = './build/preMarkdown'
-    output_dir = './build/finalMarkdown'  # 修改为finalMarkdown目录
-    output_name = 'final_markdown'
+    parser = argparse.ArgumentParser(description='Markdown文件合并工具')
+    parser.add_argument('-i', '--input_dir', type=str, help='输入Markdown文件目录路径')
+    parser.add_argument('-o', '--output_file', type=str, help='输出合并后的Markdown文件路径')
+    args = parser.parse_args()
+
+    input_dir = args.input_dir if args.input_dir else 'markdown'
+    output_file = args.output_file if args.output_file else 'merged.md'
+
+    print("=== Markdown文件合并工具 ===")
     
-    # 创建输出目录
-    os.makedirs(output_dir, exist_ok=True)
-    
-    # 获取并排序所有markdown文件
-    md_files = sorted(
-        [f for f in Path(source_dir).glob('*.md') if f.is_file()],
-        key=lambda f: extract_number_from_filename(f.name)
-    )
+    # 获取目录中所有markdown文件并按名称排序
+    md_files = []
+    for file in Path(input_dir).glob('*.md'):
+        md_files.append(file)
+    md_files.sort(key=lambda x: x.name)  # 按文件名排序
     
     if not md_files:
-        print(f"错误: 在 {source_dir} 中未找到Markdown文件")
-        return None
+        print(f"错误: 在 {input_dir} 目录中没有找到任何markdown文件")
+        return
     
     print(f"找到 {len(md_files)} 个Markdown文件")
-    for i, file in enumerate(md_files):
-        print(f"  {i+1}. {file.name}")
+    for i, file in enumerate(md_files, 1):
+        print(f"  {i}. {file.name}")
     
-    # 处理流程
     print("\n处理流程开始...")
+    content_list = []
+    image_pattern = r'!\[(.*?)\]\((.*?)\)'
+    img_paths = set()
     
-    # 步骤1: 彻底清理标题中的数字前缀
+    for md_file in md_files:
+        with open(md_file, 'r', encoding='utf-8') as f:
+            content = f.read()
+            
+            # 提取图片路径
+            for match in re.findall(image_pattern, content):
+                img_path = match[1]
+                if not img_path.startswith(('http://', 'https://')):
+                    img_paths.add(img_path)
+            
+            content_list.append(content)
+    
+    # 合并处理
     print("步骤1: 清理标题中的所有数字前缀...")
-    cleaned_contents = process_markdown_files(md_files)
+    merged_content = '\n\n'.join(content_list)
+    merged_content = clean_title_numbers(merged_content)
     
-    # 步骤2: 规范化标题级别
     print("步骤2: 规范化标题级别...")
-    normalized_contents = normalize_heading_levels(cleaned_contents)
+    merged_content = normalize_header_levels(merged_content)
     
-    # 步骤3: 合并所有内容
     print("步骤3: 合并所有文件内容...")
-    merged_content = '\n\n'.join(normalized_contents)
     
-    # 步骤4: 添加连贯的章节编号
     print("步骤4: 添加连贯的章节编号...")
-    numbered_content = add_sequential_numbering(merged_content)
+    merged_content = add_section_numbers(merged_content)
     
-    # 步骤5: 修复图片路径
     print("步骤5: 处理图片引用路径...")
-    fixed_content = fix_image_paths(numbered_content, source_dir, output_dir)
+    image_dir = Path(output_file).parent / 'images'
+    image_dir.mkdir(exist_ok=True)
     
-    # 步骤6: 生成目录
+    # 复制所有图片到输出目录
+    for img_path in img_paths:
+        if Path(img_path).exists():
+            src_path = Path(img_path)
+            # 保持相对结构，或者直接平铺到images目录
+            dest_path = image_dir / src_path.name
+            try:
+                shutil.copy2(src_path, dest_path)
+                print(f"已复制图片: {src_path.name}")
+            except Exception as e:
+                print(f"复制图片失败 {src_path}: {e}")
+    
+    # 替换图片路径
+    merged_content = update_image_paths(merged_content, 'images')
+    
     print("步骤6: 生成文档目录...")
-    toc = generate_toc(fixed_content)
+    toc = generate_toc(merged_content)
+    merged_content = f"{toc}\n\n---\n\n{merged_content}"
     
-    # 步骤7: 组合最终内容并写入文件
     print("步骤7: 写入最终文件...")
-    final_content = toc + fixed_content
-    output_file = Path(output_dir) / f"{output_name}.md"  # 直接在output_dir中创建文件
-    write_file_content(output_file, final_content)
+    output_path = Path(output_file)
+    output_dir = output_path.parent
+    if not output_dir.exists():
+        output_dir.mkdir(parents=True, exist_ok=True)
     
-    # 步骤8: 复制图片资源
+    # 写入合并后的内容到最终文件
+    with open(output_path, 'w', encoding='utf-8') as f:
+        f.write(merged_content)
+    
     print("步骤8: 复制图片资源...")
-    images_dir = Path(source_dir).parent / 'images'
-    if images_dir.exists() and images_dir.is_dir():
-        target_images_dir = Path(output_dir) / 'images'  # 图片也放在finalMarkdown/images中
-        os.makedirs(target_images_dir, exist_ok=True)
-        
-        for img_file in images_dir.glob('*'):
-            if img_file.is_file():
-                try:
-                    target_path = target_images_dir / img_file.name
-                    if not target_path.exists():
-                        shutil.copy2(img_file, target_path)
-                except Exception as e:
-                    print(f"复制图片失败 {img_file.name}: {e}")
     
-    print(f"\n合并完成! 输出文件: {output_file}")
-    return str(output_file)
+    # 可选：创建一个带有嵌入图片的版本
+    with_images_file = output_dir / 'final_markdown.md'
+    with open(with_images_file, 'w', encoding='utf-8') as f:
+        f.write(merged_content)
+    
+    print("\n合并完成! 输出文件: " + str(with_images_file))
+    
+    print(f"文件已成功合并至: {with_images_file}")
+    print("处理成功!")
 
 if __name__ == "__main__":
-    print("=== Markdown文件合并工具 ===")
-    result = merge_markdown_files()
-    if result:
-        print(f"文件已成功合并至: {result}")
-        print("处理成功!")
-    else:
-        print("处理失败!") 
+    merge_markdown_files() 
