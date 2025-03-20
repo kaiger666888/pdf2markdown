@@ -58,7 +58,68 @@ AUTOSAR 图表使用一致的色彩方案，主要包括：
 - **米色系**：用于特定层或模块
   - 浅米色背景 `#FFFDE7`：应用层或顶层组件
 
-### 1.3 批量样式设置
+### 1.3 颜色优化标准
+
+以下是颜色优化的标准和最佳实践，可用于统一所有图表的视觉风格：
+
+```plantuml
+' 颜色优化标准
+skinparam {
+  ArrowColor #4D4D4D
+  ComponentBorderColor #6C8EBF
+  InterfaceBorderColor #6C8EBF
+  PackageBorderColor #81D4FA
+  PackageBackgroundColor #E1F5FE
+  BackgroundColor white
+  ClassBackgroundColor #DAE8FC
+  ComponentBackgroundColor #DAE8FC
+}
+
+' 层次化颜色方案
+package "应用层" #FFFDE7 {
+  component "应用组件" #DAE8FC
+}
+
+package "中间层" #E8F5E9 {
+  component "中间组件" #DAE8FC
+}
+
+package "底层" #F3E5F5 {
+  component "底层组件" #DAE8FC
+}
+
+' 注释颜色标准
+note right of 组件名称 #FFF2CC {
+  注释内容
+}
+```
+
+颜色优化的关键点：
+
+1. **统一边框颜色**：
+   - 组件边框使用蓝色 `#6C8EBF`
+   - 接口边框使用蓝色 `#6C8EBF`
+   - 包边框使用浅蓝色 `#81D4FA`
+
+2. **统一背景颜色**：
+   - 组件和类使用蓝色背景 `#DAE8FC`
+   - 包使用浅蓝色背景 `#E1F5FE`
+
+3. **层次区分**：
+   - 应用层使用米色 `#FFFDE7`
+   - 中间层/基础层使用绿色 `#E8F5E9`
+   - 网络/服务层使用紫色 `#F3E5F5`
+
+4. **注释和图例**：
+   - 注释使用黄色背景 `#FFF2CC`
+   - 注释推荐使用大括号简洁语法 `note #FFF2CC { 内容 }`
+   - 每个复杂图表添加包含标题和说明的图例
+
+5. **箭头和连接线**：
+   - 使用深灰色 `#4D4D4D` 作为箭头颜色
+   - 设置适当的箭头粗细 `ArrowThickness 1.5`
+
+### 1.4 批量样式设置
 
 可以使用分组方式设置多个相关参数，提高代码可读性：
 
@@ -228,26 +289,27 @@ skinparam title {
 }
 
 skinparam arrowColor #4D4D4D
+skinparam ArrowThickness 1.5
 
 title AUTOSAR XXX模块架构
 
 ' 定义组件
 package "上层包" as TopPackage #FFFDE7 {
-  component "组件1\n(别名)" as Component1
+  component "组件1\n(别名)" as Component1 #DAE8FC
 }
 
 package "中间层" as MiddleLayer #E8F5E9 {
-  component "主模块" as MainModule {
-    component "子组件1" as SubComponent1
-    component "子组件2" as SubComponent2
-    component "子组件3" as SubComponent3
+  component "主模块" as MainModule #DAE8FC {
+    component "子组件1" as SubComponent1 #DAE8FC
+    component "子组件2" as SubComponent2 #DAE8FC
+    component "子组件3" as SubComponent3 #DAE8FC
   }
   
-  component "其他组件" as OtherComponent
+  component "其他组件" as OtherComponent #DAE8FC
 }
 
 package "底层包" as BottomPackage #F3E5F5 {
-  component "底层组件" as BottomComponent
+  component "底层组件" as BottomComponent #DAE8FC
 }
 
 ' 定义接口
@@ -255,24 +317,24 @@ interface "接口1\n接口2\n接口3" as API1
 interface "回调接口1\n回调接口2" as Callbacks
 
 ' 定义关系
-Component1 --> MainModule
-MainModule -- API1
-OtherComponent --> API1
-MainModule -- Callbacks
-BottomComponent --> Callbacks
-MainModule --> OtherComponent
+Component1 -right-> MainModule : "依赖"
+MainModule -left- API1 : "提供"
+OtherComponent -right-> API1 : "使用"
+MainModule -left- Callbacks : "提供"
+BottomComponent -right-> Callbacks : "使用"
+MainModule -right-> OtherComponent : "依赖"
 
 ' 内部关系
-SubComponent1 --> SubComponent2
-SubComponent2 --> SubComponent3
+SubComponent1 -down-> SubComponent2
+SubComponent2 -right-> SubComponent3
 
 ' 添加注释
-note right of MainModule
+note right of MainModule #FFF2CC {
   主模块组成:
   - 功能1
   - 功能2
   - 功能3
-end note
+}
 
 ' 添加图例
 legend right
@@ -304,6 +366,13 @@ endlegend
 - 使用箭头表示组件间的依赖关系
 - 使用注释说明主要组件的功能
 - 添加图例说明不同线条的含义
+- 布局优化：
+  - 使用 `left to right direction` 控制整体布局方向
+  - 设置 `skinparam nodesep 100` 和 `skinparam ranksep 100` 控制间距
+  - 使用 `PackagePadding 20` 和 `ComponentPadding 20` 增加内部间距
+  - 使用 `ArrowThickness 1.5` 设置箭头粗细
+  - 明确指定连接方向：`-right->`, `-down->`, `-left-` 等
+  - 使用 `together` 关键字将相关组件分组排列
 
 ## 4. 序列图模板
 
@@ -643,6 +712,9 @@ skinparam wrapWidth 150       ' 控制文本自动换行的宽度
 skinparam linetype polyline   ' 使用折线而非正交线，可以节省空间
 skinparam padding 2           ' 减少内部填充
 skinparam defaultTextAlignment center ' 文本居中对齐
+skinparam PackagePadding 20   ' 控制包的内部间距
+skinparam ComponentPadding 20 ' 控制组件的内部间距
+skinparam ArrowThickness 1.5  ' 设置箭头粗细
 ```
 
 ### 7.2 垂直布局优先
@@ -655,15 +727,24 @@ A -down-> B    ' 强制 A 在 B 上方
 B -down-> C    ' 强制 B 在 C 上方
 D -up-> B      ' 强制 D 在 B 下方
 A -right-> E   ' 仅在必要时使用水平方向
+
+' 明确指定连接方向
+Component1 -right-> Component2 : 水平连接
+Component2 -down-> Component3 : 垂直连接
+Component3 -left-> Component4 : 反向连接
 ```
 
 ### 7.3 组件图紧凑布局示例
 
 ```plantuml
 @startuml
+' 布局控制
+left to right direction
 skinparam nodesep 40
 skinparam ranksep 40
-skinparam linetype polyline
+skinparam PackagePadding 20
+skinparam ComponentPadding 20
+skinparam ArrowThickness 1.5
 
 package "上层" {
   component "组件A" as A
@@ -678,10 +759,10 @@ package "下层" {
   component "组件D" as D
 }
 
-' 垂直方向的连接
-A -down-> B
+' 使用明确的方向控制连接
+A -right-> B
 B -down-> D
-A -down-> C
+A -right-> C
 C -down-> D
 
 @enduml
@@ -722,10 +803,12 @@ state "主状态" as Main {
 1. **使用垂直布局**：
    - 优先使用垂直方向的连接和排列
    - 使用 `-down->` 和 `-up->` 控制连接方向
+   - 使用 `left to right direction` 控制整体布局方向
 
 2. **控制间距参数**：
    - 使用 `nodesep` 和 `ranksep` 控制节点间距
    - 使用 `padding` 减少内部填充
+   - 使用 `PackagePadding` 和 `ComponentPadding` 控制内部间距
 
 3. **文本处理**：
    - 使用 `maxMessageSize` 和 `wrapWidth` 控制文本宽度
@@ -735,6 +818,7 @@ state "主状态" as Main {
 4. **分组和嵌套**：
    - 使用包、分组和嵌套状态减少水平空间
    - 相关元素放在一起，减少交叉连接
+   - 使用 `together` 关键字将相关元素分组
 
 5. **简化表示**：
    - 使用别名简化长名称
@@ -743,7 +827,8 @@ state "主状态" as Main {
 
 6. **连接线优化**：
    - 使用 `linetype polyline` 代替 `ortho`
-   - 明确指定连接方向
+   - 明确指定连接方向（`-right->`, `-down->`, `-left-`）
+   - 使用 `ArrowThickness` 控制箭头粗细
    - 减少交叉连接
 
 ## 8. 最佳实践
@@ -773,7 +858,12 @@ state "主状态" as Main {
    - 使用蓝色系（#DAE8FC, #6C8EBF）作为主要元素的颜色
    - 使用浅蓝色系（#E1F5FE, #81D4FA）作为容器元素的颜色
    - 使用黄色系（#FFF2CC, #D6B656）作为注释的颜色
-   - 使用不同的背景色区分不同的层次或模块组
+   - 使用不同的背景色区分不同的层次或模块组：
+     - 应用层：米色 `#FFFDE7`
+     - 中间层/基础层：绿色 `#E8F5E9`
+     - 网络/服务层：紫色 `#F3E5F5`
+   - 注释使用简洁的大括号语法和黄色背景 `#FFF2CC`
+   - 箭头使用深灰色 `#4D4D4D` 并设置适当粗细 `ArrowThickness 1.5`
 
 6. **图例添加**：
    - 在复杂图表中添加图例说明
