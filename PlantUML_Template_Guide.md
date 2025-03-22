@@ -42,7 +42,33 @@ title 图表标题
 - 使用注释说明图表的主要部分和功能
 - 在图表末尾添加图例说明 `legend right ... endlegend`
 
-### 1.2 色彩方案
+### 1.2 中文字体支持配置
+
+为了确保中文字符能够正确显示而不是显示为方框，必须添加以下中文字体配置：
+
+```plantuml
+' 中文字体支持配置
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 12
+skinparam ArrowFontName Microsoft YaHei
+skinparam StateFontName Microsoft YaHei
+skinparam NoteFontName Microsoft YaHei
+skinparam TitleFontName Microsoft YaHei
+skinparam defaultTextAlignment center
+```
+
+这些配置包括：
+- 将默认字体设置为支持中文的**微软雅黑**（Microsoft YaHei）
+- 为不同元素分别设置中文字体：
+  - 箭头标签字体 `ArrowFontName`
+  - 状态名称字体 `StateFontName`
+  - 注释文本字体 `NoteFontName`
+  - 标题字体 `TitleFontName`
+- 设置合适的字体大小和文本对齐方式
+
+每个PlantUML文件都应在`@startuml`后立即添加这些配置，以确保中文能够正确显示。
+
+### 1.3 色彩方案
 
 AUTOSAR 图表使用一致的色彩方案，主要包括：
 
@@ -58,7 +84,7 @@ AUTOSAR 图表使用一致的色彩方案，主要包括：
 - **米色系**：用于特定层或模块
   - 浅米色背景 `#FFFDE7`：应用层或顶层组件
 
-### 1.3 颜色优化标准
+### 1.4 颜色优化标准
 
 以下是颜色优化的标准和最佳实践，可用于统一所有图表的视觉风格：
 
@@ -119,7 +145,7 @@ note right of 组件名称 #FFF2CC {
    - 使用深灰色 `#4D4D4D` 作为箭头颜色
    - 设置适当的箭头粗细 `ArrowThickness 1.5`
 
-### 1.4 批量样式设置
+### 1.5 批量样式设置
 
 可以使用分组方式设置多个相关参数，提高代码可读性：
 
@@ -888,4 +914,4 @@ state "主状态" as Main {
     - 使用 `newpage` 关键字将长图表分为多个页面
     - 在 `newpage` 后添加标题作为新页面的标题
 
-按照以上模板和最佳实践，可以创建清晰、一致且专业的 AUTOSAR 模块 PlantUML 图表。 
+按照以上模板和最佳实践，可以创建清晰、一致且专业的 AUTOSAR 模块 PlantUML 图表。
