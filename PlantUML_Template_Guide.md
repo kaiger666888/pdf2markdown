@@ -2,9 +2,21 @@
 
 本文档总结了 AUTOSAR 相关 PlantUML 图表的格式和构建风格，可作为创建新 PlantUML 图表的模板参考。
 
-## 1. 通用格式和样式
+## 1. AUTOSAR PlantUML图表通用要求
 
-所有 PlantUML 文件都遵循以下通用格式：
+所有AUTOSAR相关的PlantUML图表应遵循以下通用要求：
+
+### 1.1 文件结构与编码
+
+1. 文件开头必须添加UTF-8编码声明：
+   ```
+   @startuml
+   !pragma encoding utf8
+   ```
+
+2. 文件命名应使用模块名称和图表类型，如`NetworkManager_Architecture.puml`
+
+3. 所有 PlantUML 文件都遵循以下通用格式：
 
 ```plantuml
 @startuml
@@ -27,24 +39,14 @@ title 图表标题
 @enduml
 ```
 
-### 1.1 通用样式设置
+### 1.2 中文支持配置
 
-- 使用 `!pragma encoding utf8` 确保正确处理中文字符
-- 设置白色背景 `skinparam backgroundColor white`
-- 使用微软雅黑字体 `skinparam defaultFontName Microsoft YaHei`
-- 标题样式美化：
-  - 圆角边框 `skinparam titleBorderRoundCorner 15`
-  - 边框粗细 `skinparam titleBorderThickness 2`
-  - 边框颜色 `skinparam titleBorderColor black`
-  - 背景颜色 `skinparam titleBackgroundColor LightBlue`
-- 箭头颜色统一为深灰色 `skinparam arrowColor #4D4D4D`
-- 为每个图表添加清晰的标题 `title 图表标题`
-- 使用注释说明图表的主要部分和功能
-- 在图表末尾添加图例说明 `legend right ... endlegend`
+1. 所有图表元素必须配置中文字体支持：
+   - 默认字体设置为`Microsoft YaHei`
+   - 必须为箭头、参与者、组件、接口等所有显示文本的元素设置中文字体
+   - 确保图例和注释文本也使用中文字体
 
-### 1.2 中文字体支持配置
-
-为了确保中文字符能够正确显示而不是显示为方框，必须添加以下中文字体配置：
+2. 为了确保中文字符能够正确显示而不是显示为方框，必须添加以下中文字体配置：
 
 ```plantuml
 ' 中文字体支持配置
@@ -55,38 +57,57 @@ skinparam StateFontName Microsoft YaHei
 skinparam NoteFontName Microsoft YaHei
 skinparam TitleFontName Microsoft YaHei
 skinparam defaultTextAlignment center
+skinparam ParticipantFontName Microsoft YaHei
+skinparam ActorFontName Microsoft YaHei
+skinparam ComponentFontName Microsoft YaHei
+skinparam InterfaceFontName Microsoft YaHei
+skinparam ObjectFontName Microsoft YaHei
+skinparam ActivityFontName Microsoft YaHei
+skinparam LegendFontName Microsoft YaHei
+skinparam PackageFontName Microsoft YaHei
+skinparam SequenceGroupFontName Microsoft YaHei
+skinparam BoxFontName Microsoft YaHei
 ```
 
-这些配置包括：
-- 将默认字体设置为支持中文的**微软雅黑**（Microsoft YaHei）
-- 为不同元素分别设置中文字体：
-  - 箭头标签字体 `ArrowFontName`
-  - 状态名称字体 `StateFontName`
-  - 注释文本字体 `NoteFontName`
-  - 标题字体 `TitleFontName`
-- 设置合适的字体大小和文本对齐方式
+3. 在生成图表命令中使用UTF-8参数：
+   ```
+   java -jar plantuml.jar *.puml -charset UTF-8
+   ```
 
-每个PlantUML文件都应在`@startuml`后立即添加这些配置，以确保中文能够正确显示。
+### 1.3 视觉一致性与色彩方案
 
-### 1.3 色彩方案
+1. 配色方案须遵循AUTOSAR层次结构：
+   - 应用层使用米色背景`#FFFDE7`
+   - 中间层/基础层使用绿色背景`#E8F5E9`
+   - 网络层/服务层使用紫色背景`#F3E5F5`
+   - 主要组件使用蓝色系`#DAE8FC`，边框`#6C8EBF`
 
-AUTOSAR 图表使用一致的色彩方案，主要包括：
+2. AUTOSAR 图表使用一致的色彩方案，主要包括：
 
-- **蓝色系**：用于主要元素
-  - 浅蓝色背景 `#DAE8FC`，蓝色边框 `#6C8EBF`：类、组件等主要元素
-  - 更浅的蓝色 `#E1F5FE`，浅蓝边框 `#81D4FA`：包、分组等容器元素
-- **黄色系**：用于注释
-  - 浅黄色背景 `#FFF2CC`，黄色边框 `#D6B656`：注释框
-- **绿色系**：用于特定层或模块
-  - 浅绿色背景 `#E8F5E9`：基础模块或底层组件
-- **紫色系**：用于特定层或模块
-  - 浅紫色背景 `#F3E5F5`：网络层或特殊组件
-- **米色系**：用于特定层或模块
-  - 浅米色背景 `#FFFDE7`：应用层或顶层组件
+   - **蓝色系**：用于主要元素
+     - 浅蓝色背景 `#DAE8FC`，蓝色边框 `#6C8EBF`：类、组件等主要元素
+     - 更浅的蓝色 `#E1F5FE`，浅蓝边框 `#81D4FA`：包、分组等容器元素
+   - **黄色系**：用于注释
+     - 浅黄色背景 `#FFF2CC`，黄色边框 `#D6B656`：注释框
+   - **绿色系**：用于特定层或模块
+     - 浅绿色背景 `#E8F5E9`：基础模块或底层组件
+   - **紫色系**：用于特定层或模块
+     - 浅紫色背景 `#F3E5F5`：网络层或特殊组件
+   - **米色系**：用于特定层或模块
+     - 浅米色背景 `#FFFDE7`：应用层或顶层组件
+   - **状态特殊配色**：
+     - 活动状态：浅蓝色背景 `#DAE8FC`，蓝色边框 `#6C8EBF`
+     - 休眠/关闭状态：浅灰色背景 `#F5F5F5`，灰色边框 `#9E9E9E`
+     - 错误状态：浅红色背景 `#FFEBEE`，红色边框 `#EF9A9A`
 
-### 1.4 颜色优化标准
+3. 标题必须统一样式：
+   - 使用圆角边框 `skinparam titleBorderRoundCorner 15`
+   - 设置边框粗细 `skinparam titleBorderThickness 2`
+   - 设置边框颜色 `skinparam titleBorderColor black`
+   - 设置背景颜色 `skinparam titleBackgroundColor LightBlue`
+   - 标题文字清晰表达图表内容
 
-以下是颜色优化的标准和最佳实践，可用于统一所有图表的视觉风格：
+4. 样式参数须使用分组方式设置，提高代码可读性和一致性：
 
 ```plantuml
 ' 颜色优化标准
@@ -101,7 +122,7 @@ skinparam {
   ComponentBackgroundColor #DAE8FC
 }
 
-' 层次化颜色方案
+' 层次化颜色方案示例
 package "应用层" #FFFDE7 {
   component "应用组件" #DAE8FC
 }
@@ -120,34 +141,108 @@ note right of 组件名称 #FFF2CC {
 }
 ```
 
-颜色优化的关键点：
+### 1.4 文档性要求
 
-1. **统一边框颜色**：
-   - 组件边框使用蓝色 `#6C8EBF`
-   - 接口边框使用蓝色 `#6C8EBF`
-   - 包边框使用浅蓝色 `#81D4FA`
+1. 每个图表须添加详细的注释：
+   - 图表级别注释：说明整体功能和目的
+   - 元素级别注释：解释关键组件、状态或步骤
+   - 注释使用黄色背景`#FFF2CC`提高可识别性
 
-2. **统一背景颜色**：
-   - 组件和类使用蓝色背景 `#DAE8FC`
-   - 包使用浅蓝色背景 `#E1F5FE`
+2. 复杂图表必须添加图例说明：
+   - 包含颜色和符号的解释
+   - 使用HTML格式增强可读性
+   - 位置一致（推荐放在右侧或底部）`legend right ... endlegend`
 
-3. **层次区分**：
-   - 应用层使用米色 `#FFFDE7`
-   - 中间层/基础层使用绿色 `#E8F5E9`
-   - 网络/服务层使用紫色 `#F3E5F5`
+3. 图表级别注释示例：
 
-4. **注释和图例**：
-   - 注释使用黄色背景 `#FFF2CC`
-   - 注释推荐使用大括号简洁语法 `note #FFF2CC { 内容 }`
-   - 每个复杂图表添加包含标题和说明的图例
+```plantuml
+note as N1 #FFF2CC
+  <b>网络管理架构说明</b>
+  此图展示了AUTOSAR网络管理的分层架构
+  及各模块间的交互关系
+end note
+```
 
-5. **箭头和连接线**：
-   - 使用深灰色 `#4D4D4D` 作为箭头颜色
-   - 设置适当的箭头粗细 `ArrowThickness 1.5`
+4. 元素级别注释示例：
 
-### 1.5 批量样式设置
+```plantuml
+note right of Nm #FFF2CC
+  网络管理模块职责:
+  - 网络状态监控
+  - 协调网络关闭
+  - 提供统一API给ComM
+end note
+```
 
-可以使用分组方式设置多个相关参数，提高代码可读性：
+5. 图例说明示例：
+
+```plantuml
+legend right
+  <b>网络管理状态转换图</b>
+  <font color="#6C8EBF">——</font> 正常转换
+  <font color="#EF9A9A">----</font> 错误转换
+  <font color="#9E9E9E">····</font> 可选转换
+endlegend
+```
+
+### 1.5 布局优化与结构清晰要求
+
+1. 优先使用垂直布局控制图表宽度
+2. 明确指定连接方向，减少图表混乱度
+3. 相关元素应放置在一起，减少交叉连接
+4. 使用适当的间距参数优化视觉效果:
+
+```plantuml
+' 紧凑布局通用参数
+skinparam nodesep 40          ' 控制节点之间的水平间距
+skinparam ranksep 40          ' 控制节点之间的垂直间距
+skinparam maxMessageSize 150  ' 控制消息文本的最大宽度
+skinparam wrapWidth 150       ' 控制文本自动换行的宽度
+skinparam linetype polyline   ' 使用折线而非正交线，可以节省空间
+skinparam padding 2           ' 减少内部填充
+skinparam defaultTextAlignment center ' 文本居中对齐
+skinparam PackagePadding 20   ' 控制包的内部间距
+skinparam ComponentPadding 20 ' 控制组件的内部间距
+skinparam ArrowThickness 1.5  ' 设置箭头粗细
+```
+
+5. 模块层次须清晰区分：
+   - 使用包(package)或分区(partition)表示层次结构
+   - 不同层次使用一致的配色区分
+
+6. 接口和数据流向须表示明确：
+   - 箭头方向准确反映数据或控制流
+   - 接口命名规范且有意义
+   - 箭头使用统一的深灰色`#4D4D4D`
+
+7. 注释与图形元素的关联须清晰：
+   - 使用定位明确的注释（left of, right of等）
+   - 对关键点使用列表格式提高可读性
+
+8. 垂直布局优先示例：
+
+```plantuml
+' 使用方向箭头控制布局方向
+A -down-> B    ' 强制 A 在 B 上方
+B -down-> C    ' 强制 B 在 C 上方
+D -up-> B      ' 强制 D 在 B 下方
+A -right-> E   ' 仅在必要时使用水平方向
+
+' 明确指定连接方向
+Component1 -right-> Component2 : 水平连接
+Component2 -down-> Component3 : 垂直连接
+Component3 -left-> Component4 : 反向连接
+```
+
+### 1.6 实用性要求与最佳实践
+
+1. 图表尺寸须适中，避免过大或过小：
+   - 使用自动换行控制文本宽度 `skinparam wrapWidth 150`
+   - 长文本使用`\n`手动换行
+
+2. 配置参数须简洁高效：
+   - 使用批量设置方式减少冗余代码
+   - 关键参数单独设置，确保优先级
 
 ```plantuml
 skinparam class {
@@ -161,6 +256,20 @@ skinparam note {
   BorderColor #D6B656
 }
 ```
+
+3. 图表生成速度须优化：
+   - 减少不必要的装饰元素
+   - 控制图表元素数量在合理范围
+
+4. 其他最佳实践：
+   - 使用 `together` 关键字将相关元素分组排列
+   - 使用 `box` 对序列图参与者进行分组
+   - 在所有图表中使用一致的色彩方案
+   - 为不同类型的图表创建样式模板
+   - 保持标题、注释和图例的一致风格
+   - 使用分组方式设置样式参数，提高可读性
+
+以上要求和最佳实践旨在确保AUTOSAR PlantUML图表的可读性、一致性和专业性，使不同类型的图表在视觉上保持统一风格，同时确保中文内容正确显示。
 
 ## 2. 类图模板
 
