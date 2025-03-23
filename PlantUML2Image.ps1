@@ -39,18 +39,7 @@ skinparam scale $imageScale
 "@
 
 if ($useHighQuality) {
-    $configContent += @"
-
-skinparam handwritten false
-skinparam shadowing false
-skinparam monochrome false
-skinparam defaultFontSize 14
-skinparam defaultFontName Microsoft YaHei
-skinparam arrowFontSize 14
-skinparam classFontSize 16
-skinparam titleFontSize 20
-skinparam linetype ortho
-"@
+    $configContent 
 }
 
 Set-Content -Path $plantumlConfigFile -Value $configContent
