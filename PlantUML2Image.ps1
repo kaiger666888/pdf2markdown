@@ -7,7 +7,7 @@ $pumlDir = "./build/puml"  # puml文件所在目录
 $imageDir = "./build/images"  # 图片输出目录
 $plantumlJarPath = "./plantuml.jar"  # PlantUML jar文件路径
 $imageScale = 8.0  # 图片缩放比例，默认为4倍
-$dpi = 600  # 图片分辨率，默认为300dpi
+$dpi = 300  # 图片分辨率，默认为300dpi
 $useHighQuality = $true  # 是否使用高质量渲染
 $imageFormat = "png"  # 图片格式，可以是png或svg
 
