@@ -3,8 +3,8 @@
 $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
 
 # 配置参数
-$pumlDir = "./build/puml"  # puml文件所在目录
-$imageDir = "./build/images"  # 图片输出目录
+$pumlDir = "./output/puml"  # puml文件所在目录
+$imageDir = "./output/images"  # 图片输出目录
 $plantumlJarPath = "./plantuml.jar"  # PlantUML jar文件路径
 $imageScale = 8.0  # 图片缩放比例，默认为4倍
 $dpi = 300  # 图片分辨率，默认为300dpi

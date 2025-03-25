@@ -20,12 +20,12 @@ foreach ($package in $requiredPackages) {
     }
 }
 # 创建必要的目录
-if (-not (Test-Path "build/images")) {
-    Write-Host "错误: build/images 目录不存在。请先运行 PlantUML2Image.ps1 脚本。"
+if (-not (Test-Path "output/images")) {
+    Write-Host "错误: output/images 目录不存在。请先运行 PlantUML2Image.ps1 脚本。"
     exit 1
 }
-if (-not (Test-Path "build/image_water")) {
-    New-Item -ItemType Directory -Path "build/image_water" -Force
+if (-not (Test-Path "output/image_water")) {
+    New-Item -ItemType Directory -Path "output/image_water" -Force
 }
 
 # 处理图片
@@ -34,4 +34,4 @@ Write-Host "开始处理图片..."
 # 运行Python脚本添加水印
 python add_watermark.py
 
-Write-Host "水印处理完成。处理后的图片保存在 build/image_water 目录中。" 
+Write-Host "水印处理完成。处理后的图片保存在 output/image_water 目录中。" 

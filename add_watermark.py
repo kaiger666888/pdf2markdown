@@ -114,9 +114,9 @@ def add_watermark(image_path, output_path, watermark_text="CSDN@KaiGer666", copy
         print(f"处理失败: {os.path.basename(image_path)} - {str(e)}")
 
 def main():
-    # 修改为使用build/images和build/image_water目录
-    images_dir = "build/images"
-    output_dir = "build/image_water"
+    # 修改为使用output/images和output/image_water目录
+    images_dir = "output/images"
+    output_dir = "output/image_water"
     
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
