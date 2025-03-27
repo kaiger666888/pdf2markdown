@@ -6,10 +6,12 @@ $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8'
 $pumlDir = "./output/puml"  # puml文件所在目录
 $imageDir = "./output/images"  # 图片输出目录
 $plantumlJarPath = "./plantuml.jar"  # PlantUML jar文件路径
-$imageScale = 8.0  # 图片缩放比例，默认为4倍
-$dpi = 300  # 图片分辨率，默认为300dpi
+$imageScale = 1.0  # 图片缩放比例，进一步降低为2倍
+$dpi = 300  # 图片分辨率，降低为200dpi
 $useHighQuality = $true  # 是否使用高质量渲染
 $imageFormat = "png"  # 图片格式，可以是png或svg
+$maxWidth = 8000  # 最大宽度，大幅增加
+$maxHeight = 8000  # 最大高度，大幅增加
 
 # 创建输出目录(如果不存在)
 if (-not (Test-Path -Path $imageDir)) {
@@ -36,11 +38,10 @@ $plantumlConfigFile = Join-Path $plantumlConfigDir "config.txt"
 $configContent = @"
 skinparam dpi $dpi
 skinparam scale $imageScale
+skinparam maxmessagesize 250
+skinparam maxWidth $maxWidth
+skinparam maxHeight $maxHeight
 "@
-
-if ($useHighQuality) {
-    $configContent 
-}
 
 Set-Content -Path $plantumlConfigFile -Value $configContent
 Write-Host "已创建/更新PlantUML配置文件: $plantumlConfigFile"
@@ -62,7 +63,7 @@ foreach ($pumlFile in $pumlFiles) {
     if ($useHighQuality) {
         $qualityParams = "-config `"$plantumlConfigFile`""
     }
-    $cmd = "java -jar `"$plantumlJarPath`" -verbose -charset UTF-8 -t$imageFormat $qualityParams `"$($pumlFile.FullName)`" -o `"$((Get-Item $imageDir).FullName)`""
+    $cmd = "java -jar `"$plantumlJarPath`" -verbose -charset UTF-8 -t$imageFormat -DPLANTUML_LIMIT_SIZE=16384 $qualityParams `"$($pumlFile.FullName)`" -o `"$((Get-Item $imageDir).FullName)`""
     Write-Host "执行命令: $cmd"
     Invoke-Expression $cmd
     
@@ -76,7 +77,7 @@ foreach ($pumlFile in $pumlFiles) {
 }
 
 Write-Host "`n转换完成! 共处理 $($pumlFiles.Count) 个文件" -ForegroundColor Cyan
-Write-Host "图片生成参数: DPI=$dpi, 缩放比例=$imageScale, 高质量渲染=$(if ($useHighQuality) { '启用' } else { '禁用' })" -ForegroundColor Yellow
+Write-Host "图片生成参数: DPI=$dpi, 缩放比例=$imageScale, 最大宽度=$maxWidth, 最大高度=$maxHeight, 高质量渲染=$(if ($useHighQuality) { '启用' } else { '禁用' })" -ForegroundColor Yellow
 
 # 如果使用SVG格式，提示用户更新Markdown中的图片引用
 if ($imageFormat -eq "svg") {
