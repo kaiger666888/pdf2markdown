@@ -57,12 +57,12 @@ foreach ($pumlFile in $pumlFiles) {
     $baseName = $pumlFile.BaseName
     Write-Host "正在处理: $($pumlFile.Name)"
     
-    # 使用PlantUML生成图片
+    # 使用PlantUML生成图片，添加verbose模式获取更多错误信息
     $qualityParams = ""
     if ($useHighQuality) {
         $qualityParams = "-config `"$plantumlConfigFile`""
     }
-    $cmd = "java -jar `"$plantumlJarPath`" -charset UTF-8 -t$imageFormat $qualityParams `"$($pumlFile.FullName)`" -o `"$((Get-Item $imageDir).FullName)`""
+    $cmd = "java -jar `"$plantumlJarPath`" -verbose -charset UTF-8 -t$imageFormat $qualityParams `"$($pumlFile.FullName)`" -o `"$((Get-Item $imageDir).FullName)`""
     Write-Host "执行命令: $cmd"
     Invoke-Expression $cmd
     
