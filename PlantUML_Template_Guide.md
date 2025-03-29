@@ -14,7 +14,7 @@
    !pragma encoding utf8
    ```
 
-2. 文件命名应使用模块名称和图表类型，如`NetworkManager_Architecture.puml`
+2. 文件命名应使用模块名称和图表类型，如`<ModuleName>_Architecture.puml`
 
 3. 所有 PlantUML 文件都遵循以下通用格式：
 
@@ -124,15 +124,21 @@ skinparam {
 
 ' 层次化颜色方案示例
 package "应用层" #FFFDE7 {
-  component "应用组件" #DAE8FC
+  component "应用组件A" #DAE8FC
+  component "应用组件B" #D4E1F5
+  component "应用组件C" #C3D9FF
 }
 
 package "中间层" #E8F5E9 {
-  component "中间组件" #DAE8FC
+  component "中间组件A" #C8E6C9
+  component "中间组件B" #A5D6A7
+  component "中间组件C" #DAE8FC
 }
 
-package "底层" #F3E5F5 {
-  component "底层组件" #DAE8FC
+package "底层" #3F2B53 {
+  component "底层组件A" #5D4777
+  component "底层组件B" #4A3B64
+  component "底层组件C" #6E5086
 }
 
 ' 注释颜色标准
@@ -430,21 +436,41 @@ title AUTOSAR XXX模块架构
 
 ' 定义组件
 package "上层包" as TopPackage #FFFDE7 {
-  component "组件1\n(别名)" as Component1 #DAE8FC
+  component "组件1\n(别名)" as Component1 #DAE8FC {
+    borderColor #6C8EBF
+  }
 }
 
 package "中间层" as MiddleLayer #E8F5E9 {
-  component "主模块" as MainModule #DAE8FC {
-    component "子组件1" as SubComponent1 #DAE8FC
-    component "子组件2" as SubComponent2 #DAE8FC
-    component "子组件3" as SubComponent3 #DAE8FC
+  component "主模块" as MainModule {
+    backgroundColor #DAE8FC
+    borderColor #6C8EBF
+    
+    component "子组件1" as SubComponent1 {
+      backgroundColor #E1F5FE
+      borderColor #81D4FA
+    }
+    component "子组件2" as SubComponent2 {
+      backgroundColor #E1F5FE
+      borderColor #81D4FA
+    }
+    component "子组件3" as SubComponent3 {
+      backgroundColor #E1F5FE
+      borderColor #81D4FA
+    }
   }
   
-  component "其他组件" as OtherComponent #DAE8FC
+  component "其他组件" as OtherComponent {
+    backgroundColor #DAE8FC
+    borderColor #6C8EBF
+  }
 }
 
 package "底层包" as BottomPackage #F3E5F5 {
-  component "底层组件" as BottomComponent #DAE8FC
+  component "底层组件" as BottomComponent {
+    backgroundColor #DAE8FC
+    borderColor #6C8EBF
+  }
 }
 
 ' 定义接口
