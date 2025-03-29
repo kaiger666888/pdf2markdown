@@ -58,6 +58,19 @@ foreach ($pumlFile in $pumlFiles) {
     $baseName = $pumlFile.BaseName
     Write-Host "正在处理: $($pumlFile.Name)"
     
+    # 首先读取文件内容以获取实际的图表名称
+    $fileContent = Get-Content -Path $pumlFile.FullName -Raw
+    # 修改正则表达式，使用更精确的模式匹配@startuml后的名称
+    $diagramNameMatch = [regex]::Match($fileContent, '@startuml\s+([A-Za-z0-9_]+)')
+    
+    if ($diagramNameMatch.Success) {
+        $diagramName = $diagramNameMatch.Groups[1].Value
+        Write-Host "检测到图表名称: $diagramName"
+    } else {
+        $diagramName = $baseName
+        Write-Host "未检测到图表名称，使用文件名: $diagramName"
+    }
+    
     # 使用PlantUML生成图片，添加verbose模式获取更多错误信息
     $qualityParams = ""
     if ($useHighQuality) {
@@ -67,12 +80,17 @@ foreach ($pumlFile in $pumlFiles) {
     Write-Host "执行命令: $cmd"
     Invoke-Expression $cmd
     
-    # 检查生成的图片
-    $outputPath = Join-Path -Path $imageDir -ChildPath "$baseName.$imageFormat"
+    # 检查生成的图片 - 使用检测到的图表名称
+    $outputPath = Join-Path -Path $imageDir -ChildPath "$diagramName.$imageFormat"
     if (Test-Path -Path $outputPath) {
         Write-Host "成功生成: $outputPath" -ForegroundColor Green
     } else {
         Write-Host "生成失败: $outputPath" -ForegroundColor Red
+        # 由于图表命名格式不一致，尝试使用文件名检查
+        $fileNameOutput = Join-Path -Path $imageDir -ChildPath "$baseName.$imageFormat"
+        if (Test-Path -Path $fileNameOutput) {
+            Write-Host "但文件已生成，使用文件名: $fileNameOutput" -ForegroundColor Yellow
+        }
     }
 }
 

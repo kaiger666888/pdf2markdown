@@ -77,34 +77,34 @@ skinparam BoxFontName Microsoft YaHei
 ### 1.3 视觉一致性与色彩方案
 
 1. 配色方案须遵循AUTOSAR层次结构：
-   - 应用层使用米色背景`#FFFDE7`
-   - 中间层/基础层使用绿色背景`#E8F5E9`
-   - 网络层/服务层使用紫色背景`#F3E5F5`
-   - 主要组件使用蓝色系`#DAE8FC`，边框`#6C8EBF`
+   - 应用层使用淡米色背景`#FFF9C4`
+   - 中间层/基础层使用淡绿色背景`#C8E6C9`
+   - 网络层/服务层使用淡紫色背景`#E1BEE7`
+   - 主要组件使用淡蓝色背景`#BBDEFB`，边框`#64B5F6`
 
 2. AUTOSAR 图表使用一致的色彩方案，主要包括：
 
    - **蓝色系**：用于主要元素
-     - 浅蓝色背景 `#DAE8FC`，蓝色边框 `#6C8EBF`：类、组件等主要元素
-     - 更浅的蓝色 `#E1F5FE`，浅蓝边框 `#81D4FA`：包、分组等容器元素
+     - 淡蓝色背景 `#BBDEFB`，蓝色边框 `#64B5F6`：类、组件等主要元素
+     - 更淡的蓝色 `#E3F2FD`，浅蓝边框 `#90CAF9`：包、分组等容器元素
    - **黄色系**：用于注释
-     - 浅黄色背景 `#FFF2CC`，黄色边框 `#D6B656`：注释框
+     - 淡黄色背景 `#FFF8E1`，黄色边框 `#FFD54F`：注释框
    - **绿色系**：用于特定层或模块
-     - 浅绿色背景 `#E8F5E9`：基础模块或底层组件
+     - 淡绿色背景 `#C8E6C9`：基础模块或底层组件
    - **紫色系**：用于特定层或模块
-     - 浅紫色背景 `#F3E5F5`：网络层或特殊组件
+     - 淡紫色背景 `#E1BEE7`：网络层或特殊组件
    - **米色系**：用于特定层或模块
-     - 浅米色背景 `#FFFDE7`：应用层或顶层组件
+     - 淡米色背景 `#FFF9C4`：应用层或顶层组件
    - **状态特殊配色**：
-     - 活动状态：浅蓝色背景 `#DAE8FC`，蓝色边框 `#6C8EBF`
-     - 休眠/关闭状态：浅灰色背景 `#F5F5F5`，灰色边框 `#9E9E9E`
-     - 错误状态：浅红色背景 `#FFEBEE`，红色边框 `#EF9A9A`
+     - 活动状态：淡蓝色背景 `#BBDEFB`，蓝色边框 `#64B5F6`
+     - 休眠/关闭状态：淡灰色背景 `#F5F5F5`，灰色边框 `#9E9E9E`
+     - 错误状态：淡红色背景 `#FFCDD2`，红色边框 `#EF5350`
 
 3. 标题必须统一样式：
    - 使用圆角边框 `skinparam titleBorderRoundCorner 15`
    - 设置边框粗细 `skinparam titleBorderThickness 2`
    - 设置边框颜色 `skinparam titleBorderColor black`
-   - 设置背景颜色 `skinparam titleBackgroundColor LightBlue`
+   - 设置背景颜色 `skinparam titleBackgroundColor #90CAF9`
    - 标题文字清晰表达图表内容
 
 4. 样式参数须使用分组方式设置，提高代码可读性和一致性：
@@ -112,37 +112,37 @@ skinparam BoxFontName Microsoft YaHei
 ```plantuml
 ' 颜色优化标准
 skinparam {
-  ArrowColor #4D4D4D
-  ComponentBorderColor #6C8EBF
-  InterfaceBorderColor #6C8EBF
-  PackageBorderColor #81D4FA
-  PackageBackgroundColor #E1F5FE
+  ArrowColor #616161
+  ComponentBorderColor #64B5F6
+  InterfaceBorderColor #64B5F6
+  PackageBorderColor #90CAF9
+  PackageBackgroundColor #E3F2FD
   BackgroundColor white
-  ClassBackgroundColor #DAE8FC
-  ComponentBackgroundColor #DAE8FC
+  ClassBackgroundColor #BBDEFB
+  ComponentBackgroundColor #BBDEFB
 }
 
 ' 层次化颜色方案示例
-package "应用层" #FFFDE7 {
-  component "应用组件A" #DAE8FC
-  component "应用组件B" #D4E1F5
-  component "应用组件C" #C3D9FF
+package "应用层" #FFF9C4 {
+  component "应用组件A" #BBDEFB
+  component "应用组件B" #B3E5FC
+  component "应用组件C" #81D4FA
 }
 
-package "中间层" #E8F5E9 {
-  component "中间组件A" #C8E6C9
-  component "中间组件B" #A5D6A7
-  component "中间组件C" #DAE8FC
+package "中间层" #C8E6C9 {
+  component "中间组件A" #A5D6A7
+  component "中间组件B" #81C784
+  component "中间组件C" #BBDEFB
 }
 
-package "底层" #3F2B53 {
-  component "底层组件A" #5D4777
-  component "底层组件B" #4A3B64
-  component "底层组件C" #6E5086
+package "底层" #7E57C2 {
+  component "底层组件A" #9575CD
+  component "底层组件B" #7986CB
+  component "底层组件C" #5C6BC0
 }
 
 ' 注释颜色标准
-note right of 组件名称 #FFF2CC {
+note right of 组件名称 #FFF8E1 {
   注释内容
 }
 ```
@@ -292,29 +292,29 @@ skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 
 skinparam class {
-  BackgroundColor #DAE8FC
-  BorderColor #6C8EBF
+  BackgroundColor #BBDEFB
+  BorderColor #64B5F6
   FontStyle bold
 }
 
 skinparam package {
-  BackgroundColor #E1F5FE
-  BorderColor #81D4FA
+  BackgroundColor #E3F2FD
+  BorderColor #90CAF9
 }
 
 skinparam note {
-  BackgroundColor #FFF2CC
-  BorderColor #D6B656
+  BackgroundColor #FFF8E1
+  BorderColor #FFD54F
 }
 
 skinparam title {
   BorderRoundCorner 15
   BorderThickness 2
   BorderColor black
-  BackgroundColor LightBlue
+  BackgroundColor #90CAF9
 }
 
-skinparam arrowColor #4D4D4D
+skinparam arrowColor #616161
 
 title AUTOSAR XXX模块配置模型
 
@@ -376,8 +376,8 @@ endlegend
 - 类样式设置使用分组方式：
   ```
   skinparam class {
-    BackgroundColor #DAE8FC
-    BorderColor #6C8EBF
+    BackgroundColor #BBDEFB
+    BorderColor #64B5F6
     FontStyle bold
   }
   ```
@@ -408,68 +408,68 @@ skinparam packageStyle rectangle
 skinparam linetype ortho
 
 skinparam component {
-  BackgroundColor #DAE8FC
-  BorderColor #6C8EBF
+  BackgroundColor #BBDEFB
+  BorderColor #64B5F6
 }
 
 skinparam package {
-  BackgroundColor #E1F5FE
-  BorderColor #81D4FA
+  BackgroundColor #E3F2FD
+  BorderColor #90CAF9
 }
 
 skinparam note {
-  BackgroundColor #FFF2CC
-  BorderColor #D6B656
+  BackgroundColor #FFF8E1
+  BorderColor #FFD54F
 }
 
 skinparam title {
   BorderRoundCorner 15
   BorderThickness 2
   BorderColor black
-  BackgroundColor LightBlue
+  BackgroundColor #90CAF9
 }
 
-skinparam arrowColor #4D4D4D
+skinparam arrowColor #616161
 skinparam ArrowThickness 1.5
 
 title AUTOSAR XXX模块架构
 
 ' 定义组件
-package "上层包" as TopPackage #FFFDE7 {
-  component "组件1\n(别名)" as Component1 #DAE8FC {
-    borderColor #6C8EBF
+package "上层包" as TopPackage #FFF9C4 {
+  component "组件1\n(别名)" as Component1 #BBDEFB {
+    borderColor #64B5F6
   }
 }
 
-package "中间层" as MiddleLayer #E8F5E9 {
+package "中间层" as MiddleLayer #C8E6C9 {
   component "主模块" as MainModule {
-    backgroundColor #DAE8FC
-    borderColor #6C8EBF
+    backgroundColor #BBDEFB
+    borderColor #64B5F6
     
     component "子组件1" as SubComponent1 {
-      backgroundColor #E1F5FE
-      borderColor #81D4FA
+      backgroundColor #E3F2FD
+      borderColor #90CAF9
     }
     component "子组件2" as SubComponent2 {
-      backgroundColor #E1F5FE
-      borderColor #81D4FA
+      backgroundColor #E3F2FD
+      borderColor #90CAF9
     }
     component "子组件3" as SubComponent3 {
-      backgroundColor #E1F5FE
-      borderColor #81D4FA
+      backgroundColor #E3F2FD
+      borderColor #90CAF9
     }
   }
   
   component "其他组件" as OtherComponent {
-    backgroundColor #DAE8FC
-    borderColor #6C8EBF
+    backgroundColor #BBDEFB
+    borderColor #64B5F6
   }
 }
 
-package "底层包" as BottomPackage #F3E5F5 {
+package "底层包" as BottomPackage #E1BEE7 {
   component "底层组件" as BottomComponent {
-    backgroundColor #DAE8FC
-    borderColor #6C8EBF
+    backgroundColor #BBDEFB
+    borderColor #64B5F6
   }
 }
 
@@ -513,13 +513,13 @@ endlegend
 - 组件样式设置使用分组方式：
   ```
   skinparam component {
-    BackgroundColor #DAE8FC
-    BorderColor #6C8EBF
+    BackgroundColor #BBDEFB
+    BorderColor #64B5F6
   }
   ```
 - 包样式设置：
   - 矩形样式 `skinparam packageStyle rectangle`
-  - 可以为不同层次的包设置不同背景色 `#FFFDE7`, `#E8F5E9`, `#F3E5F5`
+  - 可以为不同层次的包设置不同背景色 `#FFF9C4`, `#C8E6C9`, `#E1BEE7`
 - 线型设置为正交 `skinparam linetype ortho`，使连接线更整齐
 - 使用包 `package` 对组件进行分组
 - 组件名称可以使用 `\n` 添加换行
@@ -549,41 +549,41 @@ skinparam defaultFontName Microsoft YaHei
 skinparam maxMessageSize 150
 
 skinparam sequence {
-  ArrowColor black
-  LifeLineBorderColor gray
-  GroupBackgroundColor #E1F5FE
-  GroupBorderColor #81D4FA
-  BoxBackgroundColor #F5F5F5
-  BoxBorderColor #6C8EBF
-  ParticipantBackgroundColor #DAE8FC
-  ParticipantBorderColor black
+  ArrowColor #616161
+  LifeLineBorderColor #9E9E9E
+  GroupBackgroundColor #E3F2FD
+  GroupBorderColor #90CAF9
+  BoxBackgroundColor #ECEFF1
+  BoxBorderColor #64B5F6
+  ParticipantBackgroundColor #BBDEFB
+  ParticipantBorderColor #455A64
 }
 
 skinparam note {
-  BackgroundColor #FFF2CC
-  BorderColor #D6B656
+  BackgroundColor #FFF8E1
+  BorderColor #FFD54F
 }
 
 skinparam title {
   BorderRoundCorner 15
   BorderThickness 2
   BorderColor black
-  BackgroundColor LightBlue
+  BackgroundColor #90CAF9
 }
 
 title AUTOSAR XXX模块操作序列
 
 ' 使用box对参与者进行分组
-box "应用层" #FFFDE7
+box "应用层" #FFF9C4
     participant "参与者1\n(别名)" as Actor1
     participant "参与者2" as Actor2
 end box
 
-box "中间层" #E8F5E9
+box "中间层" #C8E6C9
     participant "主模块" as MainModule
 end box
 
-box "底层" #F3E5F5
+box "底层" #E1BEE7
     participant "其他模块" as OtherModule
 end box
 
@@ -646,14 +646,14 @@ endlegend
 - 序列图样式设置使用分组方式：
   ```
   skinparam sequence {
-    ArrowColor black
-    LifeLineBorderColor gray
-    GroupBackgroundColor #E1F5FE
-    GroupBorderColor #81D4FA
-    BoxBackgroundColor #F5F5F5
-    BoxBorderColor #6C8EBF
-    ParticipantBackgroundColor #DAE8FC
-    ParticipantBorderColor black
+    ArrowColor #616161
+    LifeLineBorderColor #9E9E9E
+    GroupBackgroundColor #E3F2FD
+    GroupBorderColor #90CAF9
+    BoxBackgroundColor #ECEFF1
+    BoxBorderColor #64B5F6
+    ParticipantBackgroundColor #BBDEFB
+    ParticipantBorderColor #455A64
   }
   ```
 - 最大消息长度 `skinparam maxMessageSize 150`
@@ -680,23 +680,23 @@ skinparam backgroundColor white
 skinparam defaultFontName Microsoft YaHei
 
 skinparam state {
-  BackgroundColor #DAE8FC
-  BorderColor #6C8EBF
+  BackgroundColor #BBDEFB
+  BorderColor #64B5F6
 }
 
 skinparam note {
-  BackgroundColor #FFF2CC
-  BorderColor #D6B656
+  BackgroundColor #FFF8E1
+  BorderColor #FFD54F
 }
 
 skinparam title {
   BorderRoundCorner 15
   BorderThickness 2
   BorderColor black
-  BackgroundColor LightBlue
+  BackgroundColor #90CAF9
 }
 
-skinparam arrowColor #4D4D4D
+skinparam arrowColor #616161
 
 title AUTOSAR XXX模块状态机
 
@@ -744,8 +744,8 @@ endlegend
 - 状态图样式设置使用分组方式：
   ```
   skinparam state {
-    BackgroundColor #DAE8FC
-    BorderColor #6C8EBF
+    BackgroundColor #BBDEFB
+    BorderColor #64B5F6
   }
   ```
 - 使用 `[*]` 表示初始和结束点
@@ -767,28 +767,28 @@ skinparam backgroundColor white
 skinparam defaultFontName Microsoft YaHei
 
 skinparam activity {
-  BackgroundColor #DAE8FC
-  BorderColor #6C8EBF
+  BackgroundColor #BBDEFB
+  BorderColor #64B5F6
 }
 
 skinparam partition {
-  BackgroundColor #E1F5FE
-  BorderColor #81D4FA
+  BackgroundColor #E3F2FD
+  BorderColor #90CAF9
 }
 
 skinparam note {
-  BackgroundColor #FFF2CC
-  BorderColor #D6B656
+  BackgroundColor #FFF8E1
+  BorderColor #FFD54F
 }
 
 skinparam title {
   BorderRoundCorner 15
   BorderThickness 2
   BorderColor black
-  BackgroundColor LightBlue
+  BackgroundColor #90CAF9
 }
 
-skinparam arrowColor #4D4D4D
+skinparam arrowColor #616161
 
 title AUTOSAR XXX模块处理流程
 
@@ -838,13 +838,13 @@ endlegend
 - 活动图样式设置使用分组方式：
   ```
   skinparam activity {
-    BackgroundColor #DAE8FC
-    BorderColor #6C8EBF
+    BackgroundColor #BBDEFB
+    BorderColor #64B5F6
   }
   
   skinparam partition {
-    BackgroundColor #E1F5FE
-    BorderColor #81D4FA
+    BackgroundColor #E3F2FD
+    BorderColor #90CAF9
   }
   ```
 - 使用 `start` 和 `stop` 表示开始和结束
@@ -1016,15 +1016,15 @@ state "主状态" as Main {
    - 使用分组方式设置样式参数，提高可读性
 
 5. **色彩使用**：
-   - 使用蓝色系（#DAE8FC, #6C8EBF）作为主要元素的颜色
-   - 使用浅蓝色系（#E1F5FE, #81D4FA）作为容器元素的颜色
-   - 使用黄色系（#FFF2CC, #D6B656）作为注释的颜色
+   - 使用蓝色系（#BBDEFB, #64B5F6）作为主要元素的颜色
+   - 使用浅蓝色系（#E3F2FD, #90CAF9）作为容器元素的颜色
+   - 使用黄色系（#FFF8E1, #FFD54F）作为注释的颜色
    - 使用不同的背景色区分不同的层次或模块组：
-     - 应用层：米色 `#FFFDE7`
-     - 中间层/基础层：绿色 `#E8F5E9`
-     - 网络/服务层：紫色 `#F3E5F5`
-   - 注释使用简洁的大括号语法和黄色背景 `#FFF2CC`
-   - 箭头使用深灰色 `#4D4D4D` 并设置适当粗细 `ArrowThickness 1.5`
+     - 应用层：淡米色 `#FFF9C4`
+     - 中间层/基础层：淡绿色 `#C8E6C9`
+     - 网络/服务层：淡紫色 `#E1BEE7`
+   - 注释使用简洁的大括号语法和淡黄色背景 `#FFF8E1`
+   - 箭头使用深灰色 `#616161` 并设置适当粗细 `ArrowThickness 1.5`
 
 6. **图例添加**：
    - 在复杂图表中添加图例说明
