@@ -240,6 +240,94 @@ Component2 -down-> Component3 : 垂直连接
 Component3 -left-> Component4 : 反向连接
 ```
 
+9. 避免连线和节点名称重叠：
+   - 使用`skinparam linetype ortho`设置正交连线样式
+   - 增加节点间距：`skinparam nodesep 70` 和 `skinparam ranksep 50`
+   - 为连线指定明确的方向（`-down->`, `-up->`, `-right->`, `-left->`）
+   - 简化接口名称，仅保留关键信息
+   - 在声明组件和接口时使用`together {}`语法将关联元素分组
+   - 使用接口简短别名如"Init"而非冗长的"ModuleName_Init"
+
+10. 连线与接口名称避免重叠示例：
+
+```plantuml
+' 配置正交连线与适当间距
+skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 50
+
+package "模块" {
+  ' 使用together将相关组件分组
+  together {
+    [组件A] as CompA
+    [组件B] as CompB
+  }
+  
+  ' 接口使用简洁名称
+  interface "Init" as Init
+  interface "Process" as Process
+  
+  ' 明确指定连线方向
+  CompA -down-> Process
+  CompB -left-> Init
+  
+  ' 使用明确方向的连接
+  Process -right-> CompB
+  Init -up-> CompA
+}
+```
+
+11. 完全竖幅排列原则：
+    - 使用`top to bottom direction`显式指定垂直方向布局
+    - 使用`-down->`表示所有主要连接关系，全部采用垂直排列
+    - 避免任何横向连接导致图表过宽
+    - 确保内容按逻辑顺序从上到下流动，遵循自然阅读习惯
+    - 特别适用于表格式内容、帧格式说明、流程图和层次结构展示
+
+12. 完全竖幅排列示例：
+
+```plantuml
+@startuml
+' 完全垂直布局配置
+top to bottom direction
+skinparam linetype ortho
+skinparam nodesep 50
+skinparam ranksep 60
+
+title "完全竖幅排列示例"
+
+component "组件1" as Comp1 {
+  note as Note1
+    组件1说明
+  end note
+}
+
+component "组件2" as Comp2 {
+  note as Note2
+    组件2说明
+  end note
+}
+
+component "组件3" as Comp3 {
+  note as Note3
+    组件3说明
+  end note
+}
+
+component "组件4" as Comp4 {
+  note as Note4
+    组件4说明
+  end note
+}
+
+' 完全垂直排列连接
+Comp1 -down-> Comp2
+Comp2 -down-> Comp3
+Comp3 -down-> Comp4
+
+@enduml
+```
+
 ### 1.6 实用性要求与最佳实践
 
 1. 图表尺寸须适中，避免过大或过小：
@@ -534,6 +622,78 @@ endlegend
   - 使用 `ArrowThickness 1.5` 设置箭头粗细
   - 明确指定连接方向：`-right->`, `-down->`, `-left-` 等
   - 使用 `together` 关键字将相关组件分组排列
+- 避免连线与组件名称/接口名称重叠：
+  - 使用 `skinparam linetype ortho` 设置正交连线样式
+  - 增加节点间距：`skinparam nodesep 70` 和 `skinparam ranksep 50`
+  - 接口命名使用简短描述性名称，避免冗长前缀
+  - 为接口使用明确的位置修饰符，如：
+    ```
+    interface "接口1" as API1
+    Component1 -left- API1 : "提供"
+    Component2 -right-> API1 : "使用"
+    ```
+  - 为不同方向的连接使用不同的样式区分：
+    ```
+    ComponentA -down-> InterfaceA : "↓使用"
+    InterfaceB -up- ComponentB : "↑提供"
+    ```
+
+### 3.2 避免连线和接口名称重叠的组件图示例
+
+```plantuml
+@startuml
+!pragma encoding utf8
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 50
+
+title "组件图连线优化示例"
+
+package "应用层" as AppLayer {
+  [应用组件] as App
+}
+
+package "中间层" as MidLayer {
+  together {
+    [组件A] as CompA
+    [组件B] as CompB
+  }
+  
+  ' 简化接口名称
+  interface "数据接口" as DataAPI
+  interface "控制接口" as CtrlAPI
+  interface "回调接口" as CallbackAPI
+}
+
+package "底层" as LowLayer {
+  [基础组件] as BaseComp
+}
+
+' 使用明确的方向性连接
+App -down-> DataAPI
+CompA -left- DataAPI : 提供
+CompB -up-> DataAPI : 使用
+
+CompA -right-> CtrlAPI : 调用
+BaseComp -left-> CtrlAPI : 实现
+
+BaseComp -up- CallbackAPI : 提供
+CompB -down-> CallbackAPI : 使用
+
+' 组件间关系
+CompA -right-> CompB
+CompB -down-> BaseComp
+
+note right of CompA
+  通过指定明确的连线方向和
+  使用简洁的接口名称，
+  避免了连线与名称的重叠
+end note
+
+@enduml
+```
 
 ## 4. 序列图模板
 
@@ -1009,13 +1169,31 @@ state "主状态" as Main {
    - 使用 `together` 关键字将相关元素分组排列
    - 使用 `box` 对序列图参与者进行分组
 
-4. **样式一致性**：
+4. **避免连线和节点名称重叠**：
+   - 使用正交连线样式 `skinparam linetype ortho`
+   - 增加节点间距 `skinparam nodesep 70` 和 `skinparam ranksep 50`
+   - 为接口和连线指定明确的方向 `-down->`, `-up->`, `-right->`, `-left->`
+   - 使用简化的接口名称，如 "Init" 而非 "ModuleName_Init" 
+   - 将相关组件使用 `together {}` 分组，控制它们的相对位置
+   - 使用描述性连线标签区分同类连接 `CompA -down-> API : "提供"`
+   - 适当调整接口标签位置 `interface "接口" as API`
+   - 对于复杂图表，考虑将一些接口合并或者使用备注代替
+
+5. **优先采用竖幅排列**：
+   - 使用 `top to bottom direction` 显式指定垂直布局方向
+   - 所有主要元素关系采用 `-down->` 连接，形成自上而下的流
+   - 避免横向连接，确保图表不会过宽而导致显示或打印问题
+   - 特别适用于需要按逻辑顺序阅读的内容，如帧格式说明、流程图
+   - 对于每页固定宽度的文档（如PDF）而言，竖幅排列能更好地适配页面
+   - 竖幅排列符合自然阅读习惯，减少理解难度
+
+6. **样式一致性**：
    - 在所有图表中使用一致的色彩方案
    - 为不同类型的图表创建样式模板
    - 保持标题、注释和图例的一致风格
    - 使用分组方式设置样式参数，提高可读性
 
-5. **色彩使用**：
+7. **色彩使用**：
    - 使用蓝色系（#BBDEFB, #64B5F6）作为主要元素的颜色
    - 使用浅蓝色系（#E3F2FD, #90CAF9）作为容器元素的颜色
    - 使用黄色系（#FFF8E1, #FFD54F）作为注释的颜色
@@ -1026,26 +1204,26 @@ state "主状态" as Main {
    - 注释使用简洁的大括号语法和淡黄色背景 `#FFF8E1`
    - 箭头使用深灰色 `#616161` 并设置适当粗细 `ArrowThickness 1.5`
 
-6. **图例添加**：
+8. **图例添加**：
    - 在复杂图表中添加图例说明
    - 图例应包含图表标题和关键元素的解释
 
-7. **版本控制**：
+9. **版本控制**：
    - 在图表中标注版本信息
    - 记录重要的修改历史
 
-8. **宽度控制**：
-   - 当需要控制图表宽度时，应用紧凑布局技巧
-   - 优先使用垂直布局而非水平布局
-   - 使用方向箭头明确指定连接方向
-   - 调整间距参数以获得更紧凑的布局
+10. **宽度控制**：
+    - 当需要控制图表宽度时，应用紧凑布局技巧
+    - 优先使用垂直布局而非水平布局
+    - 使用方向箭头明确指定连接方向
+    - 调整间距参数以获得更紧凑的布局
 
-9. **特殊效果**：
-   - 使用 `skinparam handwritten true` 可以创建手绘风格的图表
-   - 使用 `skinparam monochrome true` 可以创建黑白图表
-   - 使用 `skinparam shadowing false` 可以禁用阴影效果
+11. **特殊效果**：
+    - 使用 `skinparam handwritten true` 可以创建手绘风格的图表
+    - 使用 `skinparam monochrome true` 可以创建黑白图表
+    - 使用 `skinparam shadowing false` 可以禁用阴影效果
 
-10. **分页处理**：
+12. **分页处理**：
     - 使用 `newpage` 关键字将长图表分为多个页面
     - 在 `newpage` 后添加标题作为新页面的标题
 
