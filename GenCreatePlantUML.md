@@ -1,8 +1,7 @@
 任务：将AUTOSAR规范文档转换为PlantUML图表
 
 第一步：准备工作
-1. 使用Powershell运行一次[CreateFolder](./create_folders.bat)
-2. 仔细阅读 [PlantUML_Template_Guide.md](./PlantUML_Template_Guide.md) 文件，理解目标图表的标准格式和样式要求
+    仔细阅读 [PlantUML_Template_Guide.md](./PlantUML_Template_Guide.md) 文件，理解目标图表的标准格式和样式要求
 
 第二步：分析 [源Markdown]
 1. 深入分析 [源Markdown] 文件

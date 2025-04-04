@@ -15,6 +15,13 @@ if not exist "output\puml" (
     echo output\puml文件夹已存在
 )
 
+if not exist "output\sourceMD" (
+    mkdir "output\sourceMD"
+    echo 已创建output\sourceMD文件夹
+) else (
+    echo output\sourceMD文件夹已存在
+)
+
 if not exist "output\images" (
     mkdir "output\images"
     echo 已创建output\images文件夹
