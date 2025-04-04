@@ -5,7 +5,7 @@
 2. 仔细阅读 [PlantUML_Template_Guide.md](./PlantUML_Template_Guide.md) 文件，理解目标图表的标准格式和样式要求
 
 第二步：分析 [源Markdown]
-1. 深入分析 [源Markdown](./sourceMarkdown/AUTOSAR_SWS_LINStateManager.md) 文件作为 源markdown 文件
+1. 深入分析 [源Markdown] 文件
 2. 识别文档中的关键结构和组件：
    - 模块架构和层次结构
    - 组件间的关系和接口
