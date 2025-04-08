@@ -1,3 +1,4 @@
+完成以下所有步骤:
 以下步骤除了我提到的脚本以外,不要再尝试创建或使用其他脚本:
 第一步: 结合 [源Markdown] 为 [PlantUML输出文件夹](./output/puml) 中的每个plantUML添加详细的有层级序号的与plantUML关联起来的解释. 并按照 [Article_Format_Guide](./Article_Format_Guide.md) 中的格式将对应plantUML和相应解释优美排布到一个 [目标markdown] 文件之中, 放入[目标Markdown文件夹](./output/finalMarkdown/)之中; 每完成一个plantUML相关内容的编写就保存一次,然后继续补充下一个plantUML相关内容,直到所有plantUML内容都被添加,最后补充总结.
 第二步: 去除 [目标markdown] 文件中的重复行;

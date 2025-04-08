@@ -1,4 +1,4 @@
-任务：将AUTOSAR规范文档转换为PlantUML图表
+完成以下所有步骤:
 
 第一步：准备工作
     仔细阅读 [PlantUML_Template_Guide.md](./PlantUML_Template_Guide.md) 文件，理解目标图表的标准格式和样式要求
