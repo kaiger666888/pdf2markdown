@@ -21,13 +21,26 @@ if ($mdFiles.Count -gt 0) {
     if (Test-Path -Path "GenOutputs\$baseName") {
         Write-Host "错误: GenOutputs目录中已存在 '$baseName'，无法移动。请先移除或重命名该目录。"
     } else {
-        # 直接重命名output目录
-        Rename-Item -Path "output" -NewName $baseName
-        Write-Host "已将目录 'output' 重命名为 '$baseName'"
-        
-        # 将重命名后的目录移动到GenOutputs中
-        Move-Item -Path $baseName -Destination "GenOutputs"
-        Write-Host "已将 '$baseName' 目录移动到 'GenOutputs' 中"
+        try {
+            # 直接重命名output目录
+            Rename-Item -Path "output" -NewName $baseName
+            Write-Host "已将目录 'output' 重命名为 '$baseName'"
+            
+            # 添加延迟，等待文件系统操作完成
+            Start-Sleep -Seconds 2
+            
+            # 检查重命名后的目录是否存在
+            if (Test-Path -Path $baseName) {
+                # 将重命名后的目录移动到GenOutputs中
+                Move-Item -Path $baseName -Destination "GenOutputs"
+                Start-Sleep -Seconds 1
+                Write-Host "已将 '$baseName' 目录移动到 'GenOutputs' 中"
+            } else {
+                Write-Host "错误: 无法找到重命名后的目录 '$baseName'，移动操作失败"
+            }
+        } catch {
+            Write-Host "发生错误: $_"
+        }
     }
 } else {
     Write-Host "未找到markdown文件，无法重命名output目录"
