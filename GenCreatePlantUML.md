@@ -37,4 +37,5 @@
    - 调整元素位置，避免重叠和交叉
    - 合理分组相关元素
    - 确保图表可读性和美观性
-5. 尝试运行 [PlantUML2Image.ps1](./PlantUML2Image.ps1) ,确保能够正确在[图像输出文件夹](./output/images)中生成图片.若有问题则回到第四步第一条中的执行[GenReviewPlantUML](./GenReviewPlantUML.md)中的修整步骤继续执行,直到能成功不带错误的生成图片.
+5. 运行 [PlantUML2Image.ps1](./PlantUML2Image.ps1) 若执行过程出现Error则回到第四步第一条中的执行[GenReviewPlantUML](./GenReviewPlantUML.md)中的修整步骤继续执行,直到能成功不带错误的生成图片.
+6. 运行 [imgAddCopyRight.ps1](./imgAddCopyRight.ps1)
