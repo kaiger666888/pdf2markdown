@@ -1,6 +1,28 @@
 Manager for SAE J1939
 
-Changed header file structure
+ Improved structure of error sections Replaced error descriptions with
+
+generated tables
+
+Final to published
+
+Improved name of
+
+Clarified availability of
+
+Request2 support
+
+timeout
+
+users
+
+ACKM
+
+service ports
+
+ Cleaned up EcuC diagrams Improved service port tables
+
+Changed Document Status from
 
 J1939Rm\_ComRxIpduCallout Harmonized J1939RM\_E\_UNINIT Routing of RQST/RQST2/ACKM
 
@@ -16,33 +38,11 @@ Fixed names and signatures of
 
 Support for explicit broadcast of
 
- Improved interaction with COM Harmonized with SWS BSW
-
- Clarified availability of callbacks Standardized callback header
-
-Fixed UserType Enum
-
 Introduction of further error classes
 
-Improved name of
+Changed header file structure
 
-Clarified availability of
-
-Request2 support
-
-timeout
-
-users
-
-ACKM
-
-General
-
-names
-
-service ports
-
-1 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+1 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 **Document Change History**
 
@@ -62,17 +62,21 @@ Release Management
 
 Release Management
 
-2018-10-31 4.4.0 AUTOSAR
-
-**Document Owner** AUTOSAR **Document Responsibility** AUTOSAR
-
-**Part of AUTOSAR Standard** Classic Platform
+2020-11-30 R20-11 AUTOSAR
 
 **Document Identification No** 611
 
-**Document Status** Final
+**Document Owner** AUTOSAR **Document Responsibility** AUTOSAR
 
-**Part of Standard Release** 4.4.0
+**Document Status** published
+
+**Part of Standard Release** R20-11
+
+**Part of AUTOSAR Standard** Classic Platform
+
+2019-11-28 R19-11 AUTOSAR
+
+2018-10-31 4.4.0 AUTOSAR
 
 2017-12-08 4.3.1 AUTOSAR
 
@@ -80,13 +84,9 @@ Release Management
 
 2015-07-31 4.2.2 AUTOSAR
 
-2014-10-31 4.2.1 AUTOSAR
+ Improved interaction with COM Harmonized with SWS BSW
 
-2014-03-31 4.1.3 AUTOSAR
-
-state handling
-
-Initial Release
+ Clarified availability of callbacks Standardized callback header
 
  Additional development error for function parameter checks
 
@@ -96,21 +96,39 @@ Separate configuration of received
 
 Removed change documentation
 
+Fixed UserType Enum
+
 and transmitted PGNs
+
+state handling
+
+Initial Release
+
+General
+
+names
 
 **Document Change History**
 
 **Date Release Changed by Change Description**
 
-Administration
+Release Management
 
 Release Management
+
+Release Management
+
+Administration
+
+2014-10-31 4.2.1 AUTOSAR
+
+2014-03-31 4.1.3 AUTOSAR
 
 2013-10-31 4.1.2 AUTOSAR
 
 2013-03-15 4.1.1 AUTOSAR
 
-2 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+2 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 This work (specification and/or software implementation) and the material contained in it, as released by AUTOSAR, is for the purpose of information only. AUTOSAR and the companies that have contributed to it shall not be liable for any use of the
 
@@ -132,11 +150,11 @@ in writing from the publisher.
 
 work.
 
-3 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+3 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-10.1.16 [J1939RmRteUser..............................................................................](#page-75-0) 76 10.1.17 J1939RmComUser [............................................................................](#page-77-0) 78 10.1.18 J1939RmComIPdu [............................................................................](#page-78-0) 79 10.2 [Published Information...............................................................................](#page-80-0) 81
+10.1.16 J1939RmRteUser [................................................................................83](#page-82-0) 10.1.17 J1939RmComUser [..............................................................................86](#page-85-0) 10.1.18 [J1939RmComIPdu...............................................................................86](#page-85-1) 10.2 [Published Information.................................................................................88](#page-87-0)
 
-6 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+6 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 <span id="page-6-0"></span>**1 Introduction and functional overview**
 
@@ -145,8 +163,6 @@ group.
 used.
 
 200ms.
-
- 1
 
 nature.
 
@@ -192,11 +208,11 @@ The terminology of J1939 differs noticeably from the usual AUTOSAR terminology. 
 
 negative Acknowledgement PG if they address a specific destination address.
 
-7 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+7 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-Short parameter groups with PDU2 format have no destination address, they are broadcast PGs by
+<sup>1</sup> Short parameter groups with PDU2 format have no destination address, they are broadcast PGs by
 
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 , for large parameter
 
@@ -206,7 +222,7 @@ AUTOSAR:
 
 - 'I-PDU' replaces 'parameter group'
 
-8 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+8 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 <span id="page-8-0"></span>**2 Acronyms and abbreviations**
 
@@ -242,7 +258,7 @@ DP Data Page, the most significant bit (MSB) of the 18 bit PGN
 
 *Abbreviation / Acronym:*
 
-9 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+9 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 <span id="page-9-0"></span>**3 Related documentation**
 
@@ -288,7 +304,7 @@ AUTOSAR\_EXP\_LayeredSoftwareArchitecture.pdf
 
 <span id="page-9-1"></span>**3.1 Input documents**
 
-10 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+10 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 [13] Specification of a Diagnostic Communication Manager for SAE J1939
 
@@ -306,7 +322,7 @@ required specification for SAE J1939 Transport Layer.
 
 **3.3 Related specification**
 
-11 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+11 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 AUTOSAR provides a General Specification on Basic Software modules [\[4\]](#page-9-3) (SWS
 
@@ -328,7 +344,7 @@ and construction vehicles. It is not applicable to passenger cars or light truck
 
 <span id="page-11-1"></span>**4.1 Limitations**
 
-12 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+12 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 The J1939 Request Manager (J1939Rm) has interfaces towards COM, the PDU Router (PduR), the J1939 Network Management module (J1939Nm), the J1939 Diagnostic Communication Management module (J1939Dcm), the Default Error Tracer (DET), and application software components (SW-Cs) via the AUTOSAR
 
@@ -372,7 +388,23 @@ least one J1939RmDcmUser is configured.⌋ ()
 
 apiServicePrefix of the CDD's module description file.
 
-13 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+13 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+SWS\_J1939Rm\_00012, SWS\_J1939Rm\_00037,
+
+SWS\_J1939Rm\_00013, SWS\_J1939Rm\_00038
+
+SWS\_J1939Rm\_00002, SWS\_J1939Rm\_00003, SWS\_J1939Rm\_00007, SWS\_J1939Rm\_00008, SWS\_J1939Rm\_00063, SWS\_J1939Rm\_00100, SWS\_J1939Rm\_00107, SWS\_J1939Rm\_00115,
+
+SWS\_J1939Rm\_00026, SWS\_J1939Rm\_00027, SWS\_J1939Rm\_00028, SWS\_J1939Rm\_00064, SWS\_J1939Rm\_00066, SWS\_J1939Rm\_00101, SWS\_J1939Rm\_00106, SWS\_J1939Rm\_00126
+
+SWS\_J1939Rm\_00016, SWS\_J1939Rm\_00021, SWS\_J1939Rm\_00022, SWS\_J1939Rm\_00023, SWS\_J1939Rm\_00025, SWS\_J1939Rm\_00054, SWS\_J1939Rm\_00097, SWS\_J1939Rm\_00104,
+
+SWS\_J1939Rm\_00008, SWS\_J1939Rm\_00009, SWS\_J1939Rm\_00018, SWS\_J1939Rm\_00019, SWS\_J1939Rm\_00020, SWS\_J1939Rm\_00056, SWS\_J1939Rm\_00098, SWS\_J1939Rm\_00103
+
+SWS\_J1939Rm\_00017, SWS\_J1939Rm\_00024, SWS\_J1939Rm\_00029, SWS\_J1939Rm\_00030, SWS\_J1939Rm\_00055, SWS\_J1939Rm\_00065, SWS\_J1939Rm\_00099, SWS\_J1939Rm\_00102, SWS\_J1939Rm\_00105, SWS\_J1939Rm\_00108
+
+SWS\_J1939Rm\_00127, SWS\_J1939Rm\_00128,
 
 SWS\_J1939Rm\_00039
 
@@ -394,8 +426,6 @@ SRS\_J1939\_00013 The J1939 Request Manager
 
 SRS\_J1939\_00014 The J1939 Request Manager
 
-destinations
-
 SRS\_J1939\_00015 The J1939 Request Manager
 
 SRS\_J1939\_00016 The J1939 Request Manager
@@ -413,6 +443,8 @@ SRS\_J1939\_00050 The J1939 Request Manager
 transmission of
 
 shall support timeout supervision for outgoing
+
+destinations
 
 **Requirement Description Satisfied by**
 
@@ -440,25 +472,7 @@ acknowledgement messages
 
 shall route incoming requests and acknowledgements to connected channels
 
-14 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-AUTOSAR CP Release 4.4.0
-
-SWS\_J1939Rm\_00012, SWS\_J1939Rm\_00037,
-
-SWS\_J1939Rm\_00013, SWS\_J1939Rm\_00038
-
-SWS\_J1939Rm\_00002, SWS\_J1939Rm\_00003, SWS\_J1939Rm\_00007, SWS\_J1939Rm\_00008, SWS\_J1939Rm\_00063, SWS\_J1939Rm\_00100, SWS\_J1939Rm\_00107, SWS\_J1939Rm\_00115,
-
-SWS\_J1939Rm\_00026, SWS\_J1939Rm\_00027, SWS\_J1939Rm\_00028, SWS\_J1939Rm\_00064, SWS\_J1939Rm\_00066, SWS\_J1939Rm\_00101, SWS\_J1939Rm\_00106, SWS\_J1939Rm\_00126
-
-SWS\_J1939Rm\_00016, SWS\_J1939Rm\_00021, SWS\_J1939Rm\_00022, SWS\_J1939Rm\_00023, SWS\_J1939Rm\_00025, SWS\_J1939Rm\_00054, SWS\_J1939Rm\_00097, SWS\_J1939Rm\_00104,
-
-SWS\_J1939Rm\_00008, SWS\_J1939Rm\_00009, SWS\_J1939Rm\_00018, SWS\_J1939Rm\_00019, SWS\_J1939Rm\_00020, SWS\_J1939Rm\_00056, SWS\_J1939Rm\_00098, SWS\_J1939Rm\_00103
-
-SWS\_J1939Rm\_00017, SWS\_J1939Rm\_00024, SWS\_J1939Rm\_00029, SWS\_J1939Rm\_00030, SWS\_J1939Rm\_00055, SWS\_J1939Rm\_00065, SWS\_J1939Rm\_00099, SWS\_J1939Rm\_00102, SWS\_J1939Rm\_00105, SWS\_J1939Rm\_00108
-
-SWS\_J1939Rm\_00127, SWS\_J1939Rm\_00128,
+14 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 This chapter defines the behavior of the J1939 Request Manager. The API of the
 
@@ -488,7 +502,7 @@ Manager back to the uninitialized state.⌋ (SRS\_J1939\_00013)
 
 destination address, and the priority which are encoded in the CAN ID.
 
-<span id="page-14-1"></span>module is defined in chapter [8,](#page-24-0) while the configuration is defined in chapter [10.](#page-53-0)
+<span id="page-14-1"></span>module is defined in chapter [8,](#page-24-0) while the configuration is defined in chapter [10.](#page-58-0)
 
 <span id="page-14-0"></span>**7 Functional specification**
 
@@ -512,7 +526,7 @@ been properly initialized.
 
 <span id="page-14-3"></span>Manager.
 
-15 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+15 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 [SWS\_J1939Rm\_00011] ⌈When J1939Rm\_Init is called in initialized state, the J1939 Request Manager shall not re-initialize its internal variables. It shall instead call Det\_ReportError with the error code J1939RM\_E\_REINIT if DET reporting is enabled
 
@@ -560,7 +574,7 @@ the ECU (see J1939RmNmNodeRef).⌋ (SRS\_J1939\_00014)
 
 **7.3 Communication State Handling**
 
-16 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+16 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 Requests for the AddressClaimed PG (AC, PGN = 0x0EE00) always go to the J1939 Network Management module. Requests for the DMx PGs (DM01 to DM57) always
 
@@ -568,7 +582,7 @@ go to the J1939 Diagnostic Communication Manager, the destination of these and
 
 Besides forwarding to the J1939 Network Management module, the J1939 Diagnostic Communication Manager, and CDDs, the J1939 Request Manager can
 
-Forwarding to other BSW modules is done via the generic callout function <User>\_RequestIndication (see section [8.6.3.1\)](#page-33-1). Forwarding to SW-C uses a dedicated service port function with the same signature as the
+Forwarding to other BSW modules is done via the generic callout function <User>\_RequestIndication (see section [8.7.3.1\)](#page-36-2). Forwarding to SW-C uses a dedicated service port function with the same signature as the
 
 [SWS\_J1939Rm\_00002] ⌈When J1939Rm\_RxIndication is called by the PDU Router to indicate reception of a request, and the requested PGN is configured via J1939RmUserRequestPGN to trigger either the J1939 Diagnostic Communication Manager or a CDD, the J1939 Request Manager shall call the corresponding
 
@@ -594,13 +608,13 @@ other PGNs is configured via J1939RmUserRequestPGN.
 
 (SRS\_J1939\_00014)
 
-shown in [Figure 3.](#page-49-1)
+shown in [Figure 3.](#page-54-1)
 
 (SRS\_J1939\_00014)
 
 **7.4.2 Request Handling via COM**
 
-17 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+17 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 The J1939 Request Manager shall respond to requests for unknown PGNs with a
 
@@ -630,7 +644,7 @@ NACK, but only when the request was sent to a specific destination address.
 
 <span id="page-17-1"></span>negative acknowledgement (NACK).⌋ (SRS\_J1939\_00014, SRS\_J1939\_00017)
 
-[\[18\]](#page-10-2) and description of the API J1939Rm\_SendAck in section [8.3.7\)](#page-29-0).
+[\[18\]](#page-10-2) and description of the API J1939Rm\_SendAck in section [8.4.7\)](#page-31-0).
 
 <span id="page-17-0"></span>**7.4.3 Request of Unknown PGNs**
 
@@ -644,11 +658,11 @@ queue.⌋ (SRS\_J1939\_00017)
 
 **7.5 Transmission of Acknowledgements**
 
-18 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+18 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 [SWS\_J1939Rm\_00020] ⌈If the J1939Rm\_TxConfirmation is called with result E\_NOT\_OK, the J1939 Request Manager shall flush the Acknowledgement PG
 
-The acknowledgement type (Control byte), the extended identifier bytes, and the Address parameter of the Acknowledgement PG are set according to the arguments of the J1939Rm\_SendAck function, as described in section [8.3.7.](#page-29-0) The destination
+The acknowledgement type (Control byte), the extended identifier bytes, and the Address parameter of the Acknowledgement PG are set according to the arguments of the J1939Rm\_SendAck function, as described in section [8.4.7.](#page-31-0) The destination
 
 [SWS\_J1939Rm\_00126] ⌈When an acknowledgement is sent, it shall also be handled internally as if it was received via J1939Rm\_RxIndication.⌋
 
@@ -694,7 +708,7 @@ API J1939Rm\_SendRequest.
 
 transmitted Request PGs.⌋ ()
 
-19 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+19 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 [SWS\_J1939Rm\_00022] ⌈The J1939 Request Manager shall use the J1939Rm\_TxConfirmation with result E\_OK of the associated I-PDU to trigger
 
@@ -738,7 +752,7 @@ Acknowledgement PGs.⌋ ()
 
 in section [7.4.](#page-15-2)
 
-20 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+20 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 [SWS\_J1939Rm\_00066] ⌈When J1939Rm\_RxIndication is called by the PDU Router to indicate reception of an acknowledgement which matches a pending request
 
@@ -772,7 +786,7 @@ corresponding to the stored user ID.⌋ (SRS\_J1939\_00015)
 
 stopped.⌋ (SRS\_J1939\_00026)
 
-21 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+21 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 Depending on the configuration of J1939NmSharedAddressSpace and J1939NmExternalNodeGatewayedChannelRef referring to J1939NmChannels that reference the same ComMChannels as the J1939RmChannels, the Request,
 
@@ -794,11 +808,11 @@ J1939RmChannel -> J1939RmComMNetworkHandleRef -> ComMChannel <- J1939NmComMNetwo
 
 [SWS\_J1939Rm\_00129] ⌈Request and Request2 messages shall only be forwarded if the destination address of the message is the global address (0xFF) or a destination address that does not correspond to any J1939NmNodePreferredAddress referenced by a J1939RmNode that references the
 
+Section 7.2 "Error Handling" of the document "General Specification of Basic Software Modules" [\[4\]](#page-9-3) describes the error handling of the Basic Software in detail. Above all, it constitutes a classification scheme consisting of five error types which
+
+Based on this foundation, this section specifies particular errors arranged in the
+
 <span id="page-21-0"></span>J1939RmChannel on which the message was received.⌋ (SRS\_J1939\_00050)
-
-The supported development errors are defined in the following table.
-
-Table of development errors used by the J1939 Request Manager:
 
 J1939RmChannel to another.
 
@@ -812,123 +826,101 @@ J1939NmExternalNodeGatewayedChannelRef is:
 
 **7.10Error classification**
 
-**7.10.1 Development Errors**
+may occur in BSW modules.
 
-[SWS\_J1939Rm\_00031] ⌈
+respective subsections below.
 
 J1939RmComMNetworkHandleRef <- J1939RmChannel
 
 forwarded to the second J1939RmChannel.⌋ (SRS\_J1939\_00050)
 
-22 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+22 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-<span id="page-21-1"></span>The J1939 Request Manager supports reporting of development and runtime errors.
+SDU\_ID 0x11
 
-J1939RM\_E\_UNINIT 0x01
+NETWORK\_ID 0x12
 
-J1939RM\_E\_INIT\_FAILED 0x03
+ADDRESS 0x17
 
-J1939RM\_E\_PARAM\_POINTER 0x10
+CODE 0x19
 
-J1939RM\_E\_INVALID\_PDU\_SDU\_ID 0x11
+INFO 0x1b
 
-J1939RM\_E\_INVALID\_NETWORK\_ID 0x12
+J1939RM\_E\_INVALID\_EXTID\_
 
-J1939RM\_E\_INVALID\_STATE 0x13
+J1939RM\_E\_INVALID\_
 
-J1939RM\_E\_INVALID\_USER 0x14
+*Type of error Related error code Error* 
 
-J1939RM\_E\_INVALID\_PGN 0x15
-
-J1939RM\_E\_INVALID\_PRIO 0x16
-
-J1939RM\_E\_INVALID\_ADDRESS 0x17
-
-J1939RM\_E\_INVALID\_OPTION 0x18
-
-J1939RM\_E\_INVALID\_ACK\_CODE 0x19
-
-J1939RM\_E\_INVALID\_NODE\_ID 0x1a
-
-J1939RM\_E\_INVALID\_EXTID\_INFO 0x1b
-
-*Type or error Related error code Value [hex]*
+uninitialized J1939RM\_E\_UNINIT 0x01
 
 The Init API was called twice J1939RM\_E\_REINIT 0x02
 
-An API was called while the module
+configuration pointer J1939RM\_E\_INIT\_FAILED 0x03
 
-J1939Rm\_Init was called with an
+An API service was called with a NULL pointer J1939RM\_E\_PARAM\_POINTER 0x10
 
-An API service was called with a
+wrong state J1939RM\_E\_INVALID\_STATE 0x13
 
-An API service was called with a
+An API was called with an illegal user ID J1939RM\_E\_INVALID\_USER 0x14
 
-The API J1939Rm\_SetState was
+An API was called with an unknown or illegal PGN J1939RM\_E\_INVALID\_PGN 0x15
 
-called with a wrong state
+An API was called with an illegal priority J1939RM\_E\_INVALID\_PRIO 0x16
 
-An API service was called with wrong
+An API was called with an illegal Boolean option J1939RM\_E\_INVALID\_OPTION 0x18
 
-An API was called with an illegal user
+An API was called with an illegal node ID J1939RM\_E\_INVALID\_NODE\_ID 0x1a
 
-An API was called with an unknown
+An API was called with an illegal node address J1939RM\_E\_INVALID\_
 
-An API was called with an illegal node
+An API was called with an illegal AckCode J1939RM\_E\_INVALID\_ACK\_
 
-An API was called with an illegal node
+An API service was called with a wrong ID J1939RM\_E\_INVALID\_PDU\_
 
-Development error values are of type uint8.
+<span id="page-22-0"></span>**7.10.1 Development Errors**
 
-<span id="page-22-1"></span>Runtime errors have not yet been classified.
+**[SWS\_J1939Rm\_00031]**⌈
 
-An API was called with an illegal
+handle
 
-An API was called with an illegal
-
-An API was called with an illegal
-
-An API was called with invalid
-
-extended identifier bytes
+bytes
 
 **7.10.2 Runtime Errors**
 
 **7.10.3 Transient Faults**
 
-<span id="page-22-2"></span>There are no transient faults.
+There are no transient faults.
 
-**7.10.4 Production Errors**
+<span id="page-22-1"></span>⌋()
 
-There are no production errors.
+An API was called while the module was
 
-invalid configuration pointer
+J1939Rm\_Init was called with an invalid
 
-was uninitialized
+An API service was called with wrong network
 
-NULL pointer
+The API J1939Rm\_SetState was called with a
 
-network handle
+An API was called with invalid extended identifier
 
-or illegal PGN
+<span id="page-22-2"></span>Runtime errors have not yet been classified.
 
-Boolean option
+23 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-wrong ID
+AUTOSAR CP R20-11
 
-ID
+*value*
 
-priority
+<span id="page-23-0"></span>**7.10.4 Production Errors**
 
-address
+<span id="page-23-1"></span>There are no production errors.
 
-AckCode
+**7.10.5 Extended Production Errors**
 
-ID
+There are no extended production errors.
 
-<span id="page-22-0"></span>⌋ ()
-
-23 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+24 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 The J1939 Request Manager performs parameter checks for all called APIs. It reports the development error J1939RM\_E\_PARAM\_POINTER when a call provides a NULL pointer, J1939RM\_E\_INVALID\_PDU\_SDU\_ID when a check of a PDU/SDU ID fails, J1939RM\_E\_INVALID\_NETWORK\_ID when a check of a network handle fails, and J1939RM\_E\_INVALID\_NODE\_ID when a check of a node handle fails.
 
@@ -940,261 +932,319 @@ J1939RM\_E\_PARAM\_POINTER shall be reported as specified in [\[4\]](#page-9-3) 
 
 [SWS\_J1939Rm\_00096] ⌈If DET reporting is enabled via J1939RmDevErrorDetect, the J1939 Request Manager shall check node handle parameters of its API functions against the node handles of J1939Nm referenced via J1939RmNmNodeRef, and shall report the development error J1939RM\_E\_INVALID\_NODE\_ID when an
 
-<span id="page-23-0"></span>**7.10.5 Extended Production Errors**
+In this section, all types used by the J1939 Request Manager are listed together with
 
-**7.11API Parameter Checking**
+ComStack\_Types.h NetworkHandleType
+
+ComStack\_Types.h PduIdType
+
+ComStack\_Types.h PduInfoType
+
+ComStack\_Types.h PduLengthType
+
+Std\_Types.h Std\_ReturnType
+
+Std\_Types.h Std\_VersionInfoType
+
+*Module Header File Imported Type*
+
+<span id="page-24-0"></span>**8 API specification**
 
 SWS\_BSW\_00212.
 
 ()
 
-<span id="page-23-1"></span>There are no extended production errors.
+<span id="page-24-1"></span>**8.1 API Parameter Checking**
 
 unknown handle is provided by the call.⌋ ()
 
-unknown handle is provided by the call.⌋ ()
+<span id="page-24-2"></span>unknown handle is provided by the call.⌋ ()
 
-24 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+**8.2 Imported types**
 
-In this section, all types used by the J1939 Request Manager are listed together with
+**[SWS\_J1939Rm\_00035]**⌈
 
-StandardTypes.h Std\_VersionInfoType
+the defining module:
 
-ComStackTypes.h PduIdType ComStackTypes.h PduInfoType
+ComStack\_Types
 
-*Description:* This is the base type for the configuration of the J1939 Request Manager.
+Std
 
-*Range:* J1939RM\_STATE\_OFFLINE 0x00 Only Request for AC
+25 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+<span id="page-25-0"></span>⌋()
+
+**8.3 Type definitions**
+
+**[SWS\_J1939Rm\_00036]**⌈
+
+*Kind* Structure
+
+*via* J1939Rm.h
+
+**8.3.2 J1939Rm\_StateType**
+
+*Name* J1939Rm\_StateType
+
+**[SWS\_J1939Rm\_00049]**⌈
+
+*Kind* Enumeration
+
+*Available via* J1939Rm.h
+
+**8.4 Function definitions**
 
 This is a list of functions provided for upper layer modules.
+
+*Elements*
+
+*Description*
+
+*Available* 
+
+<span id="page-25-2"></span>⌋()
+
+*Range*
+
+<span id="page-25-3"></span>⌋()
+
+<span id="page-25-1"></span>**8.3.1 J1939Rm\_ConfigType**
+
+*Name* J1939Rm\_ConfigType
+
+implementation specific
+
+Request Manager.
+
+26 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Type* --
+
+*Comment* --
+
+This is the base type for the configuration of the J1939 Request Manager.
 
 A pointer to an instance of this structure will be used in the initialization of the J1939
 
 The content of this structure is defined in chapter 10 Configuration specification.
 
-*Module Header File Imported Type* ComStack\_Types ComStackTypes.h NetworkHandleType
+J1939RM\_STATE\_OFFLINE 0x00 Only Request for AC
 
-Std\_Types StandardTypes.h Std\_ReturnType
+*Description* This type represents the communication state of the J1939 Request Manager.
 
-<span id="page-24-0"></span>**8 API specification**
+J1939RM\_STATE\_ONLINE 0x01 Normal communication
 
-<span id="page-24-1"></span>**8.1 Imported types**
+<span id="page-26-0"></span>**8.4.1 J1939Rm\_Init**
 
-**[SWS\_J1939Rm\_00035]** ⌈
+*Syntax*
 
-**8.2 Type definitions**
+**[SWS\_J1939Rm\_00037]**⌈
 
-<span id="page-24-3"></span>**8.2.1 J1939Rm\_ConfigType**
+*Service ID [hex]* 0x01
 
-*Name:* J1939Rm\_ConfigType
+*Parameters (inout)* None
 
-*Range:* implementation specific --
+*Parameters (out)* None
 
-Request Manager.
+*Return value* None
 
-**[SWS\_J1939Rm\_00036]** ⌈
+⌋(SRS\_J1939\_00012)
 
-*Type:* Structure
+<span id="page-26-1"></span>SWS\_BSW\_00050.
 
-*Available via:* J1939Rm.h
+*Syntax*
 
-**8.2.2 J1939Rm\_StateType**
+**8.4.2 J1939Rm\_DeInit**
 
-**[SWS\_J1939Rm\_00049]** ⌈
+**[SWS\_J1939Rm\_00038]**⌈
 
-*Available via:* J1939Rm.h
+*Service ID [hex]* 0x02
 
-**8.3 Function definitions**
+*Parameters (in)* None
 
-*Type:* Enumeration
+*Parameters (inout)* None
 
-*Name:* J1939Rm\_StateType
+*Parameters (out)* None
 
-the defining module:
+*Sync/Async* Synchronous
 
-<span id="page-24-2"></span>⌋ ()
+*Reentrancy* Non Reentrant
 
-<span id="page-24-4"></span>⌋ ()
-
-<span id="page-24-5"></span>⌋ ()
-
-25 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-J1939RM\_STATE\_ONLINE 0x01 Normal communication *Description:* This type represents the communication state of the J1939 Request Manager.
-
-const J1939Rm\_ConfigType\* configPtr
-
-J1939RM\_E\_INIT\_FAILED shall be reported as specified in [\[4\]](#page-9-3) by
-
-*Parameters (in):* configPtr Pointer to selected configuration structure
-
-*Description:* This function initializes the J1939 Request Manager.
-
-<span id="page-25-0"></span>**8.3.1 J1939Rm\_Init**
-
-*Service ID[hex]:* 0x01
-
-*Parameters (out):* None *Return value:* None
-
-⌋ (SRS\_J1939\_00012)
-
-<span id="page-25-1"></span>SWS\_BSW\_00050.
-
-**8.3.2 J1939Rm\_DeInit**
-
-*Service ID[hex]:* 0x02
-
-*Parameters (in):* None
-
-*Parameters (out):* None *Return value:* None
-
-⌋ (SRS\_J1939\_00013)
-
-*Parameters (inout):*
-
-**[SWS\_J1939Rm\_00038]** ⌈
-
-*Service name:* J1939Rm\_DeInit
-
-*Sync/Async:* Synchronous *Reentrancy:* Non Reentrant
-
-*Available via:* J1939Rm.h
-
-<span id="page-25-2"></span>See section [7.2.1](#page-14-3) for details.
-
-**[SWS\_J1939Rm\_00039]** ⌈
-
-**8.3.3 J1939Rm\_GetVersionInfo**
-
-*Service name:* J1939Rm\_GetVersionInfo
-
-*Syntax:* void J1939Rm\_DeInit(
-
-None
-
-)
-
-void
-
-*Parameters (inout):*
-
-*Sync/Async:* Synchronous *Reentrancy:* Non Reentrant
-
-*Available via:* J1939Rm.h
+*Service Name* J1939Rm\_DeInit
 
 See section [7.2.1](#page-14-3) for details.
 
-**[SWS\_J1939Rm\_00037]** ⌈ *Service name:* J1939Rm\_Init
+*Available via* J1939Rm.h
 
-*Syntax:* void J1939Rm\_Init(
+See section [8.1](#page-24-1) for parameter checks.
 
-None
+*Service Name* J1939Rm\_Init
 
-See section [7.11](#page-23-1) for parameter checks.
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
 
 )
 
-26 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+void J1939Rm\_Init (
 
-*Description:* This function resets the J1939 Request Manager to the uninitialized state.
+*Parameters (in)* configPtr Pointer to selected configuration structure
 
-*Syntax:* void J1939Rm\_GetVersionInfo(
+*Description* This function initializes the J1939 Request Manager.
 
-*Description:* Returns the version information of this module.
+void J1939Rm\_DeInit (
+
+void
+
+)
+
+const J1939Rm\_ConfigType\* configPtr
+
+27 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+J1939RM\_E\_INIT\_FAILED shall be reported as specified in [\[4\]](#page-9-3) by
+
+*Description* This function resets the J1939 Request Manager to the uninitialized state.
+
+void J1939Rm\_GetVersionInfo (
+
+*Description* Returns the version information of this module.
 
 See section 8.3.4 "Get Version Information" of [\[4\]](#page-9-3) for details.
 
-*Syntax:* Std\_ReturnType J1939Rm\_SetState(
-
-uint8 node,
-
-NetworkHandleType channel,
+Std\_ReturnType J1939Rm\_SetState ( NetworkHandleType channel,
 
 J1939Rm\_StateType newState
 
-channel Channel for which the state shall be changed. node Node for which the state shall be changed.
-
-Std\_ReturnType E\_OK: New communication state was set
-
-*Description:* Changes the communication state of J1939Rm to offline (only Request for AC
-
-module.
-
-J1939RM\_E\_INVALID\_STATE (see section [7.10\)](#page-21-0) shall be reported.⌋ ()
-
-See section [7.2.1](#page-14-3) for error handling and section [7.11](#page-23-1) for parameter checks.
-
-supported) or online.
-
-newState New state the J1939Rm shall enter, see definition of J1939Rm\_StateType for available states.
-
-> E\_NOT\_OK: Communication state was not changed due to wrong value in NewState or wrong initialization state of the
-
-)
-
-None
-
-<span id="page-26-0"></span>See section [7.11](#page-23-1) for parameter checks.
-
-*Service ID[hex]:* 0x03
-
-*Parameters (in):* None
-
-*Return value:* None
-
-⌋ (SRS\_BSW\_00407)
-
-*Available via:* J1939Rm.h
-
-**8.3.4 J1939Rm\_SetState**
-
-**[SWS\_J1939Rm\_00048]** ⌈
-
-*Service ID[hex]:* 0x05
-
-*Parameters (out):* None
-
-*Available via:* J1939Rm.h
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-*Return value:*
-
-⌋ ()
-
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
-
-*Service name:* J1939Rm\_SetState
-
-)
-
-None
-
-*Parameters (inout):*
-
-*Sync/Async:* Synchronous *Reentrancy:* Non Reentrant
-
 Std\_VersionInfoType\* versionInfo
 
-*Parameters (out):* versionInfo Pointer to where to store the version information of this module.
+*Parameters (out)* versionInfo Pointer to where to store the version information of this module.
 
-27 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Return value* None
+
+⌋(SRS\_J1939\_00013)
+
+*Available via* J1939Rm.h
+
+<span id="page-27-0"></span>See section [7.2.1](#page-14-3) for details.
+
+**[SWS\_J1939Rm\_00039]**⌈
+
+*Service ID [hex]* 0x03
+
+*Parameters (in)* None
+
+*Parameters (inout)* None
+
+*Return value* None
+
+⌋(SRS\_BSW\_00407)
+
+*Available via* J1939Rm.h
+
+**8.4.4 J1939Rm\_SetState**
+
+**[SWS\_J1939Rm\_00048]**⌈
+
+*Syntax*
+
+*Service Name* J1939Rm\_SetState
+
+)
+
+uint8 node,
+
+<span id="page-27-1"></span>See section [8.1](#page-24-1) for parameter checks.
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+*Syntax*
+
+**8.4.3 J1939Rm\_GetVersionInfo**
+
+*Service Name* J1939Rm\_GetVersionInfo
+
+)
+
+28 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+channel Channel for which the state shall be changed.
+
+newState New state the J1939Rm shall enter, see definition of J1939Rm\_
+
+E\_OK: New communication state was set E\_NOT\_OK: Communication state was not changed due to wrong
+
+value in NewState or wrong initialization state of the module.
+
+node Node for which the state shall be changed.
+
+StateType for available states.
+
+*Description* Changes the communication state of J1939Rm to offline (only Request for AC
 
 [SWS\_J1939Rm\_00040] ⌈The J1939 Request Manager shall reject the state change by returning E\_NOT\_OK when the 'newState' is not in the valid range. If DET is enabled via J1939RmDevErrorDetect, the development error
 
-<span id="page-27-0"></span>**8.3.5 J1939Rm\_SendRequest**
+J1939RM\_E\_INVALID\_STATE (see section [7.10\)](#page-21-0) shall be reported.⌋ ()
 
-*Service name:* J1939Rm\_SendRequest
+<span id="page-28-0"></span>See section [7.2.1](#page-14-3) for error handling and section [8.1](#page-24-1) for parameter checks.
+
+Std\_ReturnType J1939Rm\_SendRequest (
+
+NetworkHandleType channel,
+
+uint32 requestedPgn,
+
+uint8 destAddress, uint8 priority, boolean checkTimeout
+
+*Service ID [hex]* 0x05
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* Std\_-
+
+*Available via* J1939Rm.h
+
+**8.4.5 J1939Rm\_SendRequest**
+
+*Service Name* J1939Rm\_SendRequest
 
 )
 
-None
+*Service ID [hex]* 0x07
 
-*Syntax:* Std\_ReturnType J1939Rm\_SendRequest( uint8 userId,
+*Sync/Async* Synchronous
 
-NetworkHandleType channel,
+uint8 userId,
+
+**[SWS\_J1939Rm\_00054]**⌈
+
+ReturnType
+
+supported) or online.
+
+*(in)*
+
+⌋()
+
+*Syntax*
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
+
+29 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+const J1939Rm\_ExtIdInfoType\* extIdInfo,
 
 userId Identification of the calling module.
 
@@ -1202,11 +1252,9 @@ requestedPgn PGN of the requested PG.
 
 priority Priority of the Request PG.
 
-*Return value:* Std\_ReturnType E\_OK: Transmission request is accepted
+*Description* Requests transmission of a Request or Request2 PG.
 
 available if J1939RmUserSendRequest is set for at least one user.⌋ ()
-
-*Description:* Requests transmission of a Request or Request2 PG.
 
 J1939RM\_E\_INVALID\_OPTION for 'checkTimeout'.⌋ ()
 
@@ -1214,129 +1262,149 @@ channel Channel on which the request shall be sent.
 
 a NULL pointer is provided.
 
-checkTimeout TRUE: Timeout supervision will be performed
+destAddress Address of the destination node or 0xFF for broadcast.
+
+timeout supervision will be started
 
 [SWS\_J1939Rm\_00074] ⌈The J1939Rm\_SendRequest API function shall only be
 
 [SWS\_J1939Rm\_00067] ⌈The J1939 Request Manager shall reject transmission of a request by returning E\_NOT\_OK when the 'requestedPGN', the 'extIdType' element within the 'extIdInfo', the 'destAddress', or the 'priority' are not in the valid range, or when the 'userId' is not one of the configured user IDs (see J1939RmUserId), or when 'checkTimeout' is true but timeout handling is disabled for the calling module (see J1939RmUserTimeoutSupervision). If DET is enabled via J1939RmDevErrorDetect, the corresponding development error (see section [7.10\)](#page-21-0) shall be reported: J1939RM\_E\_INVALID\_USER for 'userId', J1939RM\_E\_INVALID\_EXTID\_INFO for 'extIdInfo', J1939RM\_E\_INVALID\_PGN for 'requestedPGN', J1939RM\_E\_INVALID\_PRIO for 'priority', J1939RM\_E\_INVALID\_ADDRESS for 'destAddress', and
 
-destAddress Address of the destination node or 0xFF for broadcast.
-
 extIdInfo Extended identifier bytes. J1939RM\_EXTID\_NONE is assumed if
 
-FALSE: No timeout supervision will be started
+checkTimeout TRUE: Timeout supervision will be performed FALSE: No
 
 E\_NOT\_OK: Transmission request is not accepted
 
-const J1939Rm\_ExtIdInfoType\* extIdInfo,
+E\_OK: Transmission request is accepted
 
-uint32 requestedPgn,
+*Reentrancy* Reentrant
 
-uint8 destAddress, uint8 priority, boolean checkTimeout
+*Parameters (in)*
 
-**[SWS\_J1939Rm\_00054]** ⌈
+*Parameters* 
 
-*Service ID[hex]:* 0x07
+*Parameters* 
 
-*Parameters (in):*
+*(inout)* None
 
-*Parameters (inout):*
+*(out)* None
 
-*Parameters (out):* None
+*Return value* Std\_Return-
 
-⌋ (SRS\_J1939\_00016)
-
-*Available via:* J1939Rm.h
+*Available via* J1939Rm.h
 
 See section [7.6](#page-18-0) for details.
 
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
+queue is full.⌋ ()
 
-28 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+⌋(SRS\_J1939\_00016)
+
+Type
+
+30 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 [SWS\_J1939Rm\_00068] ⌈The J1939 Request Manager shall reject transmission of a request by returning E\_NOT\_OK when another request is pending and the request
 
-See section [7.2.1](#page-14-3) for further error handling and section [7.11](#page-23-1) for further parameter
+See section [7.2.1](#page-14-3) for further error handling and section [8.1](#page-24-1) for further parameter
+
+Std\_ReturnType J1939Rm\_CancelRequestTimeout (
 
 const J1939Rm\_ExtIdInfoType\* extIdInfo,
 
+userId Identification of the calling module.
+
+requestedPgn PGN of the requested PG.
+
+channel Channel on which the request was sent.
+
 if a NULL pointer is provided.
+
+*Description* Cancels timeout monitoring of a request. If the request is not active, or timeout
+
+[SWS\_J1939Rm\_00075] ⌈The J1939Rm\_CancelRequestTimeout API function shall only be available if J1939RmUserTimeoutSupervision is set for at least one user.⌋ ()
+
+monitoring was not requested, this call has no effect.
 
 destAddress Address of the destination node or 0xFF for broadcast.
 
 extIdInfo Extended identifier bytes. J1939RM\_EXTID\_NONE is assumed
 
-E\_NOT\_OK: Cancellation of request timeout was not successful
+E\_OK: Cancellation of request timeout was successful E\_NOT\_OK: Cancellation of request timeout was not successful
 
-queue is full.⌋ ()
+<span id="page-30-0"></span>checks.
 
-**8.3.6 J1939Rm\_CancelRequestTimeout**
+*Syntax*
 
-)
+*Service ID [hex]* 0x08
 
-None
+*Parameters (in)*
 
-*Service name:* J1939Rm\_CancelRequestTimeout
+*Parameters* 
 
-*Syntax:* Std\_ReturnType J1939Rm\_CancelRequestTimeout(
+*Parameters* 
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* Std\_Return-
+
+*Available via* J1939Rm.h
+
+See section [7.8](#page-20-0) for details.
+
+⌋(SRS\_J1939\_00026)
+
+Type
+
+**8.4.6 J1939Rm\_CancelRequestTimeout**
+
+*Service Name* J1939Rm\_CancelRequestTimeout
+
+uint8 userId,
+
+NetworkHandleType channel,
 
 uint32 requestedPgn,
 
 uint8 destAddress
 
-NetworkHandleType channel,
+**[SWS\_J1939Rm\_00055]**⌈
 
-userId Identification of the calling module. channel Channel on which the request was sent.
+)
 
-*Return value:* Std\_ReturnType E\_OK: Cancellation of request timeout was successful
+*Sync/Async* Synchronous
 
-*Description:* Cancels timeout monitoring of a request. If the request is not active, or timeout monitoring was not requested, this call has no effect.
+*Reentrancy* Reentrant
 
-[SWS\_J1939Rm\_00075] ⌈The J1939Rm\_CancelRequestTimeout API function shall only be available if J1939RmUserTimeoutSupervision is set for at least one user.⌋ ()
+31 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 [SWS\_J1939Rm\_00069] ⌈The J1939 Request Manager shall ignore the timeout cancellation request when the 'requestedPGN', the 'extIdType' element within the 'extIdInfo', or the 'destAddress' are not in the valid range, or when the 'userId' is not one of the configured user IDs (see J1939RmUserId), or if no suitable entry can be found in the list of pending requests. If DET is enabled via J1939RmDevErrorDetect, the corresponding development error (see section [7.10\)](#page-21-0) shall be reported: J1939RM\_E\_INVALID\_USER for 'userId', J1939RM\_E\_INVALID\_PGN for 'requestedPGN', J1939RM\_E\_INVALID\_EXTID\_INFO for 'extIdInfo', and
 
-requestedPgn PGN of the requested PG.
+See section [7.2.1](#page-14-3) for further error handling and section [8.1](#page-24-1) for further parameter
 
-uint8 userId,
-
-**[SWS\_J1939Rm\_00055]** ⌈
-
-*Service ID[hex]:* 0x08
-
-*Parameters (out):* None
-
-⌋ (SRS\_J1939\_00026)
-
-*Available via:* J1939Rm.h
-
-See section [7.8](#page-20-0) for details.
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
-
-<span id="page-28-0"></span>checks.
-
-29 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-J1939RM\_E\_INVALID\_ADDRESS for 'destAddress'.⌋ ()
-
-See section [7.2.1](#page-14-3) for further error handling and section [7.11](#page-23-1) for further parameter
+Std\_ReturnType J1939Rm\_SendAck (
 
 const J1939Rm\_ExtIdInfoType\* extIdInfo,
+
+userId Identification of the calling module.
 
 channel Channel on which the acknowledgement shall be sent.
 
 a NULL pointer is provided.
 
+ackAddress Address of the node that sent the request.
+
+for available codes.
+
+priority Priority of the Acknowledgement PG.
+
+request.
+
 extIdInfo Extended identifier bytes. J1939RM\_EXTID\_NONE is assumed if
 
 ackCode Type of acknowledgement, see definition of J1939Rm\_AckCode
-
-E\_NOT\_OK: Transmission request is not accepted
 
 broadcast Indicates whether the ACKM is a response to a broadcast
 
@@ -1344,333 +1412,357 @@ NetworkHandleType channel,
 
 J1939Rm\_AckCode ackCode,
 
-userId Identification of the calling module.
+ackPgn Acknowledged PGN.
 
-for available codes. ackAddress Address of the node that sent the request. priority Priority of the Acknowledgement PG.
+J1939RM\_E\_INVALID\_ADDRESS for 'destAddress'.⌋ ()
 
-<span id="page-29-0"></span>checks.
-
-**8.3.7 J1939Rm\_SendAck**
-
-**[SWS\_J1939Rm\_00056]** ⌈
-
-*Service ID[hex]:* 0x09
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-*Parameters (out):* None
-
-⌋ (SRS\_J1939\_00017)
-
-*Available via:* J1939Rm.h
-
-See section [7.5](#page-17-1) for details.
-
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
-
-*Service name:* J1939Rm\_SendAck
-
-)
-
-None
-
-*Syntax:* Std\_ReturnType J1939Rm\_SendAck( uint8 userId,
+uint8 userId,
 
 uint32 ackPgn,
 
 uint8 ackAddress, uint8 priority, boolean broadcast
 
-ackPgn Acknowledged PGN.
+<span id="page-31-0"></span>checks.
 
-request.
+*Syntax*
 
-*Return value:* Std\_ReturnType E\_OK: Transmission request is accepted
+**8.4.7 J1939Rm\_SendAck**
 
-*Description:* Requests transmission of an Acknowledgement PG.
+**[SWS\_J1939Rm\_00056]**⌈
 
-available if J1939RmUserSendAck is set for at least one user.⌋ ()
+*Service Name* J1939Rm\_SendAck
 
-30 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+)
+
+*Service ID [hex]* 0x09
+
+*Parameters (in)*
+
+*Parameters* 
+
+*(inout)* None
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
+
+32 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+E\_OK: Transmission request is accepted
+
+E\_NOT\_OK: Transmission request is not accepted
 
 [SWS\_J1939Rm\_00076] ⌈The J1939Rm\_SendAck API function shall only be
 
-[SWS\_J1939Rm\_00070] ⌈The J1939 Request Manager shall reject transmission of an acknowledgement by returning E\_NOT\_OK when the 'ackPgn', the 'extIdType' element within the 'extIdInfo', the 'ackAddress', or the 'priority' are not in the valid range, or when the 'userId' is not one of the configured user IDs (see J1939RmUserId). If DET is enabled via J1939RmDevErrorDetect, the corresponding development error (see section [7.10\)](#page-21-0) shall be reported: J1939RM\_E\_INVALID\_USER for 'userId', J1939RM\_E\_INVALID\_EXTID\_INFO for 'extIdInfo', J1939RM\_E\_INVALID\_PGN for 'ackPgn',
-
-J1939RM\_E\_INVALID\_ACK\_CODE for 'ackCode', J1939RM\_E\_INVALID\_ADDRESS for 'ackAddress', and
+[SWS\_J1939Rm\_00070] ⌈The J1939 Request Manager shall reject transmission of an acknowledgement by returning E\_NOT\_OK when the 'ackPgn', the 'extIdType' element within the 'extIdInfo', the 'ackAddress', or the 'priority' are not in the valid range, or when the 'userId' is not one of the configured user IDs (see J1939RmUserId). If DET is enabled via J1939RmDevErrorDetect, the corresponding development error (see section [7.10\)](#page-21-0) shall be reported: J1939RM\_E\_INVALID\_USER for 'userId', J1939RM\_E\_INVALID\_EXTID\_INFO for 'extIdInfo', J1939RM\_E\_INVALID\_PGN for 'ackPgn', J1939RM\_E\_INVALID\_ACK\_CODE for 'ackCode', J1939RM\_E\_INVALID\_ADDRESS for 'ackAddress', and
 
 [SWS\_J1939Rm\_00071] ⌈The J1939 Request Manager shall reject transmission of an acknowledgement by returning E\_NOT\_OK when another acknowledgement is
 
-See section [7.2.1](#page-14-3) for further error handling and section [7.11](#page-23-1) for further parameter
+See section [7.2.1](#page-14-3) for further error handling and section [8.1](#page-24-1) for further parameter
+
+*Parameters* 
+
+<span id="page-32-0"></span>checks.
+
+*Syntax*
+
+*(out)* None
+
+*Return value* Std\_Return-
+
+*Available via* J1939Rm.h
+
+See section [7.5](#page-17-1) for details.
+
+⌋(SRS\_J1939\_00017)
+
+Type
 
 J1939RM\_E\_INVALID\_PRIO for 'priority'.⌋ ()
 
-**8.4 Call-back notifications**
+**8.5 Call-back notifications**
 
-**8.4.1 J1939Rm\_RxIndication**
+**8.5.1 J1939Rm\_RxIndication**
 
-*Service name:* J1939Rm\_RxIndication
+*Service Name* J1939Rm\_RxIndication
 
 )
 
-None
-
-*Syntax:* void J1939Rm\_RxIndication(
-
-PduIdType RxPduId,
-
-RxPduId ID of the received PDU.
-
-this PDU.
-
-const PduInfoType\* PduInfoPtr
-
-PduInfoPtr Contains the length (SduLength) of the received PDU, a pointer to a
-
-buffer (SduDataPtr) containing the PDU, and the MetaData related to
-
-*Reentrancy:* Reentrant for different PduIds. Non reentrant for the same PduId.
-
-**[SWS\_J1939Rm\_00058]** ⌈
-
-*Service ID[hex]:* 0x42
-
-*Parameters (out):* None *Return value:* None
-
-at least one user.⌋ ()
-
-*Available via:* J1939Rm.h
-
-See sections [7.4](#page-15-2) and [7.7](#page-19-0) for details.
-
-**8.4.2 J1939Rm\_TxConfirmation**
-
-*Service name:* J1939Rm\_TxConfirmation
-
-**[SWS\_J1939Rm\_00059]** ⌈
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-⌋ ()
-
-*Sync/Async:* Synchronous
-
-<span id="page-30-0"></span>checks.
+**[SWS\_J1939Rm\_00058]**⌈
 
 pending and the acknowledgement queue is full.⌋ ()
 
-<span id="page-30-1"></span>This is a list of functions provided for other modules.
+<span id="page-32-1"></span>This is a list of functions provided for other modules.
 
-31 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-*Description:* Indication of a received PDU from a lower layer communication interface module.
-
-[SWS\_J1939Rm\_00080] ⌈The J1939Rm\_RxIndication call back function shall only be available if J1939RmUserAckIndication or J1939RmUserRequestIndication is set for
-
-<span id="page-30-2"></span>See section [7.2.1](#page-14-3) for error handling and section [7.11](#page-23-1) for parameter checks.
-
-*Syntax:* void J1939Rm\_TxConfirmation(
-
-)
-
-None
-
-*Service ID[hex]:* 0x40
-
-*Parameters (out):* None *Return value:* None
-
-least one user.⌋ ()
-
-*Available via:* J1939Rm.h
-
-See sections [7.5](#page-17-1) and [7.6](#page-18-0) for details.
-
-)
-
-None
-
-*Available via:* J1939Rm\_Com.h
-
-**[SWS\_J1939Rm\_00062]** ⌈
-
-*Service ID[hex]:* 0x28
-
-*Parameters (out):* None
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-⌋ ()
-
-*Sync/Async:* Synchronous
-
-**8.4.3 J1939Rm\_CheckReceivedComIPdu**
-
-*Service name:* J1939Rm\_CheckReceivedComIPdu
-
-*Syntax:* boolean J1939Rm\_CheckReceivedComIPdu( PduIdType PduId,
-
-for this request is stopped.
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-⌋ ()
-
-*Sync/Async:* Synchronous
-
-PduIdType TxPduId, Std\_ReturnType result
-
-*Reentrancy:* Reentrant for different PduIds. Non reentrant for the same PduId.
-
-PDU, or the failure to transmit a PDU.
-
-result E\_OK: The PDU was transmitted.
-
-TxPduId ID of the PDU that has been transmitted.
-
-*Description:* The lower layer communication interface module confirms the transmission of a
-
-[SWS\_J1939Rm\_00081] ⌈The J1939Rm\_TxConfirmation call back function shall only be available if J1939RmUserSendAck or J1939RmUserSendRequest is set for at
-
-<span id="page-31-0"></span>See section [7.2.1](#page-14-3) for error handling and section [7.11](#page-23-1) for parameter checks.
+void J1939Rm\_RxIndication ( PduIdType RxPduId,
 
 const PduInfoType\* PduInfoPtr
 
-PduInfoPtr Length (SduLength) of the received ComIPdu and a pointer to the
+*Description* Requests transmission of an Acknowledgement PG.
 
-J1939Rm\_SendRequest or the SendRequest service operation, a request timeout
+available if J1939RmUserSendAck is set for at least one user.⌋ ()
 
-*Reentrancy:* Reentrant for different PduIds. Non reentrant for the same PduId.
+33 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-*Return value:* boolean Shall be always true to ensure the ComIPdu is received. *Description:* Reports a received ComIPdu. If this ComIPdu was requested via
+Contains the length (SduLength) of the received PDU, a pointer to a buffer (SduDataPtr) containing the PDU, and the MetaData related to this
 
-PduId ID of the received ComIPdu.
+*Service ID [hex]* 0x42
 
-E\_NOT\_OK: Transmission of the PDU failed.
+*Parameters* 
 
-32 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Parameters* 
 
-data of the ComIPdu (SduDataPtr).
+*Parameters* 
 
-[SWS\_J1939Rm\_00079] ⌈The J1939Rm\_CheckReceivedComIPdu call back function shall only be available if J1939RmUserTimeoutSupervision is set for at least one
+*(inout)* None
 
-*Description:* Main function of the J1939 Request Manager. Used for scheduling purposes and
+*(out)* None
 
-[SWS\_J1939Rm\_00043] ⌈The frequency of invocations of J1939Rm\_MainFunction is
+*Return value* None
 
-This section defines all interfaces that are required to fulfill the core functionality of
+at least one user.⌋ ()
 
-PduR\_J1939RmTransmit PduR\_J1939Rm.h Requests transmission of a PDU.
+See sections [7.4](#page-15-2) and [7.7](#page-19-0) for details.
 
-<span id="page-32-2"></span>determined by the configuration parameter J1939RmMainFunctionPeriod.⌋ ()
-
-<span id="page-32-3"></span>In this section, all interfaces required from other modules are listed.
-
-*API function Header File Description*
-
-<span id="page-32-0"></span>See section [7.2.1](#page-14-3) for error handling and section [7.11](#page-23-1) for parameter checks.
-
-<span id="page-32-1"></span>This function is directly called by Basic Software Scheduler (SchM).
-
-user.⌋ ()
-
-See section [7.8](#page-20-0) for details.
-
-**8.5 Scheduled functions**
-
-**8.5.1 J1939Rm\_MainFunction**
-
-*Service name:* J1939Rm\_MainFunction
+**8.5.2 J1939Rm\_TxConfirmation**
 
 )
 
-*Available via:* SchM\_J1939Rm.h
+*Service Name* J1939Rm\_TxConfirmation
 
-**8.6 Expected Interfaces**
+**[SWS\_J1939Rm\_00059]**⌈
 
-**8.6.1 Mandatory Interfaces**
+*Service ID [hex]* 0x40
 
-**[SWS\_J1939Rm\_00044]** ⌈
+*Parameters (in)*
 
-**8.6.2 Optional Interfaces**
+*Sync/Async* Synchronous
+
+*Available via* J1939Rm.h
+
+*(in)*
+
+⌋()
+
+*Syntax*
+
+*Sync/Async* Synchronous
+
+RxPdu
+
+Pdu InfoPtr
+
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+*Description* Indication of a received PDU from a lower layer communication interface module.
+
+[SWS\_J1939Rm\_00080] ⌈The J1939Rm\_RxIndication call back function shall only be available if J1939RmUserAckIndication or J1939RmUserRequestIndication is set for
+
+<span id="page-33-0"></span>See section [7.2.1](#page-14-3) for error handling and section [8.1](#page-24-1) for parameter checks.
+
+void J1939Rm\_TxConfirmation (
+
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+PDU failed.
+
+TxPduId ID of the PDU that has been transmitted.
+
+PduIdType TxPduId, Std\_ReturnType result
+
+Id ID of the received PDU.
+
+PDU.
+
+34 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+result E\_OK: The PDU was transmitted. E\_NOT\_OK: Transmission of the
+
+*Description* The lower layer communication interface module confirms the transmission of a
+
+[SWS\_J1939Rm\_00081] ⌈The J1939Rm\_TxConfirmation call back function shall only be available if J1939RmUserSendAck or J1939RmUserSendRequest is set for at
+
+<span id="page-34-0"></span>See section [7.2.1](#page-14-3) for error handling and section [8.1](#page-24-1) for parameter checks.
+
+boolean J1939Rm\_CheckReceivedComIPdu (
+
+const PduInfoType\* PduInfoPtr
+
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+PduId ID of the received ComIPdu.
+
+PDU, or the failure to transmit a PDU.
+
+*Parameters* 
+
+*Parameters* 
+
+⌋()
+
+*Syntax*
+
+*Service ID [hex]* 0x28
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Description*
+
+*(inout)* None
+
+*(out)* None
+
+stopped.
+
+*(in)*
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* None
+
+least one user.⌋ ()
+
+*Available via* J1939Rm.h
+
+**[SWS\_J1939Rm\_00062]**⌈
+
+)
+
+*Sync/Async* Synchronous
+
+See sections [7.5](#page-17-1) and [7.6](#page-18-0) for details.
+
+**8.5.3 J1939Rm\_CheckReceivedComIPdu**
+
+*Service Name* J1939Rm\_CheckReceivedComIPdu
+
+PduIdType PduId,
+
+35 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Return value* boolean Shall be always true to ensure the ComIPdu is received.
+
+data of the ComIPdu (SduDataPtr).
+
+PduInfoPtr Length (SduLength) of the received ComIPdu and a pointer to the
+
+Reports a received ComIPdu. If this ComIPdu was requested via J1939Rm\_Send Request or the SendRequest service operation, a request timeout for this request is
+
+[SWS\_J1939Rm\_00079] ⌈The J1939Rm\_CheckReceivedComIPdu call back function shall only be available if J1939RmUserTimeoutSupervision is set for at least one
+
+<span id="page-35-0"></span>See section [7.2.1](#page-14-3) for error handling and section [8.1](#page-24-1) for parameter checks.
+
+<span id="page-35-1"></span>This function is directly called by Basic Software Scheduler (SchM).
+
+void J1939Rm\_MainFunction (
+
+*Available via* J1939Rm\_Com.h
+
+See section [7.8](#page-20-0) for details.
+
+**8.6 Scheduled functions**
+
+**8.6.1 J1939Rm\_MainFunction**
+
+)
+
+*Available via* SchM\_J1939Rm.h
+
+**8.7 Expected Interfaces**
+
+**8.7.1 Mandatory Interfaces**
+
+**[SWS\_J1939Rm\_00044]**⌈
 
 the module.
 
-the module.
+*Service Name* J1939Rm\_MainFunction
 
-<span id="page-32-4"></span>⌋ ()
-
-*Syntax:* void J1939Rm\_MainFunction( void
+void
 
 timeout supervision.
 
-**[SWS\_J1939Rm\_00042]** ⌈
+**[SWS\_J1939Rm\_00042]**⌈
 
-*Service ID[hex]:* 0x04
+⌋()
 
-⌋ ()
+user.⌋ ()
 
-33 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Syntax*
 
-This section defines all interfaces that are required to fulfill an optional functionality of
+⌋()
 
-triggered for transmission.
+*Service ID [hex]* 0x04
 
-the AUTOSAR COM module updates its internal metadata for the I-PDU with the given ID by copying the metadata from the given position and with respect to length of the globally configured MetaDataType of this I-PDU. Then the I-PDU is
+36 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-**[SWS\_J1939Rm\_00045]** ⌈
+This section defines all interfaces that are required to fulfill the core functionality of
 
-⌋ ()
+*Description* Main function of the J1939 Request Manager. Used for scheduling purposes and
 
-*API function Header File Description*
+[SWS\_J1939Rm\_00043] ⌈The frequency of invocations of J1939Rm\_MainFunction is
+
+<span id="page-35-2"></span>determined by the configuration parameter J1939RmMainFunctionPeriod.⌋ ()
+
+<span id="page-35-3"></span>In this section, all interfaces required from other modules are listed.
+
+By a call to Com\_TriggerIPDUSendWithMetaData the AUTOSAR COM module updates its internal metadata for the I-PDU with the given ID by copying the metadata from the given position and with respect to length of the globally configured MetaDataType of this I-
+
+PDU. Then the I-PDU is triggered for transmission.
+
+*API Function Header File Description*
+
+Error Det.h Service to report development errors.
 
 required if at least one J1939RmComUser is configured.⌋ ()
 
 required if at least one J1939RmDcmUser is configured.⌋ ()
 
-<span id="page-33-0"></span>if at least one J1939RmNmUser is configured.⌋ ()
+<span id="page-36-1"></span>if at least one J1939RmNmUser is configured.⌋ ()
 
 is not fixed because they are configurable.
 
-*Service name:* < User >\_RequestIndication
+<span id="page-36-2"></span>**8.7.3.1 <User>\_RequestIndication**
 
-*Syntax:* void < User >\_RequestIndication( uint8 node,
+**[SWS\_J1939Rm\_00063]**⌈
 
-NetworkHandleType channel,
+**8.7.3 Configurable interfaces**
 
-requestedPgn PGN of the requested PG. extIdInfo Extended identifier bytes.
+<span id="page-36-0"></span>⌋()
 
-priority Priority of the Request PG.
+the module.
 
-uint32 requestedPgn,
+Com\_TriggerI-PDUSend-WithMetaData
 
-uint8 sourceAddress, uint8 destAddress, uint8 priority
+Det\_Report-
 
-<span id="page-33-1"></span>**8.6.3.1 <User>\_RequestIndication**
+J1939Dcm\_- Request-Indication
 
-)
+J1939Nm\_- Request-Indication
 
-**[SWS\_J1939Rm\_00063]** ⌈
+⌋()
 
-*Service ID[hex]:* 0x47
+**8.7.2 Optional Interfaces**
 
-*Parameters* None
+**[SWS\_J1939Rm\_00045]**⌈
 
-*Parameters (in):*
+*API Function Header File Description*
 
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
+Com.h
 
-**8.6.3 Configurable interfaces**
+PduR\_J1939RmTransmit PduR\_J1939Rm.h Requests transmission of a PDU.
 
-Com\_TriggerIPDUSendWithMetaData Com.h By a call to Com\_TriggerIPDUSendWithMetaData
+This section defines all interfaces that are required to fulfill an optional functionality of
 
-J1939Dcm\_RequestIndication J1939Dcm.h Indicates reception of a Request or Request2 PG. J1939Nm\_RequestIndication J1939Nm.h Indicates reception of a Request or Request2 PG.
+J1939Dcm.h Indicates reception of a Request or Request2 PG.
+
+J1939Nm.h Indicates reception of a Request or Request2 PG.
 
 [SWS\_J1939Rm\_00082] ⌈The Com\_TriggerIPDUSendWithMetaData function is only
 
@@ -1680,155 +1772,197 @@ J1939Dcm\_RequestIndication J1939Dcm.h Indicates reception of a Request or Reque
 
 In this section, all interfaces are listed where the target function could be configured. The target function is usually a call-back function. The name of this kind of interfaces
 
-const J1939Rm\_ExtIdInfoType\* extIdInfo,
+37 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-node Node by which the request was received. channel Channel on which the request was received.
-
-sourceAddress Address of the node that sent the Request PG. destAddress Address of this node or 0xFF for broadcast.
-
-Det\_ReportError Det.h Service to report development errors.
-
-34 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-*(inout):*
-
-*Parameters (out):* None *Return value:* None
-
-⌋ (SRS\_J1939\_00014)
-
-See section [7.4](#page-15-2) for details.
-
-**[SWS\_J1939Rm\_00064]** ⌈
-
-*Service ID[hex]:* 0x4d
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-*Parameters (out):* None *Return value:* None
-
-⌋ (SRS\_J1939\_00015)
-
-See section [7.7](#page-19-0) for details.
-
-*Available via:* configurable
-
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
-
-**8.6.3.2 <User>\_AckIndication**
-
-*Service name:* < User >\_AckIndication
+*Service Name* < User >\_RequestIndication
 
 )
 
-None
+*Service ID [hex]* 0x47
 
-**8.6.3.3 <User>\_RequestTimeoutIndication**
+*Parameters (inout)* None
 
-*Syntax:* void < User >\_AckIndication(
+*Parameters (out)* None
+
+*Return value* None
+
+⌋(SRS\_J1939\_00014)
+
+See section [7.4](#page-15-2) for details.
+
+**[SWS\_J1939Rm\_00064]**⌈
+
+*Syntax*
+
+**8.7.3.2 <User>\_AckIndication**
+
+*Service Name* < User >\_AckIndication
+
+*Available via* configurable
+
+*Parameters (in)*
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
 
 uint8 node,
+
+void < User >\_RequestIndication (
+
+const J1939Rm\_ExtIdInfoType\* extIdInfo,
+
+node Node by which the request was received.
+
+requestedPgn PGN of the requested PG.
+
+extIdInfo Extended identifier bytes.
+
+priority Priority of the Request PG.
+
+*Description* Indicates reception of a Request or Request2 PG.
+
+void < User >\_AckIndication (
+
+NetworkHandleType channel,
+
+uint8 node,
+
+channel Channel on which the request was received.
+
+sourceAddress Address of the node that sent the Request PG.
+
+destAddress Address of this node or 0xFF for broadcast.
+
+NetworkHandleType channel,
+
+uint32 requestedPgn,
+
+uint8 sourceAddress, uint8 destAddress, uint8 priority
+
+*Syntax*
+
+38 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+[SWS\_J1939Rm\_00085] ⌈The configured <User>\_RequestIndication function shall
+
+be available for each user that has J1939RmUserRequestIndication enabled.⌋ ()
 
 uint32 ackPgn,
 
 uint8 priority
 
+)
+
+source
+
+*Service ID [hex]* 0x4d
+
+*Parameters (in)*
+
+*Parameters* 
+
+*Parameters* 
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* None
+
+⌋(SRS\_J1939\_00015)
+
+*Available via* configurable
+
+See section [7.7](#page-19-0) for details.
+
+**[SWS\_J1939Rm\_00065]**⌈
+
+**8.7.3.3 <User>\_RequestTimeoutIndication**
+
+*Service Name* < User >\_RequestTimeoutIndication
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
+
 uint8 ackAddress, uint8 sourceAddress,
 
-ackPgn Acknowledged PGN. extIdInfo Extended identifier bytes.
+J1939Rm\_AckCode ackCode,
+
+ackPgn Acknowledged PGN.
 
 ackAddress Address of this node.
 
-*Description:* Indicates reception of an Acknowledgement PG.
+*Description* Indicates reception of an Acknowledgement PG.
+
+extIdInfo Extended identifier bytes.
 
 for available codes.
 
 priority Priority of the Acknowledgement PG.
 
-*Available via:* configurable
-
-*Description:* Indicates reception of a Request or Request2 PG.
-
-[SWS\_J1939Rm\_00085] ⌈The configured <User>\_RequestIndication function shall
-
 const J1939Rm\_ExtIdInfoType\* extIdInfo,
 
-node Node by which the acknowledgement was received. channel Channel on which the acknowledgement was received.
+node Node by which the acknowledgement was received.
+
+channel Channel on which the acknowledgement was received.
+
+Address Address of the node that sent the Acknowledgement PG.
 
 ackCode Type of acknowledgement, see definition of J1939Rm\_AckCode
 
-sourceAddressAddress of the node that sent the Acknowledgement PG.
-
-be available for each user that has J1939RmUserRequestIndication enabled.⌋ ()
-
-NetworkHandleType channel,
-
-J1939Rm\_AckCode ackCode,
-
-35 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+39 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 [SWS\_J1939Rm\_00086] ⌈The configured <User>\_AckIndication function shall be
 
 available for each user that has J1939RmUserAckIndication enabled.⌋ ()
 
-**[SWS\_J1939Rm\_00065]** ⌈
+*Syntax* void < User >\_RequestTimeoutIndication (
 
-*Service ID[hex]:* 0x4e
-
-*Parameters (out):* None *Return value:* None
-
-⌋ (SRS\_J1939\_00026)
-
-<span id="page-35-0"></span>See section [7.8](#page-20-0) for details.
-
-**8.7 Service Port Descriptions**
-
-argument of the corresponding BSW interfaces.
-
-Name J1939Rm\_SendAck\_{user}
-
-**8.7.1 Provided Service Ports**
-
-**8.7.1.1 J1939Rm\_SendAck**
-
-**[SWS\_J1939Rm\_00098]** ⌈
-
-Description --
-
-*Available via:* configurable
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-enabled.⌋ ()
-
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
+uint8 node,
 
 )
 
-None
+*Service ID [hex]* 0x4e
 
-*Service name:* < User >\_RequestTimeoutIndication
+*Parameters (inout)* None
 
-*Syntax:* void < User >\_RequestTimeoutIndication( uint8 node,
+*Parameters (out)* None
 
-uint32 requestedPgn,
+*Return value* None
 
-uint8 destAddress
+⌋(SRS\_J1939\_00026)
+
+<span id="page-39-0"></span>See section [7.8](#page-20-0) for details.
+
+**8.8 Service Port Descriptions**
+
+argument of the corresponding BSW interfaces.
+
+**8.8.1 Provided Service Ports**
+
+enabled.⌋ ()
+
+*Available via* configurable
+
+*Parameters (in)*
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
 
 NetworkHandleType channel,
 
 const J1939Rm\_ExtIdInfoType\* extIdInfo,
 
-destAddress Address of the destination node or 0xFF for broadcast.
+node Node by which the request was sent.
 
-node Node by which the request was sent. channel Channel on which the request was sent.
+requestedPgn PGN of the requested PG.
 
-requestedPgn PGN of the requested PG. extIdInfo Extended identifier bytes.
+extIdInfo Extended identifier bytes.
 
-*Description:* Indicates timeout of a request triggered with the same parameters.
+*Description* Indicates timeout of a request triggered with the same parameters.
 
 [SWS\_J1939Rm\_00087] ⌈The configured <User>\_RequestTimeoutIndication function shall be available for each user that has J1939RmUserTimeoutSupervision
 
@@ -1838,155 +1972,153 @@ These service ports provide API functions of the J1939Rm to the application SWCs
 
 Please note: All three ports use a port defined argument value to provide the userId
 
-<span id="page-35-1"></span>J1939Rm to communicate with application software components (SWCs).
+<span id="page-39-1"></span>J1939Rm to communicate with application software components (SWCs).
 
-36 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+channel Channel on which the request was sent.
 
-Kind ProvidedPort Interface AppSendAck
+destAddress Address of the destination node or 0xFF for broadcast.
 
-J1939RmUser/J1939RmRteUser/J1939RmUserId.value)}
+uint32 requestedPgn,
 
-Value {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/
+uint8 destAddress
 
-Value {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/
+40 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-⌋ (SRS\_J1939\_00016)
+Port *Interface* AppSendAck
 
-{ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportRequestTransmission)}
+Port *Interface* AppSendRequest
 
-user = {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939RmUser.
-
-J1939RmUser/J1939RmRteUser/J1939RmUserId.value)}
-
-⌋ (SRS\_J1939\_00017)
+*Value* {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939Rm User/J1939RmRteUser/J1939RmUserId.value)}
 
 {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportAckTransmission)} ==
 
-user = {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939RmUser.
+user = {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939Rm
 
-Port Defined Argument Value(s)
+*Value* {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939Rm User/J1939RmRteUser/J1939RmUserId.value)}
 
-Variation
+{ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportRequestTransmission)} == true user = {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939Rm
 
-Type uint8
+**8.8.1.1 J1939Rm\_SendAck**
 
-SHORT-NAME)}
+*Kind* Provided
 
-true
-
-Name J1939Rm\_SendRequest\_{user}
-
-== true
-
-**8.7.1.3 J1939Rm\_CancelRequestTimeout**
+*Name* J1939Rm\_SendAck\_{user}
 
 true
 
-Type uint8
+*Name* J1939Rm\_SendRequest\_{user}
 
-SHORT-NAME)}
+**8.8.1.3 J1939Rm\_CancelRequestTimeout**
 
-Name J1939Rm\_CancelRequestTimeout\_{user}
+*Type* uint8
 
-Type uint8
+User.SHORT-NAME)}
 
-SHORT-NAME)}
+*Name* J1939Rm\_CancelRequestTimeout\_{user}
 
-Kind ProvidedPort Interface AppCancelRequestTimeout
+*Type* uint8
 
-Kind ProvidedPort Interface AppSendRequest
+User.SHORT-NAME)}
 
-**8.7.1.2 J1939Rm\_SendRequest**
+**[SWS\_J1939Rm\_00098]**⌈
 
-**[SWS\_J1939Rm\_00097]** ⌈
+*Description* --
 
-**[SWS\_J1939Rm\_00099]** ⌈
+*Port Defined Argument Value(s)*
 
-Description --
+⌋(SRS\_J1939\_00017)
 
-Port Defined Argument Value(s)
+**[SWS\_J1939Rm\_00097]**⌈
 
-Variation
+*Description* --
 
-Description --
+*Port Defined Argument Value(s)*
 
-Port Defined Argument Value(s)
+⌋(SRS\_J1939\_00016)
 
-Variation
+**[SWS\_J1939Rm\_00099]**⌈
 
-37 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Description* --
 
-⌋ (SRS\_J1939\_00026)
+*Kind* Provided
 
-Value {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/
+*Port Defined Type* uint8
 
-J1939RmUser/J1939RmRteUser/J1939RmUserId.value)}
+*Variation*
 
-{ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportTimeoutSupervision)} ==
+*Kind* Provided
 
-user = {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939RmUser.
+**8.8.1.2 J1939Rm\_SendRequest**
+
+*Variation*
+
+41 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+Port *Interface* AppCancelRequestTimeout
+
+User/J1939RmRteUser/J1939RmUserId.value)}
+
+{ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportTimeoutSupervision)} == true user = {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939Rm
+
+*Argument Value(s) Value* {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939Rm
 
 These service ports provide call back functions of the J1939Rm to the application
 
-{ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportAckIndication)} == true
-
-⌋ (SRS\_J1939\_00015)
+{ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportAckIndication)} == true user = {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939RmUser.SHORT-
 
 {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportRequestIndication)} == true user = {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939RmUser.SHORT-
 
-⌋ (SRS\_J1939\_00014)
+*Kind* RequiredPort *Interface* AppAckIndication
 
-user = {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939RmUser.SHORT-
+*Kind* RequiredPort *Interface* AppRequestIndication
 
-Kind RequiredPort Interface AppAckIndication
+User.SHORT-NAME)}
 
-Kind RequiredPort Interface AppRequestIndication
-
-Kind RequiredPort Interface AppRequestTimeoutIndication
-
-<span id="page-37-0"></span>**8.7.2 Required Service Ports**
-
-**8.7.2.1 J1939Rm\_AckIndication**
-
-Name J1939Rm\_AckIndication\_{user}
-
-**8.7.2.2 J1939Rm\_RequestIndication**
-
-Name J1939Rm\_RequestIndication\_{user}
-
-**8.7.2.3 J1939Rm\_RequestTimeoutIndication**
-
-Name J1939Rm\_RequestTimeoutIndication\_{user}
-
-**[SWS\_J1939Rm\_00101]** ⌈
-
-NAME)}
-
-**[SWS\_J1939Rm\_00100]** ⌈
-
-NAME)}
-
-**[SWS\_J1939Rm\_00102]** ⌈
-
-NAME)}
+*Variation*
 
 SWCs.
 
-Description --
+<span id="page-41-0"></span>⌋(SRS\_J1939\_00026)
 
-Description --
+**8.8.2 Required Service Ports**
 
-Description --
+**8.8.2.1 J1939Rm\_AckIndication**
 
-Variation
+NAME)}
 
-Variation
+**8.8.2.2 J1939Rm\_RequestIndication**
 
-Variation
+*Name* J1939Rm\_RequestIndication\_{user}
 
-38 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+**8.8.2.3 J1939Rm\_RequestTimeoutIndication**
 
-⌋ (SRS\_J1939\_00026)
+*Name* J1939Rm\_RequestTimeoutIndication\_{user}
+
+*Name* J1939Rm\_AckIndication\_{user}
+
+**[SWS\_J1939Rm\_00101]**⌈
+
+*Description* --
+
+*Description* --
+
+⌋(SRS\_J1939\_00014)
+
+**[SWS\_J1939Rm\_00102]**⌈
+
+*Variation*
+
+⌋(SRS\_J1939\_00015)
+
+**[SWS\_J1939Rm\_00100]**⌈
+
+NAME)}
+
+*Variation*
+
+42 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Kind* RequiredPort *Interface* AppRequestTimeoutIndication
 
 {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportTimeoutSupervision)} == true user = {ecuc(J1939Rm/J1939RmConfigSet/J1939RmNode/J1939RmUser.SHORT-
 
@@ -1994,613 +2126,589 @@ This section lists the client-server interfaces used by the ports provided and r
 
 Please note: The availability of these interfaces depends on the configuration of the J1939 Request Manager. The relevant parameters of the J1939 Request Manager
 
-Variation {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportAckTransmission)} == true
+*Variation* {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportAckTransmission)} == true
 
-Type NetworkHandleType
+0 E\_OK Operation successful
 
-Comment Acknowledged PGN.
+1 E\_NOT\_OK Operation failed
 
-Comment Channel on which the acknowledgement shall be sent.
+*Comment* Requests transmission of an Acknowledgement PG.
 
-<span id="page-38-0"></span>**8.7.3 Client-Server Interfaces**
+*Type* NetworkHandleType
+
+*Comment* Acknowledged PGN.
+
+*Description* --
+
+<span id="page-42-0"></span>⌋(SRS\_J1939\_00026)
+
+**8.8.3.1 AppSendAck**
+
+*Comment* --
+
+*Possible Errors*
+
+*Variation* --
+
+*Parameters*
+
+*IsService* true
+
+*Operation* SendAck
+
+channel
+
+*Direction* IN
+
+*Variation* --
+
+*Type* uint32
+
+*Direction* IN
+
+ackPgn
+
+**[SWS\_J1939Rm\_00103]**⌈ *Name* AppSendAck
+
+NAME)}
+
+**8.8.3 Client-Server Interfaces**
 
 by the J1939 Request Manager.
 
-**8.7.3.1 AppSendAck**
-
-Comment --
-
-Possible Errors
-
-Operations
-
-SendAck
-
-Variation --
-
-channel
-
-ackPgn
-
-extIdInfo
-
-Parameters
-
-IsService true
-
-**[SWS\_J1939Rm\_00103]** ⌈ Name AppSendAck
-
 configuration are listed as "Variation" of the operations.
 
-0 E\_OK
+*Variation*
 
-1 E\_NOT\_OK
+43 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-Comments Requests transmission of an Acknowledgement PG.
+*Comment* Channel on which the acknowledgement shall be sent.
 
-Variation --
+*Comment* Type of acknowledgement, see definition of J1939Rm\_AckCode for
 
-Direction IN
+*Variation* --
 
-Type uint32
+*Direction* IN
 
-Variation --
+*Comment* --
 
-Direction IN
+*Variation* --
 
-Comment --
+*Direction* IN
 
-Variation --
+*Variation* --
 
-Direction IN
+*Type* uint8
 
-39 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Direction* IN
 
-ackCode Comment Type of acknowledgement, see definition of
+*Variation* --
 
-Type J1939Rm\_ExtIdInfoType
+*Type* uint8
 
-J1939Rm\_AckCode for available codes.
+*Direction* IN
 
-Comment Address of the node that sent the request.
+*Variation* --
 
-Comment Priority of the Acknowledgement PG.
+*Direction* IN
 
-Comment Indicates whether the ACKM is a response to a broadcast
+*Variation* --
 
-Type J1939Rm\_AckCode
+E\_OK E\_NOT\_OK
 
-Variation --
+*Possible Errors*
 
-Direction IN
+⌋(SRS\_J1939\_00017)
 
-Type uint8
+**8.8.3.2 AppSendRequest**
 
-Variation --
-
-Direction IN
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Variation --
-
-Direction IN
-
-E\_OK Operation successful
-
-E\_NOT\_OK Operation failed
-
-0 E\_OK
-
-1 E\_NOT\_OK
-
-Type boolean
-
-request.
-
-⌋ (SRS\_J1939\_00017)
-
-ackAddress
-
-priority
+*Type* boolean
 
 broadcast
 
-**8.7.3.2 AppSendRequest**
-
-**[SWS\_J1939Rm\_00104]** ⌈
-
-Comment --
-
-Possible Errors
-
-Operations
-
-SendRequest
-
-IsService true
-
-Name AppSendRequest
-
-Possible Errors
-
-40 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-Variation {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportRequestTransmission)} == true
-
-Comment Channel on which the request shall be sent.
-
-Comment Address of the destination node or 0xFF for broadcast.
-
-Comment TRUE: Timeout supervision will be performed
-
-FALSE: No timeout supervision will be started
-
-Type NetworkHandleType
-
-Comment PGN of the requested PG.
-
-Type J1939Rm\_ExtIdInfoType
-
-Comment Priority of the Request PG.
-
-Comments Requests transmission of a Request or Request2 PG.
-
-Variation --
-
-Direction IN
-
-Type uint32
-
-Variation --
-
-Direction IN
-
-Comment --
-
-Variation --
-
-Direction IN
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Variation --
-
-Direction IN
-
-E\_OK Operation successful
-
-E\_NOT\_OK Operation failed
-
-Type boolean
-
-Variation --
-
-channel
-
-requestedPgn
-
-extIdInfo
-
-destAddress
-
 priority
-
-checkTimeout
-
-**8.7.3.3 AppCancelRequestTimeout**
-
-Parameters
-
-Possible Errors
-
-41 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-⌋ (SRS\_J1939\_00016)
-
-Variation {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportTimeoutSupervision)} == true
-
-Comments Cancels timeout monitoring of a request. If the request is not active, or timeout
-
-Type NetworkHandleType
-
-Comment PGN of the requested PG.
-
-Type J1939Rm\_ExtIdInfoType
-
-broadcast.
-
-Comment Address of the destination node or 0xFF for
-
-Comment Channel on which the request was sent.
-
-monitoring was not requested, this call has no effect.
-
-Variation --
-
-Direction IN
-
-Type uint32
-
-Variation --
-
-Direction IN
-
-Comment --
-
-Variation --
-
-Direction IN
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-E\_OK Operation successful
-
-E\_NOT\_OK Operation failed
-
-**[SWS\_J1939Rm\_00105]** ⌈
-
-Comment --
-
-Possible Errors
-
-Operations
-
-IsService true
-
-CancelRequestTimeout
-
-channel
-
-requestedPgn
-
-extIdInfo
-
-destAddress
-
-Variation --
-
-Parameters
-
-Possible Errors
-
-Name AppCancelRequestTimeout
-
-0 E\_OK
-
-1 E\_NOT\_OK
-
-42 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-Comment Node by which the acknowledgement was received.
-
-Comment Channel on which the acknowledgement was received.
-
-⌋ (SRS\_J1939\_00026)
-
-Variation {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportAckIndication)} == true
-
-**8.7.3.4 AppAckIndication**
-
-**[SWS\_J1939Rm\_00106]** ⌈
-
-Comment --
-
-Possible Errors
-
-Operations
-
-AckIndication
-
-Variation --
-
-node
-
-channel
-
-ackPgn
-
-extIdInfo
-
-Parameters
-
-IsService true
-
-Name AppAckIndication
-
-0 E\_OK
-
-1 E\_NOT\_OK
-
-Comments Indicates reception of an Acknowledgement PG.
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Variation --
-
-Direction IN
-
-Type uint32
-
-Variation --
-
-Direction IN
-
-Variation --
-
-Direction IN
-
-Type NetworkHandleType
-
-Comment Acknowledged PGN.
-
-43 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-Comment Extended identifier bytes.
-
-Type J1939Rm\_ExtIdInfoType
-
-Comment Type of acknowledgement, see definition of J1939Rm\_AckCode for available codes.
-
-Comment Address of the node that sent the Acknowledgement
-
-Comment Priority of the Acknowledgement PG.
-
-Type J1939Rm\_AckCode
-
-Comment Address of this node.
-
-PG.
-
-Variation --
-
-Direction IN
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-E\_OK Operation successful
-
-E\_NOT\_OK Operation failed
-
-0 E\_OK
-
-1 E\_NOT\_OK
-
-ackCode
 
 ackAddress
 
-sourceAddress
+ackCode
 
-priority
+*Type* J1939Rm\_ExtIdInfoType
 
-**8.7.3.5 AppRequestIndication**
+*Type* J1939Rm\_AckCode
 
-Name AppRequestIndication
+available codes.
 
-**[SWS\_J1939Rm\_00107]** ⌈
+*Comment* Address of the node that sent the request.
 
-Comment --
-
-Possible Errors
-
-Operations
-
-IsService true
-
-Possible Errors
-
-44 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-Variation {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportRequestIndication)} == true
-
-⌋ (SRS\_J1939\_00015)
-
-Comment Node by which the request was received.
-
-Comment Channel on which the request was received.
-
-Comment Address of the node that sent the Request PG.
-
-Comment Address of this node or 0xFF for broadcast.
-
-RequestIndication
-
-Variation --
-
-node
-
-channel
-
-requestedPgn
+*Comment* Priority of the Acknowledgement PG.
 
 extIdInfo
 
-sourceAddress
+44 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Comment* Indicates whether the ACKM is a response to a broadcast request.
+
+*Variation* {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportRequestTransmission)} ==
+
+*Comment* Channel on which the request shall be sent.
+
+0 E\_OK Operation successful
+
+1 E\_NOT\_OK Operation failed
+
+*Comment* Requests transmission of a Request or Request2 PG.
+
+*Type* NetworkHandleType
+
+*Comment* PGN of the requested PG.
+
+*Type* J1939Rm\_ExtIdInfoType
+
+**[SWS\_J1939Rm\_00104]**⌈
+
+*Comment* --
+
+*Possible Errors*
+
+*Parameters*
+
+*IsService* true
+
+*Variation* --
+
+*Name* AppSendRequest
+
+true
+
+*Operation* SendRequest
+
+channel
+
+*Direction* IN
+
+*Variation* --
+
+*Type* uint32
+
+*Direction* IN
+
+*Variation* --
+
+*Direction* IN
+
+*Comment* --
+
+*Variation* --
+
+*Type* uint8
+
+*Direction* IN
+
+*Variation* --
 
 destAddress
 
-priority
-
-Parameters
-
-Comments Indicates reception of a Request or Request2 PG.
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Variation --
-
-Direction IN
-
-Type uint32
-
-Variation --
-
-Direction IN
-
-Variation --
-
-Direction IN
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Type NetworkHandleType
-
-Comment PGN of the requested PG.
-
-Comment Extended identifier bytes.
-
-Type J1939Rm\_ExtIdInfoType
-
-45 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-Comment Priority of the Request PG.
-
-Possible Errors
-
-E\_OK Operation successful
-
-⌋ (SRS\_J1939\_00014)
-
-Variation {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportTimeoutSupervision)} == true
-
-Comment Node by which the request was sent.
-
-Comment Channel on which the request was sent.
-
-Comments Indicates timeout of a request triggered with the same parameters.
-
-Type uint8
-
-Variation --
-
-Direction IN
-
-Variation --
-
-Direction IN
-
-Type uint32
-
-Variation --
-
-Direction IN
-
-E\_NOT\_OK Operation failed
-
-**8.7.3.6 AppRequestTimeoutIndication**
-
-Name AppRequestTimeoutIndication
-
-0 E\_OK
-
-1 E\_NOT\_OK
-
-**[SWS\_J1939Rm\_00108]** ⌈
-
-Comment --
-
-Possible Errors
-
-Operations
-
-IsService true
-
-RequestTimeoutIndication
-
-node
-
-channel
+extIdInfo
 
 requestedPgn
 
+45 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Comment* Address of the destination node or 0xFF for broadcast.
+
+*Comment* TRUE: Timeout supervision will be performed FALSE: No timeout supervision will be started
+
+priority
+
+*Type* uint8
+
+*Comment* Priority of the Request PG.
+
+*Direction* IN
+
+*Variation* --
+
+*Direction* IN
+
+*Variation* --
+
+E\_NOT\_OK
+
+**8.8.3.3 AppCancelRequestTimeout**
+
+*Name* AppCancelRequestTimeout
+
+*Operation* CancelRequestTimeout
+
+channel
+
+*Direction* IN
+
+*Variation* --
+
+requestedPgn
+
+*Possible Errors* E\_OK
+
+⌋(SRS\_J1939\_00016)
+
+*Comment* --
+
+*Possible Errors*
+
+*Variation* --
+
+*Parameters*
+
+*IsService* true
+
+**[SWS\_J1939Rm\_00105]**⌈
+
+*Type* boolean
+
+checkTimeout
+
+46 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Comment* Channel on which the request was sent.
+
+*Variation* {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportTimeoutSupervision)} == true
+
+*Comment* Cancels timeout monitoring of a request. If the request is not active, or timeout
+
+0 E\_OK Operation successful
+
+1 E\_NOT\_OK Operation failed
+
+monitoring was not requested, this call has no effect.
+
+*Type* NetworkHandleType
+
+*Type* uint32
+
+*Comment* PGN of the requested PG.
+
+*Type* J1939Rm\_ExtIdInfoType
+
+*Comment* Address of the destination node or 0xFF for broadcast.
+
+*Direction* IN
+
+*Variation* --
+
+*Direction* IN
+
+*Comment* --
+
+*Variation* --
+
+*Type* uint8
+
+*Direction* IN
+
+*Variation* --
+
+destAddress
+
+E\_OK E\_NOT\_OK
+
+*Possible Errors*
+
+⌋(SRS\_J1939\_00026)
+
+*Comment* --
+
+*Possible Errors*
+
+*Variation* --
+
+*Parameters*
+
+*IsService* true
+
+*Operation* AckIndication
+
+node
+
+*Type* uint8
+
+**8.8.3.4 AppAckIndication**
+
+**[SWS\_J1939Rm\_00106]**⌈
+
+*Name* AppAckIndication
+
 extIdInfo
 
-Variation --
+47 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-Parameters
+*Variation* {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportAckIndication)} == true
 
-46 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+1 E\_NOT\_OK Operation failed
 
-Type NetworkHandleType
+*Comment* Indicates reception of an Acknowledgement PG.
 
-Comment PGN of the requested PG.
+0 E\_OK Operation successful
 
-Comment Extended identifier bytes.
+*Comment* Node by which the acknowledgement was received.
 
-Type J1939Rm\_ExtIdInfoType
+*Comment* Channel on which the acknowledgement was received.
 
-Comment Address of the destination node or 0xFF for broadcast.
+*Direction* IN
 
-Variation --
+*Variation* --
 
-Direction IN
+*Direction* IN
 
-Type uint8
+*Variation* --
 
-Variation --
+*Type* uint32
 
-Direction IN
+*Direction* IN
 
-<span id="page-46-0"></span>⌋ (SRS\_J1939\_00026)
+*Variation* --
+
+*Direction* IN
+
+*Variation* --
+
+*Direction* IN
+
+*Variation* --
+
+*Type* uint8
+
+*Direction* IN
+
+*Variation* --
+
+sourceAddress
+
+*Type* uint8
+
+ackAddress
+
+ackCode
+
+extIdInfo
+
+ackPgn
+
+*Type* NetworkHandleType
+
+*Comment* Acknowledged PGN.
+
+*Type* J1939Rm\_ExtIdInfoType
+
+*Comment* Extended identifier bytes.
+
+*Type* J1939Rm\_AckCode
+
+*Comment* Address of this node.
+
+available codes.
+
+channel
+
+48 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Comment* Type of acknowledgement, see definition of J1939Rm\_AckCode for
+
+*Comment* Address of the node that sent the Acknowledgement PG.
+
+*Comment* Priority of the Acknowledgement PG.
+
+*Direction* IN
+
+*Variation* --
+
+*Type* uint8
+
+*Direction* IN
+
+*Variation* --
+
+E\_OK E\_NOT\_OK
+
+**8.8.3.5 AppRequestIndication**
+
+*Name* AppRequestIndication
+
+*Operation* RequestIndication
+
+node
+
+**[SWS\_J1939Rm\_00107]**⌈
+
+*Possible Errors*
+
+⌋(SRS\_J1939\_00015)
+
+*Comment* --
+
+*Possible Errors*
+
+*Parameters*
+
+*IsService* true
+
+*Variation* --
+
+priority
+
+49 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Type* NetworkHandleType
+
+*Comment* Node by which the request was received.
+
+*Variation* {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportRequestIndication)} == true
+
+0 E\_OK Operation successful
+
+1 E\_NOT\_OK Operation failed
+
+*Comment* Indicates reception of a Request or Request2 PG.
+
+*Type* uint8
+
+*Direction* IN
+
+*Variation* --
+
+*Direction* IN
+
+channel
+
+*Comment* Channel on which the request was received.
+
+*Variation* --
+
+*Type* uint32
+
+*Comment* PGN of the requested PG.
+
+*Type* J1939Rm\_ExtIdInfoType
+
+*Comment* Extended identifier bytes.
+
+*Comment* Address of the node that sent the Request PG.
+
+*Comment* Address of this node or 0xFF for broadcast.
+
+*Direction* IN
+
+*Variation* --
+
+*Direction* IN
+
+*Variation* --
+
+*Type* uint8
+
+*Direction* IN
+
+*Variation* --
+
+*Type* uint8
+
+*Direction* IN
+
+*Variation* --
+
+*Type* uint8
+
+*Direction* IN
+
+*Variation* --
+
+E\_NOT\_OK
+
+priority
+
+*Possible Errors* E\_OK
+
+⌋(SRS\_J1939\_00014)
+
+destAddress
+
+sourceAddress
+
+extIdInfo
+
+requestedPgn
+
+50 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Comment* Priority of the Request PG.
+
+**8.8.3.6 AppRequestTimeoutIndication**
+
+*Name* AppRequestTimeoutIndication
+
+*Operation* RequestTimeoutIndication
+
+node
+
+*Type* uint8
+
+*Direction* IN
+
+*Variation* --
+
+*Direction* IN
+
+*Variation* --
+
+*Type* uint32
+
+*Direction* IN
+
+*Variation* --
+
+*Direction* IN
+
+extIdInfo
+
+requestedPgn
+
+channel
+
+**[SWS\_J1939Rm\_00108]**⌈
+
+*Comment* --
+
+*Possible Errors*
+
+*IsService* true
+
+*Variation* --
+
+*Parameters*
+
+51 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Variation* {ecuc(J1939Rm/J1939RmGeneral.J1939RmSupportTimeoutSupervision)} == true
+
+0 E\_OK Operation successful
+
+*Comment* Node by which the request was sent.
+
+*Comment* Channel on which the request was sent.
+
+*Type* NetworkHandleType
+
+*Comment* PGN of the requested PG.
+
+*Type* J1939Rm\_ExtIdInfoType
+
+*Comment* Extended identifier bytes.
+
+1 E\_NOT\_OK Operation failed
+
+*Comment* Indicates timeout of a request triggered with the same parameters.
+
+*Comment* Address of the destination node or 0xFF for broadcast.
 
 In this section, the implementation data types used by the client-server interfaces of
 
@@ -2614,47 +2722,55 @@ J1939RM\_ACK\_ACCESS\_DENIED 0x02 Access Denied
 
 J1939RM\_ACK\_CANNOT\_RESPOND 0x03 Cannot Respond
 
-⌋ ()
+*Description* This type represents the available kinds of acknowledgements.
 
-Description This type represents the available kinds of acknowledgements.
+*Variation* --
 
-E\_OK Operation successful
+*Type* uint8
 
-E\_NOT\_OK Operation failed
+*Direction* IN
 
-destAddress
+*Variation* --
 
-**8.7.4 Implementation Data Types**
+E\_NOT\_OK
+
+*Possible Errors* E\_OK
+
+<span id="page-51-0"></span>⌋(SRS\_J1939\_00026)
+
+**8.8.4 Implementation Data Types**
 
 the J1939 Request Manager are listed.
 
-**8.7.4.1 J1939Rm\_AckCode**
+**8.8.4.1 J1939Rm\_AckCode**
 
-Name J1939Rm\_AckCode
+*Name* J1939Rm\_AckCode
 
-Available via Rte\_J1939Rm\_Type.h
+*Available via* Rte\_J1939Rm\_Type.h
 
-Name J1939Rm\_ExtIdType
+*Name* J1939Rm\_ExtIdType
 
-**[SWS\_J1939Rm\_91000]** ⌈
+**[SWS\_J1939Rm\_91000]**⌈
 
-Kind Enumeration
+*Kind* Enumeration
 
-**[SWS\_J1939Rm\_00057]** ⌈
+**[SWS\_J1939Rm\_00057]**⌈
 
-Kind Enumeration
+*Kind* Enumeration
 
-Range
+*Range*
 
-Variation --
+⌋()
+
+*Variation* --
 
 generated header and the own types header.
 
-Possible Errors
+destAddress
 
-47 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+52 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-J1939RM\_EXTID\_NONE 0x00 No extended identifier bytes (0)
+*Range* J1939RM\_EXTID\_NONE 0x00 No extended identifier bytes (0)
 
 J1939RM\_EXTID\_ONE 0x01 One extended identifier byte (1)
 
@@ -2662,45 +2778,57 @@ J1939RM\_EXTID\_TWO 0x02 Two extended identifier bytes (2)
 
 J1939RM\_EXTID\_THREE 0x03 Three extended identifier bytes (3)
 
-⌋ ()
+*Description* This type represents the available kinds of extended identifier usage.
 
-extId2 uint8 Second extended identifier byte.
+*Variation* --
 
-⌋ ()
+⌋()
 
-extId3 uint8 Third extended identifier byte.
+*Elements*
 
-Description This type represents a set of extended identifiers.
+*Variation* --
 
-Description This type represents the available kinds of extended identifier usage.
+⌋()
+
+*Available via* Rte\_J1939Rm\_Type.h
+
+*Name* J1939Rm\_ExtIdInfoType
+
+extIdType
+
+extId1
+
+extId2
+
+extId3
+
+*Available via* Rte\_J1939Rm\_Type.h
+
+*Type* uint8
+
+*Type* uint8
+
+*Type* uint8
+
+*Description* This type represents a set of extended identifiers.
+
+*Type* J1939Rm\_ExtIdType
+
+*Comment* Second extended identifier byte.
+
+*Comment* Third extended identifier byte.
+
+*Comment* Denotes the number of extended identifier bytes.
+
+*Comment* First extended identifier byte or group function for ACKM.
+
+**[SWS\_J1939Rm\_91001]**⌈
+
+*Kind* Structure
 
 J1939RM\_EXTID\_GF 0x04 Group function value, only for ACKM (4)
 
-extIdType J1939Rm\_ExtIdType Denotes the number of extended identifier bytes.
-
-extId1 uint8 First extended identifier byte or group function for ACKM.
-
-Range
-
-Variation --
-
-Available via Rte\_J1939Rm\_Type.h
-
-Name J1939Rm\_ExtIdInfoType
-
-via Rte\_J1939Rm\_Type.h
-
-**[SWS\_J1939Rm\_91001]** ⌈
-
-Kind Structure
-
-Elements
-
-Variation --
-
-Available
-
-48 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+53 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 The following sequence diagrams shall give an impression of the way the J1939 Request Manager shall behave and interoperate with other BSW modules. They are
 
@@ -2718,7 +2846,7 @@ The following diagram shows the interaction with a J1939Rm User and PduR when
 
 «module» PduR
 
-<span id="page-48-0"></span>**9 Sequence diagrams**
+<span id="page-53-0"></span>**9 Sequence diagrams**
 
 **9.1 Reception of Request PG**
 
@@ -2732,19 +2860,19 @@ alt Requested PGN is configured
 
 [NO]
 
-<span id="page-48-1"></span>not complete and not binding for the implementation.
+<span id="page-53-1"></span>not complete and not binding for the implementation.
 
 «module» J1939Rm
 
 ref
 
-<span id="page-48-2"></span>**9.2 Transmission of Acknowledgement PG**
+<span id="page-53-2"></span>**9.2 Transmission of Acknowledgement PG**
 
 an Acknowledgement PG is transmitted.
 
-49 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+54 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 CanIf
 
@@ -2796,7 +2924,7 @@ J1939Rm\_SendAck()
 
 J1939Rm\_SendAck()
 
-<span id="page-49-0"></span>**9.3 Handling of Request for a COM Pdu**
+<span id="page-54-0"></span>**9.3 Handling of Request for a COM Pdu**
 
 «module» J1939Rm
 
@@ -2830,11 +2958,11 @@ alt TP API used
 
 [YES]
 
-<span id="page-49-1"></span>50 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+<span id="page-54-1"></span>55 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 **Figure 3: Handling of Request for a COM Pdu with PDU1 format**
 
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 CanIf
 
@@ -2846,7 +2974,7 @@ CanIf\_Transmit()
 
 CanIf\_Transmit()
 
-<span id="page-50-0"></span>**9.4 Handling of Request for a Diagnostic Pdu**
+<span id="page-55-0"></span>**9.4 Handling of Request for a Diagnostic Pdu**
 
 «module» J1939Rm
 
@@ -2856,7 +2984,7 @@ Request for a diagnostic PG is received.
 
 J1939Rm\_SendAck()
 
-<span id="page-50-1"></span>**9.5 Transmission of Request PG**
+<span id="page-55-1"></span>**9.5 Transmission of Request PG**
 
 Request PG is transmitted.
 
@@ -2878,9 +3006,9 @@ PduR\_J1939RmTransmit()
 
 The following diagram shows the interaction with a J1939Rm User and PduR when a
 
-51 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+56 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 «module» CanIf
 
@@ -2930,7 +3058,7 @@ J1939Rm\_SendRequest
 
 J1939Rm\_SendRequest
 
-<span id="page-51-0"></span>**9.6 Reception of Acknowledgement PG**
+<span id="page-56-0"></span>**9.6 Reception of Acknowledgement PG**
 
 «module» J1939Rm
 
@@ -2948,13 +3076,13 @@ opt Request Queue is empty
 
 [NO]
 
-52 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+57 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 **Figure 6: Reception of Acknowledgement PG**
 
 J1939Rm\_RxIndication()
 
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 CanIf
 
@@ -2972,7 +3100,7 @@ J1939Rm Ack Reception
 
 «module» PduR
 
-<span id="page-52-0"></span>**9.7 Monitoring of Request Timeout**
+<span id="page-57-0"></span>**9.7 Monitoring of Request Timeout**
 
 ref
 
@@ -3000,9 +3128,9 @@ the J1939Rm monitors timeout of a transmitted Request PG.
 
 «module» J1939Rm
 
-53 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+58 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 CanIf
 
@@ -3010,7 +3138,7 @@ Start Timer
 
 In general, this chapter defines configuration parameters and their clustering into containers. For general information about the definition of containers and parameters, refer to the chapter 10.1 "Introduction to configuration specification" in
 
-Section [10.1](#page-53-1) specifies the structure (containers) and the parameters of the J1939
+Section [10.1](#page-58-1) specifies the structure (containers) and the parameters of the J1939
 
 The following sections summarize all configuration parameters of the J1939 Request Manager. The detailed meaning of the parameters is described in chapters [7](#page-14-0) and [8.](#page-24-0)
 
@@ -3022,7 +3150,7 @@ J1939RmGeneral: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicit
 
 > lowerMultiplicity = 1 upperMultiplicity = 1
 
-<span id="page-53-1"></span>Section [10.2](#page-80-0) specifies published information of the J1939 Request Manager.
+<span id="page-58-1"></span>Section [10.2](#page-87-0) specifies published information of the J1939 Request Manager.
 
 **10.1Containers and configuration parameters**
 
@@ -3030,7 +3158,7 @@ J1939RmGeneral: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicit
 
 +container
 
-<span id="page-53-0"></span>**10 Configuration specification**
+<span id="page-58-0"></span>**10 Configuration specification**
 
 the SWS BSW General [\[4\].](#page-9-3)
 
@@ -3040,11 +3168,11 @@ J1939Rm:
 
 J1939Rm: EcucModuleDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-54 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+59 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 **Figure 8: Configuration container J1939Rm with subcontainer J1939RmConfigSet**
 
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 J1939RmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
@@ -3092,9 +3220,9 @@ J1939RmGeneral: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicit
 
 +container
 
-55 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+60 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 defaultValue = false J1939RmMainFunctionPeriod:
 
@@ -3108,99 +3236,181 @@ J1939RmSupportRequestTransmission: EcucBooleanParamDef
 
 > J1939RmSupportRequest2: EcucBooleanParamDef
 
-J1939RmAckmRxPduId: EcucIntegerParamDef min = 0 max = 65535 symbolicNameValue = true
++destination
 
-ComMChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 256
+J1939RmAckmRxPdu: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 0
 
-J1939RmAckmRxPduRef: EcucReferenceDef
++subContainer
 
-J1939RmAckmTxPduId: EcucIntegerParamDef min = 0 max = 65535 symbolicNameValue = true
++subContainer
 
-J1939RmAckmTxPduRef: EcucReferenceDef
++reference
 
-J1939RmRqstRxPduId: EcucIntegerParamDef min = 0 max = 65535 symbolicNameValue = true J1939RmRqstRxPduRef: EcucReferenceDef
++subContainer
 
-J1939RmRqstTxPduId: EcucIntegerParamDef min = 0 max = 65535 symbolicNameValue = true J1939RmRqstTxPduRef: EcucReferenceDef
++subContainer
 
-EcucIntegerParamDef min = 0 max = 255 lowerMultiplicity = 1 upperMultiplicity = 1
++subContainer
 
-EcucIntegerParamDef min = 0 max = 255 lowerMultiplicity = 1 upperMultiplicity = 1
++subContainer
 
-J1939RmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
++parameter
 
-> J1939RmAckmRxPdu: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 0
++parameter
+
++parameter
+
++parameter
 
 J1939RmComMNetworkHandleRef: EcucReferenceDef requiresSymbolicNameValue = true
-
-+destination +reference
 
 J1939RmAckmTxPdu: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 0
 
 J1939RmRqstTxPdu: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 0
 
-> J1939RmAckQueueSize: EcucIntegerParamDef min = 0 max = 255 lowerMultiplicity = 1
+J1939RmAckQueueSize: EcucIntegerParamDef
+
+J1939RmRqst2TxPdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+J1939RmRqst2RxPdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+J1939RmRequestQueueSize: EcucIntegerParamDef
 
 J1939RmRequestTimeoutMonitors: EcucIntegerParamDef
 
-> min = 0 max = 255 lowerMultiplicity = 1
+J1939RmRequestQueue2Size: EcucIntegerParamDef
 
-+parameter
+min = 0 max = 255 lowerMultiplicity = 1 upperMultiplicity = 1
 
-+parameter
+min = 0 max = 255 lowerMultiplicity = 1 upperMultiplicity = 1
+
+min = 0 max = 255 lowerMultiplicity = 1 upperMultiplicity = 1
+
+min = 0 max = 255 lowerMultiplicity = 1 upperMultiplicity = 1
 
 J1939RmRqstRxPdu: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 0
 
-+subContainer
+J1939RmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
-+subContainer
-
-+subContainer
-
-+subContainer
-
-56 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-upperMultiplicity = 1 J1939RmRequestQueueSize:
-
-+parameter
-
-+reference
-
-+reference
-
-+parameter
-
-+parameter
-
-+reference
-
-+parameter
-
-+reference
-
-+parameter
-
-upperMultiplicity = 1 J1939RmRequestQueue2Size:
+61 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 **Figure 10: Configuration container J1939RmChannel**
 
+AUTOSAR CP R20-11
+
+ComMChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 256
+
+ComMChannelId: EcucIntegerParamDef symbolicNameValue = true
+
+max = 255 min = 0
+
 +parameter
 
-AUTOSAR CP Release 4.4.0
+J1939RmRqst2RxPduRef: EcucReferenceDef
+
++reference +destination
+
+J1939RmRqst2RxPduId: EcucIntegerParamDef
+
+J1939RmRqst2TxPduRef: EcucReferenceDef
+
+J1939RmRqst2TxPduId: EcucIntegerParamDef
+
+J1939RmAckmRxPduId: EcucIntegerParamDef
+
+J1939RmAckmRxPduRef: EcucReferenceDef
+
++destination
+
++destination
+
++destination
+
++destination
+
++destination
+
+J1939RmAckmTxPduRef: EcucReferenceDef
+
+J1939RmAckmTxPduId: EcucIntegerParamDef
+
+J1939RmRqstRxPduId: EcucIntegerParamDef
+
+J1939RmRqstTxPduId: EcucIntegerParamDef
+
+J1939RmRqstTxPduRef: EcucReferenceDef
+
+J1939RmRqstRxPduRef: EcucReferenceDef
+
+min = 0 max = 65535 lowerMultiplicity = 1 upperMultiplicity = 1 symbolicNameValue = true
+
++reference
 
 +parameter
 
-+destination
++parameter
 
-+destination
++parameter
 
-+destination
++reference
 
-+destination
++reference
+
++reference
+
+min = 0 max = 65535 lowerMultiplicity = 1 upperMultiplicity = 1 symbolicNameValue = true
+
+min = 0 max = 65535 symbolicNameValue = true
+
+min = 0 max = 65535 symbolicNameValue = true
+
+min = 0 max = 65535 symbolicNameValue = true
+
++parameter
+
++parameter
+
++parameter
+
++reference
+
+min = 0 max = 65535 symbolicNameValue = true
+
+J1939RmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
+
+J1939RmRqst2RxPdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+J1939RmRqst2TxPdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
++subContainer
+
++subContainer
+
+J1939RmAckmRxPdu: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 0
+
+J1939RmAckmTxPdu: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 0
+
+J1939RmRqstTxPdu: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 0
+
++subContainer
+
++subContainer
+
++subContainer
+
++subContainer
+
+J1939RmRqstRxPdu: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 0
+
+62 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+**Figure 11: Configuration container J1939RmChannel with PDUs**
+
+AUTOSAR CP R20-11
 
 Pdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
 
-ComMChannelId: EcucIntegerParamDef symbolicNameValue = true max = 255 min = 0
+*(from EcucPdu)*
 
 J1939NmNode: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
@@ -3210,7 +3420,7 @@ J1939RmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicit
 
 +destination
 
-**Figure 11: Configuration container J1939RmNode**
+**Figure 12: Configuration container J1939RmNode**
 
 J1939RmCddUser: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1 J1939RmComUser: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
@@ -3220,7 +3430,7 @@ J1939RmNmUser: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity
 
 J1939RmRteUser: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-**Figure 12: Configuration container J1939RmUser**
+**Figure 13: Configuration container J1939RmUser**
 
 J1939RmNode: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
@@ -3248,15 +3458,15 @@ J1939RmNodeChannelRef: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity 
 
 +reference
 
-57 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+63 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-AUTOSAR CP Release 4.4.0
-
-J1939NmNodeId: EcucIntegerParamDef min = 0 max = 255 symbolicNameValue = true
+AUTOSAR CP R20-11
 
 J1939RmComIPdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
 
 +subContainer
+
+J1939NmNodeId: EcucIntegerParamDef min = 0 max = 255 symbolicNameValue = true
 
 J1939RmUserId: EcucIntegerParamDef
 
@@ -3282,9 +3492,9 @@ min = 0 max = 65535 lowerMultiplicity = 0 upperMultiplicity = 1 symbolicNameValu
 
 J1939RmCddUser: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-58 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+64 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-**Figure 13: Configuration container J1939RmCddUser**
+**Figure 14: Configuration container J1939RmCddUser**
 
 Ecu Configuration Description Template
 
@@ -3302,7 +3512,7 @@ EcucModuleConfigurationValues
 
 *ARElement*
 
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 J1939RmUserAckIndication: EcucBooleanParamDef lowerMultiplicity = 1 upperMultiplicity = 1
 
@@ -3318,15 +3528,31 @@ J1939RmUserSendAck: EcucBooleanParamDef lowerMultiplicity = 1 upperMultiplicity 
 
 J1939RmUserTimeoutSupervision: EcucBooleanParamDef lowerMultiplicity = 1 upperMultiplicity = 1
 
+min = 0 max = 65535
+
++parameter
+
++parameter
+
+**Figure 15: Configuration container J1939RmDcmUser**
+
 J1939RmUserRequestPGN: EcucIntegerParamDef
 
 J1939RmUserId: EcucIntegerParamDef
 
-min = 0 max = 262143 lowerMultiplicity = 0 upperMultiplicity = \*
+lowerMultiplicity = 1 upperMultiplicity = 1
 
-**Figure 14: Configuration container J1939RmDcmUser**
+symbolicNameValue = true
 
-min = 0 max = 65535 lowerMultiplicity = 0 upperMultiplicity = 1 symbolicNameValue = true
+min = 0
+
+max = 262143 lowerMultiplicity = 0 upperMultiplicity = \*
+
+J1939RmDcmUser: EcucParamConfContainerDef
+
+> lowerMultiplicity = 0 upperMultiplicity = 1
+
+65 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 J1939RmUserId: EcucIntegerParamDef
 
@@ -3344,7 +3570,9 @@ J1939RmUserSendRequest: EcucBooleanParamDef lowerMultiplicity = 1 upperMultiplic
 
 J1939RmUserAckPGN: EcucIntegerParamDef min = 0 max = 262143 lowerMultiplicity = 0 upperMultiplicity = \*
 
-min = 0 max = 65535 lowerMultiplicity = 1 upperMultiplicity = 1 symbolicNameValue = true
+**Figure 16: Configuration container J1939RmRteUser**
+
+min = 0 max = 65535 lowerMultiplicity = 0 upperMultiplicity = 1 symbolicNameValue = true
 
 +parameter
 
@@ -3353,20 +3581,12 @@ min = 0 max = 65535 lowerMultiplicity = 1 upperMultiplicity = 1 symbolicNameValu
 +parameter
 
 +parameter
-
-+parameter
-
-+parameter
-
-J1939RmDcmUser: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
 J1939RmRteUser: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-59 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+66 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-**Figure 15: Configuration container J1939RmRteUser**
-
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 J1939RmUserRequestIndication: EcucBooleanParamDef lowerMultiplicity = 1 upperMultiplicity = 1
 
@@ -3386,7 +3606,21 @@ J1939RmComIPduRef: EcucReferenceDef
 
 J1939RmComIPduExtId1: EcucIntegerParamDef
 
-min = 0 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1 J1939RmComIPduExtId2: EcucIntegerParamDef
+J1939RmComIPduExtId2: EcucIntegerParamDef
+
+J1939RmComIPduExtId3: EcucIntegerParamDef
+
+**Figure 17: Configuration container J1939RmComIPdu**
+
+*Supported Config Variants* VARIANT-LINK-TIME, VARIANT-POST-BUILD, VARIANT-PRE-COMPILE
+
+J1939RmConfigSet 1 This container contains the configuration parameters and sub
+
+J1939RmGeneral 1 Contains the general configuration parameters of the module.
+
+containers of the AUTOSAR J1939Rm module.
+
+min = 0 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1
 
 +reference
 
@@ -3406,43 +3640,35 @@ min = 0 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1 J1939RmComIPduExtI
 
 *Container Name* J1939RmGeneral
 
-*Module Name J1939Rm*
-
-*Post-Build Variant Support* true
-
 +parameter
-
-min = 0 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1 J1939RmComIPduExtId3: EcucIntegerParamDef
 
 min = 0 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1
 
-**Figure 16: Configuration container J1939RmComIPdu**
-
-*Supported Config Variants* VARIANT-LINK-TIME, VARIANT-POST-BUILD, VARIANT-PRE-COMPILE
-
-J1939RmConfigSet 1 This container contains the configuration parameters and sub
-
-J1939RmGeneral 1 Contains the general configuration parameters of the module.
-
-containers of the AUTOSAR J1939Rm module.
+min = 0 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1
 
 min = 0 max = 262143 lowerMultiplicity = 1 upperMultiplicity = 1
 
 J1939RmComIPdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
 
-<span id="page-59-0"></span>**10.1.1 J1939Rm**
+<span id="page-66-0"></span>**10.1.1 J1939Rm**
 
 *Included Containers* 
 
-<span id="page-59-1"></span>**10.1.2 J1939RmGeneral**
+*Module Name J1939Rm*
+
+<span id="page-66-1"></span>**10.1.2 J1939RmGeneral**
+
+*Parent Container* J1939Rm
 
 *Configuration Parameters* 
 
-60 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Post-Build Variant Support* true
+
+67 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 *Description* Contains the general configuration parameters of the module.
 
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R20-11
 
 Pdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
 
@@ -3500,8 +3726,6 @@ messages.
 
 *Type* EcucBooleanParamDef
 
-*Value Configuration Class Pre-compile time* X All Variants
-
 *Default value* false *Post-Build Variant Value* false
 
 *Scope / Dependency* scope: local
@@ -3520,27 +3744,11 @@ messages.
 
 *SWS Item* **ECUC\_J1939Rm\_00054 :**  *Name* J1939RmSupportAckIndication
 
-61 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+68 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 *Description* Pre-processor switch for enabling support of acknowledgement indications.
 
-*Link time* -- *Post-build time* --
-
-*Description* Pre-processor switch for enabling support of acknowledgement
-
-*Link time* -- *Post-build time* --
-
-*Description* Pre-processor switch for enabling support of the Request2 PG. Please note: Transfer is not supported.
-
-> *Link time* -- *Post-build time* --
-
-*Description* Pre-processor switch for enabling support of request indications.
-
-*Link time* -- *Post-build time* --
-
-*Description* Pre-processor switch for enabling support of request transmission.
-
-*Link time* -- *Post-build time* --
+*Value Configuration Class Pre-compile time* X All Variants
 
 *Scope / Dependency* scope: local
 
@@ -3606,7 +3814,35 @@ transmission.
 
 *Value Configuration Class Pre-compile time* X All Variants
 
-62 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Link time* -- *Post-build time* --
+
+*Description* Pre-processor switch for enabling support of acknowledgement
+
+*Link time* -- *Post-build time* --
+
+*Description* Pre-processor switch for enabling support of the Request2 PG. Please note: Transfer is not supported.
+
+> *Link time* -- *Post-build time* --
+
+*Description* Pre-processor switch for enabling support of request indications.
+
+*Link time* -- *Post-build time* --
+
+*Description* Pre-processor switch for enabling support of request transmission.
+
+*Link time* --
+
+69 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Description* Pre-processor switch for enabling version info API support.
+
+*Link time* -- *Post-build time* --
+
+*Description* Pre-processor switch for enabling support of request timeout supervision.
 
 *Scope / Dependency* scope: local
 
@@ -3620,17 +3856,25 @@ transmission.
 
 *No Included Containers* 
 
-<span id="page-62-0"></span>**10.1.3 J1939RmConfigSet**
-
-*Configuration Parameters* 
-
-<span id="page-62-1"></span>**10.1.4 J1939RmChannel**
-
-*Included Containers* 
-
 *Default value* false *Post-Build Variant Value* false
 
 *Scope / Dependency* scope: local
+
+<span id="page-69-0"></span>**10.1.3 J1939RmConfigSet**
+
+*Parent Container* J1939Rm
+
+<span id="page-69-1"></span>**10.1.4 J1939RmChannel**
+
+*Configuration Parameters* 
+
+*Included Containers* 
+
+*SWS Item* **ECUC\_J1939Rm\_00017 :**  *Container Name* J1939RmConfigSet
+
+*Container Name Multiplicity Scope / Dependency* 
+
+*SWS Item* **ECUC\_J1939Rm\_00009 :** 
 
 *Parent Container* J1939RmGeneral
 
@@ -3640,14 +3884,6 @@ transmission.
 
 *Type* EcucBooleanParamDef
 
-*SWS Item* **ECUC\_J1939Rm\_00017 :**  *Container Name* J1939RmConfigSet
-
-*Container Name Multiplicity Scope / Dependency* 
-
-*SWS Item* **ECUC\_J1939Rm\_00009 :** 
-
-*Container Name* J1939RmChannel
-
 *SWS Item* **ECUC\_J1939Rm\_00058 :** 
 
 *Name* J1939RmSupportTimeoutSupervision
@@ -3656,17 +3892,7 @@ transmission.
 
 *Value Configuration Class Pre-compile time* X All Variants
 
-*Link time* -- *Post-build time* --
-
-*Description* Pre-processor switch for enabling version info API support.
-
-*Link time* -- *Post-build time* --
-
-*Description* Pre-processor switch for enabling support of request timeout supervision.
-
-63 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-*Description* Contains the parameters for a CAN channel supported by the J1939
+70 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 *Description* This container contains the configuration parameters and sub containers of
 
@@ -3678,13 +3904,7 @@ J1939RmNode 1..\* Contains the parameters for the support of a logical J1939
 
 the AUTOSAR J1939Rm module.
 
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+*Description* Contains the parameters for a CAN channel supported by the J1939
 
 *Description* Number of transmitted Acknowledgement messages that can be stored.
 
@@ -3704,19 +3924,29 @@ the AUTOSAR J1939Rm module.
 
 *Post-build time* --
 
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+
 Request Manager.
 
-*Post-Build Variant* 
-
-*Class* 
-
-*Multiplicity* true
+*Container Name* J1939RmChannel *Parent Container* J1939RmConfigSet
 
 *SWS Item* **ECUC\_J1939Rm\_00007 :**  *Name* J1939RmAckQueueSize *Parent Container* J1939RmChannel
 
 *Type* EcucIntegerParamDef
 
 *SWS Item* **ECUC\_J1939Rm\_00074 :**  *Name* J1939RmRequestQueue2Size
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Multiplicity* true
 
 *Multiplicity Configuration* 
 
@@ -3732,8 +3962,6 @@ Request Manager.
 
 *Scope / Dependency* scope: local
 
-*Parent Container* J1939RmChannel
-
 *Range* 0 .. 255 *Default value* -- *Post-Build Variant Value* false
 
 *Scope / Dependency* scope: local
@@ -3741,10 +3969,6 @@ Request Manager.
 *Parent Container* J1939RmChannel
 
 *Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Rm\_00008 :** 
-
-*Name* J1939RmRequestTimeoutMonitors
 
 *Range* 0 .. 255 *Default value* -- *Post-Build Variant Value* false
 
@@ -3756,7 +3980,7 @@ Request Manager.
 
 *SWS Item* **ECUC\_J1939Rm\_00006 :**  *Name* J1939RmRequestQueueSize
 
-64 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+71 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 *Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
 
@@ -3773,6 +3997,54 @@ Contains the configuration of the I-PDU used to transmit the Request2 PG. This P
 Contains the configuration of the I-PDU used to receive the Request PG. This PDU consumes a meta data item of type
 
 Contains the configuration of the I-PDU used to transmit the Request PG. This PDU produces a meta data item of type
+
+*SWS Item* **ECUC\_J1939Rm\_00008 :** 
+
+*Parent Container* J1939RmChannel
+
+*Type* EcucIntegerParamDef
+
+*SWS Item* **ECUC\_J1939Rm\_00051 :** 
+
+*Name* J1939RmComMNetworkHandleRef
+
+*Container Name Multiplicity Scope / Dependency* 
+
+*Type* Symbolic name reference to [ ComMChannel ]
+
+*Multiplicity* 1
+
+*Multiplicity* 1
+
+*Included Containers* 
+
+*Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+J1939RmAckmRxPdu 0..1
+
+J1939RmAckmTxPdu 0..1
+
+J1939RmRqst2RxPdu 0..1
+
+J1939RmRqst2TxPdu 0..1
+
+J1939RmRqstRxPdu 0..1
+
+J1939RmRqstTxPdu 0..1
+
+<span id="page-71-0"></span>**10.1.5 J1939RmAckmRxPdu**
+
+*SWS Item* **ECUC\_J1939Rm\_00011 :**  *Container Name* J1939RmAckmRxPdu
+
+*Range* 0 .. 255 *Default value* -- *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Parent Container* J1939RmChannel
+
+*Name* J1939RmRequestTimeoutMonitors
 
 *Description* Number of transmitted requests that can be monitored for timeout.
 
@@ -3798,53 +4070,7 @@ CAN\_ID\_32.
 
 CAN\_ID\_32.
 
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Included Containers* 
-
-*Post-Build Variant Value* false
-
-*Scope / Dependency* scope: local
-
-J1939RmAckmRxPdu 0..1
-
-J1939RmAckmTxPdu 0..1
-
-J1939RmRqst2RxPdu 0..1
-
-J1939RmRqst2TxPdu 0..1
-
-J1939RmRqstRxPdu 0..1
-
-J1939RmRqstTxPdu 0..1
-
-<span id="page-64-0"></span>**10.1.5 J1939RmAckmRxPdu**
-
-*Description* 
-
-*SWS Item* **ECUC\_J1939Rm\_00011 :**  *Container Name* J1939RmAckmRxPdu
-
-CAN\_ID\_32.
-
-*Range* 0 .. 255 *Default value* -- *Post-Build Variant Value* false
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939RmChannel
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Rm\_00051 :** 
-
-*Name* J1939RmComMNetworkHandleRef
-
-*Container Name Multiplicity Scope / Dependency* 
-
-*Type* Symbolic name reference to [ ComMChannel ]
-
-65 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+72 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 Contains the configuration of the I-PDU used to receive the
 
@@ -3856,53 +4082,15 @@ Contains the configuration of the I-PDU used to transmit the
 
 Acknowledgement PG. This PDU produces a meta data item of type
 
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
-
-*Multiplicity* 1
-
-*No Included Containers* 
-
-*Description* 
-
-*Post-Build Variant Value* false
-
-<span id="page-65-0"></span>**10.1.6 J1939RmAckmTxPdu**
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
-
-*Range* 0 .. 65535
-
-*Scope / Dependency* scope: ECU
-
-*Scope / Dependency* scope: local
-
-*Range* 0 .. 65535
-
-*Scope / Dependency* scope: ECU
+*Parent Container* J1939RmChannel
 
 *SWS Item* **ECUC\_J1939Rm\_00015 :**  *Name* J1939RmAckmRxPduId *Parent Container* J1939RmAckmRxPdu
 
 *SWS Item* **ECUC\_J1939Rm\_00016 :**  *Name* J1939RmAckmRxPduRef *Parent Container* J1939RmAckmRxPdu
 
-*SWS Item* **ECUC\_J1939Rm\_00012 :**  *Container Name* J1939RmAckmTxPdu
-
-*SWS Item* **ECUC\_J1939Rm\_00018 :**  *Name* J1939RmAckmTxPduId *Parent Container* J1939RmAckmTxPdu
+*Type* Reference to [ Pdu ]
 
 CAN\_ID\_32.
-
-*Description* The I-PDU identifier used for TxConfirmation from PduR.
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Type* Reference to [ Pdu ]
 
 *Description* The I-PDU identifier used for RxIndication from PduR.
 
@@ -3918,31 +4106,7 @@ CAN\_ID\_32.
 
 *Post-build time* --
 
-66 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
-
-*Link time* -- *Post-build time* --
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
-
-*SWS Item* **ECUC\_J1939Rm\_00019 :**  *Name* J1939RmAckmTxPduRef *Parent Container* J1939RmAckmTxPdu
-
-*SWS Item* **ECUC\_J1939Rm\_00013 :**  *Container Name* J1939RmRqstRxPdu
-
-*SWS Item* **ECUC\_J1939Rm\_00020 :**  *Name* J1939RmRqstRxPduId *Parent Container* J1939RmRqstRxPdu
-
-*SWS Item* **ECUC\_J1939Rm\_00021 :**  *Name* J1939RmRqstRxPduRef *Parent Container* J1939RmRqstRxPdu
-
-*Type* Reference to [ Pdu ]
-
-*Type* Reference to [ Pdu ]
-
-*Multiplicity* 1
-
-*No Included Containers* 
-
-<span id="page-66-0"></span>**10.1.7 J1939RmRqstRxPdu**
+*Description* 
 
 *Configuration Parameters* 
 
@@ -3954,9 +4118,55 @@ CAN\_ID\_32.
 
 *No Included Containers* 
 
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* --
+
+*Range* 0 .. 65535
+
+*Description* 
+
 *Post-Build Variant Value* false
 
 *Scope / Dependency* scope: local
+
+<span id="page-72-0"></span>**10.1.6 J1939RmAckmTxPdu**
+
+*SWS Item* **ECUC\_J1939Rm\_00012 :**  *Container Name* J1939RmAckmTxPdu *Parent Container* J1939RmChannel
+
+*SWS Item* **ECUC\_J1939Rm\_00018 :**  *Name* J1939RmAckmTxPduId *Parent Container* J1939RmAckmTxPdu
+
+CAN\_ID\_32.
+
+*Description* The I-PDU identifier used for TxConfirmation from PduR.
+
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: ECU
+
+73 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+
+*Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*No Included Containers* 
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Post-Build Variant Value* false
 
 *Range* 0 .. 65535
 
@@ -3966,7 +4176,27 @@ CAN\_ID\_32.
 
 *Scope / Dependency* scope: local
 
+<span id="page-73-0"></span>**10.1.7 J1939RmRqstRxPdu**
+
+*SWS Item* **ECUC\_J1939Rm\_00013 :**  *Container Name* J1939RmRqstRxPdu *Parent Container* J1939RmChannel
+
+*SWS Item* **ECUC\_J1939Rm\_00020 :**  *Name* J1939RmRqstRxPduId *Parent Container* J1939RmRqstRxPdu
+
+*SWS Item* **ECUC\_J1939Rm\_00021 :**  *Name* J1939RmRqstRxPduRef *Parent Container* J1939RmRqstRxPdu
+
+*Type* Reference to [ Pdu ]
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_J1939Rm\_00019 :**  *Name* J1939RmAckmTxPduRef *Parent Container* J1939RmAckmTxPdu
+
+*Type* Reference to [ Pdu ]
+
+*Value Configuration Class Pre-compile time* X All Variants
+
 *Description* Reference to the Pdu object representing the I-PDU.
+
+*Link time* -- *Post-build time* --
 
 *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
 
@@ -3980,8 +4210,6 @@ CAN\_ID\_32.
 
 *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
 
-*Post-build time* --
-
 *Description* The I-PDU identifier used for RxIndication from PduR.
 
 *Value Configuration Class Pre-compile time* X All Variants
@@ -3990,47 +4218,11 @@ CAN\_ID\_32.
 
 This PDU consumes a meta data item of type CAN\_ID\_32.
 
-67 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+74 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 *Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
 
-<span id="page-67-0"></span>**10.1.8 J1939RmRqstTxPdu**
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
-
-*Multiplicity* 1
-
-*No Included Containers* 
-
-*Post-Build Variant Value* false
-
-*Scope / Dependency* scope: local
-
-<span id="page-67-1"></span>**10.1.9 J1939RmRqst2RxPdu**
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Range* 0 .. 65535
-
-*Scope / Dependency* scope: ECU
-
-*SWS Item* **ECUC\_J1939Rm\_00014 :**  *Container Name* J1939RmRqstTxPdu
-
-*SWS Item* **ECUC\_J1939Rm\_00022 :**  *Name* J1939RmRqstTxPduId *Parent Container* J1939RmRqstTxPdu
-
-*SWS Item* **ECUC\_J1939Rm\_00023 :**  *Name* J1939RmRqstTxPduRef *Parent Container* J1939RmRqstTxPdu
-
-*SWS Item* **ECUC\_J1939Rm\_00075 :**  *Container Name* J1939RmRqst2RxPdu
-
-*SWS Item* **ECUC\_J1939Rm\_00078 :**  *Name* J1939RmRqst2RxPduId *Parent Container* J1939RmRqst2RxPdu
-
-*Type* Reference to [ Pdu ]
+*Post-build time* --
 
 *Description* Contains the configuration of the I-PDU used to transmit the Request PG.
 
@@ -4052,15 +4244,47 @@ This PDU consumes a meta data item of type CAN\_ID\_32.
 
 This PDU produces a meta data item of type CAN\_ID\_32.
 
-68 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Scope / Dependency* scope: local
 
-*Description* The I-PDU identifier used for RxIndication from PduR.
+<span id="page-74-0"></span>**10.1.8 J1939RmRqstTxPdu**
 
-*Description* Contains the configuration of the I-PDU used to receive the Request2 PG.
+*SWS Item* **ECUC\_J1939Rm\_00014 :**  *Container Name* J1939RmRqstTxPdu *Parent Container* J1939RmChannel
 
-This PDU consumes a meta data item of type CAN\_ID\_32.
+*SWS Item* **ECUC\_J1939Rm\_00022 :**  *Name* J1939RmRqstTxPduId *Parent Container* J1939RmRqstTxPdu
+
+*SWS Item* **ECUC\_J1939Rm\_00023 :**  *Name* J1939RmRqstTxPduRef *Parent Container* J1939RmRqstTxPdu
+
+*Type* Reference to [ Pdu ]
+
+*No Included Containers* 
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*No Included Containers* 
+
+*Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+<span id="page-74-1"></span>**10.1.9 J1939RmRqst2RxPdu**
+
+*SWS Item* **ECUC\_J1939Rm\_00075 :**  *Container Name* J1939RmRqst2RxPdu *Parent Container* J1939RmChannel
+
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: ECU
+
+75 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 *Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+
+*Description* Contains the configuration of the I-PDU used to receive the Request2 PG.
 
 *Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
 
@@ -4070,31 +4294,15 @@ This PDU consumes a meta data item of type CAN\_ID\_32.
 
 *Post-build time* --
 
-*Description* Contains the configuration of the I-PDU used to transmit the Request2 PG.
-
-*Description* The I-PDU identifier used for TxConfirmation from PduR.
+*Description* The I-PDU identifier used for RxIndication from PduR.
 
 *Value Configuration Class Pre-compile time* X All Variants
 
 *Description* Reference to the Pdu object representing the I-PDU.
 
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+*Configuration Parameters* 
 
-*Link time* -- *Post-build time* --
-
-This PDU produces a meta data item of type CAN\_ID\_32.
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Description* Reference to the Pdu object representing the I-PDU.
-
-*Range* 0 .. 65535
-
-*Scope / Dependency* scope: ECU
-
-*SWS Item* **ECUC\_J1939Rm\_00077 :**  *Name* J1939RmRqst2RxPduRef *Parent Container* J1939RmRqst2RxPdu
-
-*Type* Reference to [ Pdu ]
+*Multiplicity* 1
 
 *Default value* -- *Post-Build Variant Value* false
 
@@ -4108,31 +4316,47 @@ This PDU produces a meta data item of type CAN\_ID\_32.
 
 *Default value* -- *Post-Build Variant Value* false
 
-*Multiplicity* 1
-
-*Post-Build Variant Value* false
-
 *Range* 0 .. 65535
-
-*Scope / Dependency* scope: ECU
 
 *Post-Build Variant Value* false
 
 *Scope / Dependency* scope: local
 
-<span id="page-68-0"></span>**10.1.10 J1939RmRqst2TxPdu**
+<span id="page-75-0"></span>**10.1.10 J1939RmRqst2TxPdu**
 
-*SWS Item* **ECUC\_J1939Rm\_00076 :**  *Container Name* J1939RmRqst2TxPdu
+*SWS Item* **ECUC\_J1939Rm\_00076 :**  *Container Name* J1939RmRqst2TxPdu *Parent Container* J1939RmChannel
 
 *SWS Item* **ECUC\_J1939Rm\_00080 :**  *Name* J1939RmRqst2TxPduId *Parent Container* J1939RmRqst2TxPdu
 
-*SWS Item* **ECUC\_J1939Rm\_00079 :**  *Name* J1939RmRqst2TxPduRef *Parent Container* J1939RmRqst2TxPdu
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_J1939Rm\_00078 :**  *Name* J1939RmRqst2RxPduId *Parent Container* J1939RmRqst2RxPdu
+
+*SWS Item* **ECUC\_J1939Rm\_00077 :**  *Name* J1939RmRqst2RxPduRef *Parent Container* J1939RmRqst2RxPdu
 
 *Type* Reference to [ Pdu ]
 
-69 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+This PDU consumes a meta data item of type CAN\_ID\_32.
+
+76 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Link time* --
+
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+*Description* The I-PDU identifier used for TxConfirmation from PduR.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Description* Contains the configuration of the I-PDU used to transmit the Request2 PG.
+
+This PDU produces a meta data item of type CAN\_ID\_32.
 
 *Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+
+*Post-build time* --
 
 *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
 
@@ -4141,12 +4365,6 @@ This PDU produces a meta data item of type CAN\_ID\_32.
 *Description* Contains the parameters for the support of a logical J1939 node (identified
 
 *Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
-
-*Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
 
 *Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
 
@@ -4162,11 +4380,11 @@ by an ECU address).
 
 *Post-build time* --
 
-*Post-build time* -- *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+*Description* Reference to the Pdu object representing the I-PDU.
 
-*Post-build time* --
+*Scope / Dependency* scope: ECU
 
-*Scope / Dependency* scope: local
+*Multiplicity* 1
 
 *No Included Containers* 
 
@@ -4174,7 +4392,7 @@ by an ECU address).
 
 *Class* 
 
-<span id="page-69-0"></span>**10.1.11 J1939RmNode**
+<span id="page-76-0"></span>**10.1.11 J1939RmNode**
 
 *Multiplicity* true
 
@@ -4192,15 +4410,15 @@ by an ECU address).
 
 *Multiplicity* 1..\*
 
-*Multiplicity* false *Post-Build Variant Value* false
-
-*Scope / Dependency* scope: local
-
-*Multiplicity Configuration* 
+*Multiplicity* false
 
 *Post-Build Variant* 
 
-*Class* 
+*Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_J1939Rm\_00079 :**  *Name* J1939RmRqst2TxPduRef *Parent Container* J1939RmRqst2TxPdu
 
 *SWS Item* **ECUC\_J1939Rm\_00049 :** 
 
@@ -4210,9 +4428,37 @@ by an ECU address).
 
 *Type* Reference to [ J1939RmChannel ]
 
-*Container Name* J1939RmNode
+*Container Name* J1939RmNode *Parent Container* J1939RmConfigSet
 
-70 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Type* Reference to [ Pdu ]
+
+77 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* -- *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* --
+
+J1939RmUser 1..\* Contains the configuration of a module that uses the request
+
+*Description* Contains the configuration of a module that uses the request and acknowledgement interfaces of J1939Rm.
+
+J1939RmCddUser 0..1 J1939Rm User representing a complex driver (CDD). CDDs
+
+J1939RmNmUser 0..1 J1939Rm User representing the J1939Nm. Requires request
+
+requests for COM I-PDUs. J1939RmDcmUser 0..1 J1939Rm User representing the J1939Dcm. Requires request
+
+the J1939Rm via service ports.
+
+J1939RmComUser 0..1 J1939Rm User representing AUTOSAR COM. Supports
+
+indication.
+
+*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
 
 and acknowledgement interfaces of J1939Rm.
 
@@ -4226,37 +4472,23 @@ J1939Rm User representing an application software
 
 component (SW-C). SW-Cs may use all services provided by
 
-*Included Containers* 
+*Post-Build Variant Value* false
 
-*Post-Build Variant* 
+*Scope / Dependency* scope: local
 
-*Container Choices* 
-
-*Class* 
-
-<span id="page-70-0"></span>**10.1.12 J1939RmUser**
+<span id="page-77-0"></span>**10.1.12 J1939RmUser**
 
 *Multiplicity* true
 
 J1939RmRteUser 0..1
 
-<span id="page-70-1"></span>**10.1.13 J1939RmNmUser**
+<span id="page-77-1"></span>**10.1.13 J1939RmNmUser**
 
-*Multiplicity* true
-
-*Multiplicity Configuration* 
-
-*Configuration Parameters* 
-
-*No Included Containers* 
-
-*Post-Build Variant* 
-
-*Class* 
+*Post-Build Variant* true
 
 *SWS Item* **ECUC\_J1939Rm\_00071 :** 
 
-*Container Name* J1939RmNmUser
+*Container Name* J1939RmNmUser *Parent Container* J1939RmUser
 
 *Multiplicity Configuration* 
 
@@ -4266,31 +4498,49 @@ J1939RmRteUser 0..1
 
 *Container Name Multiplicity Scope / Dependency* 
 
-*Choice container Name* J1939RmUser
+*Choice container Name* J1939RmUser *Parent Container* J1939RmNode
 
-J1939RmUser 1..\* Contains the configuration of a module that uses the request
+*Multiplicity Configuration* 
 
-*Description* Contains the configuration of a module that uses the request and acknowledgement interfaces of J1939Rm.
+*Included Containers* 
 
-J1939RmCddUser 0..1 J1939Rm User representing a complex driver (CDD). CDDs
+*Post-Build Variant* 
 
-J1939RmNmUser 0..1 J1939Rm User representing the J1939Nm. Requires request
+*Container Choices* 
+
+*Class* 
+
+*Class* 
+
+78 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 *Description* J1939Rm User representing the J1939Nm. Requires request indication.
 
-requests for COM I-PDUs. J1939RmDcmUser 0..1 J1939Rm User representing the J1939Dcm. Requires request
-
-the J1939Rm via service ports.
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
 
 *Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
 
-J1939RmComUser 0..1 J1939Rm User representing AUTOSAR COM. Supports
+*Description* J1939Rm User representing the J1939Dcm. Requires request indication and transmission of acknowledgement.
 
-indication.
+*Description* Identifier used by J1939Dcm when calling J1939Rm\_SendAck.
 
-71 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Link time* -- *Post-build time* --
 
-<span id="page-71-0"></span>**10.1.14 J1939RmDcmUser**
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Description* PGN of DMx PG supported by J1939Dcm.
+
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+*Multiplicity* 
+
+*Class* 
+
+*Multiplicity Configuration* 
+
+*Configuration Parameters* 
+
+<span id="page-78-0"></span>**10.1.14 J1939RmDcmUser**
 
 *Multiplicity* true
 
@@ -4318,20 +4568,6 @@ indication.
 
 *Range* 0 .. 262143
 
-*Scope / Dependency* scope: local
-
-<span id="page-71-1"></span>**10.1.15 J1939RmCddUser**
-
-*SWS Item* **ECUC\_J1939Rm\_00066 :** 
-
-*Container Name* J1939RmCddUser
-
-*No Included Containers* 
-
-*Post-Build Variant* 
-
-*Class* 
-
 *SWS Item* **ECUC\_J1939Rm\_00068 :** 
 
 *SWS Item* **ECUC\_J1939Rm\_00072 :** 
@@ -4344,81 +4580,27 @@ indication.
 
 *Name* J1939RmUserId *Parent Container* J1939RmDcmUser
 
-*Description* J1939Rm User representing the J1939Dcm. Requires request indication and transmission of acknowledgement.
+*Container Name* J1939RmDcmUser *Parent Container* J1939RmUser
 
-*Description* Identifier used by J1939Dcm when calling J1939Rm\_SendAck.
-
-*Link time* -- *Post-build time* --
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Description* PGN of DMx PG supported by J1939Dcm.
-
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
-
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Container Name* J1939RmDcmUser
-
-72 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-*Description* J1939Rm User representing a complex driver (CDD). CDDs may use all
-
-services provided by J1939Rm.
-
-*Link time* -- *Post-build time* --
-
-*Description* Enable AckIndication for this module. In case of CDD, the name is
-
-*Link time* -- *Post-build time* --
-
-*Description* PGN supported to be acknowledged to this module. The PGNs supported by different modules should usually be disjunctive.
-
-*Pre-compile time* X All Variants
-
-*Link time* -- *Post-build time* --
-
-*Link time* -- *Post-build time* --
-
-*Description* Identifier used by a module using J1939Rm. This parameter is only
-
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
-
-required when the module uses transmission of requests or
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-acknowledgements.
-
-*Pre-compile time* X All Variants
-
-<apiServicePrefix>\_AckIndication. In case of RTE, the operation
-
-AckIndication of the required port J1939Rm\_AckIndication\_{user} is called.
+*No Included Containers* 
 
 *Post-Build Variant* 
 
 *Class* 
 
+79 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Scope / Dependency* scope: local
+
+<span id="page-79-0"></span>**10.1.15 J1939RmCddUser**
+
 *Multiplicity* false
-
-*SWS Item* **ECUC\_J1939Rm\_00028 :**  *Name* J1939RmUserAckIndication
-
-*Parent Container* J1939RmCddUser
-
-*Type* EcucBooleanParamDef
-
-*SWS Item* **ECUC\_J1939Rm\_00061 :**  *Name* J1939RmUserAckPGN *Parent Container* J1939RmCddUser
-
-*Type* EcucIntegerParamDef
-
-*Value Configuration Class Pre-compile time* X All Variants
 
 *Multiplicity Configuration* 
 
@@ -4444,25 +4626,63 @@ AckIndication of the required port J1939Rm\_AckIndication\_{user} is called.
 
 *Scope / Dependency* scope: local
 
-*Multiplicity* 0..1
+*Scope / Dependency* scope: local
 
-*Default value* --
+*SWS Item* **ECUC\_J1939Rm\_00066 :** 
 
-*Multiplicity* false *Post-Build Variant Value* false
+*SWS Item* **ECUC\_J1939Rm\_00028 :**  *Name* J1939RmUserAckIndication
+
+*Parent Container* J1939RmCddUser
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_J1939Rm\_00061 :**  *Name* J1939RmUserAckPGN *Parent Container* J1939RmCddUser
+
+*Type* EcucIntegerParamDef
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Description* J1939Rm User representing a complex driver (CDD). CDDs may use all
+
+*Pre-compile time* X All Variants
+
+<apiServicePrefix>\_AckIndication. In case of RTE, the operation
+
+AckIndication of the required port J1939Rm\_AckIndication\_{user} is called.
+
+services provided by J1939Rm.
+
+*Link time* -- *Post-build time* --
+
+*Description* Enable AckIndication for this module. In case of CDD, the name is
+
+*Link time* -- *Post-build time* --
+
+*Description* PGN supported to be acknowledged to this module. The PGNs supported by different modules should usually be disjunctive.
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Container Name* J1939RmCddUser *Parent Container* J1939RmUser
+
+*No Included Containers* 
 
 *Post-Build Variant* 
 
-*Range* 0 .. 65535
+*Class* 
 
-*Name* J1939RmUserId *Parent Container* J1939RmCddUser
+80 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 *SWS Item* **ECUC\_J1939Rm\_00025 :** 
 
-*Scope / Dependency* scope: local
+*Description* Identifier used by a module using J1939Rm. This parameter is only
 
-73 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-*Pre-compile time* X All Variants
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
 
 *Link time* -- *Post-build time* --
 
@@ -4474,17 +4694,15 @@ J1939Rm\_RequestIndication\_{user}.
 
 *Link time* -- *Post-build time* --
 
-*Description* PGN supported to be requested from this module. The PGNs supported by different modules should usually be disjunctive.
-
 *Pre-compile time* X All Variants
 
-*Link time* -- *Post-build time* --
-
-*Link time* -- *Post-build time* --
+acknowledgements.
 
 *Value Configuration Class Pre-compile time* X All Variants
 
 *Value Configuration Class Pre-compile time* X All Variants
+
+required when the module uses transmission of requests or
 
 J1939Dcm, the name is fixed. In case of CDD, the name is
 
@@ -4492,9 +4710,11 @@ the operation RequestIndication of the required port
 
 <apiServicePrefix>\_RequestIndication. In case of RTE, J1939Rm will call
 
-*Value Configuration Class Pre-compile time* X All Variants
+*Name* J1939RmUserId *Parent Container* J1939RmCddUser
 
-*Value Configuration Class Pre-compile time* X All Variants
+*Multiplicity* 0..1
+
+*Default value* --
 
 *Multiplicity Configuration* 
 
@@ -4508,10 +4728,6 @@ the operation RequestIndication of the required port
 
 *Multiplicity Configuration* 
 
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
-
 *Multiplicity* false *Post-Build Variant Value* false
 
 *Post-Build Variant* 
@@ -4522,11 +4738,13 @@ the operation RequestIndication of the required port
 
 *Scope / Dependency* scope: local
 
-*SWS Item* **ECUC\_J1939Rm\_00030 :**  *Name* J1939RmUserSendAck *Parent Container* J1939RmCddUser
+*Multiplicity* false *Post-Build Variant Value* false
 
-*Type* EcucBooleanParamDef
+*Post-Build Variant* 
 
-*Scope / Dependency* scope: local
+*Class* 
+
+*Range* 0 .. 65535
 
 *Scope / Dependency* scope: ECU
 
@@ -4542,35 +4760,19 @@ the operation RequestIndication of the required port
 
 *Type* EcucIntegerParamDef
 
-*Class* 
+81 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
-74 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Description* PGN supported to be requested from this module. The PGNs supported by different modules should usually be disjunctive.
 
-*Link time* --
-
-*Description* Enable the SendAck API for this module. In case of RTE, the operation
-
-SendAck of the provided port J1939Rm\_SendAck\_{user} is called.
-
-*Post-build time* --
-
-*Description* Enable the SendRequest API for this module. In case of RTE, the
+*Pre-compile time* X All Variants
 
 *Link time* -- *Post-build time* --
 
-*Description* Enable RequestTimeoutIndication and CancelRequestTimeout for this
+*Link time* -- *Post-build time* --
 
-RequestTimeoutIndication: In case of CDD, the name is
+*Value Configuration Class Pre-compile time* X All Variants
 
-operation RequestTimeoutIndication of the required port J1939Rm\_RequestTimeoutIndication\_{user} is called.
-
-CancelRequestTimeout: In case of RTE, the operation
-
-CancelRequestTimeout of the provided port J1939Rm\_CancelRequestTimeout\_{user} is called.
-
-<apiServicePrefix>\_RequestTimeoutIndication. In case of RTE, the
-
-operation SendRequest of the provided port J1939Rm\_SendRequest\_{user} is called.
+*Scope / Dependency* scope: local
 
 *Scope / Dependency* scope: local
 
@@ -4584,15 +4786,15 @@ operation SendRequest of the provided port J1939Rm\_SendRequest\_{user} is calle
 
 *Multiplicity* 1
 
-*No Included Containers* 
-
-*Post-Build Variant Value* false
+*Default value* -- *Post-Build Variant Value* false
 
 *Scope / Dependency* scope: local
 
 *Scope / Dependency* scope: local
 
-*Scope / Dependency* scope: local
+*SWS Item* **ECUC\_J1939Rm\_00030 :**  *Name* J1939RmUserSendAck *Parent Container* J1939RmCddUser
+
+*Type* EcucBooleanParamDef
 
 *SWS Item* **ECUC\_J1939Rm\_00029 :**  *Name* J1939RmUserSendRequest
 
@@ -4614,205 +4816,7 @@ module.
 
 *Value Configuration Class Pre-compile time* X All Variants
 
-*Description* Reference to the CDD module description.
-
-*Value Configuration Class Pre-compile time* X All Variants
-
 *Link time* -- *Post-build time* --
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-75 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-*Type* Foreign reference to [ ECUC-MODULE-CONFIGURATION-VALUES ]
-
-*Link time* -- *Post-build time* --
-
-SW-Cs may use all services provided by the J1939Rm via service ports.
-
-<apiServicePrefix>\_AckIndication. In case of RTE, the operation
-
-AckIndication of the required port J1939Rm\_AckIndication\_{user} is called.
-
-<span id="page-75-0"></span>**10.1.16 J1939RmRteUser**
-
-*Multiplicity* false
-
-*Multiplicity Configuration* 
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
-
-*Multiplicity* 0..\*
-
-*Default value* --
-
-*Multiplicity Configuration* 
-
-*Multiplicity* false *Post-Build Variant Value* false
-
-*Post-Build Variant* 
-
-*Class* 
-
-*Range* 0 .. 262143
-
-*Scope / Dependency* scope: local
-
-*Multiplicity* 0..1
-
-*Name* J1939RmUserId *Parent Container* J1939RmRteUser
-
-*SWS Item* **ECUC\_J1939Rm\_00025 :** 
-
-*Scope / Dependency* scope: local
-
-*Post-Build Variant* 
-
-*Class* 
-
-*SWS Item* **ECUC\_J1939Rm\_00069 :** 
-
-*SWS Item* **ECUC\_J1939Rm\_00028 :**  *Name* J1939RmUserAckIndication
-
-*Parent Container* J1939RmRteUser
-
-*Type* EcucBooleanParamDef
-
-*SWS Item* **ECUC\_J1939Rm\_00061 :**  *Name* J1939RmUserAckPGN *Parent Container* J1939RmRteUser
-
-*Type* EcucIntegerParamDef
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Description* J1939Rm User representing an application software component (SW-C).
-
-*Pre-compile time* X All Variants
-
-*Link time* -- *Post-build time* --
-
-*Description* Enable AckIndication for this module. In case of CDD, the name is
-
-*Link time* -- *Post-build time* --
-
-*Description* PGN supported to be acknowledged to this module. The PGNs supported by different modules should usually be disjunctive.
-
-*Pre-compile time* X All Variants
-
-*Link time* -- *Post-build time* --
-
-*Link time* -- *Post-build time* --
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-acknowledgements.
-
-*Container Name* J1939RmRteUser
-
-76 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
-
-required when the module uses transmission of requests or
-
-*Description* Identifier used by a module using J1939Rm. This parameter is only
-
-*Pre-compile time* X All Variants
-
-*Link time* -- *Post-build time* --
-
-*Link time* -- *Post-build time* --
-
-*Description* Enable RequestIndication for this module. In case of J1939Nm or
-
-J1939Rm\_RequestIndication\_{user}.
-
-*Link time* -- *Post-build time* --
-
-*Description* PGN supported to be requested from this module. The PGNs supported by different modules should usually be disjunctive.
-
-*Pre-compile time* X All Variants
-
-*Link time* -- *Post-build time* --
-
-*Link time* -- *Post-build time* --
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-J1939Dcm, the name is fixed. In case of CDD, the name is
-
-the operation RequestIndication of the required port
-
-<apiServicePrefix>\_RequestIndication. In case of RTE, J1939Rm will call
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Range* 0 .. 65535
-
-*Scope / Dependency* scope: ECU
-
-*Parent Container* J1939RmRteUser
-
-*Type* EcucBooleanParamDef
-
-*SWS Item* **ECUC\_J1939Rm\_00026 :**  *Name* J1939RmUserRequestPGN
-
-*SWS Item* **ECUC\_J1939Rm\_00027 :**  *Name* J1939RmUserRequestIndication
-
-*Default value* --
-
-*Multiplicity Configuration* 
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
-
-*Multiplicity* 0..\*
-
-*Default value* --
-
-*Multiplicity Configuration* 
-
-*Multiplicity* 1
-
-*Multiplicity* false *Post-Build Variant Value* false
-
-*Post-Build Variant* 
-
-*Class* 
-
-*Range* 0 .. 262143
-
-*Scope / Dependency* scope: local
-
-*SWS Item* **ECUC\_J1939Rm\_00030 :**  *Name* J1939RmUserSendAck *Parent Container* J1939RmRteUser
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939RmRteUser
-
-*Type* EcucIntegerParamDef
-
-*Multiplicity* false *Post-Build Variant Value* false
-
-*Post-Build Variant* 
-
-*Class* 
-
-77 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
-*Description* Enable the SendAck API for this module. In case of RTE, the operation
-
-SendAck of the provided port J1939Rm\_SendAck\_{user} is called.
-
-*Type* EcucBooleanParamDef
-
-*SWS Item* **ECUC\_J1939Rm\_00029 :**  *Name* J1939RmUserSendRequest
 
 *Value Configuration Class Pre-compile time* X All Variants
 
@@ -4838,33 +4842,223 @@ CancelRequestTimeout of the provided port J1939Rm\_CancelRequestTimeout\_{user} 
 
 operation SendRequest of the provided port J1939Rm\_SendRequest\_{user} is called.
 
-*Default value* -- *Post-Build Variant Value* false
+*Description* Enable the SendAck API for this module. In case of RTE, the operation
+
+SendAck of the provided port J1939Rm\_SendAck\_{user} is called.
+
+82 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Description* Reference to the CDD module description.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Type* Foreign reference to [ ECUC-MODULE-CONFIGURATION-VALUES ]
+
+*Description* J1939Rm User representing an application software component (SW-C).
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Description* Enable AckIndication for this module. In case of CDD, the name is
+
+*Link time* -- *Post-build time* --
+
+SW-Cs may use all services provided by the J1939Rm via service ports.
+
+<apiServicePrefix>\_AckIndication. In case of RTE, the operation
+
+AckIndication of the required port J1939Rm\_AckIndication\_{user} is called.
+
+*Link time* -- *Post-build time* --
 
 *Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
 
 *No Included Containers* 
 
+*Post-Build Variant* 
+
+*Class* 
+
+*Post-Build Variant Value* false
+
 *Scope / Dependency* scope: local
 
-<span id="page-77-0"></span>**10.1.17 J1939RmComUser**
+<span id="page-82-0"></span>**10.1.16 J1939RmRteUser**
 
-*SWS Item* **ECUC\_J1939Rm\_00067 :** 
+*Multiplicity* false
 
-I-PDUs.
+*Multiplicity Configuration* 
 
-*Container Name* J1939RmComUser
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 0..\*
+
+*Default value* --
+
+*Multiplicity* false *Post-Build Variant Value* false
+
+*Post-Build Variant* 
+
+*Range* 0 .. 262143
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_J1939Rm\_00069 :** 
+
+*SWS Item* **ECUC\_J1939Rm\_00028 :**  *Name* J1939RmUserAckIndication
+
+*Parent Container* J1939RmRteUser
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_J1939Rm\_00061 :**  *Name* J1939RmUserAckPGN *Parent Container* J1939RmRteUser
+
+*Type* EcucIntegerParamDef
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Multiplicity Configuration Pre-compile time* X All Variants
+
+*Container Name* J1939RmRteUser *Parent Container* J1939RmUser
+
+83 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Description* PGN supported to be acknowledged to this module. The PGNs supported by different modules should usually be disjunctive.
+
+*Class Link time* --
+
+*SWS Item* **ECUC\_J1939Rm\_00025 :** 
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity Configuration* 
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 0..\*
+
+*Default value* --
+
+*Multiplicity* false
+
+*Post-Build Variant* 
+
+*Range* 0 .. 262143
 
 *Scope / Dependency* scope: local
 
 *Parent Container* J1939RmRteUser
 
+*Type* EcucIntegerParamDef
+
+*Multiplicity* false *Post-Build Variant Value* false
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: ECU
+
+*Parent Container* J1939RmRteUser
+
 *Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_J1939Rm\_00026 :**  *Name* J1939RmUserRequestPGN
+
+*SWS Item* **ECUC\_J1939Rm\_00027 :**  *Name* J1939RmUserRequestIndication
+
+*Name* J1939RmUserId *Parent Container* J1939RmRteUser
+
+*Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Description* Identifier used by a module using J1939Rm. This parameter is only
+
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Description* Enable RequestIndication for this module. In case of J1939Nm or
+
+J1939Rm\_RequestIndication\_{user}.
+
+*Link time* -- *Post-build time* --
+
+*Pre-compile time* X All Variants
+
+required when the module uses transmission of requests or
+
+J1939Dcm, the name is fixed. In case of CDD, the name is
+
+the operation RequestIndication of the required port
+
+<apiServicePrefix>\_RequestIndication. In case of RTE, J1939Rm will call
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+acknowledgements.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+84 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Description* PGN supported to be requested from this module. The PGNs supported by different modules should usually be disjunctive.
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Description* Enable the SendRequest API for this module. In case of RTE, the
+
+*Link time* -- *Post-build time* --
+
+*Description* Enable RequestTimeoutIndication and CancelRequestTimeout for this
+
+RequestTimeoutIndication: In case of CDD, the name is
+
+operation RequestTimeoutIndication of the required port J1939Rm\_RequestTimeoutIndication\_{user} is called.
+
+CancelRequestTimeout: In case of RTE, the operation
+
+<apiServicePrefix>\_RequestTimeoutIndication. In case of RTE, the
+
+operation SendRequest of the provided port J1939Rm\_SendRequest\_{user} is called.
+
+*Description* Enable the SendAck API for this module. In case of RTE, the operation
+
+SendAck of the provided port J1939Rm\_SendAck\_{user} is called.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
 
 *Scope / Dependency* scope: local
 
@@ -4880,13 +5074,41 @@ module.
 
 *Value Configuration Class Pre-compile time* X All Variants
 
+*SWS Item* **ECUC\_J1939Rm\_00030 :**  *Name* J1939RmUserSendAck *Parent Container* J1939RmRteUser
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_J1939Rm\_00029 :**  *Name* J1939RmUserSendRequest
+
+*Multiplicity Configuration* 
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Parent Container* J1939RmRteUser
+
+*Type* EcucBooleanParamDef
+
+*Class* 
+
+85 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+CancelRequestTimeout of the provided port J1939Rm\_CancelRequestTimeout\_{user} is called.
+
 *Link time* -- *Post-build time* --
 
-78 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
-
 *Description* J1939Rm User representing AUTOSAR COM. Supports requests for COM
-
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
 
 J1939RmComIPdu 0..\* Contains the configuration of an I-PDU that is to be transmitted on request by COM.
 
@@ -4896,15 +5118,13 @@ J1939RmComIPdu 0..\* Contains the configuration of an I-PDU that is to be transm
 
 *Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
 
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+*Scope / Dependency* scope: local
 
-*Post-Build Variant* 
-
-*Class* 
+<span id="page-85-0"></span>**10.1.17 J1939RmComUser**
 
 *Multiplicity* true
 
-<span id="page-78-0"></span>**10.1.18 J1939RmComIPdu**
+<span id="page-85-1"></span>**10.1.18 J1939RmComIPdu**
 
 *Multiplicity* true
 
@@ -4914,37 +5134,9 @@ J1939RmComIPdu 0..\* Contains the configuration of an I-PDU that is to be transm
 
 *Multiplicity* 0..1
 
-*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
-
-*Scope / Dependency* scope: local
-
-*Multiplicity* 0..1
-
-*Range* 0 .. 255 *Default value* -- *Post-Build Variant* true
-
-*SWS Item* **ECUC\_J1939Rm\_00082 :**  *Name* J1939RmComIPduExtId2 *Parent Container* J1939RmComIPdu
-
-*Type* EcucIntegerParamDef
+*Multiplicity* true *Post-Build Variant Value* true
 
 *Range* 0 .. 255 *Default value* --
-
-*Container Name Multiplicity Scope / Dependency* 
-
-*SWS Item* **ECUC\_J1939Rm\_00032 :** 
-
-*SWS Item* **ECUC\_J1939Rm\_00081 :**  *Name* J1939RmComIPduExtId1 *Parent Container* J1939RmComIPdu
-
-*Type* EcucIntegerParamDef
-
-by COM.
-
-*Description* First extended identifier byte of the COM I-PDU.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Description* Second extended identifier byte of the COM I-PDU.
-
-*Container Name* J1939RmComIPdu
 
 *Multiplicity Configuration* 
 
@@ -4958,9 +5150,33 @@ by COM.
 
 *Class* 
 
+*SWS Item* **ECUC\_J1939Rm\_00067 :** 
+
+I-PDUs.
+
+*Container Name Multiplicity Scope / Dependency* 
+
+*SWS Item* **ECUC\_J1939Rm\_00032 :** 
+
+*SWS Item* **ECUC\_J1939Rm\_00081 :**  *Name* J1939RmComIPduExtId1 *Parent Container* J1939RmComIPdu
+
+*Type* EcucIntegerParamDef
+
+by COM.
+
+*Description* First extended identifier byte of the COM I-PDU.
+
+*Container Name* J1939RmComIPdu *Parent Container* J1939RmComUser
+
+*Container Name* J1939RmComUser *Parent Container* J1939RmUser
+
+*No Included Containers* 
+
+*Post-Build Variant* 
+
 *Class* 
 
-79 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+86 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
 
 *Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
 
@@ -4968,7 +5184,7 @@ by COM.
 
 *Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
 
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
 
 *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
 
@@ -4977,24 +5193,20 @@ by COM.
 *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
 
 *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Description* Reference to the Pdu object representing the I-PDU.
 
 *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
 
 *Description* Third extended identifier byte of the COM I-PDU.
 
-*Multiplicity* 
+*Description* Second extended identifier byte of the COM I-PDU.
 
-*Class* 
-
-*Post-Build Variant Value* true *Multiplicity Configuration* 
+*Multiplicity Configuration* 
 
 *Scope / Dependency* scope: local
 
 *Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
 
 *Post-Build Variant* 
 
@@ -5002,44 +5214,70 @@ by COM.
 
 *Range* 0 .. 255 *Default value* --
 
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..1
+
 *Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
 
 *Scope / Dependency* scope: local
 
 *Range* 0 .. 262143
 
-*Scope / Dependency* scope: local
-
 *Multiplicity* 1
 
 *Default value* -- *Post-Build Variant Value* true
-
-*Multiplicity* 1
-
-*No Included Containers* 
-
-*Post-Build Variant Value* false
-
-*Scope / Dependency* scope: local
 
 *SWS Item* **ECUC\_J1939Rm\_00033 :**  *Name* J1939RmComIPduPGN *Parent Container* J1939RmComIPdu *Description* PGN of the COM I-PDU.
 
 *Type* EcucIntegerParamDef
 
-*SWS Item* **ECUC\_J1939Rm\_00065 :**  *Name* J1939RmComIPduRef *Parent Container* J1939RmComIPdu
+*Post-Build Variant* 
 
-*Type* Reference to [ Pdu ]
+*Class* 
+
+*Range* 0 .. 255 *Default value* --
 
 *SWS Item* **ECUC\_J1939Rm\_00083 :**  *Name* J1939RmComIPduExtId3 *Parent Container* J1939RmComIPdu
 
 *Type* EcucIntegerParamDef
 
-80 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*SWS Item* **ECUC\_J1939Rm\_00082 :**  *Name* J1939RmComIPduExtId2 *Parent Container* J1939RmComIPdu
 
-For details, refer to the chapter 10.3 "Published Information" in the SWS BSW
+*Type* EcucIntegerParamDef
 
-<span id="page-80-0"></span>**10.2Published Information**
+*Class* 
+
+87 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 1
+
+*No Included Containers* 
 
 General [\[4\].](#page-9-3)
 
-81 of 81 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager - AUTOSAR confidential -
+*Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+<span id="page-87-0"></span>**10.2Published Information**
+
+*SWS Item* **ECUC\_J1939Rm\_00065 :**  *Name* J1939RmComIPduRef *Parent Container* J1939RmComIPdu
+
+*Type* Reference to [ Pdu ]
+
+*Description* Reference to the Pdu object representing the I-PDU.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+For details, refer to the chapter 10.3 "Published Information" in the SWS BSW
+
+88 of 88 Document ID 611:AUTOSAR\_SWS\_SAEJ1939RequestManager

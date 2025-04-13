@@ -1,454 +1,1260 @@
 Management for SAE J1939
 
-Changed header file structure
+• Converted to LATEX
 
-Fixed include hierarchy
+• No content changes
 
- SetEventStatus replaces ReportErrorStatus
+generated tables
 
-address claiming
+address conflicts
 
-production error
+Final to published
 
-Fixed state diagram
+• Fixed include hierarchy
 
-General
-
-Support for networks without
-
- Fixed state notifications to BswM Introduction of further error classes
-
-Enhanced description of extended
-
-J1939NM\_E\_ADDRESS\_LOST Fixed usage of 'const' in NM APIs
-
-Removed configurable dummy APIs
-
- Additional development errors for function parameter checks Removed change documentation
-
-Harmonized with SWS BSW
-
-Introduction of random delays
+• SetEventStatus replaces ReportErrorStatus
 
 container
 
 timeout
 
-Harmonized J1939NM\_E\_UNINIT
+1 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-Removed multiple configuration
+• Fixed generic component names
 
- Address coordination for gateways Improved handling of meta data Reliable TxConfirmation replaces
+• Improved structure of error sections • Replaced error descriptions with
 
-1 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+• Clarification of AC transmission • Constraint regarding detection of
 
-**Document Change History**
+• Changed Document Status from
+
+• Changed header file structure • Harmonized J1939NM\_E\_UNINIT
+
+• Removed multiple configuration
+
+• Address coordination for gateways • Improved handling of meta data • Reliable TxConfirmation replaces
 
 **Document Title** Specification of Network
 
-**Date Release Changed by Change Description**
+**Document Change History**
 
-Release Management
+**Document Owner** AUTOSAR
 
-Release Management
+**Document Responsibility** AUTOSAR
 
-Release Management
+**Document Status** published
 
-Release Management
+**Part of Standard Release** R22-11
 
-Release Management
+2022-11-24 R22-11
 
-Release Management
+2021-11-25 R21-11
 
-Release Management
+2020-11-30 R20-11
 
-2018-10-31 4.4.0 AUTOSAR
+2019-11-28 R19-11
 
-**Document Owner** AUTOSAR **Document Responsibility** AUTOSAR
+2018-10-31 4.4.0
+
+2017-12-08 4.3.1
+
+2016-11-30 4.3.0
 
 **Part of AUTOSAR Standard** Classic Platform
 
+**Date Release Changed by Description**
+
+AUTOSAR Release Management
+
+AUTOSAR Release Management
+
+AUTOSAR Release Management
+
+AUTOSAR Release Management
+
+AUTOSAR Release Management
+
+AUTOSAR Release Management
+
+AUTOSAR Release Management
+
 **Document Identification No** 612
 
-**Document Status** Final
+J1939
 
-**Part of Standard Release** 4.4.0
+• Support for networks without
 
-2017-12-08 4.3.1 AUTOSAR
+• Fixed state notifications to BswM • Introduction of further error classes
 
-2016-11-30 4.3.0 AUTOSAR
+• Enhanced description of extended
 
-2015-07-31 4.2.2 AUTOSAR
+J1939NM\_E\_ADDRESS\_LOST • Fixed usage of 'const' in NM APIs • Harmonized with SWS BSW General
 
-2014-10-31 4.2.1 AUTOSAR
+• Removed configurable dummy APIs
 
-2014-03-31 4.1.3 AUTOSAR
+• Additional development errors for function parameter checks • Removed change documentation
 
-2013-10-31 4.1.2 AUTOSAR
+• Introduction of random delays
 
-Initial Release
+address claiming
 
-**Document Change History**
+production error
 
-**Date Release Changed by Change Description**
+• Fixed state diagram
 
-Administration
+2015-07-31 4.2.2
+
+2014-10-31 4.2.1
+
+2014-03-31 4.1.3
+
+2013-10-31 4.1.2
 
 2013-03-15 4.1.1 AUTOSAR
 
-2 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+AUTOSAR Release Management
 
-This work (specification and/or software implementation) and the material contained in it, as released by AUTOSAR, is for the purpose of information only. AUTOSAR and the companies that have contributed to it shall not be liable for any use of the
+AUTOSAR Release Management
 
-The material contained in this work is protected by copyright and other types of intellectual property rights. The commercial exploitation of the material contained in
+AUTOSAR Release Management
 
-This work may be utilized or reproduced without any modification, in any form or by any means, for informational purposes only. For any other purpose, no part of the work may be utilized or reproduced, in any form or by any means, without permission
+AUTOSAR Release Management
+
+Administration • Initial release
+
+2 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+J1939
+
+This work (specification and/or software implementation) and the material contained in it, as released by AUTOSAR, is for the purpose of information only. AUTOSAR and the
+
+The material contained in this work is protected by copyright and other types of intellectual property rights. The commercial exploitation of the material contained in this
+
+This work may be utilized or reproduced without any modification, in any form or by any means, for informational purposes only. For any other purpose, no part of the work may be utilized or reproduced, in any form or by any means, without permission in
 
 The work has been developed for automotive applications only. It has neither been
 
+3 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
 The word AUTOSAR and the AUTOSAR logo are registered trademarks.
 
-this work requires a license to such intellectual property rights.
+companies that have contributed to it shall not be liable for any use of the work.
+
+work requires a license to such intellectual property rights.
 
 developed, nor tested for non-automotive applications.
 
 **Disclaimer**
 
-in writing from the publisher.
+writing from the publisher.
 
-work.
+J1939
 
-3 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+[1 Introduction and Functional Overview](#page-5-0) 6
 
-<span id="page-5-0"></span>**1 Introduction and functional overview**
+[2 Acronyms and Abbreviations](#page-6-0) 7
+
+[3 Related Documentation](#page-7-0) 8
+
+[4 Constraints and assumptions](#page-9-0) 10
+
+[5 Dependencies to Other Modules](#page-10-0) 11
+
+[6 Requirements Tracing](#page-11-0) 12
+
+[7 Functional Specification](#page-17-0) 18
+
+[8 API Specification](#page-28-0) 29
+
+4 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+[8.1 API Parameter Checking](#page-28-1) . . . . . . . . . . . . . . . . . . . . . . . . . . 29 [8.2 Imported Types](#page-28-2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29 [8.3 Type Definitions](#page-29-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+
+[7.1 Overview](#page-17-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18 [7.2 Module Handling](#page-17-2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18 [7.2.1 Initialization](#page-17-3) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18 [7.2.2 Timing Related Functionality](#page-18-0) . . . . . . . . . . . . . . . . . . 19 [7.3 Network Management States of the J1939Nm](#page-18-1) . . . . . . . . . . . . . . 19 [7.3.1 ECU Startup](#page-19-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . 20 [7.3.2 Address Loss](#page-21-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . 22 [7.3.3 ECU Shutdown](#page-21-1) . . . . . . . . . . . . . . . . . . . . . . . . . . 22 [7.4 Transmission of AddressClaimed](#page-22-0) . . . . . . . . . . . . . . . . . . . . . 23 [7.5 Reception of AddressClaimed](#page-23-0) . . . . . . . . . . . . . . . . . . . . . . . 24 [7.6 Request for AddressClaimed](#page-24-0) . . . . . . . . . . . . . . . . . . . . . . . 25 [7.7 Address Coordination](#page-24-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . 25 [7.8 Error Classification](#page-25-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26 [7.8.1 Development Errors](#page-25-1) . . . . . . . . . . . . . . . . . . . . . . . 26 [7.8.2 Runtime Errors](#page-26-0) . . . . . . . . . . . . . . . . . . . . . . . . . . 27 [7.8.3 Transient Faults](#page-26-1) . . . . . . . . . . . . . . . . . . . . . . . . . 27 [7.8.4 Production Errors](#page-26-2) . . . . . . . . . . . . . . . . . . . . . . . . 27 [7.8.5 Extended Production Errors](#page-26-3) . . . . . . . . . . . . . . . . . . . 27
+
+[3.1 Input Documents & Related Standards and Norms](#page-7-1) . . . . . . . . . . . 8 [3.2 Related Specifications](#page-8-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+[4.1 Limitations](#page-9-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10 [4.2 Applicability to Car Domains](#page-9-2) . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+[5.1 File Structure](#page-10-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11 [5.1.1 Code File Structure](#page-10-2) . . . . . . . . . . . . . . . . . . . . . . . 11 [5.1.2 Header File Structure](#page-10-3) . . . . . . . . . . . . . . . . . . . . . . 11
+
+[1.1 Network Management According to SAE J1939](#page-5-1) . . . . . . . . . . . . . 6 [1.2 J1939 Network Management BSW Module](#page-5-2) . . . . . . . . . . . . . . . . 6
+
+**Contents**
+
+J1939
+
+[8.3.1 J1939Nm\\_ConfigType](#page-29-1) . . . . . . . . . . . . . . . . . . . . . . 30 [8.4 Function Definitions](#page-29-2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30 [8.4.1 J1939Nm\\_Init](#page-29-3) . . . . . . . . . . . . . . . . . . . . . . . . . . 30 [8.4.2 J1939Nm\\_DeInit](#page-30-0) . . . . . . . . . . . . . . . . . . . . . . . . . 31 [8.4.3 J1939Nm\\_GetVersionInfo](#page-31-0) . . . . . . . . . . . . . . . . . . . . 32 [8.4.4 J1939Nm\\_NetworkRequest](#page-31-1) . . . . . . . . . . . . . . . . . . . 32 [8.4.5 J1939Nm\\_NetworkRelease](#page-32-0) . . . . . . . . . . . . . . . . . . . 33 [8.4.6 J1939Nm\\_GetState](#page-32-1) . . . . . . . . . . . . . . . . . . . . . . . 33 [8.4.7 J1939Nm\\_GetBusOffDelay](#page-33-0) . . . . . . . . . . . . . . . . . . . 34 [8.4.8 J1939Nm\\_PassiveStartUp](#page-33-1) . . . . . . . . . . . . . . . . . . . 34 [8.5 Callback Notifications](#page-34-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35 [8.5.1 J1939Nm\\_RxIndication](#page-34-1) . . . . . . . . . . . . . . . . . . . . . 35 [8.5.2 J1939Nm\\_TxConfirmation](#page-34-2) . . . . . . . . . . . . . . . . . . . 35 [8.5.3 J1939Nm\\_RequestIndication](#page-35-0) . . . . . . . . . . . . . . . . . . 36 [8.6 Scheduled Functions](#page-36-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37 [8.6.1 J1939Nm\\_MainFunction](#page-36-1) . . . . . . . . . . . . . . . . . . . . 37 [8.7 Expected Interfaces](#page-36-2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37 [8.7.1 Mandatory Interfaces](#page-36-3) . . . . . . . . . . . . . . . . . . . . . . 37 [8.7.2 Optional Interfaces](#page-37-0) . . . . . . . . . . . . . . . . . . . . . . . . 38 [8.7.3 Configurable Interfaces](#page-37-1) . . . . . . . . . . . . . . . . . . . . . 38 [8.7.3.1 <User\\_AddressClaimedIndication>](#page-38-0) . . . . . . . . . . 39
+
+[9 Sequence Diagrams](#page-39-0) 40
+
+[10 Configuration Specification](#page-41-0) 42
+
+[A Not Applicable Requirements](#page-64-0) 65
+
+5 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+[10.1 Containers and Configuration Parameters](#page-42-0) . . . . . . . . . . . . . . . . 43 [10.1.1 J1939Nm](#page-46-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47 [10.1.2 J1939NmGeneral](#page-46-1) . . . . . . . . . . . . . . . . . . . . . . . . 47 [10.1.3 J1939NmConfigSet](#page-48-0) . . . . . . . . . . . . . . . . . . . . . . . 49 [10.1.4 J1939NmSharedAddressSpace](#page-49-0) . . . . . . . . . . . . . . . . 50 [10.1.5 J1939NmChannel](#page-49-1) . . . . . . . . . . . . . . . . . . . . . . . . 50 [10.1.6 J1939NmTxPdu](#page-51-0) . . . . . . . . . . . . . . . . . . . . . . . . . 52 [10.1.7 J1939NmRxPdu](#page-52-0) . . . . . . . . . . . . . . . . . . . . . . . . . 53 [10.1.8 J1939NmNodeSpecificDemEventParameterRefs](#page-52-1) . . . . . . . 53 [10.1.9 J1939NmNode](#page-53-0) . . . . . . . . . . . . . . . . . . . . . . . . . . 54 [10.1.10 J1939NmExternalNode](#page-58-0) . . . . . . . . . . . . . . . . . . . . . 59 [10.2 Configuration of NM Interface](#page-63-0) . . . . . . . . . . . . . . . . . . . . . . . 64
+
+[9.1 Transmission of AddressClaimed](#page-39-1) . . . . . . . . . . . . . . . . . . . . . 40 [9.2 Reception of AddressClaimed](#page-39-2) . . . . . . . . . . . . . . . . . . . . . . . 40 [9.3 Request for AddressClaimed](#page-40-0) . . . . . . . . . . . . . . . . . . . . . . . 41
+
+J1939
+
+<span id="page-5-0"></span>**1 Introduction and Functional Overview**
+
+[Basic Software](#page-6-1) module [J1939 Network Management](#page-6-2).
 
 unique address to each ECU.
 
-J1939 Request Manager).
+[Request Manager](#page-6-10)).
 
-<span id="page-5-1"></span>AUTOSAR Basic Software module J1939 Network Management.
+<span id="page-5-1"></span>**1.1 Network Management According to SAE J1939**
 
-**1.1 Network Management according to SAE J1939**
+[address](#page-6-7)). The [AddressClaimed](#page-6-3) [PG](#page-6-6) must also be sent upon request.
 
-<span id="page-5-2"></span>address). The AddressClaimed PG must also be sent upon request.
+<span id="page-5-2"></span>**1.2 J1939 Network Management BSW Module**
 
 does not send any messages during startup or after address loss.
 
-**1.2 J1939 Network Management BSW Module**
+This specification specifies the functionality, API and the configuration of the AUTOSAR
 
-This specification specifies the functionality, API and the configuration of the
+In contrast to other AUTOSAR network management approaches, the task of [J1939](#page-6-2) [network management](#page-6-2) is not to handle sleep and wake-up of ECUs, but to assign a
 
-In contrast to other AUTOSAR network management approaches, the task of J1939 network management is not to handle sleep and wake-up of ECUs, but to assign a
+This is achieved by sending the [AddressClaimed](#page-6-3) ([AC](#page-6-4), 0x0EE00) [parameter](#page-6-5) [group](#page-6-5) ([PG](#page-6-6)) at start-up, which announces the desired address. If another ECU claims the same address, and has higher priority, the ECU has to go silent after sending the [CannotClaimAddress](#page-6-3) [parameter group](#page-6-5) ([AC](#page-6-4) with null address 0xFE as [source](#page-6-7)
 
-This is achieved by sending the AddressClaimed (AC, 0x0EE00) parameter group (PG) at start-up, which announces the desired address. If another ECU claims the same address, and has higher priority, the ECU has to go silent after sending the CannotClaimAddress parameter group (AC with null address 0xFE as source
+The [J1939 Network Management](#page-6-2) module ([J1939Nm](#page-6-8)) handles received and transmitted [AddressClaimed](#page-6-3) ([AC](#page-6-4)) [PGs](#page-6-6). It supports transmission of [AC](#page-6-4) on start-up, after a contending [AC](#page-6-4) received from another [node](#page-6-9), and on request (triggered by the [J1939](#page-6-10)
 
-The J1939 Network Management module (J1939Nm) handles received and transmitted AddressClaimed (AC) PGs. It supports transmission of AC on start-up, after a contending AC received from another node, and on request (triggered by the
+Besides this, the [J1939 Network Management](#page-6-2) module also ensures that the ECU
 
-Besides this, the J1939 Network Management module also ensures that the ECU
+6 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-6 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+J1939
 
-<span id="page-6-0"></span>**2 Acronyms and abbreviations**
+<span id="page-6-0"></span>**2 Acronyms and Abbreviations**
 
-BSW Basic Software (module)
+<span id="page-6-3"></span><span id="page-6-1"></span>**Description**
 
-PGN Parameter Group Number
+<span id="page-6-33"></span><span id="page-6-31"></span><span id="page-6-25"></span><span id="page-6-20"></span>not defined by AUTOSAR
 
-PG Parameter Group
+<span id="page-6-13"></span>0xFE BSW Basic Software (module) BswM Basic Software Mode Manager
 
-*Description:*
+<span id="page-6-34"></span>ComM Communication Manager DA Destination Address
 
-AC J1939 AddressClaimed PG (PGN = 0x0EE00)
+<span id="page-6-29"></span><span id="page-6-27"></span><span id="page-6-10"></span><span id="page-6-2"></span>tion errors
 
-NodeChannel The connection of a node to one channel
+<span id="page-6-22"></span><span id="page-6-8"></span>J1939Nm SAE J1939 Network Management J1939Rm SAE J1939 Request Manager NAME The 64 bit NAME of a [Node](#page-6-9)
 
-RQST J1939 Request PG (PGN = 0x0EA00)
+<span id="page-6-24"></span><span id="page-6-23"></span>Nm Network Management Interface
 
-Node J1939 node – can be attached to more than one channel
+<span id="page-6-18"></span>RQST J1939 Request [PG](#page-6-6) ([PGN](#page-6-11) = 0x0EA00) RTE AUTOSAR Runtime Environment
 
-DET Default Error Tracer, supports development and runtime error reporting
+<span id="page-6-6"></span><span id="page-6-5"></span>PG Parameter Group
 
-*Abbreviation / Acronym:*
+<span id="page-6-12"></span><span id="page-6-7"></span>SA Source Address
 
-7 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+<span id="page-6-35"></span>NodeChannel The connection of a [node](#page-6-9) to one channel
 
-<span id="page-7-0"></span>**3 Related documentation**
+<span id="page-6-17"></span><span id="page-6-16"></span>PDUF PDU Format, the middle byte of the 18 bit [PGN](#page-6-11) PDUS PDU Specific, the lower byte of the 18 bit [PGN](#page-6-11)
 
-[1] List of Basic Software Modules AUTOSAR\_TR\_BSWModuleList.pdf
+<span id="page-6-37"></span><span id="page-6-36"></span>SchM Basic Software Schedule Manager, part of the [RTE](#page-6-18)
 
-[2] Layered Software Architecture
+<span id="page-6-26"></span><span id="page-6-21"></span>CanIf CAN Interface
 
-AUTOSAR\_SRS\_BSWGeneral.pdf
+**Abbreviation / Acronym**
 
-AUTOSAR\_SWS\_BSWGeneral.pdf
+The glossary below includes acronyms and abbreviations relevant to the [SAE J1939](#page-6-2) [Network Management](#page-6-2) module that are not included in the [\[1,](#page-7-2) AUTOSAR Glossary].
 
-AUTOSAR\_SRS\_J1939.pdf
+<span id="page-6-4"></span>AC J1939 AddressClaimed [PG](#page-6-6) ([PGN](#page-6-11) = 0x0EE00), CannotClaimAddress when [SA](#page-6-12) =
 
-AUTOSAR\_SRS\_J1939.pdf
+<span id="page-6-32"></span>CDD Complex Driver, any software that interfaces directly with AUTOSAR [BSW](#page-6-13), but is
 
-[8] System Template
+<span id="page-6-28"></span>DEM Diagnostic Event Manager, stores diagnostic events, including extended produc-
 
-AUTOSAR\_EXP\_LayeredSoftwareArchitecture.pdf
+<span id="page-6-30"></span>DET Default Error Tracer, supports development and run-time error reporting
 
-[3] General Requirements on Basic Software Modules
+<span id="page-6-15"></span><span id="page-6-14"></span>DP Data Page, the most significant bit (MSB) of the 18 bit [PGN](#page-6-11) EDP Extended Data Page, the second bit (after MSB) of the 18 bit [PGN](#page-6-11)
 
-<span id="page-7-2"></span>[4] General Specification of Basic Software Modules
+<span id="page-6-19"></span><span id="page-6-9"></span>Node J1939 node - can be attached to more than one channel
 
-[5] Requirements on BSW Modules for SAE J1939
+<span id="page-6-11"></span>PGN Parameter Group Number (18 bits, contains [EDP](#page-6-14), [DP](#page-6-15), [PDUF](#page-6-16), [PDUS](#page-6-17))
 
-[6] Requirements on Network Management
+7 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-AUTOSAR\_TPS\_SystemTemplate.pdf
+J1939
 
-[9] Specification of CAN Interface AUTOSAR\_SWS\_CANInterface.pdf
+<span id="page-7-0"></span>**3 Related Documentation**
 
-[7] Specification of Communication Stack Types AUTOSAR\_SWS\_CommunicationStackTypes.pdf
+AUTOSAR\_TR\_Glossary
 
-[10] Specification of Network Management Interface AUTOSAR\_SWS\_NetworkManagementInterface.pdf
+[4] Layered Software Architecture
 
-[11] Specification of Basic Software Mode Manager
+<span id="page-7-6"></span>[5] Specification of CAN Interface
 
-AUTOSAR\_SWS\_SAEJ1939RequestManager.pdf
+AUTOSAR\_SWS\_CANInterface
 
-[14] Specification of Diagnostic Event Manager AUTOSAR\_SWS\_DiagnosticEventManager.pdf
+<span id="page-7-8"></span>[7] Specification of Network Management
 
-[12] Specification of a Request Manager for SAE J1939
+AUTOSAR\_SWS\_NetworkManagement
 
-AUTOSAR\_SWS\_BSWModeManager.pdf
+<span id="page-7-10"></span>[9] Specification of Diagnostic Event Manager AUTOSAR\_SWS\_DiagnosticEventManager
 
-[13] Specification of Default Error Tracer AUTOSAR\_SWS\_DefaultErrorTracer.pdf
+AUTOSAR\_SWS\_DefaultErrorTracer
 
-[15] Specification of BSW Scheduler AUTOSAR\_SWS\_BSWScheduler.pdf
+AUTOSAR\_TPS\_ECUConfiguration
 
-<span id="page-7-1"></span>**3.1 Input documents**
+<span id="page-7-14"></span>[13] Specification of Communication Manager AUTOSAR\_SWS\_COMManager
 
-8 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+<span id="page-7-15"></span>[14] Requirements on BSW Modules for SAE J1939
 
-[16] Specification of ECU Configuration AUTOSAR\_TPS\_ECUConfiguration.pdf
+<span id="page-7-17"></span>[16] Specification of Communication Stack Types
 
-[17] Specification of Memory Mapping AUTOSAR\_SWS\_MemoryMapping.pdf
+<span id="page-7-16"></span>[15] General Requirements on Basic Software Modules
 
-<span id="page-8-0"></span>**3.2 Related standards and norms**
+AUTOSAR\_SWS\_CommunicationStackTypes
 
-**3.3 Related specification**
+8 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-<span id="page-8-2"></span><span id="page-8-1"></span>[18] J1939-81 JUN2011, Network Management
+<span id="page-7-12"></span>[11] Complex Driver design and integration guideline
 
-required specification for SAE J1939 Transport Layer.
+AUTOSAR\_EXP\_CDDDesignAndIntegrationGuideline
 
-9 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+<span id="page-7-11"></span>[10] Specification of Default Error Tracer
 
-AUTOSAR provides a General Specification on Basic Software modules [\[4\]](#page-7-2) (SWS BSW General), which is also valid for the SAE J1939 Network Management module.
+<span id="page-7-13"></span>[12] Specification of ECU Configuration
 
-Thus, the specification SWS BSW General shall be considered as additional and
+AUTOSAR\_SRS\_SAEJ1939
 
-The J1939 Network Management module does not support changing of the address, neither after a CommandedAddress PG, nor after address loss. It also does not
+AUTOSAR\_SRS\_BSWGeneral
 
-J1939 is developed by the SAE as a standard for heavy-duty on-highway, farming,
+<span id="page-7-18"></span>[17] Specification of Standard Types
 
-and construction vehicles. It is not applicable to passenger cars or light trucks.
+AUTOSAR\_SWS\_StandardTypes
+
+<span id="page-7-9"></span>[8] Specification of Basic Software Mode Manager AUTOSAR\_SWS\_BSWModeManager
+
+AUTOSAR\_SWS\_BSWGeneral
+
+<span id="page-7-5"></span><span id="page-7-4"></span>[3] SAE J1939-81 Network Management
+
+<span id="page-7-2"></span>[1] Glossary
+
+<span id="page-7-1"></span>**3.1 Input Documents & Related Standards and Norms**
+
+<span id="page-7-3"></span>[2] General Specification of Basic Software Modules
+
+AUTOSAR\_EXP\_LayeredSoftwareArchitecture
+
+<span id="page-7-7"></span>[6] Specification of a Request Manager for SAE J1939 AUTOSAR\_SWS\_SAEJ1939RequestManager
+
+J1939
+
+<span id="page-8-1"></span>[18] List of Basic Software Modules
+
+<span id="page-8-2"></span>[19] Specification of RTE Software AUTOSAR\_SWS\_RTE
+
+<span id="page-8-0"></span>**3.2 Related Specifications**
+
+<span id="page-8-3"></span>[20] System Template
+
+AUTOSAR\_TR\_BSWModuleList
+
+AUTOSAR\_TPS\_SystemTemplate
+
+AUTOSAR provides a General Specification on [Basic Software](#page-6-1) modules [\[2,](#page-7-3) SWS
+
+Thus, the specification [\[2,](#page-7-3) SWS BSW General] shall be considered as additional and
+
+9 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+BSW General], which is also valid for [SAE J1939 Network Management](#page-6-2).
+
+required specification for [SAE J1939 Network Management](#page-6-2).
+
+J1939
 
 <span id="page-9-0"></span>**4 Constraints and assumptions**
 
+The [J1939 Network Management](#page-6-2) module does not support all features defined in
+
+• Changing the [NAME](#page-6-19) of a [node](#page-6-9) using the Name Management protocol.
+
+• Detection of address violations by messages other than [AddressClaimed](#page-6-3).
+
+J1939 is developed by the SAE as a standard for heavy-duty on-highway, farming, and
+
+10 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+construction vehicles. It is not applicable to passenger cars or light trucks.
+
+• Changing the address of a [node](#page-6-9) after reception of CommandedAddress or after
+
 <span id="page-9-1"></span>**4.1 Limitations**
 
-<span id="page-9-2"></span>support for Name Management.
+[\[3,](#page-7-4) SAE J1939-81], especially:
 
-**4.2 Applicability to car domains**
+an address loss.
 
-10 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+<span id="page-9-2"></span>**4.2 Applicability to Car Domains**
 
-The J1939 Network Management module (J1939Nm) has interfaces towards the CAN Interface (CanIf), the J1939 Request Manager (J1939Rm), the Network Management Interface (Nm), the Diagnostic Event Manager (DEM), and the Default
+J1939
 
-The J1939 Network Management module includes header files of the CAN Interface, the Network Management Interface, the J1939 Request Manager, the Diagnostic
+<span id="page-10-0"></span>**5 Dependencies to Other Modules**
 
-For details, refer to the section 5.1.6 "Code file structure" of the SWS BSW General
+modules of the [J1939 Network Management](#page-6-2).
 
-For details, refer to the section 5.1.7 "Header file structure" of the SWS BSW General
+ager]).
 
-<span id="page-10-0"></span>**5 Dependencies to other modules**
+General].
 
-<span id="page-10-1"></span>Event Manager, and the Default Error Tracer.
+General].
 
-Error Tracer (DET).
+<span id="page-10-1"></span>**5.1 File Structure**
 
-**5.1 File structure**
+<span id="page-10-2"></span>**5.1.1 Code File Structure**
 
-<span id="page-10-3"></span>[\[4\].](#page-7-2)
+<span id="page-10-3"></span>**5.1.2 Header File Structure**
 
-[\[4\].](#page-7-2)
+The [\[4,](#page-7-5) EXP Layered Software Architecture] shows an overview of the neighboring
 
-<span id="page-10-2"></span>**5.1.1 Code file structure**
+The [J1939 Network Management](#page-6-2) module ([J1939Nm](#page-6-8)) has direct interfaces and/or configuration dependencies towards the [CAN Interface](#page-6-20) ([CanIf](#page-6-21), [\[5,](#page-7-6) SWS CAN Interface]), the [J1939 Request Manager](#page-6-10) ([J1939Rm](#page-6-22), [\[6,](#page-7-7) SWS SAE J1939 Request Manager]), the [Network Management Interface](#page-6-23) ([Nm](#page-6-24), [\[7,](#page-7-8) SWS Network Management]), the [Basic Software Mode Manager](#page-6-25) ([BswM](#page-6-26), see [\[8,](#page-7-9) SWS Basic Software Mode Manager]), the [Diagnostic Event Manager](#page-6-27) ([DEM](#page-6-28), [\[9,](#page-7-10) SWS Diagnostic Event Manager]), and the [Default Error Tracer](#page-6-29) ([DET](#page-6-30), [\[10,](#page-7-11) SWS Default Error Tracer]), and also to [Complex Drivers](#page-6-31) ([CDD](#page-6-32), see [\[11,](#page-7-12) CDD Design And Integration Guideline] and [\[12,](#page-7-13) TPS ECU Configuration]). Besides these, there are also indirect dependencies towards the [Communication Manager](#page-6-33) ([ComM](#page-6-34), [\[13,](#page-7-14) SWS Communication Man-
 
-**5.1.2 Header file structure**
+The [J1939 Network Management](#page-6-2) module includes header files of the [CAN Inter](#page-6-20)[face](#page-6-20), the [Network Management Interface](#page-6-23), the [J1939 Request Manager](#page-6-10), the
 
-11 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+For details, refer to the subsection 5.1.6 "Code file structure" of the [\[2,](#page-7-3) SWS BSW
 
-SWS\_J1939Nm\_00002, SWS\_J1939Nm\_00007,
+For details, refer to the subsection 5.1.7 "Header file structure" of the [\[2,](#page-7-3) SWS BSW
 
-SWS\_J1939Nm\_00003, SWS\_J1939Nm\_00032
+11 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-SWS\_J1939Nm\_00009, SWS\_J1939Nm\_00016, SWS\_J1939Nm\_00017, SWS\_J1939Nm\_00019,
+[Diagnostic Event Manager](#page-6-27), and the [Default Error Tracer](#page-6-29).
 
-SWS\_J1939Nm\_00014, SWS\_J1939Nm\_00016, SWS\_J1939Nm\_00017, SWS\_J1939Nm\_00018, SWS\_J1939Nm\_00019, SWS\_J1939Nm\_00020, SWS\_J1939Nm\_00021, SWS\_J1939Nm\_00062
+J1939
 
-SWS\_J1939Nm\_00016, SWS\_J1939Nm\_00017, SWS\_J1939Nm\_00018, SWS\_J1939Nm\_00019, SWS\_J1939Nm\_00022, SWS\_J1939Nm\_00023, SWS\_J1939Nm\_00043, SWS\_J1939Nm\_00062
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-SWS\_J1939Nm\_00010, SWS\_J1939Nm\_00011, SWS\_J1939Nm\_00015, SWS\_J1939Nm\_00021, SWS\_J1939Nm\_00044, SWS\_J1939Nm\_00045, SWS\_J1939Nm\_00063, SWS\_J1939Nm\_00064, SWS\_J1939Nm\_00065, SWS\_J1939Nm\_00066
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-SWS\_J1939Nm\_00010, SWS\_J1939Nm\_00013, SWS\_J1939Nm\_00061, SWS\_J1939Nm\_00063
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-SWS\_J1939Nm\_00033
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-SWS\_J1939Nm\_00031
+[\[SWS\\_J1939Nm\\_00059\]](#page-38-1) [\[SWS\\_J1939Nm\\_00060\]](#page-24-2)
 
-SWS\_J1939Nm\_00012
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-SWS\_J1939Nm\_00062
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-<span id="page-11-0"></span>**6 Requirements traceability**
+[\[SWS\\_J1939Nm\\_00005\]](#page-17-4)
 
-SRS\_BSW\_00407 Each BSW module shall
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-SRS\_J1939\_00030 The J1939 Network
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-SRS\_J1939\_00031 The J1939 Network
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-SRS\_J1939\_00032 The J1939 Network
+[\[SWS\\_J1939Nm\\_00005\]](#page-17-4) [\[SWS\\_J1939Nm\\_00025\]](#page-28-3) [\[SWS\\_J1939Nm\\_00026\]](#page-28-4) [\[SWS\\_J1939Nm\\_00067\]](#page-35-1)
 
-SRS\_J1939\_00033 The J1939 Network
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-SRS\_J1939\_00034 The J1939 Network
-
-SRS\_J1939\_00035 The J1939 Network
-
-SRS\_J1939\_00036 The J1939 Network
-
-SRS\_J1939\_00037 The J1939 Network
-
-claim
-
-Manager
-
-claim at startup
-
-address claims
+The following tables reference the requirements specified in [\[14,](#page-7-15) SRS SAE J1939] (Requirements on BSW Modules for SAE J1939) and [\[15,](#page-7-16) SRS BSW General] and
 
 **Requirement Description Satisfied by**
 
-provide a function to read out the version information of a dedicated module
+Layer (MCAL) may not have hard coded horizontal interfaces
 
-Management module shall provide an interface for module initialization
+shall provide a microcontroller abstraction layer which provides a standardized interface to higher software layers
 
-Management module shall provide an interface for module shutdown
+shall provide a hardware
 
-Management module shall report a failed address claim to the Diagnostic Event
+by a function defined in a common API in the Basis-SW
 
-Management module shall perform an initial address
+instead of functions where source code is used and runtime
 
-Management module shall react correctly to contending
+and configuration of Basic SW modules shall be preferably in
 
-Management module shall react to requests for the AddressClaimed PG
+specific methods to map objects
 
-Management module shall only allow communication after a successful address
+return a module specific types
 
-Management module shall delay communication after initial address claim
+configuration and conditions for
 
-implementation
+in a separate segment and shall
 
-12 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+12 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-This chapter defines the behavior of the J1939 Network Management module. The API of the module is defined in chapter [8,](#page-22-0) while the configuration is defined in chapter
+be loaded after the code
 
-The J1939 Network Management module supports transmission and reception of AddressClaimed PGs, and handling of requests for the AddressClaimed PG. It also ensures that the ECU does not send messages during the initial address claiming phase or after the ECU sent a CannotClaimAddress PG because it lost its address to
+<span id="page-11-4"></span>**[SRS\_BSW\_00385]** List possible error notifications [\[SWS\\_J1939Nm\\_00012\]](#page-26-4)
 
-This section contains description of auxiliary functionality of the J1939 Network
+Basic-SW component that is not required in the ECU shall be configurable at pre-compile-time
 
-The J1939 Network Management module is initialized via J1939Nm\_Init, and deinitialized via J1939Nm\_DeInit. Except for J1939Nm\_GetVersionInfo and J1939Nm\_Init, the API functions of the J1939 Network Management module may
+abstraction layer
 
-[SWS\_J1939Nm\_00002] ⌈A call to J1939Nm\_Init initializes all internal variables and sets the J1939 Network Management module to the initialized state.⌋
+<span id="page-11-5"></span>**[SRS\_BSW\_00005]** Modules of the µC Abstraction
 
-[SWS\_J1939Nm\_00003] ⌈A call to J1939Nm\_DeInit sets the J1939 Network
+<span id="page-11-6"></span>**[SRS\_BSW\_00161]** The AUTOSAR Basic Software
 
-[SWS\_J1939Nm\_00005] ⌈When J1939Nm\_Init is called in initialized state, the J1939 Network Management module shall not re-initialize its internal variables. It shall instead call Det\_ReportError with the error code J1939NM\_E\_REINIT if DET
+<span id="page-11-7"></span>**[SRS\_BSW\_00162]** The AUTOSAR Basic Software
 
-To be able to measure times, the J1939 Network Management module is triggered
+<span id="page-11-8"></span>**[SRS\_BSW\_00168]** SW components shall be tested
 
-[SWS\_J1939Nm\_00006] ⌈The J1939 Network Management module shall use the
+<span id="page-11-9"></span>**[SRS\_BSW\_00330]** It shall be allowed to use macros
 
-Management module back to the uninitialized state.⌋ (SRS\_J1939\_00031)
+is critical
 
-only be called after the module has been properly initialized.
+<span id="page-11-10"></span>**[SRS\_BSW\_00343]** The unit of time for specification
 
-<span id="page-12-4"></span>reporting is enabled via J1939NmDevErrorDetect.⌋ ()
+<span id="page-11-1"></span>**[SRS\_BSW\_00350]** All AUTOSAR Basic Software
 
-J1939Nm\_MainFunction for timing related purposes.⌋ ()
+errors.
 
-**7.2.2 Timing Related Functionality**
+<span id="page-11-12"></span>**[SRS\_BSW\_00375]** Basic Software Modules shall
 
-cyclically via the J1939Nm\_MainFunction.
+<span id="page-11-13"></span>**[SRS\_BSW\_00377]** A Basic Software Module can
 
-<span id="page-12-0"></span>**7 Functional specification**
+<span id="page-11-2"></span>**[SRS\_BSW\_00386]** The BSW shall specify the
 
-<span id="page-12-1"></span>[10.](#page-33-0)
+<span id="page-11-14"></span>**[SRS\_BSW\_00399]** Parameter-sets shall be located
 
-**7.1 Overview**
+<span id="page-11-11"></span>**[SRS\_BSW\_00351]** Encapsulation of compiler
 
-<span id="page-12-2"></span>a contending address claim.
+physical time unit
 
-**7.2 Module Handling**
+Modules shall allow the enabling/disabling of detection and reporting of development
 
-<span id="page-12-3"></span>Management module.
+report wake-up reasons
 
-**7.2.1 Initialization**
+detecting an error
 
-(SRS\_J1939\_00030)
+<span id="page-11-3"></span>**[SRS\_BSW\_00171]** Optional functionality of a
 
-13 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+<span id="page-11-0"></span>**6 Requirements Tracing**
 
-The recovery after a bus off must be delayed by a random time to avoid repeating bus offs when two nodes try to claim the same address. This random delay is also
+links to the fulfillment of these.
 
-required when sending a CannotClaimAddress PG after a contending address claim
+J1939
 
-<span id="page-13-1"></span>[SWS\_J1939Nm\_00068] ⌈The J1939Nm shall calculate a random number for delaying bus off recovery and transmission of a CannotClaimAddress PG. The
+[\[SWS\\_J1939Nm\\_00002\]](#page-17-5)
 
-[SWS\_J1939Nm\_00069] ⌈When J1939Nm\_GetBusOffDelay is called, J1939Nm shall return a random number based on the NAMEs of all nodes attached to the reported channel. This random number gives the delay time, based on the ticktime configured
+[\[SWS\\_J1939Nm\\_00033\]](#page-31-2)
 
-While the NM Interface handles network management states on channel level, the J1939 Network Management module needs a finer granularity, because several nodes can be attached to each channel. The connection of a node to one channel is
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-The following picture shows the internal NM related states of the J1939 Network Management module for one of its NodeChannels (i.e. one channel of a single node),
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-> SleepMode (NM\_MODE\_BUS\_SLEEP)
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-NetworkMode (NM\_MODE\_NETWORK) Offline (NM\_STATE\_OFFLINE)
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
 
-J1939Nm\_NetworkRequest() /CanIf\_Transmit(AC) Nm\_NetworkMode()
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_00012\]](#page-26-4)
+
+[\[SWS\\_J1939Nm\\_00012\]](#page-26-4)
+
+[\[SWS\\_J1939Nm\\_00012\]](#page-26-4)
+
+[\[SWS\\_J1939Nm\\_00012\]](#page-26-4)
+
+[\[SWS\\_J1939Nm\\_00012\]](#page-26-4)
+
+**Requirement Description Satisfied by**
+
+if a BSW module is initialized shall be initialized with value 0 before any APIs of the BSW
+
+a function to read out the version information of a dedicated module implementation
+
+instances of BSW modules shall
+
+initialized shall be configurable
+
+SW-C shall report error events only after the Dem is fully
+
+configuration parameter is implemented as const it should be placed into a separate c-file
+
+information is done within the
+
+template shall provide means to model the defined trigger conditions of schedulable
+
+Autosar Application Software shall return a Std\_ReturnType
+
+order to harmonize BSW
+
+production errors and extended
+
+detection of production errors the ability to heal from previously detected production errors
+
+production errors with the same
+
+13 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+production error detection
+
+<span id="page-12-0"></span>**[SRS\_BSW\_00406]** A static status variable denoting
+
+<span id="page-12-6"></span>**[SRS\_BSW\_00407]** Each BSW module shall provide
+
+<span id="page-12-7"></span>**[SRS\_BSW\_00413]** An index-based accessing of the
+
+be done
+
+<span id="page-12-8"></span>**[SRS\_BSW\_00416]** The sequence of modules to be
+
+<span id="page-12-9"></span>**[SRS\_BSW\_00417]** Software which is not part of the
+
+operational.
+
+<span id="page-12-11"></span>**[SRS\_BSW\_00422]** Pre-de-bouncing of error status
+
+Dem
+
+<span id="page-12-12"></span>**[SRS\_BSW\_00425]** The BSW module description
+
+objects
+
+harmonized
+
+<span id="page-12-15"></span>**[SRS\_BSW\_00456]** A Header file shall be defined in
+
+Modules
+
+production errors
+
+production errors
+
+<span id="page-12-16"></span>**[SRS\_BSW\_00458]** Classification of production errors
+
+<span id="page-12-1"></span>**[SRS\_BSW\_00466]** Classification of extended
+
+<span id="page-12-3"></span>**[SRS\_BSW\_00470]** Execution frequency of
+
+<span id="page-12-5"></span>**[SRS\_BSW\_00472]** Avoid detection of two
+
+<span id="page-12-2"></span>**[SRS\_BSW\_00469]** Fault detection and healing of
+
+<span id="page-12-4"></span>**[SRS\_BSW\_00471]** Do not cause dead-locks on
+
+root cause.
+
+<span id="page-12-13"></span>**[SRS\_BSW\_00449]** BSW Service APIs used by
+
+<span id="page-12-14"></span>**[SRS\_BSW\_00453]** BSW Modules shall be
+
+<span id="page-12-10"></span>**[SRS\_BSW\_00419]** If a pre-compile time
+
+module is called
+
+J1939
+
+[\[SWS\\_J1939Nm\\_00039\]](#page-36-4)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+**Requirement Description Satisfied by**
+
+from external devices
+
+<span id="page-13-16"></span>**[SRS\_BSW\_00479]** Interfaces for handling request
+
+<span id="page-13-18"></span>**[SRS\_BSW\_00492]** Reporting of security events
+
+<span id="page-13-20"></span>**[SRS\_BSW\_00495]** If tracing is enabled, all
+
+<span id="page-13-1"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-2"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-3"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-4"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-5"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-6"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-7"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-8"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-9"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-10"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-11"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-12"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-13"></span>**[SRS\_J1939\_-**
+
+<span id="page-13-14"></span>**[SRS\_J1939\_-**
+
+**00001]**
+
+**00002]**
+
+**00003]**
+
+**00004]**
+
+**00005]**
+
+**00006]**
+
+**00007]**
+
+**00008]**
+
+**00009]**
+
+**00010]**
+
+**00011]**
+
+**00012]**
+
+**00013]**
+
+**00014]**
+
+<span id="page-13-19"></span>**[SRS\_BSW\_00494]** ServiceInterface argument with
+
+during startup
+
+variant BAM
+
+a pointer datatype
+
+entry and exit points.
+
+AUTOSAR Basic Software Modules should allow tracing its
+
+The J1939 Transport Layer module shall be configurable to support only transport protocol
+
+The J1939 Transport Layer module shall identify each N-SDU with a unique identifier
+
+The J1939 Transport Layer module shall identify each N-PDU with a unique identifier
+
+shall be configurable
+
+configured
+
+configurable
+
+be configurable
+
+The N-PDUs used to transport a J1939Tp N-SDUs shall be statically configured
+
+The local addresses of the ECU
+
+The properties of a J1939Tp N-SDU shall be statically
+
+The queue size for transmitted PGs shall be configurable
+
+Requestable PGNs shall be
+
+The upper layers using J1939 Request Manager services shall
+
+The J1939 Transport Layer module shall implement an interface for initialization
+
+The J1939 Transport Layer services shall not be operational before initializing the module
+
+The J1939 Request Manager shall provide an interface for
+
+The J1939 Request Manager shall provide an interface for
+
+The J1939 Request Manager shall forward incoming requests to configured destinations
+
+14 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+module initialization
+
+module shutdown
+
+<span id="page-13-15"></span><span id="page-13-0"></span>**[SRS\_BSW\_00473]** Classification of transient faults [\[SWS\\_J1939Nm\\_NA\]](#page-64-1) **[SRS\_BSW\_00478]** Timing limits of main functions [\[SWS\\_J1939Nm\\_00006\]](#page-18-2)
+
+<span id="page-13-17"></span>**[SRS\_BSW\_00490]** List possible security events [\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+J1939
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_00002\]](#page-17-5) [\[SWS\\_J1939Nm\\_00007\]](#page-19-1) [\[SWS\\_J1939Nm\\_00031\]](#page-29-4)
+
+[\[SWS\\_J1939Nm\\_00003\]](#page-17-6) [\[SWS\\_J1939Nm\\_00032\]](#page-30-1)
+
+[\[SWS\\_J1939Nm\\_00012\]](#page-26-4)
+
+**Requirement Description Satisfied by**
+
+The J1939 Request Manager shall forward incoming acknowledgements to configured destinations
+
+The J1939 Request Manager shall provide an interface for transmission of request
+
+The J1939 Request Manager shall provide an interface for
+
+acknowledgement messages
+
+The J1939 Transport Layer module shall support the transport protocol variant BAM
+
+The J1939 Transport Layer module shall be compliant with the CAN Interface module
+
+The J1939 Transport Layer module shall handle unexpected PDUs according to the SAE
+
+Unused Bytes in N-PDUs shall
+
+The J1939 Transport Layer module shall be able to manage connections via BAM and CMDT
+
+The J1939 Request Manager
+
+shall support timeout supervision for outgoing
+
+The J1939 Network Management module shall provide an interface for module
+
+The J1939 Network Management module shall provide an interface for module
+
+The J1939 Network Management module shall report a failed address claim to the Diagnostic Event Manager
+
+15 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+notifications
+
+be supervised
+
+be padded
+
+in parallel
+
+requests
+
+initialization
+
+shutdown
+
+J1939 specification
+
+The AUTOSAR J1939 Transport Layer module shall support concurrent connections
+
+The AUTOSAR J1939 Transport Layer module shall support the transport protocol variant CMDT
+
+The timeout values of the J1939 transport protocol variants shall
+
+messages
+
+transmission of
+
+<span id="page-14-3"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-4"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-5"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-6"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-7"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-8"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-9"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-10"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-11"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-12"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-13"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-14"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-0"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-1"></span>**[SRS\_J1939\_-**
+
+<span id="page-14-2"></span>**[SRS\_J1939\_-**
+
+**00015]**
+
+**00016]**
+
+**00017]**
+
+**00018]**
+
+**00019]**
+
+**00020]**
+
+**00021]**
+
+**00022]**
+
+**00023]**
+
+**00024]**
+
+**00025]**
+
+**00026]**
+
+**00030]**
+
+**00031]**
+
+**00032]**
+
+J1939
+
+[\[SWS\\_J1939Nm\\_00009\]](#page-19-2) [\[SWS\\_J1939Nm\\_00016\]](#page-22-1) [\[SWS\\_J1939Nm\\_00017\]](#page-22-2) [\[SWS\\_J1939Nm\\_00019\]](#page-22-3) [\[SWS\\_J1939Nm\\_00062\]](#page-22-4) [\[SWS\\_J1939Nm\\_00073\]](#page-22-5)
+
+[\[SWS\\_J1939Nm\\_00014\]](#page-21-2) [\[SWS\\_J1939Nm\\_00016\]](#page-22-1) [\[SWS\\_J1939Nm\\_00017\]](#page-22-2) [\[SWS\\_J1939Nm\\_00018\]](#page-22-6) [\[SWS\\_J1939Nm\\_00019\]](#page-22-3) [\[SWS\\_J1939Nm\\_00020\]](#page-23-1) [\[SWS\\_J1939Nm\\_00021\]](#page-23-2) [\[SWS\\_J1939Nm\\_00062\]](#page-22-4) [\[SWS\\_J1939Nm\\_00068\]](#page-18-3) [\[SWS\\_J1939Nm\\_00069\]](#page-18-4) [\[SWS\\_J1939Nm\\_00073\]](#page-22-5) [\[SWS\\_J1939Nm\\_00074\]](#page-23-3)
+
+[\[SWS\\_J1939Nm\\_00016\]](#page-22-1) [\[SWS\\_J1939Nm\\_00017\]](#page-22-2) [\[SWS\\_J1939Nm\\_00018\]](#page-22-6) [\[SWS\\_J1939Nm\\_00019\]](#page-22-3) [\[SWS\\_J1939Nm\\_00022\]](#page-24-3) [\[SWS\\_J1939Nm\\_00023\]](#page-24-4) [\[SWS\\_J1939Nm\\_00043\]](#page-35-2) [\[SWS\\_J1939Nm\\_00062\]](#page-22-4) [\[SWS\\_J1939Nm\\_00073\]](#page-22-5)
+
+[\[SWS\\_J1939Nm\\_00010\]](#page-20-0) [\[SWS\\_J1939Nm\\_00011\]](#page-20-1) [\[SWS\\_J1939Nm\\_00015\]](#page-21-3) [\[SWS\\_J1939Nm\\_00021\]](#page-23-2) [\[SWS\\_J1939Nm\\_00044\]](#page-31-3) [\[SWS\\_J1939Nm\\_00045\]](#page-32-2) [\[SWS\\_J1939Nm\\_00063\]](#page-20-2) [\[SWS\\_J1939Nm\\_00064\]](#page-20-3) [\[SWS\\_J1939Nm\\_00065\]](#page-21-4) [\[SWS\\_J1939Nm\\_00066\]](#page-21-5)
+
+[\[SWS\\_J1939Nm\\_00010\]](#page-20-0) [\[SWS\\_J1939Nm\\_00013\]](#page-20-4) [\[SWS\\_J1939Nm\\_00061\]](#page-20-5) [\[SWS\\_J1939Nm\\_00063\]](#page-20-2)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+**Requirement Description Satisfied by**
+
+The J1939 Network Management module shall perform an initial address claim
+
+The J1939 Network
+
+The J1939 Network
+
+The J1939 Network
+
+The J1939 Network
+
+address claim
+
+module
+
+TP frames
+
+Claimed PG
+
+Management module shall react correctly to contending address
+
+Management module shall react to requests for the Address
+
+Management module shall only allow communication after a successful address claim
+
+Management module shall delay communication after initial
+
+The J1939 Transport Layer module shall provide an API to shut down operation of the
+
+The J1939 Transport Layer module shall be able to cope with invalid values in received
+
+The AUTOSAR J1939 Transport Layer module shall be based on SAE J1939 specifications
+
+16 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+at startup
+
+claims
+
+<span id="page-15-1"></span>**[SRS\_J1939\_-**
+
+<span id="page-15-0"></span>**[SRS\_J1939\_-**
+
+<span id="page-15-4"></span>**[SRS\_J1939\_-**
+
+<span id="page-15-2"></span>**[SRS\_J1939\_-**
+
+<span id="page-15-3"></span>**[SRS\_J1939\_-**
+
+<span id="page-15-5"></span>**[SRS\_J1939\_-**
+
+<span id="page-15-6"></span>**[SRS\_J1939\_-**
+
+<span id="page-15-7"></span>**[SRS\_J1939\_-**
+
+**00037]**
+
+**00038]**
+
+**00039]**
+
+**00040]**
+
+**00036]**
+
+**00035]**
+
+**00033]**
+
+**00034]**
+
+J1939
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+[\[SWS\\_J1939Nm\\_00073\]](#page-22-5) [\[SWS\\_J1939Nm\\_00074\]](#page-23-3)
+
+[\[SWS\\_J1939Nm\\_00071\]](#page-25-2) [\[SWS\\_J1939Nm\\_00072\]](#page-25-3)
+
+[\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+**Requirement Description Satisfied by**
+
+in the layered software
+
+architecture
+
+channels
+
+N-SDUs
+
+timeout
+
+frames
+
+MetaData
+
+The J1939 Transport Layer module shall implement
+
+The J1939 Transport Layer interface shall be independent of
+
+The J1939 Transport Layer module shall support generic
+
+The J1939 Transport Layer module shall support generic
+
+The J1939 Transport Layer module shall handle protocol
+
+The J1939 Transport Layer module shall support automatic calculation of block sizes
+
+The J1939 Transport Layer module shall support retransmission of lost TP.DT
+
+The J1939 Transport Layer module shall support cancellation of ongoing reception and transmission
+
+J1939 Modules shall support
+
+The J1939 Request Manager shall route incoming requests and acknowledgements to connected channels
+
+Management module shall route received address claims to connected channels
+
+<span id="page-16-11"></span>**[SRS\_J1939\_NA]** [\[SWS\\_J1939Nm\\_NA\]](#page-64-1)
+
+17 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+The J1939 Network
+
+its internal configuration
+
+transport protocol functionalities
+
+<span id="page-16-2"></span>**[SRS\_J1939\_-**
+
+<span id="page-16-3"></span>**[SRS\_J1939\_-**
+
+<span id="page-16-4"></span>**[SRS\_J1939\_-**
+
+<span id="page-16-5"></span>**[SRS\_J1939\_-**
+
+<span id="page-16-6"></span>**[SRS\_J1939\_-**
+
+<span id="page-16-7"></span>**[SRS\_J1939\_-**
+
+<span id="page-16-8"></span>**[SRS\_J1939\_-**
+
+<span id="page-16-9"></span>**[SRS\_J1939\_-**
+
+<span id="page-16-0"></span>**[SRS\_J1939\_-**
+
+<span id="page-16-10"></span>**[SRS\_J1939\_-**
+
+<span id="page-16-1"></span>**[SRS\_J1939\_-**
+
+**00041]**
+
+**00042]**
+
+**00043]**
+
+**00044]**
+
+**00045]**
+
+**00046]**
+
+**00047]**
+
+**00048]**
+
+**00049]**
+
+**00050]**
+
+**00051]**
+
+J1939
+
+<span id="page-17-0"></span>**7 Functional Specification**
+
+[chapter](#page-41-0) [10.](#page-41-0)
+
+<span id="page-17-1"></span>**7.1 Overview**
+
+to a contending address claim.
+
+<span id="page-17-2"></span>**7.2 Module Handling**
+
+*[J1939\\_00030,](#page-14-0) [SRS\\_BSW\\_00406\)](#page-12-0)*
+
+*[00350,](#page-11-1) [SRS\\_BSW\\_00386\)](#page-11-2)*
+
+[Management](#page-6-2) module.
+
+<span id="page-17-3"></span>**7.2.1 Initialization**
+
+This chapter defines the behavior of the [J1939 Network Management](#page-6-2) module. The API of the module is defined in [chapter](#page-28-0) [8,](#page-28-0) while the configuration is defined in chapter
+
+The [J1939 Network Management](#page-6-2) module supports transmission and reception of [AddressClaimed](#page-6-3) [PGs](#page-6-6), and handling of requests for the [AddressClaimed](#page-6-3) [PG](#page-6-6). It also ensures that the ECU does not send messages during the initial address claiming phase or after the ECU sent a [CannotClaimAddress](#page-6-3) [PG](#page-6-6) because it lost its address
+
+This section contains description of auxiliary functionality of the [J1939 Network](#page-6-2)
+
+The [J1939 Network Management](#page-6-2) module is initialized via [J1939Nm\\_Init](#page-29-5), and de-initialized via [J1939Nm\\_DeInit](#page-30-2). Except for [J1939Nm\\_GetVersionInfo](#page-31-4) and [J1939Nm\\_Init](#page-29-5), the API functions of the [J1939 Network Management](#page-6-2) module
+
+<span id="page-17-5"></span>**[SWS\_J1939Nm\_00002]** dA call to [J1939Nm\\_Init](#page-29-5) initializes all internal variables and sets the [J1939 Network Management](#page-6-2) module to the initialized state.c*[\(SRS\\_-](#page-14-0)*
+
+<span id="page-17-6"></span>**[SWS\_J1939Nm\_00003]** dA call to [J1939Nm\\_DeInit](#page-30-2) sets the [J1939 Network](#page-6-2)
+
+<span id="page-17-4"></span>**[SWS\_J1939Nm\_00005]** dWhen [J1939Nm\\_Init](#page-29-5) is called in initialized state, the [J1939 Network Management](#page-6-2) module shall not re-initialize its internal variables. It shall instead call Det\_ReportError with the error code [J1939NM\\_E\\_REINIT](#page-25-4) if development error detection is enabled via [J1939NmDevErrorDetect](#page-47-0).c*[\(SRS\\_BSW\\_-](#page-11-1)*
+
+18 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+[Management](#page-6-2) module back to the uninitialized state.c*[\(SRS\\_J1939\\_00031\)](#page-14-1)*
+
+may only be called after the module has been properly initialized.
+
+J1939
+
+To be able to measure times, the [J1939 Network Management](#page-6-2) module is triggered
+
+<span id="page-18-2"></span>**[SWS\_J1939Nm\_00006]** dThe [J1939 Network Management](#page-6-2) module shall use the
+
+The recovery after a bus off must be delayed by a random time to avoid repeating bus offs when two [nodes](#page-6-9) try to claim the same address. This random delay is also required when sending a [CannotClaimAddress](#page-6-3) [PG](#page-6-6) after a contending address claim or after
+
+<span id="page-18-3"></span>**[SWS\_J1939Nm\_00068]** dThe [J1939Nm](#page-6-8) shall calculate a random number for delaying bus off recovery and transmission of a [CannotClaimAddress](#page-6-3) [PG](#page-6-6). The calculation
+
+<span id="page-18-4"></span>**[SWS\_J1939Nm\_00069]** dWhen [J1939Nm\\_GetBusOffDelay](#page-33-2) is called, [J1939Nm](#page-6-8) shall return a random number based on the [NAMEs](#page-6-19) of all [nodes](#page-6-9) attached to the reported channel. This random number gives the delay time, based on the tick time
+
+While the [NM Interface](#page-6-23) handles network management states on channel level, the [J1939 Network Management](#page-6-2) module needs a finer granularity, because several [nodes](#page-6-9) can be attached to each channel. The connection of a [node](#page-6-9) to one channel is
+
+The following picture shows the internal NM related states of the [J1939 Network](#page-6-2) [Management](#page-6-2) module for one of its [NodeChannels](#page-6-35) (i.e. one channel of a single
+
+19 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+configured via [J1939NmBusOffDelayTickPeriod](#page-46-2).c*[\(SRS\\_J1939\\_00034\)](#page-15-0)*
+
+[J1939Nm\\_MainFunction](#page-36-5) for timing related purposes.c*[\(SRS\\_BSW\\_00478\)](#page-13-0)*
+
+<span id="page-18-0"></span>**7.2.2 Timing Related Functionality**
+
+cyclically via the [J1939Nm\\_MainFunction](#page-36-5).
+
+a request for the [AddressClaimed](#page-6-3) [PG](#page-6-6).
+
+called [NodeChannel](#page-6-35) hereafter.
+
+[node](#page-6-9)), and the transitions between these states:
+
+shall use the [NAME](#page-6-19) of a [node](#page-6-9) as seed.c*[\(SRS\\_J1939\\_00034\)](#page-15-0)*
+
+<span id="page-18-1"></span>**7.3 Network Management States of the J1939Nm**
+
+J1939
 
 BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_OFFLINE)
 
 /BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_NORMAL\_OPERATION)
-
-AcLost Claiming
-
-J1939Nm\_RxIndication(AC)
-
-NormalOperation (NM\_STATE\_NORMAL\_OPERATION)
-
-250ms
-
-or after a request for the AddressClaimed PG.
-
-<span id="page-13-0"></span>via J1939NmBusOffDelayTickPeriod.⌋ ()
-
-and the transitions between these states:
-
-/BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_OFFLINE)
-
-and to the Basic Software Mode Manager (BswM).
-
-J1939Nm\_Init()
-
-called NodeChannel hereafter.
 
 PowerOff
 
@@ -458,1093 +1264,1075 @@ J1939Nm\_NetworkRelease() /Nm\_BusSleepMode()
 
 (NM\_STATE\_BUS\_SLEEP)
 
+/BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_OFFLINE)
+
+[face](#page-6-23) and to the [Basic Software Mode Manager](#page-6-25).
+
+ports states to the [BswM](#page-6-26) separately for each [NodeChannel](#page-6-35).
+
+work request issued from the [ComM](#page-6-34) via [NM Interface](#page-6-23).
+
 J1939Nm\_RxIndication(AC)
 
-calculation shall use the NAME of a node as seed.⌋ ()
+<span id="page-19-0"></span>**7.3.1 ECU Startup**
 
-**7.3 Network Management States of the J1939Nm**
+[nels](#page-6-35).c*[\(SRS\\_J1939\\_00030\)](#page-14-0)*
 
-14 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+*[\(SRS\\_J1939\\_00033\)](#page-15-1)*
 
-**Figure 1: Internal states of J1939Nm with startup delay**
+J1939Nm\_Init()
 
-The J1939 Network Management module reports state changes to the NM Interface
+SleepMode (NM\_MODE\_BUS\_SLEEP)
 
-While the states reported to the NM Interface are accumulated states of all NodeChannels of a CAN channel, the J1939 Network Management module reports
+NetworkMode (NM\_MODE\_NETWORK) Offline (NM\_STATE\_OFFLINE)
 
-The J1939 Network Management module starts all NodeChannels in 'SleepMode' (corresponding to NM\_MODE\_BUS\_SLEEP). The CAN channels will be switched to 'NetworkMode' (corresponding to NM\_MODE\_NETWORK) immediately afterwards
+J1939Nm\_NetworkRequest() /CanIf\_Transmit(AC) Nm\_NetworkMode()
 
-[SWS\_J1939Nm\_00007] ⌈During initialization via J1939Nm\_Init, the J1939 Network Management module shall silently assume the 'SleepMode' for all NodeChannels.⌋
+AcLost Claiming
 
-[SWS\_J1939Nm\_00009] ⌈A call to J1939Nm\_NetworkRequest shall set all NodeChannels of the reported channel to 'NetworkMode'. The J1939 Network Management module shall notify this mode change to the NM Interface via Nm\_NetworkMode, and shall trigger transmission of an AddressClaimed PG for each NodeChannel where J1939NmChannelUsesAddressArbitration is enabled.⌋
+J1939Nm\_RxIndication(AC)
 
-The transmission of the AddressClaimed PG is described in detail in section [7.4.](#page-16-1)
+NormalOperation (NM\_STATE\_NORMAL\_OPERATION)
 
-When entering the network mode, the behavior of the J1939 Network Management module depends on the configuration parameter J1939NmNodeStartupDelay. Controlled by this parameter, the J1939 Network Management module switches the state of the affected NodeChannels either to the sub state 'Claiming' of the state 'Offline' (corresponding to NM\_STATE\_OFFLINE), or to the state 'NormalOperation'
+**Figure 7.1: Internal states of J1939Nm with startup delay**
 
-[SWS\_J1939Nm\_00010] ⌈If a node of the J1939 Network Management module is configured for deferred online state (J1939NmNodeStartUpDelay enabled), its NodeChannels shall enter the sub state 'Claiming' of the state 'Offline' immediately after the switch from 'SleepMode' to 'NetworkMode'. The J1939 Network Management module shall report this state change to the Basic Software Mode Manager via BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_OFFLINE).⌋
+The [J1939 Network Management](#page-6-2) module reports state changes to the [NM Inter-](#page-6-23)
 
-[SWS\_J1939Nm\_00011] ⌈If a node of the J1939 Network Management module is configured for immediate online state (J1939NmNodeStartUpDelay disabled), its NodeChannels shall enter the state 'NormalOperation' immediately after the switch from 'SleepMode' to 'NetworkMode'. The J1939 Network Management module shall report this state change to the Basic Software Mode Manager via BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_NORMAL\_OPERATION).⌋
+While the states reported to the [NM Interface](#page-6-23) are accumulated states of all [NodeChannels](#page-6-35) of a CAN channel, the [J1939 Network Management](#page-6-2) module re-
 
-<span id="page-14-0"></span>states to the BswM separately for each NodeChannel.
+The [J1939 Network Management](#page-6-2) module starts all [NodeChannels](#page-6-35) in 'SleepMode' (corresponding to NM\_MODE\_BUS\_SLEEP). The CAN channels will be switched to 'NetworkMode' (corresponding to NM\_MODE\_NETWORK) immediately afterwards by a net-
 
-by a network request issued from the ComM via NM Interface.
+<span id="page-19-1"></span>**[SWS\_J1939Nm\_00007]** dDuring initialization via [J1939Nm\\_Init](#page-29-5), the [J1939 Net](#page-6-2)[work Management](#page-6-2) module shall silently assume the 'SleepMode' for all [NodeChan-](#page-6-35)
+
+<span id="page-19-2"></span>**[SWS\_J1939Nm\_00009]** dA call to [J1939Nm\\_NetworkRequest](#page-31-5) shall set all [NodeChannels](#page-6-35) of the reported channel to 'NetworkMode'. The [J1939 Network](#page-6-2) [Management](#page-6-2) module shall notify this mode change to the [NM Interface](#page-6-23) via Nm\_NetworkMode, and shall trigger transmission of an [AddressClaimed](#page-6-3) [PG](#page-6-6) for each [NodeChannel](#page-6-35) where [J1939NmChannelUsesAddressArbitration](#page-50-0) is enabled.c
+
+The transmission of the [AddressClaimed](#page-6-3) [PG](#page-6-6) is described in detail in [section](#page-22-0) [7.4.](#page-22-0)
+
+20 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+250ms
+
+J1939
+
+When entering the network mode, the behavior of the [J1939 Network Management](#page-6-2) module depends on the configuration parameter [J1939NmNodeStartUpDelay](#page-57-0). Controlled by this parameter, the [J1939 Network Management](#page-6-2) module switches the state of the affected [NodeChannels](#page-6-35) either to the sub state 'Claiming' of the state 'Offline' (corresponding to NM\_STATE\_OFFLINE), or to the state 'NormalOperation'
+
+<span id="page-20-0"></span>**[SWS\_J1939Nm\_00010]** dIf a [node](#page-6-9) of the [J1939 Network Management](#page-6-2) module is configured for deferred online state ([J1939NmNodeStartUpDelay](#page-57-0) enabled), its [NodeChannels](#page-6-35) shall enter the sub state 'Claiming' of the state 'Offline' immediately after the switch from 'SleepMode' to 'NetworkMode'. The [J1939 Network Manage](#page-6-2)[ment](#page-6-2) module shall report this state change to the [Basic Software Mode Manager](#page-6-25) via BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_OFFLINE).c*[\(SRS\\_-](#page-15-2)*
+
+<span id="page-20-1"></span>**[SWS\_J1939Nm\_00011]** dIf a [node](#page-6-9) of the [J1939 Network Management](#page-6-2) module is configured for immediate online state ([J1939NmNodeStartUpDelay](#page-57-0) disabled), its [NodeChannels](#page-6-35) shall enter the state 'NormalOperation' immediately after the switch from 'SleepMode' to 'NetworkMode'. The [J1939 Network Management](#page-6-2) module shall report this state change to the [Basic Software Mode Manager](#page-6-25) via BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_NORMAL\_OPERATION)
+
+<span id="page-20-2"></span>**[SWS\_J1939Nm\_00063]** dWhen all [NodeChannels](#page-6-35) of a channel are configured for deferred online state ([J1939NmNodeStartUpDelay](#page-57-0) enabled), the [J1939 Network](#page-6-2) [Management](#page-6-2) module shall report the state change of these [NodeChannels](#page-6-35) to the 'Offline' state immediately to the [NM Interface](#page-6-23) via Nm\_StateChangeNotification
+
+<span id="page-20-3"></span>**[SWS\_J1939Nm\_00064]** dWhen the first [NodeChannel](#page-6-35) of a channel changes its state to 'NormalOperation', the [J1939 Network Management](#page-6-2) module shall report this state change immediately to the [NM Interface](#page-6-23) via Nm\_StateChangeNotification(NM\_STATE\_NORMAL\_OPERATION).c*[\(SRS\\_-](#page-15-2)*
+
+When a [NodeChannel](#page-6-35) has stayed for 250ms in state 'Claiming' after transmission of
+
+<span id="page-20-5"></span>**[SWS\_J1939Nm\_00061]** dWhen [J1939Nm\\_TxConfirmation](#page-34-3) is called with result E\_OK for the initial [AddressClaimed](#page-6-3) [PG](#page-6-6) of a [NodeChannel](#page-6-35) (transmitted during the transition to the 'Claiming' sub state), the [J1939 Network Management](#page-6-2) module
+
+<span id="page-20-4"></span>**[SWS\_J1939Nm\_00013]** dWhen the delay timer of a [NodeChannel](#page-6-35) expires in sub state 'Claiming', the [J1939 Network Management](#page-6-2) module shall switch that [NodeChannel](#page-6-35) to state 'NormalOperation' and shall report this state change to the [Basic Software Mode Manager](#page-6-25) via
+
+21 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
 (corresponding to NM\_STATE\_NORMAL\_OPERATION).
 
-The NM Interface expects an accumulated channel state.
+The [NM Interface](#page-6-23) expects an accumulated channel state.
 
-(SRS\_J1939\_00036, SRS\_J1939\_00037)
+(NM\_STATE\_OFFLINE).c*[\(SRS\\_J1939\\_00036,](#page-15-2) [SRS\\_J1939\\_00037\)](#page-15-3)*
 
-**7.3.1 ECU Startup**
+the initial [AddressClaimed](#page-6-3) [PG](#page-6-6), it will switch to state 'NormalOperation'.
 
-(SRS\_J1939\_00030)
+shall start the delay timer for this [NodeChannel](#page-6-35).c*[\(SRS\\_J1939\\_00037\)](#page-15-3)*
 
-(SRS\_J1939\_00033)
+*[J1939\\_00036,](#page-15-2) [SRS\\_J1939\\_00037\)](#page-15-3)*
 
-(SRS\_J1939\_00036)
+.c*[\(SRS\\_J1939\\_00036\)](#page-15-2)*
 
-15 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+*[J1939\\_00036\)](#page-15-2)*
 
-[SWS\_J1939Nm\_00063] ⌈When all NodeChannels of a channel are configured for deferred online state (J1939NmNodeStartUpDelay enabled), the J1939 Network Management module shall report the state change of these NodeChannels to the 'Offline' state immediately to the NM Interface via Nm\_StateChangeNotification(NM\_STATE\_OFFLINE).⌋ (SRS\_J1939\_00036,
+J1939
 
-[SWS\_J1939Nm\_00064] ⌈When the first NodeChannel of a channel changes its state to 'NormalOperation', the J1939 Network Management module shall report this state change immediately to the NM Interface via
+BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_NORMAL\_OPERATION)
 
-When a NodeChannel has stayed for 250ms in state 'Claiming' after transmission of
+When a [node](#page-6-9) of the [J1939 Network Management](#page-6-2) module loses its claimed address on one of its channels (see [section](#page-23-0) [7.5\)](#page-23-0), it will switch that [NodeChannel](#page-6-35) to the sub state 'AcLost' of state 'Offline', notifying the [NM Interface](#page-6-23) and the [BswM](#page-6-26) of this state change and sending a [CannotClaimAddress](#page-6-3) [PG](#page-6-6) for the losing [node](#page-6-9) on that channel
 
-[SWS\_J1939Nm\_00061] ⌈When J1939Nm\_TxConfirmation is called with result E\_OK for the initial AddressClaimed PG of a NodeChannel (transmitted during the transition to the 'Claiming' sub state), the J1939 Network Management module shall start the
+<span id="page-21-2"></span>**[SWS\_J1939Nm\_00014]** dWhen a [NodeChannel](#page-6-35) loses its address in 'NetworkMode', it shall switch to the sub state 'AcLost' of state 'Offline' and, after a delay calculated according to [\[SWS\\_J1939Nm\\_00068\]](#page-18-3), trigger transmission of a [CannotClaimAddress](#page-6-3)
 
-[SWS\_J1939Nm\_00013] ⌈When the delay timer of a NodeChannel expires in sub state 'Claiming', the J1939 Network Management module shall switch that NodeChannel to state 'NormalOperation' and shall report this state change to the Basic Software Mode Manager via BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_NORMAL\_OPERATION).⌋
+<span id="page-21-4"></span>**[SWS\_J1939Nm\_00065]** dWhen a [NodeChannel](#page-6-35) switches from state 'NormalOperation' to the sub state 'AcLost' of state 'Offline', the [J1939 Net](#page-6-2)[work Management](#page-6-2) module shall notify the [Basic Software Mode Manager](#page-6-25) via BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_OFFLINE).c*[\(SRS\\_-](#page-15-2)*
 
-When a node of the J1939 Network Management module loses its claimed address on one of its channels (see section [7.5\)](#page-17-0), it will switch that NodeChannel to the sub state 'AcLost' of state 'Offline', notifying the NM Interface and the BswM of this state change and sending a CannotClaimAddress PG for the losing node on that channel
+<span id="page-21-5"></span>**[SWS\_J1939Nm\_00066]** dWhen the last [NodeChannel](#page-6-35) of a channel changes its state to 'Offline', the [J1939 Network Management](#page-6-2) module shall report this state change immediately to the [NM Interface](#page-6-23) via Nm\_StateChangeNotification
 
-[SWS\_J1939Nm\_00014] ⌈When a NodeChannel loses its address in 'NetworkMode', it shall switch to the sub state 'AcLost' of state 'Offline' and, after a delay calculated according to [\[SWS\\_J1939Nm\\_00068\],](#page-13-1) trigger transmission of a CannotClaimAddress
+To shut down the network, [ComM](#page-6-34) calls the Nm\_NetworkRelease API of the [NM In](#page-6-23)[terface](#page-6-23), which in turn calls [J1939Nm\\_NetworkRelease](#page-32-3). The [J1939 Network](#page-6-2) [Management](#page-6-2) module will then switch to 'SleepMode', and notify this to the [NM In-](#page-6-23)
 
-[SWS\_J1939Nm\_00065] ⌈When a NodeChannel switches from state 'NormalOperation' to the sub state 'AcLost' of state 'Offline', the J1939 Network Management module shall notify the Basic Software Mode Manager via
+<span id="page-21-3"></span>**[SWS\_J1939Nm\_00015]** dA call to [J1939Nm\\_NetworkRelease](#page-32-3) shall set all [NodeChannels](#page-6-35) of the reported channel to 'SleepMode'. The J1939 Network Management module shall notify this mode change to the [NM Interface](#page-6-23) via Nm\_BusSleepMode, and shall report a state change to 'SleepMode' to the [NM In](#page-6-23)[terface](#page-6-23) via Nm\_StateChangeNotification(NM\_STATE\_BUS\_SLEEP) and to [BswM](#page-6-26) via BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_BUS\_SLEEP)
 
-BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_OFFLINE).⌋
+22 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-Nm\_StateChangeNotification(NM\_STATE\_NORMAL\_OPERATION).⌋
+.c*[\(SRS\\_J1939\\_00037\)](#page-15-3)*
 
-the initial AddressClaimed PG, it will switch to state 'NormalOperation'.
+<span id="page-21-0"></span>**7.3.2 Address Loss**
 
-delay timer for this NodeChannel.⌋ (SRS\_J1939\_00037)
+(see [section](#page-22-0) [7.4\)](#page-22-0).
 
-SRS\_J1939\_00037)
+*[J1939\\_00036\)](#page-15-2)*
 
-(SRS\_J1939\_00036)
+[terface](#page-6-23).
 
-<span id="page-15-0"></span>(SRS\_J1939\_00037)
+[PG](#page-6-6).c*[\(SRS\\_J1939\\_00034\)](#page-15-0)*
 
-**7.3.2 Address Loss**
+<span id="page-21-1"></span>**7.3.3 ECU Shutdown**
 
-(see section [7.4\)](#page-16-1).
+.c*[\(SRS\\_J1939\\_00036\)](#page-15-2)*
 
-PG.⌋ (SRS\_J1939\_00034)
+(NM\_STATE\_OFFLINE).c*[\(SRS\\_J1939\\_00036\)](#page-15-2)*
 
-(SRS\_J1939\_00036)
+J1939
 
-16 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+<span id="page-22-0"></span>**7.4 Transmission of AddressClaimed**
 
-[SWS\_J1939Nm\_00066] ⌈When the last NodeChannel of a channel changes its state to 'Offline', the J1939 Network Management module shall report this state change immediately to the NM Interface via
+*[J1939\\_00035\)](#page-15-4)*
 
-To shut down the network, ComM calls the Nm\_NetworkRelease API of the NM Interface, which in turn calls J1939Nm\_NetworkRelease. The J1939 Network Management module will then switch to 'SleepMode', and notify this to the NM
+a state change.
 
-[SWS\_J1939Nm\_00015] ⌈A call to J1939Nm\_NetworkRelease shall set all NodeChannels of the reported channel to 'SleepMode'. The J1939 Network Management module shall notify this mode change to the NM Interface via Nm\_BusSleepMode, and shall report a state change to 'SleepMode' to the NM Interface via Nm\_StateChangeNotification(NM\_STATE\_BUS\_SLEEP) and to BswM via BswM\_J1939Nm\_StateChangeNotification(NM\_STATE\_BUS\_SLEEP).⌋
+*[00035\)](#page-15-4)*
 
-For each NodeChannel, the J1939 Network Management module needs to ensure that a contending AddressClaimed PG or a request for AddressClaimed is answered by at least one AddressClaimed PG. If an AddressClaimed PG is still pending for that NodeChannel, but now a CannotClaimAddress PG must be sent, it suffices to send the CannotClaimAddress. Therefore, a single buffer per NodeChannel that stores
+*[00035\)](#page-15-4)*
 
-For the transmission of both the AddressClaimed and the CannotClaimAddress PG, the J1939 Network Management module uses just one PDU per channel with
+[nel](#page-6-35) that stores only the last transmission request is sufficient.
 
-[SWS\_J1939Nm\_00016] ⌈When the J1939 Network Management module needs to send an AddressClaimed (or CannotClaimAddress) PG, and no previous transmission is pending, it shall directly forward the corresponding PDU to the CAN Interface via CanIf\_Transmit.⌋ (SRS\_J1939\_00033, SRS\_J1939\_00034,
+*[J1939\\_00034,](#page-15-0) [SRS\\_J1939\\_00035,](#page-15-4) [SRS\\_J1939\\_00049\)](#page-16-0)*
 
-[SWS\_J1939Nm\_00073] ⌈The J1939 Network Management module shall use a meta data item of type CAN\_ID\_32 to provide the source address of transmitted AddressClaimed and CannotClaimAddress PGs. The source address resides in the
+*[\(SRS\\_J1939\\_00033,](#page-15-1) [SRS\\_J1939\\_00034,](#page-15-0) [SRS\\_J1939\\_00035\)](#page-15-4)*
 
-[SWS\_J1939Nm\_00017] ⌈When the J1939 Network Management module needs to send an AddressClaimed (or CannotClaimAddress) PG, and the CAN Interface has not yet called J1939Nm\_TxConfirmation for the previous transmission, the J1939 Network Management module shall buffer this PG for later transmission.⌋
+[notClaimAddress](#page-6-3) [PG](#page-6-6).c*[\(SRS\\_J1939\\_00034,](#page-15-0) [SRS\\_J1939\\_00035\)](#page-15-4)*
 
-<span id="page-16-0"></span>Nm\_StateChangeNotification(NM\_STATE\_OFFLINE).⌋ (SRS\_J1939\_00036)
+variable [source address](#page-6-7) contained in the meta data of the PDU.
 
-**7.3.3 ECU Shutdown**
+For each [NodeChannel](#page-6-35), the [J1939 Network Management](#page-6-2) module needs to ensure that a contending [AddressClaimed](#page-6-3) [PG](#page-6-6) or a request for [AddressClaimed](#page-6-3) is answered by at least one [AddressClaimed](#page-6-3) [PG](#page-6-6). If an [AddressClaimed](#page-6-3) [PG](#page-6-6) is still pending for that [NodeChannel](#page-6-35), but now a [CannotClaimAddress](#page-6-3) [PG](#page-6-6) must be sent, it suffices to send the [CannotClaimAddress](#page-6-3). Therefore, a single buffer per [NodeChan-](#page-6-35)
 
-<span id="page-16-1"></span>(SRS\_J1939\_00036)
+For the transmission of both the [AddressClaimed](#page-6-3) and the [CannotClaimAddress](#page-6-3) [PG](#page-6-6), the [J1939 Network Management](#page-6-2) module uses just one PDU per channel with
 
-SRS\_J1939\_00035)
+<span id="page-22-1"></span>**[SWS\_J1939Nm\_00016]** dWhen the [J1939 Network Management](#page-6-2) module needs to send an [AddressClaimed](#page-6-3) (or [CannotClaimAddress](#page-6-3)) [PG](#page-6-6), and no previous transmission is pending, it shall directly forward the corresponding PDU to the [CAN In](#page-6-20)[terface](#page-6-20) via CanIf\_Transmit.c*[\(SRS\\_J1939\\_00033,](#page-15-1) [SRS\\_J1939\\_00034,](#page-15-0) [SRS\\_-](#page-15-4)*
 
-**7.4 Transmission of AddressClaimed**
+<span id="page-22-5"></span>**[SWS\_J1939Nm\_00073]** dThe [J1939 Network Management](#page-6-2) module shall use a meta data item of type CAN\_ID\_32 to provide the [source address](#page-6-7) of transmitted [AddressClaimed](#page-6-3) and [CannotClaimAddress](#page-6-3) [PGs](#page-6-6). The [source address](#page-6-7) resides in the last (least significant) byte of the meta data item.c*[\(SRS\\_J1939\\_00033,](#page-15-1) [SRS\\_-](#page-15-0)*
 
-only the last transmission request is sufficient.
+<span id="page-22-2"></span>**[SWS\_J1939Nm\_00017]** dWhen the [J1939 Network Management](#page-6-2) module needs to send an [AddressClaimed](#page-6-3) (or [CannotClaimAddress](#page-6-3)) [PG](#page-6-6), and the [CAN Inter](#page-6-20)[face](#page-6-20) has not yet called [J1939Nm\\_TxConfirmation](#page-34-3) for the previous transmission, the [J1939 Network Management](#page-6-2) module shall buffer this [PG](#page-6-6) for later transmission.c
 
-last (least significant) byte of the meta data item.⌋ ()
+<span id="page-22-6"></span>**[SWS\_J1939Nm\_00018]** dApart from the initial [AddressClaimed](#page-6-3) [PG](#page-6-6), the [J1939](#page-6-2) [Network Management](#page-6-2) module shall buffer only the latest [AddressClaimed](#page-6-3) or [Can-](#page-6-3)
 
-(SRS\_J1939\_00033, SRS\_J1939\_00034, SRS\_J1939\_00035)
+Rationale: The initial [AddressClaimed](#page-6-3) [PG](#page-6-6) must be transmitted before any [Cannot-](#page-6-3)[ClaimAddress](#page-6-3) [PG](#page-6-6) according to [\[3,](#page-7-4) SAE J1939-81]. Otherwise, the [J1939 Network](#page-6-2) [Management](#page-6-2) module should report current state even if the original request preceded
 
-variable source address contained in the meta data of the PDU.
+<span id="page-22-3"></span>**[SWS\_J1939Nm\_00019]** dA call to [J1939Nm\\_TxConfirmation](#page-34-3) with result E\_OK shall trigger transmission of a buffered [AddressClaimed](#page-6-3) or [CannotClaimAddress](#page-6-3) [PG](#page-6-6) via CanIf\_Transmit.c*[\(SRS\\_J1939\\_00033,](#page-15-1) [SRS\\_J1939\\_00034,](#page-15-0) [SRS\\_J1939\\_-](#page-15-4)*
 
-Interface.
+<span id="page-22-4"></span>**[SWS\_J1939Nm\_00062]** dWhen CanIf\_Transmit returns with E\_NOT\_OK or when [J1939Nm\\_TxConfirmation](#page-34-3) is called with result E\_NOT\_OK, the transmission of that [PG](#page-6-6) shall be triggered again.c*[\(SRS\\_J1939\\_00033,](#page-15-1) [SRS\\_J1939\\_00034,](#page-15-0) [SRS\\_J1939\\_-](#page-15-4)*
 
-17 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+23 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-[SWS\_J1939Nm\_00018] ⌈Apart from the initial AddressClaimed PG, the J1939 Network Management module shall buffer only the latest AddressClaimed or
+J1939
 
-Rationale: The initial AddressClaimed PG must be transmitted before any CannotClaimAddress PG according to [\[18\].](#page-8-2) Otherwise, the J1939 Network Management module should report current state even if the original request
+<span id="page-23-0"></span>**7.5 Reception of AddressClaimed**
 
-[SWS\_J1939Nm\_00019] ⌈A call to J1939Nm\_TxConfirmation with result E\_OK shall trigger transmission of a buffered AddressClaimed or CannotClaimAddress PG via
+*[J1939\\_00049\)](#page-16-0)*
 
-[SWS\_J1939Nm\_00062] ⌈When J1939Nm\_TxConfirmation is called with result E\_NOT\_OK, the transmission of that PG shall be triggered again.⌋
+*[\(SRS\\_J1939\\_00034\)](#page-15-0)*
 
-The source address of received AddressClaimed PGs must be immediately compared to the source addresses of all NodeChannels attached to the same channel (see J1939NmNodePreferredAddress). If any of these match, the payload of the received PG must be compared to the configured NAME for the matching source address (see J1939NmNodeNameXxx), and depending on the relative priority, the J1939 Network Management module must send an AddressClaimed or a CannotClaimAddress PG. The priority is determined by the numerical value of the
+See also [section](#page-22-0) [7.4.](#page-22-0)
 
-To be able to identify the source address, the PDU associated with the AddressClaimed PG shall have a variable source address contained in the meta data
+[PG](#page-6-6) (see [section](#page-22-0) [7.4\)](#page-22-0).
 
-[SWS\_J1939Nm\_00074] ⌈The J1939 Network Management module shall use a meta data item of type CAN\_ID\_32 to determine the source address of received AddressClaimed and CannotClaimAddress PGs. The source address resides in the
+out function (see [section](#page-23-0) [7.5\)](#page-23-0).
 
-[SWS\_J1939Nm\_00020] ⌈If J1939NmChannelUsesAddressArbitration is enabled, a call to J1939Nm\_RxIndication indicating reception of an AddressClaimed PG with one of the source addresses configured via J1939NmNodePreferredAddress and a payload that has a higher numerical value than the NAME for this source address configured via J1939NmNodeNameXxx shall trigger transmission of an AddressClaimed PG for the according NodeChannel (see section [7.4\)](#page-16-1).⌋
+'Offline'.c*[\(SRS\\_J1939\\_00034,](#page-15-0) [SRS\\_J1939\\_00036\)](#page-15-2)*
 
-of the PDU. In addition, the priority needs to be ignored for this PDU.
+The [source address](#page-6-7) of received [AddressClaimed](#page-6-3) [PGs](#page-6-6) must be immediately compared to the [source addresses](#page-6-7) of all [NodeChannels](#page-6-35) attached to the same channel (see [J1939NmNodePreferredAddress](#page-57-1)). If any of these matches, the payload of the received [PG](#page-6-6) must be compared to the configured [NAME](#page-6-19) for the matching [source](#page-6-7) [address](#page-6-7) (see [J1939NmNodeNameXxx\)](#page-54-0), and depending on the relative priority, the [J1939 Network Management](#page-6-2) module must send an [AddressClaimed](#page-6-3) or a [Can](#page-6-3)[notClaimAddress](#page-6-3) [PG](#page-6-6). The priority is determined by the numerical value of the [NAME](#page-6-19).
 
-last (least significant) byte of the meta data item.⌋ ()
+To be able to identify the [source address](#page-6-7), the PDU associated with the [Address-](#page-6-3)[Claimed](#page-6-3) [PG](#page-6-6) shall have a variable [source address](#page-6-7) contained in the meta data of
 
-CanIf\_Transmit.⌋ (SRS\_J1939\_00033, SRS\_J1939\_00034, SRS\_J1939\_00035)
+<span id="page-23-3"></span>**[SWS\_J1939Nm\_00074]** dThe [J1939 Network Management](#page-6-2) module shall use a meta data item of type CAN\_ID\_32 to determine the [source address](#page-6-7) of received [AddressClaimed](#page-6-3) and [CannotClaimAddress](#page-6-3) [PGs](#page-6-6). The [source address](#page-6-7) resides in the last (least significant) byte of the meta data item.c*[\(SRS\\_J1939\\_00034,](#page-15-0) [SRS\\_-](#page-16-0)*
 
-CannotClaimAddress PG.⌋ (SRS\_J1939\_00034, SRS\_J1939\_00035)
+<span id="page-23-1"></span>**[SWS\_J1939Nm\_00020]** dIf [J1939NmChannelUsesAddressArbitration](#page-50-0) is enabled, a call to [J1939Nm\\_RxIndication](#page-34-4) indicating reception of an [Ad](#page-6-3)[dressClaimed](#page-6-3) [PG](#page-6-6) with one of the [source addresses](#page-6-7) configured via [J1939NmNodePreferredAddress](#page-57-1) and a payload that has a higher numerical value than the [NAME](#page-6-19) for this [source address](#page-6-7) configured via [J1939NmNodeNameXxx](#page-54-0) shall trigger transmission of an [AddressClaimed](#page-6-3) [PG](#page-6-6) for the according [NodeChannel](#page-6-35).c
 
-<span id="page-17-0"></span>(SRS\_J1939\_00033, SRS\_J1939\_00034, SRS\_J1939\_00035)
+<span id="page-23-2"></span>**[SWS\_J1939Nm\_00021]** dIf [J1939NmChannelUsesAddressArbitration](#page-50-0) is enabled, a call to [J1939Nm\\_RxIndication](#page-34-4) indicating reception of an [Ad](#page-6-3)[dressClaimed](#page-6-3) [PG](#page-6-6) with one of the [source addresses](#page-6-7) configured via [J1939NmNodePreferredAddress](#page-57-1) and a payload that has a lower numerical value than the [NAME](#page-6-19) for this [source address](#page-6-7) configured via [J1939NmNodeNameXxx](#page-54-0) shall induce a state change of the according [NodeChannel](#page-6-35) to the sub state 'AcLost' of state
 
-**7.5 Reception of AddressClaimed**
+The state change to 'Offline' will be notified to the [NM Interface](#page-6-23) and the [Basic](#page-6-25) [Software Mode Manager](#page-6-25) and will trigger transmission of a [CannotClaimAddress](#page-6-3)
 
-preceded a state change.
+Sometimes, the application needs to know the content of all [AddressClaimed](#page-6-3) messages on the bus, e.g. to build up a table that maps functions to addresses. The [J1939 Network Management](#page-6-2) module shall support this use case via a generic call-
 
-NAME.
+24 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-(SRS\_J1939\_00034)
+the PDU. In addition, the priority needs to be ignored for this PDU.
 
-18 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+J1939
 
-[SWS\_J1939Nm\_00021] ⌈If J1939NmChannelUsesAddressArbitration is enabled, a call to J1939Nm\_RxIndication indicating reception of an AddressClaimed PG with one of the source addresses configured via J1939NmNodePreferredAddress and a
+<span id="page-24-2"></span>**[SWS\_J1939Nm\_00060]** dIf enabled via [J1939NmUserCallout](#page-47-1), the [J1939Nm](#page-6-8) shall forward the [source address](#page-6-7) and the content of each [Address-](#page-6-3)[Claimed](#page-6-3) [PG](#page-6-6) to the call-out function <[User\\_AddressClaimedIndication](#page-38-2)> (see
 
-payload that has a lower numerical value than the NAME for this source address configured via J1939NmNodeNameXxx shall induce a state change of the according NodeChannel to the sub state 'AcLost' of state 'Offline'.⌋ (SRS\_J1939\_00034,
+When the [J1939 Network Management](#page-6-2) module receives a request for the [Ad](#page-6-3)[dressClaimed](#page-6-3) [PGN](#page-6-11) from the [J1939 Request Manager](#page-6-10), it will answer either with an [AddressClaimed](#page-6-3) or with a [CannotClaimAddress](#page-6-3) [PG](#page-6-6), depending on the current
 
-The state change to 'Offline' will be notified to the NM Interface and the Basic Software Mode Manager and will trigger transmission of a CannotClaimAddress PG
+Independent of the request being global or specific, the transmitted [PG](#page-6-6) is always global.
 
-Sometimes, the application needs to know the content of all address claimed messages on the bus, e.g. to build up a table that maps functions to addresses. The J1939 Network Management module shall support this use case via a generic call-
+<span id="page-24-3"></span>**[SWS\_J1939Nm\_00022]** dA call to [J1939Nm\\_RequestIndication](#page-35-3) shall trigger transmission of an [AddressClaimed](#page-6-3) [PG](#page-6-6) when the addressed [NodeChannel](#page-6-35) is in state 'NormalOperation' or sub state 'Claiming' of state 'Offline'.c*[\(SRS\\_J1939\\_00035\)](#page-15-4)*
 
-[SWS\_J1939Nm\_00060] ⌈If enabled via J1939NmUserCallout, the J1939Nm shall forward the source address and the content of each AddressClaimed PG to the callout function <User\_AddressClaimedIndication> (see [SWS\\_J1939Nm\\_00028\)](#page-30-1).⌋ ()
+<span id="page-24-4"></span>**[SWS\_J1939Nm\_00023]** dA call to [J1939Nm\\_RequestIndication](#page-35-3) shall trigger transmission of a [CannotClaimAddress](#page-6-3) [PG](#page-6-6) after a delay calculated according to [\[SWS\\_J1939Nm\\_00068\]](#page-18-3) when the addressed [NodeChannel](#page-6-35) is in sub state 'AcLost'
 
-When the J1939 Network Management module receives a request for the AddressClaimed PGN from the J1939 Request Manager, it will answer either with an AddressClaimed or with a CannotClaimAddress PG, depending on the current state
+The [J1939Nm\\_RequestIndication](#page-35-3) will never be triggered in state 'SleepMode', be-
 
-Independent of the request being global or specific, the transmitted PG is always
+The [J1939 Network Management](#page-6-2) module is able to coordinate the addresses of different J1939 channels connected to a gateway, so that routed messages have valid
 
-[SWS\_J1939Nm\_00022] ⌈A call to J1939Nm\_RequestIndication shall trigger transmission of an AddressClaimed PG when the addressed NodeChannel is in state
+1. Several J1939 channels form one common address space. In this scenario, the [J1939 Network Management](#page-6-2) module replicates all [AddressClaimed](#page-6-3) messages appearing on one of the networks on all other networks of the same address space. [Nodes](#page-6-9) connected via the gateway perform a direct arbitration of
 
-[SWS\_J1939Nm\_00023] ⌈A call to J1939Nm\_RequestIndication shall trigger transmission of a CannotClaimAddress PG after a delay calculated according to [\[SWS\\_J1939Nm\\_00068\]](#page-13-1) when the addressed NodeChannel is in sub state 'AcLost'
+2. Selected [nodes](#page-6-9) of one channel appear also on one or more other channels. In this scenario, the [J1939 Network Management](#page-6-2) module claims the addresses of configured external [nodes](#page-6-9). Address arbitration is performed between the gate-
 
-The J1939Nm\_RequestIndication will never be triggered in state 'SleepMode',
+25 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-The J1939 Network Management module is able to coordinate the addresses of different J1939 channels connected to a gateway, so that routed messages have
+[\[SWS\\_J1939Nm\\_00028\]](#page-38-3)).c*[\(SRS\\_BSW\\_00171\)](#page-11-3)*
 
-'NormalOperation' or sub state 'Claiming' of state 'Offline'.⌋ (SRS\_J1939\_00035)
+<span id="page-24-0"></span>**7.6 Request for AddressClaimed**
 
-SRS\_J1939\_00036)
+of state 'Offline'.c*[\(SRS\\_J1939\\_00035\)](#page-15-4)*
 
-(see section [7.3.2\)](#page-15-0).
-
-(see below).
-
-global.
-
-out function (see section [8.6.3.1\)](#page-30-1).
-
-<span id="page-18-0"></span>**7.6 Request for AddressClaimed**
-
-of state 'Offline'.⌋ (SRS\_J1939\_00035)
-
-**7.7 Address Coordination**
+<span id="page-24-1"></span>**7.7 Address Coordination**
 
 There are two basic strategies:
 
-<span id="page-18-1"></span>because then no CAN messages can be received.
+addresses.
 
-valid addresses on every bus on which they appear.
+cause then no CAN messages can be received.
 
-19 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+addresses on every bus on which they appear.
 
-1. Several J1939 channels form one common address space. In this scenario, the J1939 Network Management module replicates all AddressClaimed
+way and the [nodes](#page-6-9) on one channel.
 
-messages appearing on one of the networks on all other networks of the same address space. Nodes connected via the gateway perform a direct arbitration
+state (see below).
 
-2. Selected nodes of one channel appear also on one or more other channels. In this scenario, the J1939 Network Management Module claims the addresses of configured external nodes. Address arbitration is performed between the
+J1939
 
-A single gateway can combine both strategies for different sets of channels. The main difference of the strategies is that addresses are not shared in the second
+A single gateway can combine both strategies for different sets of channels. The main difference of the strategies is that addresses are not shared in the second strategy, and
 
-[SWS\_J1939Nm\_00071] ⌈If gateway support is enabled via J1939NmGatewaySupport, and the configuration contains a J1939NmSharedAddressSpace, the J1939Nm shall transmit all AddressClaimed messages received on one of the channels referenced by J1939NmSharedAddressSpace on all other channels referenced by the same
+<span id="page-25-2"></span>**[SWS\_J1939Nm\_00071]** dIf gateway support is enabled via [J1939NmGatewaySupport](#page-47-2), and the configuration contains a [J1939NmSharedAddressSpace](#page-49-2), the [J1939Nm](#page-6-8) shall transmit all [Address-](#page-6-3)[Claimed](#page-6-3) messages received on one of the channels referenced by [J1939NmSharedAddressSpace](#page-49-2) on all other channels referenced by the same
 
-[SWS\_J1939Nm\_00072] ⌈If gateway support is enabled via J1939NmGatewaySupport, and the configuration contains a J1939NmExternalNode, the channels referenced by J1939NmExternalNodeGatewayedChannelRef shall be treated like internal node channels, with the difference that the state transition from SleepMode to NetworkMode is triggered by the reception of an AddressClaimed message from the external node and enters NormalOperation immediately, and the transition to SleepMode is triggered by the reception of a CannotClaimAddress
+<span id="page-25-3"></span>**[SWS\_J1939Nm\_00072]** dIf gateway support is enabled via [J1939NmGatewaySupport](#page-47-2), and the configuration contains
 
-The J1939 Network Management module supports reporting of development,
+a [J1939NmExternalNode](#page-58-1), the channels referenced by [J1939NmExternalNodeGatewayedChannelRef](#page-62-0) shall be treated like internal [NodeChannels](#page-6-35), with the difference that the state transition from 'SleepMode' to 'NetworkMode' is triggered by the reception of an [AddressClaimed](#page-6-3) message from the external [node](#page-6-9) and enters 'NormalOperation' immediately, and the transition to 'SleepMode' is triggered by the reception of a [CannotClaimAddress](#page-6-3) message from
 
-[SWS\_J1939Nm\_00024] ⌈Table of development errors used by the J1939 Network
+Section 7.2 "Error Handling" of the document [\[2,](#page-7-3) SWS BSW General] describes the error handling of the [Basic Software](#page-6-1) in detail. Above all, it constitutes a classification
 
-*Type or error Related error code Value [hex]*
+Based on this foundation, this section specifies particular errors arranged in the re-
+
+*Type of error Related error code Error value*
 
 The Init API was called twice J1939NM\_E\_REINIT 0x02
 
+An API service was called with a NULL pointer J1939NM\_E\_PARAM\_POINTER 0x10 An API service was called with a wrong ID J1939NM\_E\_INVALID\_PDU\_SDU\_ID 0x11
+
+An API was called with an unsupported PGN J1939NM\_E\_INVALID\_PGN 0x13
+
+<span id="page-25-9"></span><span id="page-25-7"></span><span id="page-25-6"></span><span id="page-25-5"></span>5
+
+26 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
 J1939NM\_E\_UNINIT 0x01
 
-J1939NM\_E\_INIT\_FAILED 0x03
-
-J1939NM\_E\_PARAM\_POINTER 0x10
-
-The supported development errors are defined in the following table.
-
-strategy, and therefore more than 254 nodes can be present within one system.
-
-of addresses.
-
-J1939NmSharedAddressSpace.⌋ ()
-
-<span id="page-19-0"></span>message from the same node.⌋ ()
-
-<span id="page-19-1"></span>runtime, and extended production errors.
-
-An API was called while the module
-
-J1939Nm\_Init was called with an
-
-An API service was called with a
-
-invalid configuration pointer
-
-**7.8 Error Classification**
-
-**7.8.1 Development Errors**
-
-Management module:
-
-was uninitialized
-
-NULL pointer
-
-gateway and the nodes on one channel.
-
-20 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-J1939NM\_E\_INVALID\_PDU\_SDU\_ID 0x11
+<span id="page-25-8"></span><span id="page-25-4"></span>J1939NM\_E\_INIT\_FAILED 0x03
 
 J1939NM\_E\_INVALID\_NETWORK\_ID 0x12
 
-J1939NM\_E\_INVALID\_PGN 0x13
+scheme consisting of five error types which may occur in [BSW](#page-6-13) modules.
 
-J1939NM\_E\_INVALID\_PRIO 0x14
+therefore more than 254 [nodes](#page-6-9) can be present within one system.
 
-J1939NM\_E\_INVALID\_ADDRESS 0x15
+[J1939NmSharedAddressSpace](#page-49-2).c*[\(SRS\\_J1939\\_00051\)](#page-16-1)*
 
-J1939NM\_E\_INVALID\_NODE 0x16
+the same [node](#page-6-9).c*[\(SRS\\_J1939\\_00051\)](#page-16-1)*
 
-An API service was called with a
+<span id="page-25-0"></span>**7.8 Error Classification**
 
-An API was called with an illegal
+spective subsections below.
 
-An API was called with an illegal
+<span id="page-25-1"></span>**7.8.1 Development Errors**
 
-An API was called with an illegal
+**[SWS\_J1939Nm\_00024]** d
 
-Development error values are of type uint8.
+An API was called while the module was
 
-<span id="page-20-1"></span>Runtime errors have not yet been classified.
+J1939Nm\_Init was called with an invalid
 
-An API was called with an
+An API service was called with wrong network
 
-**7.8.2 Runtime Errors**
+uninitialized
 
-**7.8.3 Transient Faults**
+handle
 
-<span id="page-20-2"></span>There are no transient faults.
+configuration pointer
 
-**7.8.4 Production Errors**
+J1939
 
-[SWS\_J1939Nm\_00012] ⌈
+4 *Type of error Related error code Error value* An API was called with an illegal priority J1939NM\_E\_INVALID\_PRIO 0x14 An API was called with an illegal node address J1939NM\_E\_INVALID\_ADDRESS 0x15 An API was called with an illegal node ID J1939NM\_E\_INVALID\_NODE 0x16
 
-*Detection Criteria:*
+Extended production errors are handled as events of the [Diagnostic Event Man](#page-6-27)[ager](#page-6-27). The event IDs are defined in the following tables, while the actual values are assigned externally by the configuration of the [Diagnostic Event Manager](#page-6-27), and
 
-<span id="page-20-3"></span>There are no production errors.
+Long Description: During start-up of the ECU, all [J1939Nm](#page-6-8) [nodes](#page-6-9) need to send an address claim to
 
-**7.8.5 Extended Production Errors**
+27 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-An API service was called with wrong
+networks where this can happen. 5
 
-wrong ID
+<span id="page-26-5"></span>the bus and wait for acceptance of the claimed address. If another ECU claims the same address and has a higher priority, the ECU loses its address and stops communication. This is a critical problem, because [J1939Nm](#page-6-8) was not specified for
 
-priority
+are included in the [J1939 Network Management](#page-6-2) module via Dem.h.
 
-node ID
+Error Name: J1939NM\_E\_ADDRESS\_LOST
 
-<span id="page-20-0"></span>⌋ ()
+Short Description: The desired address could not be claimed.
 
-network handle
+c*()*
 
-node address
+<span id="page-26-0"></span>**7.8.2 Runtime Errors**
 
-unsupported PGN
+<span id="page-26-1"></span>**7.8.3 Transient Faults**
 
-21 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+There are no transient faults.
 
-Extended production errors are handled as events of the Diagnostic Event Manager.
+<span id="page-26-2"></span>**7.8.4 Production Errors**
 
-assigned externally by the configuration of the Diagnostic Event Manager, and are
+<span id="page-26-4"></span>**[SWS\_J1939Nm\_00012]** d
 
-*Long Description:* During start-up of the ECU, all J1939Nm nodes need to send an address
+There are no production errors.
 
-claim to the bus and wait for acceptance of the claimed address. If another ECU claims the same address and has a higher priority, the ECU loses its address and stops communication. This is a critical problem, because J1939Nm was not specified for networks where this
+<span id="page-26-3"></span>**7.8.5 Extended Production Errors**
 
-> AddressClaimed message with higher priority was received (see [SWS\_J1939Nm\_00021]), the J1939 Network Management module shall report the extended production error J1939NM\_E\_ADDRESS\_LOST with
+Runtime errors have not yet been classified.
 
-Fail When address claiming failed, because an
+<span id="page-26-8"></span><span id="page-26-7"></span><span id="page-26-6"></span>J1939
 
-The event IDs are defined in the following tables, while the actual values are
+event status
 
-included in the J1939 Network Management module via Dem.h.
+event status
 
-*Short Description:* The desired address could not be claimed.
+[DEM](#page-6-28).
 
-can happen.
+time when addresses can change at run time or ECUs are attached later (or wake
 
-*Error Name:* J1939NM\_E\_ADDRESS\_LOST
+[DEM](#page-6-28).
 
-event status DEM\_EVENT\_STATUS\_PREFAILED to
+Pass When address claiming succeeded,
 
-Network Management entered the state 'NormalOperation'
+Fail When address claiming failed, because
 
-Management module shall report the extended production error J1939NM\_E\_ADDRESS\_LOST with event status
+4
 
-Pass When address claiming succeeded, because the J1939
+Secondary Parameters: Address claiming is started when a [node](#page-6-9) enters NetworkMode for a channel. Time Required: Typically 250ms after changing to NetworkMode, but possible during entire run
 
-[SWS\_J1939Nm\_00013]), the J1939 Network
+c*[\(SRS\\_J1939\\_00032,](#page-14-2) [SRS\\_BSW\\_00385,](#page-11-4) [SRS\\_BSW\\_00466,](#page-12-1) [SRS\\_BSW\\_00469,](#page-12-2)*
 
-DEM\_EVENT\_STATUS\_PREPASSED to DEM.
+28 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-Typically 250ms after changing to NetworkMode, but possible during entire run time when addresses can change at run time or ECUs are
+Monitor Frequency The bus is continuously monitored for [AddressClaimed](#page-6-3) messages.
 
-(see [SWS\_J1939Nm\_00011] and
+up later).
 
-DEM.
+*[SRS\\_BSW\\_00470,](#page-12-3) [SRS\\_BSW\\_00471,](#page-12-4) [SRS\\_BSW\\_00472\)](#page-12-5)*
 
-*Secondary Parameters:* Address claiming is started when a node enters NetworkMode for a
+Detection Criteria:
 
-*Monitor Frequency* The bus is continuously monitored for AddressClaimed messages.
+J1939
 
-The J1939 Network Management module performs parameter checks for all called APIs. It reports the development error J1939NM\_E\_INVALID\_PDU\_SDU\_ID when a check of a PDU/SDU ID fails, J1939NM\_E\_INVALID\_NETWORK\_ID when a check of a network handle fails, and J1939NM\_E\_PARAM\_POINTER when a call provides
+AUTOSAR CP R22-11
 
-[SWS\_J1939Nm\_00025] ⌈If DET reporting is enabled via J1939NmDevErrorDetect, the J1939 Network Management module shall check PduIdType parameters (SDU/PDU IDs) of its API functions against the configured IDs, and shall report the development error J1939NM\_E\_INVALID\_PDU\_SDU\_ID when an unknown ID is
+an AddressClaimed message with higher priority was received (see [\[SWS\\_J1939Nm\\_00021\]](#page-23-2)), the [J1939](#page-6-2) [Network Management](#page-6-2) module shall report the extended production error [J1939NM\\_E\\_ADDRESS\\_LOST](#page-26-5) with
 
-[SWS\_J1939Nm\_00026] ⌈If DET reporting is enabled via J1939NmDevErrorDetect, the J1939 Network Management module shall check NetworkHandleType parameters (network handles) of its API functions against the referenced network handles of ComM, and shall report the development error J1939NM\_E\_INVALID\_NETWORK\_ID when an unknown handle is provided by the
+DEM\_EVENT\_STATUS\_PREFAILED to
 
-J1939NM\_E\_PARAM\_POINTER shall be reported as specified in [\[4\]](#page-7-2) by
+DEM\_EVENT\_STATUS\_PREPASSED to
 
-attached later (or wake up later).
+because the [J1939 Network](#page-6-2) [Management](#page-6-2) entered the state 'NormalOperation' (see [\[SWS\\_J1939Nm\\_00011\]](#page-20-1) and [\[SWS\\_J1939Nm\\_00013\]](#page-20-4)), the [J1939](#page-6-2) [Network Management](#page-6-2) module shall report the extended production error [J1939NM\\_E\\_ADDRESS\\_LOST](#page-26-5) with
 
-channel.
+The [J1939 Network Management](#page-6-2) module performs parameter checks for all called APIs. It reports the development error [J1939NM\\_E\\_INVALID\\_PDU\\_SDU\\_ID](#page-25-5) when a check of a PDU/SDU ID fails, [J1939NM\\_E\\_INVALID\\_NETWORK\\_ID](#page-25-6) when a check of a network handle fails, and [J1939NM\\_E\\_PARAM\\_POINTER](#page-25-7) when a call provides a NULL
 
-*Time Required:*
+<span id="page-28-3"></span>**[SWS\_J1939Nm\_00025]** dIf development error detection is enabled via [J1939NmDevErrorDetect](#page-47-0), the [J1939 Network Management](#page-6-2) module shall check PduIdType parameters (SDU/PDU IDs) of its API functions against the configured IDs, and shall report the development error [J1939NM\\_E\\_INVALID\\_PDU\\_SDU\\_ID](#page-25-5)
 
-a NULL pointer.
+<span id="page-28-4"></span>**[SWS\_J1939Nm\_00026]** dIf development error detection is enabled via [J1939NmDevErrorDetect](#page-47-0), the [J1939 Network Management](#page-6-2) module shall check NetworkHandleType parameters (network handles) of its API functions against the referenced network handles of [ComM](#page-6-34), and shall report the development error [J1939NM\\_E\\_INVALID\\_NETWORK\\_ID](#page-25-6) when an unknown handle is provided by the
 
-call.⌋ ()
+[J1939NM\\_E\\_PARAM\\_POINTER](#page-25-7) shall be reported as specified in [\[2,](#page-7-3) SWS BSW Gen-
 
-provided by the call.⌋ ()
+In this section, all types used by the [J1939 Network Management](#page-6-2) module are listed
 
-SWS\_BSW\_00212.
+ComStack\_Types.h NetworkHandleType
 
-<span id="page-21-0"></span>⌋ (SRS\_J1939\_00032)
+ComStack\_Types.h PduIdType ComStack\_Types.h PduInfoType
 
-**7.9 API Parameter Checking**
-
-22 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-In this section, all types used by the J1939 Network Management module are listed
-
-ComStackTypes.h PduIdType ComStackTypes.h PduInfoType
-
-NmStack\_types.h Nm\_StateType
-
-*Description:* This is the base type for the configuration of the J1939 Network Management
-
-A pointer to an instance of this structure will be used in the initialization of the J1939
-
-The content of this structure is defined in chapter 10 Configuration specification.
+ComStack\_Types.h PduLengthType
 
 Rte\_Dem\_Type.h Dem\_EventStatusType
 
-StandardTypes.h Std\_VersionInfoType
+Rte\_J1939Rm\_Type.h J1939Rm\_ExtIdType
 
-*Module Header File Imported Type* ComStack\_Types ComStackTypes.h NetworkHandleType
+5
+
+29 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+NmStack\_types.h Nm\_StateType
+
+when an unknown ID is provided by the call.c*[\(SRS\\_BSW\\_00386\)](#page-11-2)*
+
+<span id="page-28-0"></span>**8 API Specification**
+
+call.c*[\(SRS\\_BSW\\_00386\)](#page-11-2)*
+
+eral] by [SWS\_BSW\_00212].
+
+<span id="page-28-2"></span>**8.2 Imported Types**
+
+**[SWS\_J1939Nm\_00029]** d
+
+ComStack\_Types
+
+together with the defining module:
+
+*Module Header File Imported Type*
 
 Dem Rte\_Dem\_Type.h Dem\_EventIdType
 
 Nm NmStack\_types.h Nm\_ModeType
 
-Std\_Types StandardTypes.h Std\_ReturnType
-
 J1939Rm Rte\_J1939Rm\_Type.h J1939Rm\_ExtIdInfoType
 
-<span id="page-22-0"></span>**8 API specification**
+pointer.
 
-<span id="page-22-1"></span>**8.1 Imported types**
+<span id="page-28-1"></span>**8.1 API Parameter Checking**
 
-**[SWS\_J1939Nm\_00029]** ⌈
+J1939
 
-**8.2 Type definitions**
+4
 
-<span id="page-22-3"></span>**8.2.1 J1939Nm\_ConfigType**
+The types that are declared in ComStack\_Types.h are defined in [\[16,](#page-7-17) SWS Communication Stack Types], while the types declared in Std\_Types.h are defined in [\[17,](#page-7-18)
 
-*Name:* J1939Nm\_ConfigType
+Std\_Types.h Std\_VersionInfoType
 
-module.
+*Module Header File Imported Type* Std Std\_Types.h Std\_ReturnType
 
-*Range:* implementation specific --
+c*()*
 
-Network Management module.
+SWS Standard Types].
 
-<span id="page-22-5"></span>This is a list of functions provided for upper layer modules.
+<span id="page-29-0"></span>**8.3 Type Definitions**
 
-**[SWS\_J1939Nm\_00030]** ⌈
+**[SWS\_J1939Nm\_00030]** d
 
-*Type:* Structure
+*Kind* Structure
 
-*Available via:* J1939Nm.h
+*Available via* J1939Nm.h
 
-**8.3.1 J1939Nm\_Init**
+<span id="page-29-2"></span>**8.4 Function Definitions**
 
-**[SWS\_J1939Nm\_00031]** ⌈ *Service name:* J1939Nm\_Init
+<span id="page-29-3"></span>**8.4.1 J1939Nm\_Init**
 
-*Syntax:* void J1939Nm\_Init(
+<span id="page-29-4"></span>**[SWS\_J1939Nm\_00031]** d
 
-**8.3 Function definitions**
+*Service ID [hex]* 0x01
 
-<span id="page-22-2"></span>⌋ ()
+*Service Name* J1939Nm\_Init
 
-<span id="page-22-4"></span>⌋ ()
-
-together with the defining module:
-
-23 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-const J1939Nm\_ConfigType\* configPtr
-
-*Parameters (in):* configPtr Pointer to selected configuration structure
-
-J1939NM\_E\_INIT\_FAILED shall be reported as specified in [\[4\]](#page-7-2) by
-
-*Description:* This function initializes the J1939 Network Management module.
+*Syntax* void J1939Nm\_Init (
 
 )
 
-None
+*Elements*
 
-*Service ID[hex]:* 0x01
+c*()*
 
-*Parameters (out):* None *Return value:* None
+<span id="page-29-1"></span>**8.3.1 J1939Nm\_ConfigType**
 
-⌋ (SRS\_J1939\_00030)
+*Name* J1939Nm\_ConfigType
 
-<span id="page-23-0"></span>SWS\_BSW\_00050.
+<span id="page-29-6"></span>implementation specific *Type* –
 
-**8.3.2 J1939Nm\_DeInit**
+Management module.
 
-*Service ID[hex]:* 0x02
+*Comment* –
 
-*Parameters (in):* None
+This is a list of functions provided for upper layer modules.
 
-*Parameters (out):* None *Return value:* None
+*Description* This is the base type for the configuration of the J1939 Network Management module.
 
-⌋ (SRS\_J1939\_00031)
+<span id="page-29-5"></span>[const J1939Nm\\_ConfigType\\*](#page-29-6) configPtr
 
-*Parameters (inout):*
+5
 
-**[SWS\_J1939Nm\_00032]** ⌈
+30 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-*Service name:* J1939Nm\_DeInit
+A pointer to an instance of this structure will be used in the initialization of the J1939 Network
 
-*Sync/Async:* Synchronous *Reentrancy:* Non Reentrant
+The content of this structure is defined in chapter 10 Configuration specification.
 
-*Available via:* J1939Nm.h
+J1939
 
-<span id="page-23-1"></span>See section [7.2.1](#page-12-3) for details.
+4
 
-**[SWS\_J1939Nm\_00033]** ⌈
+[J1939NM\\_E\\_INIT\\_FAILED](#page-25-8) shall be reported as specified in [\[2,](#page-7-3) SWS BSW General]
 
-*Service ID[hex]:* 0x03
+*Description* This function resets the J1939 Network Management module to the uninitialized state.
 
-**8.3.3 J1939Nm\_GetVersionInfo**
+31 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-*Service name:* J1939Nm\_GetVersionInfo
+*Parameters (in)* configPtr Pointer to selected configuration structure
+
+*Description* This function initializes the J1939 Network Management module.
+
+*Sync/Async* Synchronous *Reentrancy* Non Reentrant
+
+*Parameters (inout)* None *Parameters (out)* None *Return value* None
+
+c*[\(SRS\\_J1939\\_00030\)](#page-14-0)*
+
+by [SWS\_BSW\_00050].
+
+<span id="page-30-0"></span>**8.4.2 J1939Nm\_DeInit**
+
+<span id="page-30-1"></span>**[SWS\_J1939Nm\_00032]** d
+
+*Service ID [hex]* 0x02
+
+*Parameters (in)* None *Parameters (inout)* None *Parameters (out)* None *Return value* None
+
+*Sync/Async* Synchronous *Reentrancy* Non Reentrant
+
+*Available via* J1939Nm.h
+
+See [subsection](#page-17-3) [7.2.1](#page-17-3) for details.
+
+c*[\(SRS\\_J1939\\_00031\)](#page-14-1)*
+
+*Service Name* J1939Nm\_DeInit
+
+*Syntax* void J1939Nm\_DeInit (
+
+<span id="page-30-2"></span>void )
+
+*Available via* J1939Nm.h
+
+See [subsection](#page-17-3) [7.2.1](#page-17-3) for details.
+
+See [section](#page-28-1) [8.1](#page-28-1) for parameter checks.
+
+J1939
+
+<span id="page-31-0"></span>**8.4.3 J1939Nm\_GetVersionInfo**
+
+*Service Name* J1939Nm\_GetVersionInfo
 
 )
 
-*Syntax:* void J1939Nm\_GetVersionInfo(
+*Syntax* void J1939Nm\_GetVersionInfo (
 
-*Syntax:* void J1939Nm\_DeInit(
+*Description* Returns the version information of this module.
 
-None
+<span id="page-31-4"></span>Std\_VersionInfoType\* versionInfo
 
-state.
+*Parameters (out)* versionInfo Pointer to where to store the version information of this module.
+
+See subsection 8.3.4 "Get Version Information" of [\[2,](#page-7-3) SWS BSW General] for details. The module ID of the [J1939 Network Management](#page-6-2) is defined in [\[18,](#page-8-1) TR BSW Mod-
+
+<span id="page-31-2"></span>**[SWS\_J1939Nm\_00033]** d
+
+*Service ID [hex]* 0x03
+
+*Parameters (in)* None *Parameters (inout)* None
+
+*Return value* None
+
+c*[\(SRS\\_BSW\\_00407\)](#page-12-6)*
+
+ule List].
+
+*Available via* J1939Nm.h
+
+See [section](#page-28-1) [8.1](#page-28-1) for parameter checks.
+
+<span id="page-31-1"></span>**8.4.4 J1939Nm\_NetworkRequest**
+
+*Service Name* J1939Nm\_NetworkRequest
 
 )
 
-void
+*Syntax* Std\_ReturnType J1939Nm\_NetworkRequest (
 
-*Parameters (inout):*
+*Parameters (in)* nmChannelHandle Identification of the NM-channel
 
-*Sync/Async:* Synchronous *Reentrancy:* Non Reentrant
+*Description* Request the network, since ECU needs to communicate on the bus.
 
-*Available via:* J1939Nm.h
+See [subsection](#page-17-3) [7.2.1](#page-17-3) for error handling and [section](#page-28-1) [8.1](#page-28-1) for parameter checks.
 
-See section [7.2.1](#page-12-3) for details.
+32 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-See section [7.9](#page-21-0) for parameter checks.
+*Reentrancy* Reentrant (but not for the same NM-Channel)
 
-24 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+*Return value* Std\_ReturnType E\_OK: No error
 
-Std\_VersionInfoType\* versionInfo
-
-*Description:* This function resets the J1939 Network Management module to the uninitialized
+<span id="page-31-5"></span>NetworkHandleType nmChannelHandle
 
 E\_NOT\_OK: Requesting of network has failed
 
-*Sync/Async:* Synchronous *Reentrancy:* Non Reentrant
+<span id="page-31-3"></span>**[SWS\_J1939Nm\_00044]** d
 
-None
+*Service ID [hex]* 0x05
 
-<span id="page-24-0"></span>See section [7.9](#page-21-0) for parameter checks.
+*Parameters (inout)* None *Parameters (out)* None
 
-**8.3.4 J1939Nm\_NetworkRequest**
+*Available via* J1939Nm.h
 
-)
+See [subsection](#page-19-0) [7.3.1](#page-19-0) for details.
 
-None
+c*[\(SRS\\_J1939\\_00036\)](#page-15-2)*
 
-*Service name:* J1939Nm\_NetworkRequest
+*Sync/Async* Synchronous
 
-**[SWS\_J1939Nm\_00044]** ⌈
-
-*Service ID[hex]:* 0x05
-
-*Parameters (out):* None
-
-⌋ (SRS\_J1939\_00036)
-
-*Parameters (inout):*
-
-*Sync/Async:* Synchronous
-
-*Available via:* J1939Nm.h
-
-See section [7.3.1](#page-14-0) for details.
-
-**[SWS\_J1939Nm\_00045]** ⌈
-
-*Service ID[hex]:* 0x06
-
-*Parameters (inout):*
-
-**8.3.5 J1939Nm\_NetworkRelease**
-
-*Service name:* J1939Nm\_NetworkRelease
-
-)
-
-None
-
-*Sync/Async:* Asynchronous
-
-*Description:* Returns the version information of this module.
-
-See section 8.3.4 "Get Version Information" of [\[4\]](#page-7-2) for details.
-
-*Syntax:* Std\_ReturnType J1939Nm\_NetworkRequest(
-
-*Parameters (in):* nmChannelHandle Identification of the NM-channel
-
-*Description:* Request the network, since ECU needs to communicate on the bus.
-
-<span id="page-24-1"></span>See section [7.2.1](#page-12-3) for error handling and section [7.9](#page-21-0) for parameter checks.
-
-*Syntax:* Std\_ReturnType J1939Nm\_NetworkRelease(
-
-*Parameters (in):* nmChannelHandle Identification of the NM-channel
-
-*Reentrancy:* Reentrant (but not for the same NM-Channel)
-
-*Reentrancy:* Reentrant (but not for the same NM-Channel)
-
-*Return value:* Std\_ReturnType E\_OK: No error
-
-*Parameters (out):* versionInfo Pointer to where to store the version information of this module.
-
-NetworkHandleType nmChannelHandle
-
-*Parameters (in):* None
-
-*Return value:* None
-
-⌋ (SRS\_BSW\_00407)
-
-*Available via:* J1939Nm.h
-
-*Parameters (inout):*
-
-25 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-NetworkHandleType nmChannelHandle
+*Sync/Async* Synchronous *Reentrancy* Non Reentrant J1939
 
 E\_NOT\_OK: Releasing of network has failed
 
-*Parameters (out):* None
-
-⌋ (SRS\_J1939\_00036)
-
-*Available via:* J1939Nm.h
-
-See section [7.3.3](#page-16-0) for details.
-
-**8.3.6 J1939Nm\_GetState**
-
-**[SWS\_J1939Nm\_00052]** ⌈
-
-*Service ID[hex]:* 0x0d
-
-*Parameters (inout):*
-
-⌋ ()
-
-*Parameters (out):*
-
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
-
-*Available via:* J1939Nm.h
-
-**[SWS\_J1939Nm\_00070]** ⌈
-
-*Service ID[hex]:* 0x10
-
-*Parameters (inout):*
-
-*Sync/Async:* Synchronous
-
-**8.3.7 J1939Nm\_GetBusOffDelay**
-
-*Service name:* J1939Nm\_GetBusOffDelay
-
-*Reentrancy:* Reentrant for different networks
-
-None
-
-)
-
-*Syntax:* void J1939Nm\_GetBusOffDelay(
-
-*Service name:* J1939Nm\_GetState
-
-)
-
-None
-
-*Return value:* Std\_ReturnType E\_OK: No error
-
-*Return value:* Std\_ReturnType E\_OK: No error
-
-*Syntax:* Std\_ReturnType J1939Nm\_GetState(
-
-*Parameters (in):* NetworkHandle Identification of the NM-channel
-
-to.
-
-copied to.
-
-*Description:* Returns the state and the mode of the network management.
-
-<span id="page-25-1"></span>See section [7.2.1](#page-12-3) for error handling and section [7.9](#page-21-0) for parameter checks.
-
-NetworkHandleType network, uint8\* delayCyclesPtr
-
-*Parameters (in):* network CAN network where a BusOff occurred.
-
-*Description:* Release the network, since ECU doesn't have to communicate on the bus.
-
-NetworkHandleType NetworkHandle,
-
 nmStatePtr Pointer where state of the network management shall be copied
-
-nmModePtr Pointer where the mode of the network management shall be
 
 E\_NOT\_OK: Getting of NM state has failed
 
-Nm\_StateType\* nmStatePtr, Nm\_ModeType\* nmModePtr
+nmModePtr Pointer where the mode of the network management shall be
 
-<span id="page-25-0"></span>See section [7.2.1](#page-12-3) for error handling and section [7.9](#page-21-0) for parameter checks.
+<span id="page-32-0"></span>**8.4.5 J1939Nm\_NetworkRelease**
 
-26 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+*Service Name* J1939Nm\_NetworkRelease
 
-E\_NOT\_OK: Passive startup of network management has
+)
 
-*Parameters (out):* delayCyclesPtr Number of CanSM base cycles to wait additionally to L1/L2 after
+*Syntax* Std\_ReturnType J1939Nm\_NetworkRelease (
 
-*Description:* This callout function returns the number of CanSM base cycles to wait additionally
+*Parameters (in)* nmChannelHandle Identification of the NM-channel
 
-a BusOff occurred.
+*Description* Release the network, since ECU doesn't have to communicate on the bus.
 
-<span id="page-26-0"></span>See section [7.2.1](#page-12-3) for error handling and section [7.9](#page-21-0) for parameter checks.
+See [subsection](#page-17-3) [7.2.1](#page-17-3) for error handling and [section](#page-28-1) [8.1](#page-28-1) for parameter checks.
+
+NetworkHandleType NetworkHandle, Nm\_StateType\* nmStatePtr, Nm\_ModeType\* nmModePtr
+
+to.
+
+See [subsection](#page-17-3) [7.2.1](#page-17-3) for error handling and [section](#page-28-1) [8.1](#page-28-1) for parameter checks.
+
+33 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+copied to.
+
+*Parameters (in)* NetworkHandle Identification of the NM-channel
+
+*Description* Returns the state and the mode of the network management.
+
+*Reentrancy* Reentrant (but not for the same NM-Channel)
+
+*Return value* Std\_ReturnType E\_OK: No error
+
+*Syntax* Std\_ReturnType J1939Nm\_GetState (
+
+*Return value* Std\_ReturnType E\_OK: No error
+
+<span id="page-32-3"></span>NetworkHandleType nmChannelHandle
+
+<span id="page-32-2"></span>**[SWS\_J1939Nm\_00045]** d
+
+*Service ID [hex]* 0x06
+
+*Parameters (inout)* None *Parameters (out)* None
+
+*Available via* J1939Nm.h
+
+See [subsection](#page-21-1) [7.3.3](#page-21-1) for details.
+
+<span id="page-32-1"></span>**8.4.6 J1939Nm\_GetState**
+
+**[SWS\_J1939Nm\_00052]** d
+
+*Service ID [hex]* 0x0d
+
+*Parameters (inout)* None
+
+*Available via* J1939Nm.h
+
+*Parameters (out)*
+
+c*()*
+
+*Sync/Async* Synchronous *Reentrancy* Reentrant
+
+*Service Name* J1939Nm\_GetState
+
+)
+
+c*[\(SRS\\_J1939\\_00036\)](#page-15-2)*
+
+*Sync/Async* Asynchronous
+
+J1939
+
+E\_NOT\_OK: Passive startup of network management has failed
+
+<span id="page-33-0"></span>**8.4.7 J1939Nm\_GetBusOffDelay**
+
+*Service Name* J1939Nm\_GetBusOffDelay
+
+)
+
+*Reentrancy* Reentrant for different networks
+
+*Syntax* void J1939Nm\_GetBusOffDelay (
+
+<span id="page-33-2"></span>NetworkHandleType network, uint8\* delayCyclesPtr
+
+*Parameters (in)* network CAN network where a BusOff occurred.
+
+after a BusOff occurred.
+
+*Syntax* Std\_ReturnType J1939Nm\_PassiveStartUp (
+
+*Parameters (in)* nmChannelHandle Identification of the NM-channel
+
+without requesting the network.
+
+*Reentrancy* Reentrant (but not for the same NM-Channel)
+
+*Return value* Std\_ReturnType E\_OK: No error
+
+*Parameters (out)* delayCyclesPtr Number of CanSM base cycles to wait additionally to L1/L2 after
+
+*Description* This callout function returns the number of CanSM base cycles to wait additionally to L1/L2
+
+See [subsection](#page-17-3) [7.2.1](#page-17-3) for error handling and [section](#page-28-1) [8.1](#page-28-1) for parameter checks.
 
 NetworkHandleType nmChannelHandle
 
-failed *Description:* Passive startup of the NM. It triggers the transition from Bus-Sleep Mode to the
+*Description* Passive startup of the NM. It triggers the transition from Bus-Sleep Mode to the Network Mode
 
-This API is just a dummy to satisfy NM interface linkage. It shall always return
+This API is just a dummy to satisfy [NM Interface](#page-6-23) linkage. It shall always return
 
-Network Mode without requesting the network.
+34 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-<span id="page-26-1"></span>See section [7.2.1](#page-12-3) for error handling and section [7.9](#page-21-0) for parameter checks.
+See [subsection](#page-17-3) [7.2.1](#page-17-3) for error handling and [section](#page-28-1) [8.1](#page-28-1) for parameter checks.
 
-to L1/L2 after a BusOff occurred.
+a BusOff occurred.
 
-*Syntax:* Std\_ReturnType J1939Nm\_PassiveStartUp(
+**[SWS\_J1939Nm\_00070]** d
 
-*Parameters (in):* nmChannelHandle Identification of the NM-channel
+*Service ID [hex]* 0x10
 
-Std\_ReturnType E\_OK: No error
+*Parameters (inout)* None
 
-*Reentrancy:* Reentrant (but not for the same NM-Channel)
+*Return value* None
 
-*Return value:* None
+c*()*
 
-⌋ ()
-
-*Available via:* J1939Nm.h
-
-**8.3.8 J1939Nm\_PassiveStartUp**
-
-*Service name:* J1939Nm\_PassiveStartUp
-
-None
-
-)
-
-**[SWS\_J1939Nm\_00054]** ⌈
-
-*Service ID[hex]:* 0x0f
-
-*Parameters (out):* None
-
-*Parameters (inout):*
-
-*Return value:*
+c*()*
 
 E\_NOT\_OK.
 
-⌋ ()
+*Available via* J1939Nm.h
 
-*Sync/Async:* Synchronous
+<span id="page-33-1"></span>**8.4.8 J1939Nm\_PassiveStartUp**
 
-*Available via:* J1939Nm.h
-
-**8.4 Call-back notifications**
-
-**8.4.1 J1939Nm\_RxIndication**
-
-*Service name:* J1939Nm\_RxIndication
+*Service Name* J1939Nm\_PassiveStartUp
 
 )
 
-*Syntax:* void J1939Nm\_RxIndication(
+**[SWS\_J1939Nm\_00054]** d
 
-PduIdType RxPduId,
+*Service ID [hex]* 0x0f
 
-**[SWS\_J1939Nm\_00036]** ⌈
+*Parameters (inout)* None *Parameters (out)* None
 
-*Service ID[hex]:* 0x42
+*Available via* J1939Nm.h
 
-*Sync/Async:* Synchronous
+*Sync/Async* Synchronous
 
-<span id="page-26-2"></span>This is a list of functions provided for other modules.
+*Sync/Async* Synchronous
 
-27 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+J1939
+
+<span id="page-34-0"></span>**8.5 Callback Notifications**
+
+<span id="page-34-1"></span>**8.5.1 J1939Nm\_RxIndication**
+
+*Service Name* J1939Nm\_RxIndication
+
+*Syntax* void J1939Nm\_RxIndication (
+
+)
+
+<span id="page-34-4"></span>PduIdType RxPduId,
+
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+*Parameters (in)* RxPduId ID of the received PDU.
 
 const PduInfoType\* PduInfoPtr
 
-PduInfoPtr Contains the length (SduLength) of the received PDU, a pointer to a
+*Description* Indication of a received PDU from a lower layer communication interface module.
 
-buffer (SduDataPtr) containing the PDU, and the MetaData related to
+See [subsection](#page-17-3) [7.2.1](#page-17-3) for error handling and [section](#page-28-1) [8.1](#page-28-1) for parameter checks.
 
-*Reentrancy:* Reentrant for different PduIds. Non reentrant for the same PduId.
+PduInfoPtr Contains the length (SduLength) of the received PDU, a pointer
 
-<span id="page-27-0"></span>See section [7.2.1](#page-12-3) for error handling and section [7.9](#page-21-0) for parameter checks.
+result E\_OK: The PDU was transmitted. E\_NOT\_OK: Transmission of
 
-*Description:* Indication of a received PDU from a lower layer communication interface module.
+the PDU failed.
 
-RxPduId ID of the received PDU.
+5
 
-this PDU.
+35 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-None
+related to this PDU.
 
-*Parameters (in):*
+to a buffer (SduDataPtr) containing the PDU, and the MetaData
 
-*Parameters (out):* None *Return value:* None
+**[SWS\_J1939Nm\_00036]** d
 
-*Available via:* J1939Nm.h
+*Service ID [hex]* 0x42
 
-See section [7.5](#page-17-0) for details.
+*Parameters (inout)* None *Parameters (out)* None *Return value* None
 
-**[SWS\_J1939Nm\_00037]** ⌈
+c*()*
 
-*Service ID[hex]:* 0x40
+*Available via* J1939Nm.h
 
-*Parameters (out):* None *Return value:* None
+See [section](#page-23-0) [7.5](#page-23-0) for details.
 
-*Available via:* J1939Nm.h
+**[SWS\_J1939Nm\_00037]** d
 
-See section [7.4](#page-16-1) for details.
+*Service ID [hex]* 0x40
 
-**[SWS\_J1939Nm\_00043]** ⌈
+*Parameters (inout)* None
 
-**8.4.3 J1939Nm\_RequestIndication**
+*Sync/Async* Synchronous
 
-*Service name:* J1939Nm\_RequestIndication
+<span id="page-34-2"></span>**8.5.2 J1939Nm\_TxConfirmation**
 
-*Syntax:* void J1939Nm\_RequestIndication( uint8 node,
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-⌋ ()
-
-*Sync/Async:* Synchronous
-
-**8.4.2 J1939Nm\_TxConfirmation**
-
-*Service name:* J1939Nm\_TxConfirmation
+*Service Name* J1939Nm\_TxConfirmation
 
 )
 
-None
+*Syntax* void J1939Nm\_TxConfirmation (
 
-*Syntax:* void J1939Nm\_TxConfirmation(
+<span id="page-34-3"></span>PduIdType TxPduId, Std\_ReturnType result
 
-PduIdType TxPduId, Std\_ReturnType result
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId. *Parameters (in)* TxPduId ID of the PDU that has been transmitted.
 
-*Reentrancy:* Reentrant for different PduIds. Non reentrant for the same PduId.
+*Sync/Async* Synchronous
 
-PDU, or the failure to transmit a PDU.
+This is a list of functions provided for other modules.
 
-<span id="page-27-1"></span>See section [7.2.1](#page-12-3) for error handling and section [7.9](#page-21-0) for parameter checks.
+J1939
 
-NetworkHandleType channel,
+4
 
-uint32 requestedPgn,
+*Description* The lower layer communication interface module confirms the transmission of a PDU, or the
 
-result E\_OK: The PDU was transmitted.
+See [subsection](#page-17-3) [7.2.1](#page-17-3) for error handling and [section](#page-28-1) [8.1](#page-28-1) for parameter checks.
 
-TxPduId ID of the PDU that has been transmitted.
-
-*Description:* The lower layer communication interface module confirms the transmission of a
-
-E\_NOT\_OK: Transmission of the PDU failed.
-
-*Parameters (inout):*
-
-⌋ ()
-
-28 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-const J1939Rm\_ExtIdInfoType\* extIdInfo,
-
-node Node by which the request was received. channel Channel on which the request was received.
-
-[SWS\_J1939Nm\_00067] ⌈The J1939 Network Management module shall ignore the request indication when the 'sourceAddress' or the 'priority' are not in the valid range, or when 'node' is not one of the configured node IDs (see J1939NmNodeId), or when 'requestedPgn' is not the PGN of AC, or when 'destAddress' is not 0xFF or the address of the reported node. If DET reporting is enabled via J1939NmDevErrorDetect, the J1939 Network Management module shall report the corresponding development error: J1939NM\_E\_INVALID\_NODE for 'node', J1939NM\_E\_INVALID\_PGN for 'requestedPgn', J1939NM\_E\_INVALID\_ADDRESS for 'sourceAddress' or 'destAddress', and J1939NM\_E\_INVALID\_PRIO for 'priority'.⌋
-
-See section [7.2.1](#page-12-3) for further error handling and section [7.9](#page-21-0) for further parameter
-
-<span id="page-28-1"></span>This function is directly called by the Basic Software Scheduler (SchM).
-
-sourceAddress Address of the node that sent the Request PG. destAddress Address of this node or 0xFF for broadcast.
-
-requestedPgn PGN of the requested PG. extIdInfo Extended identifier bytes.
-
-priority Priority of the Request PG.
-
-*Description:* Indicates reception of a Request or Request2 PG.
+<span id="page-35-3"></span>NetworkHandleType channel, uint32 requestedPgn,
 
 uint8 sourceAddress, uint8 destAddress, uint8 priority
 
+const J1939Rm\_ExtIdInfoType\* extIdInfo,
+
+<span id="page-35-7"></span>requestedPgn PGN of the requested PG. extIdInfo Extended identifier bytes.
+
+<span id="page-35-5"></span>priority Priority of the Request PG.
+
+<span id="page-35-1"></span>**[SWS\_J1939Nm\_00067]** dThe [J1939 Network Management](#page-6-2) module shall ignore the call to [J1939Nm\\_RequestIndication](#page-35-3) when the [sourceAddress](#page-35-4) or the [pri](#page-35-5)[ority](#page-35-5) are not in the valid range, or when [node](#page-35-6) is not one of the configured [node](#page-6-9) [I](#page-35-8)Ds (see [J1939NmNodeId](#page-54-1)), or when [requestedPgn](#page-35-7) is not the [PGN](#page-6-11) of [AC](#page-6-4), or when
+
+36 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+<span id="page-35-6"></span>node Node by which the request was received. channel Channel on which the request was received.
+
+<span id="page-35-8"></span><span id="page-35-4"></span>sourceAddress Address of the node that sent the Request PG. destAddress Address of this node or 0xFF for broadcast.
+
+failure to transmit a PDU.
+
+*Parameters (out)* None *Return value* None
+
+c*()*
+
+*Available via* J1939Nm.h
+
+See [section](#page-22-0) [7.4](#page-22-0) for details.
+
+<span id="page-35-2"></span>**[SWS\_J1939Nm\_00043]** d
+
+*Service ID [hex]* 0x47
+
+*Parameters (inout)* None *Parameters (out)* None *Return value* None
+
+c*[\(SRS\\_J1939\\_00035\)](#page-15-4)*
+
+See [section](#page-24-0) [7.6](#page-24-0) for details.
+
+*Available via* J1939Nm.h
+
+*Parameters (in)*
+
+*Sync/Async* Synchronous *Reentrancy* Reentrant
+
+<span id="page-35-0"></span>**8.5.3 J1939Nm\_RequestIndication**
+
+*Service Name* J1939Nm\_RequestIndication
+
 )
 
-None
+*Syntax* void J1939Nm\_RequestIndication ( uint8 node,
 
-*Service ID[hex]:* 0x47
+*Description* Indicates reception of a Request or Request2 PG.
 
-*Parameters (out):* None *Return value:* None
+J1939
 
-⌋ (SRS\_J1939\_00035)
+[destAddress](#page-35-8) is not 0xFF or the address of the reported [node](#page-6-9). If development error detection is enabled via [J1939NmDevErrorDetect](#page-47-0), the [J1939 Network Man](#page-6-2)[agement](#page-6-2) module shall report the corresponding development error: [J1939NM\\_E\\_IN-](#page-26-6)[VALID\\_NODE](#page-26-6) for [node](#page-35-6), [J1939NM\\_E\\_INVALID\\_PGN](#page-25-9) for [requestedPgn](#page-35-7), [J1939NM\\_-](#page-26-7) [E\\_INVALID\\_ADDRESS](#page-26-7) for [sourceAddress](#page-35-4) or [destAddress](#page-35-8), and [J1939NM\\_E\\_IN-](#page-26-8)
 
-*Available via:* J1939Nm.h
+See [subsection](#page-17-3) [7.2.1](#page-17-3) for further error handling and [section](#page-28-1) [8.1](#page-28-1) for further parameter
 
-See section [7.6](#page-18-0) for details.
+This function is directly called by the [Basic Software Scheduler](#page-6-36) ([SchM](#page-6-37), see [\[19,](#page-8-2)
 
-**8.5 Scheduled functions**
+*Description* Main function of the J1939 Network Management module. Used for scheduling purposes and
 
-**8.5.1 J1939Nm\_MainFunction**
+<span id="page-36-4"></span>**[SWS\_J1939Nm\_00039]** dThe frequency of invocations of [J1939Nm\\_MainFunction](#page-36-5) is determined by the configuration parameter [J1939NmMainFunctionPeriod](#page-47-3).c
 
-*Service name:* J1939Nm\_MainFunction
+This subsection defines all interfaces that are required to fulfill the core functionality of
 
-)
+37 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-*Syntax:* void J1939Nm\_MainFunction( void
+[VALID\\_PRIO](#page-26-8) for [priority](#page-35-5).c*[\(SRS\\_BSW\\_00386\)](#page-11-2)*
 
-**[SWS\_J1939Nm\_00038]** ⌈
+<span id="page-36-0"></span>**8.6 Scheduled Functions**
 
-*Service ID[hex]:* 0x04
+<span id="page-36-1"></span>**8.6.1 J1939Nm\_MainFunction**
 
-*Parameters (in):*
+*Service Name* J1939Nm\_MainFunction
 
-*Parameters (inout):*
+*Available via* SchM\_J1939Nm.h
 
-()
+<span id="page-36-2"></span>**8.7 Expected Interfaces**
 
-<span id="page-28-0"></span>checks.
+<span id="page-36-3"></span>**8.7.1 Mandatory Interfaces**
 
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
+*Syntax* void J1939Nm\_MainFunction ( void )
 
-29 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+<span id="page-36-5"></span>timeout supervision.
 
-after state changes.
+In this section all interfaces required from other modules are listed.
 
-the return value.
+**[SWS\_J1939Nm\_00038]** d
 
-Mode.
+*Service ID [hex]* 0x04
 
-Mode.
+*[\(SRS\\_BSW\\_00478\)](#page-13-0)*
 
-report monitor status information to the
+the module.
 
-Dem\_SetEventStatus can safely ignore
+checks.
 
-management has entered Bus-Sleep
+SWS RTE]).
 
-management has entered Network
+c*()*
 
-layer <BusNm> has changed.
+J1939
 
-Dem. BSW modules calling
+status information to the Dem. BSW modules calling Dem\_SetEventStatus can safely ignore the return value. This API will be available only if ({Dem/Dem ConfigSet/DemEventParameter/DemEvent ReportingType} == STANDARD\_REPORTING)
 
-*Description:* Main function of the J1939 Network Management module. Used for scheduling
+BswM\_J1939Nm.h Notification of current J1939Nm state after state changes.
 
-[SWS\_J1939Nm\_00039] ⌈The frequency of invocations of J1939Nm\_MainFunction is
+entered Bus-Sleep Mode.
 
-This section defines all interfaces that are required to fulfill the core functionality of
+entered Network Mode.
 
-BswM\_J1939Nm\_StateChangeNotification BswM\_J1939Nm.h Notification of current J1939Nm state
+<Bus>Nm has changed.
 
-CanIf\_Transmit CanIf.h Requests transmission of a PDU. Dem\_SetEventStatus Dem.h Called by SW-Cs or BSW modules to
+**[SWS\_J1939Nm\_00040]** d
 
-Nm\_BusSleepMode Nm.h Notification that the network
+<span id="page-37-0"></span>**8.7.2 Optional Interfaces**
 
-Nm\_NetworkMode Nm.h Notification that the network
+**[SWS\_J1939Nm\_00041]** d
 
-Nm\_StateChangeNotification Nm.h Notification that the state of the lower
+<span id="page-37-1"></span>**8.7.3 Configurable Interfaces**
 
-This section defines all interfaces that are required to fulfill an optional functionality of
+of the module.
+
+BswM\_J1939Nm\_StateChange
+
+Notification
+
+c*()*
+
+c*()*
+
+*API Function Header File Description*
+
+*API Function Header File Description*
+
+interfaces is not fixed because they are configurable.
+
+CanIf\_Transmit CanIf.h Requests transmission of a PDU.
+
+Dem\_SetEventStatus Dem.h Called by SW-Cs or BSW modules to report monitor
+
+Nm\_BusSleepMode Nm.h Notification that the network management has
+
+Nm\_NetworkMode Nm.h Notification that the network management has
+
+This subsection defines all interfaces that are required to fulfill an optional functionality
+
+In this subsection, all interfaces are listed where the target function could be configured. The target function is usually a call-back function. The name of this kind of
+
+38 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
 Det\_ReportError Det.h Service to report development errors.
 
-<span id="page-29-0"></span>determined by the configuration parameter J1939NmMainFunctionPeriod.⌋ ()
+Nm\_StateChangeNotification Nm.h Notification that the state of the lower layer
 
-purposes and timeout supervision.
+J1939
 
-<span id="page-29-1"></span>In this section, all interfaces required from other modules are listed.
+<span id="page-38-0"></span>**8.7.3.1 <User\_AddressClaimedIndication>**
 
-*API function Header File Description*
-
-*Available via:* SchM\_J1939Nm.h
-
-**8.6 Expected Interfaces**
-
-**8.6.1 Mandatory Interfaces**
-
-**[SWS\_J1939Nm\_00040]** ⌈
-
-**8.6.2 Optional Interfaces**
-
-**[SWS\_J1939Nm\_00041]** ⌈
-
-*API function Header File Description*
-
-the module.
-
-<span id="page-29-2"></span>⌋ ()
-
-⌋ ()
-
-the module.
-
-⌋ ()
-
-30 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-In this section, all interfaces are listed where the target function could be configured. The target function is usually a call-back function. The name of this kind of interfaces
-
-<span id="page-30-0"></span>**8.6.3 Configurable interfaces**
-
-**[SWS\_J1939Nm\_00028]** ⌈
-
-*Service ID[hex]:* 0x20
-
-*Parameters (out):* None *Return value:* None
-
-See section [7.5](#page-17-0) for details.
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-⌋ ()
-
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
-
-is not fixed because they are configurable.
+*Service Name* < User\_AddressClaimedIndication >
 
 )
 
-None
+*Syntax* void < User\_AddressClaimedIndication > (
 
-*Available via:* J1939Nm\_Externals.h
+*Description* Provides the content of received AddressClaimed (AC) PGs.
 
-be available if J1939NmUserCallout is configured.⌋ ()
-
-<span id="page-30-1"></span>**8.6.3.1 <User\_AddressClaimedIndication>**
-
-*Service name:* < User\_AddressClaimedIndication >
-
-*Syntax:* void < User\_AddressClaimedIndication >(
-
-uint8 sourceAddress, const uint8\* name
-
-*Description:* Provides the content of received AddressClaimed (AC) PGs.
-
-NetworkHandleType channel,
+<span id="page-38-2"></span>NetworkHandleType channel, uint8 sourceAddress, const uint8\* name
 
 channel Channel on which the AC was received.
 
-[SWS\_J1939Nm\_00059] ⌈The <User\_AddressClaimedIndication> function shall only
+<span id="page-38-1"></span>**[SWS\_J1939Nm\_00059]** dThe <[User\\_AddressClaimedIndication](#page-38-2)> function shall only be available if [J1939NmUserCallout](#page-47-1) is configured.c*[\(SRS\\_BSW\\_00171\)](#page-11-3)*
+
+39 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
 sourceAddress Address of the node that sent the AC or NULL address (0xFE).
 
 name Pointer to the byte array containing the 64bit NAME.
 
-31 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+<span id="page-38-3"></span>**[SWS\_J1939Nm\_00028]** d
 
-The following sequence diagrams shall give an impression of the way the J1939 Network Management module shall behave and interoperate with other BSW
+*Service ID [hex]* 0x20
 
-The following diagram shows the interaction with CanIf when an AddressClaimed is
+*Parameters (inout)* None *Parameters (out)* None *Return value* None
+
+See [section](#page-23-0) [7.5](#page-23-0) for details.
+
+*Available via* J1939Nm\_Externals.h
+
+*Parameters (in)*
+
+c*()*
+
+*Sync/Async* Synchronous *Reentrancy* Reentrant
+
+J1939
+
+The following sequence diagrams shall give an impression of the way the [J1939 Net](#page-6-2)[work Management](#page-6-2) module shall behave and interoperate with other [BSW](#page-6-13) modules.
+
+The following diagram shows the interaction with [CanIf](#page-6-21) when an [AddressClaimed](#page-6-3)
 
 CanIf\_Transmit()
 
@@ -1554,65 +2342,71 @@ CanIf\_Transmit()
 
 J1939Nm\_TxConfirmation()
 
-**Figure 2: Transmission of AddressClaimed PG**
+**Figure 9.1: Transmission of AddressClaimed PG**
 
-The following diagram shows the interaction with CanIf when an AddressClaimed is
+The following diagram shows the interaction with [CanIf](#page-6-21) when an [AddressClaimed](#page-6-3)
 
-<span id="page-31-1"></span>modules. They are not complete and not binding for the implementation.
+40 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-<span id="page-31-0"></span>**9 Sequence diagrams**
+They are not complete and not binding for the implementation.
 
-transmitted.
+<span id="page-39-1"></span>**9.1 Transmission of AddressClaimed**
+
+<span id="page-39-0"></span>**9 Sequence Diagrams**
 
 «module» J1939Nm
 
 opt AddressClaimed Pending
 
-<span id="page-31-2"></span>**9.2 Reception of AddressClaimed**
-
-opt Tx Pdu State
-
-[idle]
+<span id="page-39-2"></span>**9.2 Reception of AddressClaimed**
 
 [true]
 
-received.
+is received.
 
-**9.1 Transmission of AddressClaimed**
+opt Tx Pdu State [idle]
 
-32 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+is transmitted.
 
-AUTOSAR CP Release 4.4.0
+J1939
+
+AUTOSAR CP R22-11
 
 «module» CanIf
 
-J1939Nm AC Transmission
+«module» CanIf
 
-J1939Nm\_RxIndication()
+> -- -
 
-J1939Nm AC Transmission
+«module» CanIf
 
-**Figure 3: Reception of AddressClaimed PG**
+> --
 
-The following diagram shows the interaction with J1939Rm and CanIf when a
+ 
 
-«module» J1939Nm
+- 
 
-ref
-
-ref
-
-J1939Nm AC Transmission
-
-J1939Nm AC Transmission
-
-J1939Nm\_RxIndication()
+--
 
 «module» J1939Nm
 
 ref
 
 ref
+
+[higher]
+
+[lower]
+
+alt Priority of Received AddressClaimed
+
+<span id="page-40-0"></span>**9.3 Request for AddressClaimed**
+
+J1939Nm\_RequestIndication()
+
+J1939Nm\_RequestIndication()
+
+for [AddressClaimed](#page-6-3) is handled.
 
 «module» J1939Rm
 
@@ -1622,81 +2416,51 @@ alt NM State
 
 [AcLost]
 
-[higher]
+J1939Nm AC Transmission
 
-[lower]
+J1939Nm\_RxIndication()
 
-alt Priority of Received AddressClaimed
+J1939Nm AC Transmission
 
-<span id="page-32-0"></span>**9.3 Request for AddressClaimed**
+J1939Nm\_RxIndication()
 
-request for AddressClaimed is handled.
+**Figure 9.2: Reception of AddressClaimed PG**
 
-J1939Nm\_RequestIndication()
+The following diagram shows the interaction with [J1939Rm](#page-6-22) and [CanIf](#page-6-21) when a request
 
-J1939Nm\_RequestIndication()
+«module» J1939Nm
 
-33 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+ref
 
-**Figure 4: Request for the AddressClaimed PG**
+ref
 
-AUTOSAR CP Release 4.4.0
+**Figure 9.3: Request for the AddressClaimed PG**
 
-AddressClaimed
+41 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-CannotClaimAddress
+J1939Nm AC Transmission
 
-«module» CanIf
+J1939Nm AC Transmission
 
-«module» CanIf
+J1939
 
-CannotClaimAddress
+<span id="page-41-0"></span>**10 Configuration Specification**
 
-AddressClaimed
+[Network Management](#page-6-2) module.
 
-<span id="page-33-0"></span>**10 Configuration specification**
+In general, this chapter defines configuration parameters and their clustering into containers. For general information about the definition of containers and parameters, refer to the section 10.1 "Introduction to configuration specification" in [\[2,](#page-7-3) SWS BSW General]. For details about published information of the [J1939 Network Management](#page-6-2) module, refer to the section 10.3 "Published Information" in [\[15,](#page-7-16) SRS BSW General].
 
-the SWS BSW General [\[4\].](#page-7-2)
+Section [10.1](#page-42-0) specifies the structure (containers) and the parameters of the [J1939](#page-6-2)
 
-<span id="page-33-1"></span>module.
+Section [10.2](#page-63-0) gives hints on how to configure the [NM Interface](#page-6-23) to support [J1939Nm](#page-6-8).
 
-chapters [7](#page-12-0) and [8.](#page-22-0)
+42 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-J1939Nm:
-
-Network Management module.
-
-In general, this chapter defines configuration parameters and their clustering into
-
-parameters, refer to the chapter 10.1 "Introduction to configuration specification" in
-
-Section [10.1](#page-33-1) specifies the structure (containers) and the parameters of the J1939
-
-Section [10.2](#page-52-0) gives hints on how to configure the NM interface to support J1939Nm.
-
-The following sections summarize all configuration parameters of the J1939 Network
-
-The following pictures show an overview of the configuration parameters available for
-
-Management module. The detailed meaning of the parameters is described in
-
-Section [10.3](#page-52-1) specifies published information of the J1939 Network Management
-
-**10.1Containers and configuration parameters**
-
-containers. For general information about the definition of containers and
-
-34 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-+parameter
+J1939
 
 J1939NmDevErrorDetect: EcucBooleanParamDef defaultValue = false
 
-J1939NmMainFunctionPeriod: EcucFloatParamDef max = INF min = 0 defaultValue = 0.01
-
-J1939NmBusOffDelayTickPeriod: EcucFloatParamDef
-
-J1939NmGatewaySupport: EcucBooleanParamDef
+> max = INF min = 0 defaultValue = 0.01
 
 min = 0 max = INF defaultValue = 0.02 lowerMultiplicity = 0 upperMultiplicity = 1
 
@@ -1704,7 +2468,9 @@ min = 0 max = INF defaultValue = 0.02 lowerMultiplicity = 0 upperMultiplicity = 
 
 +subContainer
 
-**Figure 5: Configuration container J1939Nm**
+**Figure 10.1: Configuration container J1939Nm**
+
+43 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
 +subContainer
 
@@ -1720,7 +2486,15 @@ min = 0 max = INF defaultValue = 0.02 lowerMultiplicity = 0 upperMultiplicity = 
 
 +parameter
 
-J1939NmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
+J1939NmMainFunctionPeriod: EcucFloatParamDef
+
++parameter
+
+J1939NmBusOffDelayTickPeriod: EcucFloatParamDef
+
+J1939NmGatewaySupport: EcucBooleanParamDef
+
+> J1939NmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
 J1939NmNode: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
@@ -1728,7 +2502,7 @@ J1939NmSharedAddressSpace: EcucParamConfContainerDef lowerMultiplicity = 0 upper
 
 J1939NmExternalNode: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
 
-J1939NmSharedChannelRef: EcucReferenceDef lowerMultiplicity = 2 upperMultiplicity = \*
+J1939Nm Ecu lowe uppe
 
 +reference
 
@@ -1736,7 +2510,7 @@ J1939NmSharedChannelRef: EcucReferenceDef lowerMultiplicity = 2 upperMultiplicit
 
 J1939NmVersionInfoApi: EcucBooleanParamDef defaultValue = false
 
-J1939Nm: EcucModuleDef lowerMultiplicity = 0 upperMultiplicity = 1
+<span id="page-42-0"></span>**10.1 Containers and Configuration Parameters**
 
 J1939NmGeneral: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 1
 
@@ -1746,81 +2520,97 @@ J1939NmGeneral: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicit
 
 J1939NmConfigSet: EcucParamConfContainerDef
 
-35 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+[7](#page-17-0) and [8.](#page-28-0)
 
-AUTOSAR CP Release 4.4.0
+[J1939Nm](#page-6-8):
+
+J1939Nm: EcucModuleDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+The following subsections summarize all configuration parameters of the [J1939 Net](#page-6-2)[work Management](#page-6-2). The detailed meaning of the parameters is described in chapters
+
+Some of these containers and parameters are derived from classes and attributes of the [\[20,](#page-8-3) TPS System Template], which also contains the rules for these derivations.
+
+The following pictures show an overview of the configuration parameters available for
+
+J1939
+
+AUTOSAR CP R22-11
 
 J1939NmUserCallout: EcucFunctionNameDef lowerMultiplicity = 0 upperMultiplicity = 1
 
 ComMChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 256
 
-J1939NmTxPduId: EcucIntegerParamDef min = 0 max = 65535 symbolicNameValue = true
-
-+destination
+> J1939NmTxPduId: EcucIntegerParamDef
 
 J1939NmTxPduRef: EcucReferenceDef
 
 J1939NmRxPduRef: EcucReferenceDef
 
-+reference
+> min = 0 max = 65535 symbolicNameValue = true
 
 +reference
 
-**Figure 6: Configuration container J1939NmChannel**
-
-+reference
-
-+parameter
++destination
 
 +reference
 
 +parameter
 
-J1939NmRxPduId: EcucIntegerParamDef min = 0 max = 65535 symbolicNameValue = true
-
-> J1939NM\_E\_ADDRESS\_LOST: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1 requiresSymbolicNameValue = true
-
 +destination
 
-+destination
+J1939NmRxPduId: EcucIntegerParamDef
 
-+destination
+> DemEventParameter: EcucParamConfContainerDef upperMultiplicity = 65535 lowerMultiplicity = 1
 
-+destination
+J1939NM\_E\_ADDRESS\_LOST: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1 requiresSymbolicNameValue = true
 
 J1939NmNodeRef: EcucReferenceDef
 
-J1939NmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
++destination
 
-J1939NmComMNetworkHandleRef: EcucReferenceDef requiresSymbolicNameValue = true J1939NmTxPdu: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 1
++destination
 
-J1939NmRxPdu: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 1
+J1939NmNode: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
-+subContainer
+min = 0 max = 65535 symbolicNameValue = true
 
-+subContainer
-
-+reference
++destination
 
 +parameter
 
++reference
+
+Pdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+J1939NmComMNetworkHandleRef: EcucReferenceDef requiresSymbolicNameValue = true
+
++reference
+
 +subContainer
+
++subContainer
+
++parameter
+
+J1939NmTxPdu: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 1
+
+J1939NmRxPdu: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 1
 
 J1939NmChannelUsesAddressArbitration: EcucBooleanParamDef defaultValue = True lowerMultiplicity = 1 upperMultiplicity = 1
 
 J1939NmNodeSpecificDemEventParameterRefs: EcucParamConfContainerDef
 
++subContainer +reference
+
+**Figure 10.2: Configuration container J1939NmChannel**
+
+44 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
 lowerMultiplicity = 0 upperMultiplicity = \*
 
-36 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+J1939NmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
-AUTOSAR CP Release 4.4.0
-
-Pdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
-
-> DemEventParameter: EcucParamConfContainerDef upperMultiplicity = 65535 lowerMultiplicity = 1
-
-J1939NmNode: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
+J1939
 
 J1939NmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
@@ -1828,79 +2618,27 @@ J1939NmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicit
 
 symbolicNameValue = true
 
-min = 0 max = 255
-
-J1939NmNode: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
-
-37 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-J1939NmNodePreferredAddress: EcucIntegerParamDef
-
-J1939NmNodeChannelRef: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = \*
-
-J1939NmNodeStartUpDelay: EcucBooleanParamDef defaultValue = True
-
-EcucIntegerParamDef
-
-EcucIntegerParamDef
-
-EcucIntegerParamDef
-
-EcucIntegerParamDef
-
-**Figure 7: Configuration container J1939NmNode**
-
-max = 7 J1939NmNodeNameVehicleSystem:
-
-J1939NmNodeNameFunction: max = 15
-
-max = 31 J1939NmNodeNameECUInstance:
-
-J1939NmNodeNameIdentityNumber: max = 2047
-
-+parameter
-
-+parameter
-
-min = 0 max = 253
-
-+parameter
-
-+parameter
-
-+parameter
-
-+parameter
-
-+reference
-
-min = 0
-
-min = 0 max = 255
-
-min = 0 max = 7
-
-+parameter
-
-+parameter
-
-min = 0 max = 2097151 AUTOSAR CP Release 4.4.0
-
 J1939NmNodeNameArbitraryAddressCapable: EcucBooleanParamDef
 
 EcucIntegerParamDef
 
 J1939NmNodeNameFunctionInstance: EcucIntegerParamDef
 
-J1939NmNodeNameManufacturerCode: EcucIntegerParamDef
+EcucIntegerParamDef
 
 J1939NmNodeNameIndustryGroup: EcucIntegerParamDef
 
 min = 0
 
-min = 0
+min = 0 max = 255
+
++parameter
+
++destination
 
 min = 0
+
+min = 0 max = 31
 
 min = 0
 
@@ -1912,9 +2650,61 @@ max = 127 J1939NmNodeNameVehicleSystemInstance:
 
 +parameter
 
-+destination
+max = 7 J1939NmNodeNameManufacturerCode:
 
 +parameter
+
++parameter
+
+J1939NmNode: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
+
+> J1939NmNodePreferredAddress: EcucIntegerParamDef
+
+J1939NmNodeChannelRef: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = \*
+
+J1939NmNodeStartUpDelay: EcucBooleanParamDef defaultValue = True
+
+EcucIntegerParamDef
+
+EcucIntegerParamDef
+
+J1939NmNodeNameECUInstance: EcucIntegerParamDef
+
+EcucIntegerParamDef
+
+**Figure 10.3: Configuration container J1939NmNode**
+
+45 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+max = 7 J1939NmNodeNameVehicleSystem:
+
+max = 15 J1939NmNodeNameFunction:
+
+max = 2047 J1939NmNodeNameIdentityNumber:
+
+min = 0 max = 253
+
+min = 0
+
+min = 0 max = 255
+
+min = 0
+
++parameter
+
++parameter
+
++parameter
+
++parameter
+
++parameter
+
++parameter
+
++reference
+
+min = 0 max = 2097151 J1939
 
 J1939NmExternalNodeId: EcucIntegerParamDef
 
@@ -1934,7 +2724,9 @@ J1939NmExternalNodeChannelRef: EcucReferenceDef lowerMultiplicity = 1 upperMulti
 
 > lowerMultiplicity = 0 upperMultiplicity = \*
 
-**Figure 8: Configuration container J1939NmExternalNode**
+**Figure 10.4: Configuration container J1939NmExternalNode**
+
+46 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
 max = 255 J1939NmExternalNodeNameFunctionInstance:
 
@@ -1960,10 +2752,6 @@ min = 0 max = 15
 
 +reference
 
-*SWS Item* **ECUC\_J1939Nm\_00028 :** 
-
-*Module Name J1939Nm*
-
 +parameter
 
 +parameter
@@ -1972,13 +2760,9 @@ min = 0 max = 15
 
 J1939NmExternalNode: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
 
-<span id="page-37-0"></span>**10.1.1 J1939Nm**
+J1939
 
-38 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-*Module Description* Configuration of the J1939 Network Management module.
-
-AUTOSAR CP Release 4.4.0
+AUTOSAR CP R22-11
 
 J1939NmExternalNodeNameArbitraryAddressCapable: EcucBooleanParamDef
 
@@ -2014,1204 +2798,1344 @@ min = 0 max = 2047
 
 +destination
 
-containers of the AUTOSAR J1939Nm module.
+<span id="page-46-4"></span><span id="page-46-3"></span>containers of the AUTOSAR J1939Nm module.
 
-address claims. This parameter must be synchronized with the main
+<span id="page-46-2"></span>This parameter must be synchronized with the main function period of the CAN State
 
-*Pre-compile time* X VARIANT-PRE-COMPILE
+VARIANT-POST-BUILD
 
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+VARIANT-POST-BUILD
 
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME,
 
-*Supported Config Variants* VARIANT-LINK-TIME, VARIANT-POST-BUILD, VARIANT-PRE-COMPILE
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME,
 
-J1939NmConfigSet 1 This container contains the configuration parameters and sub
+<span id="page-46-0"></span>**10.1.1 J1939Nm**
 
-J1939NmGeneral 1 Contains the general configuration parameters of the module.
+**Included Containers**
 
-*Description* Contains the general configuration parameters of the module.
+<span id="page-46-1"></span>**10.1.2 J1939NmGeneral**
 
-*Description* Duration of ticks that are used to time BusOff delays after conflicting
+**Configuration Parameters**
 
-*Post-build time* -- *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+**SWS Item [ECUC\_J1939Nm\_00028]**
 
-*Post-build time* --
+**SWS Item [ECUC\_J1939Nm\_00001]**
 
-*Description* Switches the development error detection and notification on or off.
+**SWS Item [ECUC\_J1939Nm\_00034] Parameter Name** J1939NmBusOffDelayTickPeriod
 
- true: detection and notification is enabled. false: detection and notification is disabled.
+**Container Name** J1939NmGeneral **Parent Container** [J1939Nm](#page-46-4)
 
-function period of the CAN State Manager.
+**Parent Container** [J1939NmGeneral](#page-46-3)
 
-*Post-Build Variant Support* true
+**Type** EcucFloatParamDef
 
-*Container Name Multiplicity Scope / Dependency* 
+**Multiplicity** 0..1
 
-*SWS Item* **ECUC\_J1939Nm\_00001 :** 
+**Multiplicity Configuration Class**
 
-*SWS Item* **ECUC\_J1939Nm\_00034 :**  *Name* J1939NmBusOffDelayTickPeriod
+**Value Configuration Class**
 
-*Container Name* J1939NmGeneral
+**Range** ]0 .. INF[ **Default value** 0.02 **Post-Build Variant Multiplicity** false **Post-Build Variant Value** false
 
-*Parent Container* J1939NmGeneral
+**Scope / Dependency** scope: local
 
-*Type* EcucFloatParamDef
+**Container Name Multiplicity Scope / Dependency**
 
-*Included Containers* 
+**Description** Configuration of the J1939 Network Management module.
 
-<span id="page-38-0"></span>**10.1.2 J1939NmGeneral**
+**Description** Contains the general configuration parameters of the module.
 
-*Configuration Parameters* 
+Manager.
 
-*Multiplicity* 0..1
+**Supported Config Variants** VARIANT-LINK-TIME, VARIANT-POST-BUILD, VARIANT-PRE-COMPILE
 
-*Post-Build Variant* 
+[J1939NmConfigSet](#page-48-1) 1 This container contains the configuration parameters and sub
 
-*Class* 
+[J1939NmGeneral](#page-46-3) 1 Contains the general configuration parameters of the module.
 
-*Range* ]0 .. INF[ *Default value* 0.02
+**Description** Duration of ticks that are used to time BusOff delays after conflicting address claims.
 
-*Scope / Dependency* scope: local
+**Post-build time** –
 
-*Multiplicity* 1
+**Post-build time** –
 
-*Default value* false *Post-Build Variant Value* false
+47 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-*Parent Container* J1939NmGeneral
+**Module Name** J1939Nm
 
-*Type* EcucBooleanParamDef
+**Post-Build Variant Support** true
 
-*Value Configuration Class Pre-compile time* X All Variants
+J1939
 
-*SWS Item* **ECUC\_J1939Nm\_00003 :**  *Name* J1939NmDevErrorDetect
+**SWS Item [ECUC\_J1939Nm\_00003] Parameter Name** J1939NmDevErrorDetect **Parent Container** [J1939NmGeneral](#page-46-3)
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Type** EcucBooleanParamDef
 
-*Multiplicity Configuration* 
+**SWS Item [ECUC\_J1939Nm\_00036] Parameter Name** J1939NmGatewaySupport
 
-39 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+**Multiplicity** 1
 
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+**Value Configuration Class**
 
-*Link time* -- *Post-build time* --
+**Default value** false **Post-Build Variant Value** false
 
-*Link time* -- *Post-build time* --
+**Scope / Dependency** scope: local
 
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+**Parent Container** [J1939NmGeneral](#page-46-3)
 
-*Post-build time* --
+**Type** EcucBooleanParamDef
 
-*Description* Pre-processor switch for enabling the <User\_AddressClaimedIndication> and defining the name of the callout function.
+**SWS Item [ECUC\_J1939Nm\_00004] Parameter Name** J1939NmMainFunctionPeriod
 
-*Pre-compile time* X All Variants
+**Description** Call cycle in seconds of J1939Nm\_MainFunction.
 
-*Link time* -- *Post-build time* --
+**Multiplicity** 1
 
-*Link time* -- *Post-build time* --
+**Default value** – **Post-Build Variant Value** false
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Multiplicity** 1
 
-*Description* Enables/disables support for claiming the addresses of routed messages.
+**Value Configuration Class**
 
-*Scope / Dependency* scope: local
+**Range** ]0 .. INF[ **Default value** 0.01 **Post-Build Variant Value** false
 
-*Scope / Dependency* scope: local
+**Scope / Dependency** scope: ECU
 
-*Parent Container* J1939NmGeneral
+**SWS Item [ECUC\_J1939Nm\_00032] Parameter Name** J1939NmUserCallout **Parent Container** [J1939NmGeneral](#page-46-3)
 
-*Type* EcucFloatParamDef
+**Scope / Dependency** scope: local
 
-*Multiplicity* 1
+**Parent Container** [J1939NmGeneral](#page-46-3)
 
-*Default value* -- *Post-Build Variant Value* false
+**Type** EcucFloatParamDef
 
-*Multiplicity* 1
+**Value Configuration Class**
 
-*Range* ]0 .. INF[ *Default value* 0.01 *Post-Build Variant Value* false
+**Description** Switches the development error detection and notification on or off.
 
-*Scope / Dependency* scope: ECU
+<span id="page-47-0"></span>• true: detection and notification is enabled. • false: detection and notification is disabled.
 
-*Multiplicity* 0..1
+**Pre-compile time** X All Variants
 
-*Default value* - *maxLength* - *minLength* - *regularExpression* --
+**Pre-compile time** X All Variants
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME,
 
-*Scope / Dependency* scope: local
+VARIANT-POST-BUILD
 
-*SWS Item* **ECUC\_J1939Nm\_00002 :**  *Name* J1939NmVersionInfoApi
+**Link time** –
 
-*Multiplicity Configuration* 
+<span id="page-47-2"></span>**Post-build time** –
 
-*Post-Build Variant* 
+**Description** Enables/disables support for claiming the addresses of routed messages.
 
-*Class* 
+**Link time** –
 
-*Parent Container* J1939NmGeneral
+<span id="page-47-3"></span>**Post-build time** –
 
-*Type* EcucBooleanParamDef
+**Post-build time** –
 
-*SWS Item* **ECUC\_J1939Nm\_00004 :**  *Name* J1939NmMainFunctionPeriod
+the name of the callout function.
 
-*SWS Item* **ECUC\_J1939Nm\_00032 :**  *Name* J1939NmUserCallout *Parent Container* J1939NmGeneral
+**Description** Pre-processor switch for enabling the <User\_AddressClaimedIndication> and defining
 
-*Type* EcucFunctionNameDef
+<span id="page-47-1"></span>5
 
-*Value Configuration Class Pre-compile time* X All Variants
+48 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-*Description* Call cycle in seconds of J1939Nm\_MainFunction.
+J1939
 
-*SWS Item* **ECUC\_J1939Nm\_00036 :**  *Name* J1939NmGatewaySupport
+4
 
-40 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+**Pre-compile time** X All Variants
 
-Logical node implemented in another ECU. Configures potential communication partners. If this container is connected to more than one channel, the external ECU is
+**Pre-compile time** X All Variants
 
-Set of J1939NmChannels that share a common address space. Address claims will be routed between these
+**Pre-compile time** X All Variants
+
+**Link time** –
+
+**Post-build time** –
+
+**Link time** –
+
+**Post-build time** –
+
+**Link time** –
+
+**Post-build time** –
+
+**Description** This container contains the configuration parameters and sub containers of the
+
+[J1939NmExternalNode](#page-58-1) 0..\* Logical node implemented in another ECU. Configures potential
+
+5
+
+49 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+each of these channels.
+
+communication partners. If this container is connected to more than one channel, the external ECU is linked to the local ECU by
+
+<span id="page-48-1"></span>AUTOSAR J1939Nm module.
+
+[J1939NmChannel](#page-49-3) 1..\* Physical CAN channel handled by J1939Nm.
+
+**Container Name Multiplicity Scope / Dependency**
+
+**Description** Pre-processor switch for enabling version info API support.
+
+**Multiplicity** 0..1
+
+**Default value** – **Regular Expression** – **Post-Build Variant Multiplicity** false **Post-Build Variant Value** false
+
+**Multiplicity Configuration Class**
+
+**Scope / Dependency** scope: local
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+**Configuration Parameters**
+
+**Included Containers**
+
+**Default value** false **Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+<span id="page-48-0"></span>**10.1.3 J1939NmConfigSet**
+
+**Parent Container** [J1939Nm](#page-46-4)
+
+**SWS Item [ECUC\_J1939Nm\_00002] Parameter Name** J1939NmVersionInfoApi **Parent Container** [J1939NmGeneral](#page-46-3)
+
+**Type** EcucBooleanParamDef
+
+**SWS Item [ECUC\_J1939Nm\_00027] Container Name** J1939NmConfigSet
+
+**Value Configuration Class**
+
+**Type** EcucFunctionNameDef
+
+J1939
+
+<span id="page-49-2"></span>Address claims will be routed between these channels.
+
+4
+
+[J1939NmNode](#page-53-1) 1..\* Logical node representing one function handled by J1939Nm. [J1939NmSharedAddressSpace](#page-49-2) 0..\* Set of J1939NmChannels that share a common address space.
+
+**Description** Set of J1939NmChannels that share a common address space. Address claims will be
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD **Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+<span id="page-49-3"></span>5
+
+50 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+routed between these channels.
+
+**Description** Reference to a channel that belongs to the shared address space.
+
+**Container Name Multiplicity Scope / Dependency**
+
+<span id="page-49-0"></span>**10.1.4 J1939NmSharedAddressSpace**
+
+**Parent Container** [J1939NmConfigSet](#page-48-1)
+
+**Post-Build Variant Multiplicity** true
+
+**Multiplicity** 2..\*
+
+**Post-Build Variant Multiplicity** true **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**SWS Item [ECUC\_J1939Nm\_00005]**
+
+**Container Name** J1939NmChannel **Parent Container** [J1939NmConfigSet](#page-48-1)
+
+**Multiplicity Configuration Class**
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+<span id="page-49-1"></span>**10.1.5 J1939NmChannel**
+
+**Multiplicity Configuration Class**
+
+**Configuration Parameters**
+
+**SWS Item [ECUC\_J1939Nm\_00037] Container Name** J1939NmSharedAddressSpace
+
+**SWS Item [ECUC\_J1939Nm\_00038] Parameter Name** J1939NmSharedChannelRef **Parent Container** [J1939NmSharedAddressSpace](#page-49-2)
+
+**Type** Reference to [J1939NmChannel](#page-49-3)
+
+**Included Containers**
+
+J1939
+
+<span id="page-50-0"></span>4
+
+**Description** Defines whether the nodes attached to this channel use an initial address claim, and
+
+**Description** Reference to the channel defined by the ComMChannel providing access to the unique
+
+channel index ComMChannelId.
+
+**Post-build time** –
+
+[J1939NmRxPdu](#page-52-3) 1 Contains the configuration of the PDU used to receive the
+
+5
+
+51 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+to other address claims.
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+whether they react to contending address claims of other nodes.
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME,
+
+0..\* Container for the references to DemEventParameter elements
+
+vendor-specific error references.
+
+type CAN\_ID\_32.
+
+VARIANT-POST-BUILD
+
+related to one J1939NmNode which shall be invoked using the API Dem\_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEvent Parameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by
+
+AddressClaimed PG. This PDU consumes a meta data item of
+
+True: The initial address claim is sent, and the node reacts to address claims of other nodes. False: The node only sends an address claim upon request, and does not react
+
+**Description** Physical CAN channel handled by J1939Nm.
+
+**Parameter Name** J1939NmChannelUsesAddressArbitration
+
+**SWS Item [ECUC\_J1939Nm\_00035]**
+
+**Parent Container** [J1939NmChannel](#page-49-3)
+
+**Type** EcucBooleanParamDef
+
+**SWS Item [ECUC\_J1939Nm\_00008]**
+
+**Parent Container** [J1939NmChannel](#page-49-3)
+
+**Parameter Name** J1939NmComMNetworkHandleRef
+
+**Type** Symbolic name reference to ComMChannel
+
+**Container Name Multiplicity Scope / Dependency**
+
+**Post-Build Variant Multiplicity** true
+
+**Multiplicity** 1
+
+**Default value** true **Post-Build Variant Value** true
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Included Containers**
+
+[ParameterRefs](#page-52-2)
+
+[J1939NmNodeSpecificDemEvent](#page-52-2)
+
+**Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**Scope / Dependency** scope: local
+
+**Value Configuration Class**
+
+**Multiplicity Configuration Class**
+
+**Configuration Parameters**
+
+J1939
+
+AddressClaimed PG. This PDU produces a meta data item of
+
+4
+
+<span id="page-51-1"></span>type CAN\_ID\_32.
+
+[J1939NmTxPdu](#page-51-1) 1 Contains the configuration of the PDU used to transmit the
+
+**Description** Contains the configuration of the PDU used to transmit the AddressClaimed PG. This PDU produces a meta data item of type CAN\_ID\_32.
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME,
+
+VARIANT-POST-BUILD
+
+**Container Name Multiplicity Scope / Dependency**
+
+**SWS Item [ECUC\_J1939Nm\_00009]**
+
+**SWS Item [ECUC\_J1939Nm\_00011]**
+
+**Description** The PDU identifier used for TxConfirmation from CanIf.
+
+**Description** Reference to the Pdu object representing the PDU.
+
+**Type** EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+**Link time** –
+
+**Post-build time** –
+
+**Post-build time** –
+
+52 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+**Parameter Name** J1939NmTxPduId **Parent Container** [J1939NmTxPdu](#page-51-1)
+
+**Container Name** J1939NmTxPdu **Parent Container** [J1939NmChannel](#page-49-3)
+
+**Included Containers**
+
+<span id="page-51-0"></span>**10.1.6 J1939NmTxPdu**
+
+**Configuration Parameters**
+
+**Multiplicity** 1
+
+**Default value** – **Post-Build Variant Value** false
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+**Post-Build Variant Value** false
+
+**Value Configuration Class**
+
+**Range** 0 .. 65535
+
+**Scope / Dependency** scope: ECU
+
+**Type** Reference to Pdu
+
+**Scope / Dependency** scope: local
+
+**SWS Item [ECUC\_J1939Nm\_00012] Parameter Name** J1939NmTxPduRef **Parent Container** [J1939NmTxPdu](#page-51-1)
+
+J1939
+
+<span id="page-52-0"></span>**10.1.7 J1939NmRxPdu**
+
+**Configuration Parameters**
+
+**Multiplicity** 1
+
+**Default value** – **Post-Build Variant Value** false
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+**Post-Build Variant Value** false
+
+**Value Configuration Class**
+
+**Range** 0 .. 65535
+
+**Scope / Dependency** scope: ECU
+
+**Type** Reference to Pdu
+
+**Scope / Dependency** scope: local
+
+**SWS Item [ECUC\_J1939Nm\_00013] Parameter Name** J1939NmRxPduRef **Parent Container** [J1939NmRxPdu](#page-52-3)
+
+**SWS Item [ECUC\_J1939Nm\_00010]**
+
+**SWS Item [ECUC\_J1939Nm\_00014]**
+
+**Description** The PDU identifier used for RxIndication from CanIf.
+
+**Description** Reference to the Pdu object representing the PDU.
+
+<span id="page-52-1"></span>**10.1.8 J1939NmNodeSpecificDemEventParameterRefs**
+
+**Container Name** J1939NmNodeSpecificDemEventParameterRefs
+
+**SWS Item [ECUC\_J1939Nm\_00006]**
+
+**Parent Container** [J1939NmChannel](#page-49-3)
+
+**Type** EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+**Link time** –
+
+**Post-build time** –
+
+**Post-build time** –
+
+<span id="page-52-2"></span>5
+
+53 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+**Parameter Name** J1939NmRxPduId **Parent Container** [J1939NmRxPdu](#page-52-3)
+
+**Description** Contains the configuration of the PDU used to receive the AddressClaimed PG. This PDU consumes a meta data item of type CAN\_ID\_32.
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME,
+
+VARIANT-POST-BUILD
+
+<span id="page-52-3"></span>**Container Name** J1939NmRxPdu **Parent Container** [J1939NmChannel](#page-49-3) J1939
+
+4 **Description** Container for the references to DemEventParameter elements related to one J1939Nm
+
+**Description** Reference to the DemEventParameter which shall be issued when the ECU failed to
+
+**Link time** –
+
+**Post-build time** –
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Post-Build Variant Multiplicity** true
+
+**Multiplicity** 1
+
+**Multiplicity** 1
+
+**Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+<span id="page-53-0"></span>**10.1.9 J1939NmNode**
+
+**Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**SWS Item [ECUC\_J1939Nm\_00053] Parameter Name** J1939NmNodeRef
+
+**Description** Reference to J1939NmNode.
+
+**Type** Reference to [J1939NmNode](#page-53-1)
+
+**SWS Item [ECUC\_J1939Nm\_00015]**
+
+**Description** Logical node representing one function handled by J1939Nm.
+
+<span id="page-53-1"></span>5
+
+54 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+**Container Name** J1939NmNode **Parent Container** [J1939NmConfigSet](#page-48-1)
+
+**Post-Build Variant Multiplicity** true
+
+**SWS Item [ECUC\_J1939Nm\_00007] Parameter Name** J1939NM\_E\_ADDRESS\_LOST
+
+**Parent Container** [J1939NmNodeSpecificDemEventParameterRefs](#page-52-2)
+
+**Type** Symbolic name reference to DemEventParameter
+
+**Parent Container** [J1939NmNodeSpecificDemEventParameterRefs](#page-52-2)
+
+claim one of its addresses.
+
+**Multiplicity Configuration Class**
+
+**Configuration Parameters**
+
+**Value Configuration Class**
+
+Node which shall be invoked using the API Dem\_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEvent Parameter's DemEventId symbolic value. The standardized errors are provided in this
+
+container and can be extended by vendor-specific error references.
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+J1939
+
+4
+
+**Type** EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+**Link time** –
+
+<span id="page-54-0"></span>**Post-build time** –
+
+**Link time** –
+
+**Post-build time** –
+
+**Multiplicity Configuration Class**
+
+**Multiplicity** 1
+
+**Range** 0 .. 255 **Default value** – **Post-Build Variant Value** false
+
+**Scope / Dependency** scope: ECU
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Scope / Dependency** scope: local
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 1
+
+**Default value** – **Post-Build Variant Value** false
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 7 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Value Configuration Class**
+
+**SWS Item [ECUC\_J1939Nm\_00018]**
+
+**Type** EcucBooleanParamDef
+
+**SWS Item [ECUC\_J1939Nm\_00024] Parameter Name** J1939NmNodeNameECUInstance
+
+**Description** ECU Instance field of the NAME of this node.
+
+**Parameter Name** J1939NmNodeNameArbitraryAddressCapable
+
+**Description** Arbitrary Address Capable field of the NAME of this node.
+
+**SWS Item [ECUC\_J1939Nm\_00030]**
+
+**Description** Unique identifier of this node.
+
+**Parameter Name** J1939NmNodeId **Parent Container** [J1939NmNode](#page-53-1)
+
+**Configuration Parameters**
+
+**Value Configuration Class**
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+<span id="page-54-1"></span>**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+55 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+J1939
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+5
+
+56 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+**SWS Item [ECUC\_J1939Nm\_00022] Parameter Name** J1939NmNodeNameFunction
+
+**Description** Function field of the NAME of this node.
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 255 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 31 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Range** 0 .. 2097151
+
+**Scope / Dependency** scope: local
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**SWS Item [ECUC\_J1939Nm\_00019]**
+
+**Parameter Name** J1939NmNodeNameIndustryGroup
+
+**Description** Industry Group field of the NAME of this node.
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 1
+
+**Default value** – **Post-Build Variant Value** true
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**SWS Item [ECUC\_J1939Nm\_00026]**
+
+**Parameter Name** J1939NmNodeNameIdentityNumber
+
+**Description** Identity Number field of the NAME of this node.
+
+**SWS Item [ECUC\_J1939Nm\_00023]**
+
+**Parameter Name** J1939NmNodeNameFunctionInstance
+
+**Description** Function Instance field of the NAME of this node.
+
+J1939
+
+4
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Type** EcucIntegerParamDef
+
+**Range** 0 .. 7 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 2047 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 127 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 1
+
+**Range** 0 .. 15 **Default value** – **Post-Build Variant Value** true
+
+**SWS Item [ECUC\_J1939Nm\_00020]**
+
+**Parameter Name** J1939NmNodeNameVehicleSystemInstance
+
+**Description** Vehicle System Instance field of the NAME of this node.
+
+**Value Configuration Class Pre-compile time** X VARIANT-PRE-COMPILE
+
+5
+
+57 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+**SWS Item [ECUC\_J1939Nm\_00021]**
+
+**Parameter Name** J1939NmNodeNameVehicleSystem
+
+**Description** Vehicle System field of the NAME of this node.
+
+**SWS Item [ECUC\_J1939Nm\_00025]**
+
+**Parameter Name** J1939NmNodeNameManufacturerCode
+
+**Description** Manufacturer Code field of the NAME of this node.
+
+**Value Configuration Class**
+
+J1939
+
+<span id="page-57-1"></span>4
+
+**Scope / Dependency** scope: local
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 253 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: ECU
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Multiplicity** 1
+
+**Default value** true **Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**Parent Container** [J1939NmNode](#page-53-1)
+
+**Multiplicity** 1..\*
+
+**Post-Build Variant Multiplicity** false **Post-Build Variant Value** false
+
+**Multiplicity Configuration Class**
+
+**Value Configuration Class**
+
+**SWS Item [ECUC\_J1939Nm\_00017] Parameter Name** J1939NmNodeStartUpDelay
+
+**Type** EcucBooleanParamDef
+
+**SWS Item [ECUC\_J1939Nm\_00029] Parameter Name** J1939NmNodeChannelRef
+
+**Type** Reference to [J1939NmChannel](#page-49-3)
+
+**Description** Reference to the channels this node has access to.
+
+**SWS Item [ECUC\_J1939Nm\_00016] Parameter Name** J1939NmNodePreferredAddress
+
+**Description** Source address of this node used for address claiming.
+
+**Link time** X VARIANT-LINK-TIME **Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+CAs with desired source addresses in the ranges 0..127 or 248..253.
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME,
+
+VARIANT-POST-BUILD
+
+**Pre-compile time** X All Variants
+
+**Link time** –
+
+**Post-build time** –
+
+**Post-build time** – **Value Configuration Class Pre-compile time** X VARIANT-PRE-COMPILE
+
+5
+
+58 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+<span id="page-57-0"></span>of the initial AddressClaimed, depending on the configured J1939NmNodePreferred Address. If disabled, the node will start communication immediately at network start-up. Please note: According to J1939/81, the 250ms delay is not required for single address
+
+**Description** If enabled, the node will start communication after a delay of 250ms after transmission
+
+J1939
+
+VARIANT-POST-BUILD
+
+4
+
+**Post-build time** –
+
+**Description** Logical node implemented in another ECU. Configures potential communication
+
+**Link time** –
+
+**Post-build time** –
+
+**Type** EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+**Link time** –
+
+**Post-build time** –
+
+**Parameter Name** J1939NmExternalNodeNameArbitraryAddressCapable
+
+**Description** Arbitrary Address Capable field of the NAME of this external node.
+
+**Value Configuration Class Pre-compile time** X VARIANT-PRE-COMPILE
+
+5
+
+59 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
 linked to the local ECU by each of these channels.
 
-*Parent Container* J1939NmGeneral
+**Pre-compile time** X All Variants
 
-*Type* EcucBooleanParamDef
+**Pre-compile time** X All Variants
 
-*SWS Item* **ECUC\_J1939Nm\_00027 :**  *Container Name* J1939NmConfigSet
+**Link time** X VARIANT-LINK-TIME
 
-*Container Name Multiplicity Scope / Dependency* 
+**Scope / Dependency** scope: local
 
-0..\*
+<span id="page-58-0"></span>**10.1.10 J1939NmExternalNode**
 
-*Multiplicity* 1
+**Post-Build Variant Multiplicity** false
 
-*No Included Containers* 
+**Multiplicity Configuration Class**
 
-<span id="page-40-0"></span>**10.1.3 J1939NmConfigSet**
+**Multiplicity** 1
 
-*Configuration Parameters* 
+**Default value** – **Post-Build Variant Value** false
 
-J1939NmSharedAddressSpac
+**Multiplicity** 1
 
-*Post-Build Variant* 
+**Default value** – **Post-Build Variant Value** true
 
-*Class* 
+**Value Configuration Class**
 
-*Multiplicity* true
+**Range** 0 .. 65535
 
-*Multiplicity Configuration* 
+**Scope / Dependency** scope: ECU
 
-*Configuration Parameters* 
+**SWS Item [ECUC\_J1939Nm\_00041]**
 
-e
+**Parent Container** [J1939NmExternalNode](#page-58-1)
 
-J1939NmExternalNode 0..\*
+**Type** EcucBooleanParamDef
 
-<span id="page-40-1"></span>**10.1.4 J1939NmSharedAddressSpace**
+**Configuration Parameters**
 
-*SWS Item* **ECUC\_J1939Nm\_00037 :**  *Container Name* J1939NmSharedAddressSpace
+**SWS Item [ECUC\_J1939Nm\_00039] Container Name** J1939NmExternalNode **Parent Container** [J1939NmConfigSet](#page-48-1)
 
-*SWS Item* **ECUC\_J1939Nm\_00038 :**  *Name* J1939NmSharedChannelRef *Parent Container* J1939NmSharedAddressSpace
+**SWS Item [ECUC\_J1939Nm\_00040] Parameter Name** J1939NmExternalNodeId **Parent Container** [J1939NmExternalNode](#page-58-1)
 
-*Included Containers* 
+**Description** Unique identifier of this external node.
 
-*Default value* false *Post-Build Variant Value* false
+**No Included Containers**
 
-*Scope / Dependency* scope: local
+**Link time** X VARIANT-LINK-TIME,
 
-*Description* Pre-processor switch for enabling version info API support.
+<span id="page-58-1"></span>partners. If this container is connected to more than one channel, the external ECU is
 
-*Link time* -- *Post-build time* --
+J1939
 
-*Description* This container contains the configuration parameters and sub containers of
+4
 
-the AUTOSAR J1939Nm module.
+**Scope / Dependency** scope: local
 
-J1939NmChannel 1..\* Physical CAN channel handled by J1939Nm.
+**Multiplicity** 1
 
-J1939NmNode 1..\* Logical node representing one function handled by J1939Nm.
+**Value Configuration Class**
+
+**Range** 0 .. 7 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 255 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 31 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**SWS Item [ECUC\_J1939Nm\_00044]**
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Type** EcucIntegerParamDef
+
+**SWS Item [ECUC\_J1939Nm\_00043]**
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Type** EcucIntegerParamDef
+
+**Parameter Name** J1939NmExternalNodeNameFunction
+
+**Description** Function field of the NAME of this external node.
+
+**Parameter Name** J1939NmExternalNodeNameFunctionInstance
+
+**Description** Function Instance field of the NAME of this external node.
+
+**SWS Item [ECUC\_J1939Nm\_00042]**
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Type** EcucIntegerParamDef
+
+**Parameter Name** J1939NmExternalNodeNameECUInstance
+
+**Description** ECU Instance field of the NAME of this external node.
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+60 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+J1939
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+5
+
+61 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+**SWS Item [ECUC\_J1939Nm\_00045]**
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Type** EcucIntegerParamDef
+
+**Range** 0 .. 2097151
+
+**Scope / Dependency** scope: local
+
+**SWS Item [ECUC\_J1939Nm\_00046]**
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Type** EcucIntegerParamDef
+
+**Parameter Name** J1939NmExternalNodeNameIndustryGroup
+
+**Description** Industry Group field of the NAME of this external node.
+
+**Multiplicity** 1
+
+**Default value** – **Post-Build Variant Value** true
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 7 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 2047 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Multiplicity** 1
+
+**SWS Item [ECUC\_J1939Nm\_00048]**
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Parameter Name** J1939NmExternalNodeNameVehicleSystem
+
+**Description** Vehicle System field of the NAME of this external node.
+
+**SWS Item [ECUC\_J1939Nm\_00047]**
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Type** EcucIntegerParamDef
+
+**Parameter Name** J1939NmExternalNodeNameManufacturerCode
+
+**Description** Manufacturer Code field of the NAME of this external node.
+
+**Value Configuration Class**
+
+**Parameter Name** J1939NmExternalNodeNameIdentityNumber
+
+**Description** Identity Number field of the NAME of this external node.
+
+J1939
+
+4
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Link time** X VARIANT-LINK-TIME
+
+**Description** Reference to the channels of the local ECU this external node has access to.
+
+**Multiplicity Configuration Class Pre-compile time** X VARIANT-PRE-COMPILE
+
+5
+
+62 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
+
+**Type** EcucIntegerParamDef
+
+**Range** 0 .. 127 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 15 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Multiplicity** 1
+
+**Value Configuration Class**
+
+**Range** 0 .. 253 **Default value** – **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: ECU
+
+**Multiplicity** 1..\*
+
+**Post-Build Variant Multiplicity** true **Post-Build Variant Value** true
+
+**SWS Item [ECUC\_J1939Nm\_00051]**
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Parameter Name** J1939NmExternalNodeChannelRef
+
+**Type** Reference to [J1939NmChannel](#page-49-3)
+
+**SWS Item [ECUC\_J1939Nm\_00049]**
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Type** EcucIntegerParamDef
+
+**Parameter Name** J1939NmExternalNodePreferredAddress
+
+**Description** Source address of this external node.
+
+**SWS Item [ECUC\_J1939Nm\_00050]**
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Type** EcucIntegerParamDef
+
+**Parameter Name** J1939NmExternalNodeNameVehicleSystemInstance
+
+**Description** Vehicle System Instance field of the NAME of this external node.
+
+**Value Configuration Class**
+
+J1939
+
+<span id="page-62-0"></span>4
+
+**Description** Reference to the channels on which messages to/from this external node shall be
+
+**Value Configuration Class**
+
+**Scope / Dependency** scope: local
+
+**Multiplicity** 0..\*
+
+**Post-Build Variant Multiplicity** true **Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**Multiplicity Configuration Class**
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+**SWS Item [ECUC\_J1939Nm\_00052]**
+
+**Type** Reference to [J1939NmChannel](#page-49-3)
+
+**Parent Container** [J1939NmExternalNode](#page-58-1)
+
+**Parameter Name** J1939NmExternalNodeGatewayedChannelRef
 
 channels.
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Post-build time** X VARIANT-POST-BUILD **Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
 
-41 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
+**Post-build time** X VARIANT-POST-BUILD
 
-*Description* Set of J1939NmChannels that share a common address space. Address claims will be routed between these channels.
+gatewayed. The address claim from the external node will be replicated on these
 
-> *Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+**Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
 
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+**Post-build time** X VARIANT-POST-BUILD **Pre-compile time** X VARIANT-PRE-COMPILE **Link time** X VARIANT-LINK-TIME
 
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+**Post-build time** X VARIANT-POST-BUILD
 
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+63 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-claim, and whether they react to contending address claims of other
+J1939
 
-True: The initial address claim is sent, and the node reacts to address
+<span id="page-63-0"></span>**10.2 Configuration of NM Interface**
 
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+ration in the [NM Interface](#page-6-23) to be operational:
 
-False: The node only sends an address claim upon request, and does not
+• NmBusSynchronizationEnabled: False
 
-*Description* Reference to a channel that belongs to the shared address space.
+• NmActiveCoordinator: False
 
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+• NmChannelSleepMaster: True
 
-*Multiplicity* 2..\*
+• NmComControlEnabled: False
 
-*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+• NmCoordClusterIndex: <undefined>
 
-*Scope / Dependency* scope: local
+• NmCoordinatorSyncSupport: False
 
-*SWS Item* **ECUC\_J1939Nm\_00005 :** 
+• NmNodeDetectionEnabled: False
 
-*SWS Item* **ECUC\_J1939Nm\_00035 :** 
+• NmPassiveModeEnabled: False
 
-*Parent Container* J1939NmChannel
+• NmShutdownDelayTimer: 0.0
 
-*Type* EcucBooleanParamDef
+• NmStateReportEnabled: False
 
-*SWS Item* **ECUC\_J1939Nm\_00008 :** 
+• NmSynchronizingNetwork: False
 
-*Name* J1939NmComMNetworkHandleRef
+• NmUserDataEnabled: False
 
-*Description* Physical CAN channel handled by J1939Nm.
+• NmRemoteSleepIndEnabled: False
 
-*Name* J1939NmChannelUsesAddressArbitration
+• NmStateReportSignalRef: <undefined>
 
-claims of other nodes.
+• NmNodeIdEnabled: False
 
-react to other address claims.
+The [J1939 Network Management](#page-6-2) module relies on the following channel configu-
 
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+64 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-nodes.
+J1939
 
-*Container Name* J1939NmChannel
+<span id="page-64-0"></span>**A Not Applicable Requirements**
 
-*No Included Containers* 
+*[BSW\\_00495\)](#page-13-20)*
 
-<span id="page-41-0"></span>**10.1.5 J1939NmChannel**
+<span id="page-64-1"></span>**[SWS\_J1939Nm\_NA]** dThese requirements are not applicable to this specification.c*[\(SRS\\_J1939\\_00001,](#page-13-1) [SRS\\_J1939\\_00002,](#page-13-2) [SRS\\_J1939\\_00003,](#page-13-3) [SRS\\_J1939\\_-](#page-13-4) [00004,](#page-13-4) [SRS\\_J1939\\_00005,](#page-13-5) [SRS\\_J1939\\_00006,](#page-13-6) [SRS\\_J1939\\_00007,](#page-13-7) [SRS\\_J1939\\_-](#page-13-8) [00008,](#page-13-8) [SRS\\_J1939\\_00009,](#page-13-9) [SRS\\_J1939\\_00010,](#page-13-10) [SRS\\_J1939\\_00011,](#page-13-11) [SRS\\_J1939\\_-](#page-13-12) [00012,](#page-13-12) [SRS\\_J1939\\_00013,](#page-13-13) [SRS\\_J1939\\_00014,](#page-13-14) [SRS\\_J1939\\_00015,](#page-14-3) [SRS\\_J1939\\_-](#page-14-4) [00016,](#page-14-4) [SRS\\_J1939\\_00017,](#page-14-5) [SRS\\_J1939\\_00018,](#page-14-6) [SRS\\_J1939\\_00019,](#page-14-7) [SRS\\_J1939\\_-](#page-14-8) [00020,](#page-14-8) [SRS\\_J1939\\_00021,](#page-14-9) [SRS\\_J1939\\_00022,](#page-14-10) [SRS\\_J1939\\_00023,](#page-14-11) [SRS\\_J1939\\_-](#page-14-12) [00024,](#page-14-12) [SRS\\_J1939\\_00025,](#page-14-13) [SRS\\_J1939\\_00026,](#page-14-14) [SRS\\_J1939\\_00038,](#page-15-5) [SRS\\_J1939\\_-](#page-15-6) [00039,](#page-15-6) [SRS\\_J1939\\_00040,](#page-15-7) [SRS\\_J1939\\_00041,](#page-16-2) [SRS\\_J1939\\_00042,](#page-16-3) [SRS\\_J1939\\_-](#page-16-4) [00043,](#page-16-4) [SRS\\_J1939\\_00044,](#page-16-5) [SRS\\_J1939\\_00045,](#page-16-6) [SRS\\_J1939\\_00046,](#page-16-7) [SRS\\_J1939\\_-](#page-16-8) [00047,](#page-16-8) [SRS\\_J1939\\_00048,](#page-16-9) [SRS\\_J1939\\_00050,](#page-16-10) [SRS\\_J1939\\_NA,](#page-16-11) [SRS\\_BSW\\_00005,](#page-11-5) [SRS\\_BSW\\_00161,](#page-11-6) [SRS\\_BSW\\_00162,](#page-11-7) [SRS\\_BSW\\_00168,](#page-11-8) [SRS\\_BSW\\_00330,](#page-11-9) [SRS\\_-](#page-11-10) [BSW\\_00343,](#page-11-10) [SRS\\_BSW\\_00351,](#page-11-11) [SRS\\_BSW\\_00375,](#page-11-12) [SRS\\_BSW\\_00377,](#page-11-13) [SRS\\_-](#page-11-14) [BSW\\_00399,](#page-11-14) [SRS\\_BSW\\_00413,](#page-12-7) [SRS\\_BSW\\_00416,](#page-12-8) [SRS\\_BSW\\_00417,](#page-12-9) [SRS\\_-](#page-12-10) [BSW\\_00419,](#page-12-10) [SRS\\_BSW\\_00422,](#page-12-11) [SRS\\_BSW\\_00425,](#page-12-12) [SRS\\_BSW\\_00449,](#page-12-13) [SRS\\_-](#page-12-14) [BSW\\_00453,](#page-12-14) [SRS\\_BSW\\_00456,](#page-12-15) [SRS\\_BSW\\_00458,](#page-12-16) [SRS\\_BSW\\_00473,](#page-13-15) [SRS\\_-](#page-13-16) [BSW\\_00479,](#page-13-16) [SRS\\_BSW\\_00490,](#page-13-17) [SRS\\_BSW\\_00492,](#page-13-18) [SRS\\_BSW\\_00494,](#page-13-19) [SRS\\_-](#page-13-20)*
 
-*Multiplicity* true
+65 of 65 Document ID 612: AUTOSAR\_SWS\_SAEJ1939NetworkManagement
 
-*Multiplicity Configuration* 
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Default value* true *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmChannel
-
-*Post-Build Variant* 
-
-*Class* 
-
-*Post-Build Variant* 
-
-*Class* 
-
-*Type* Reference to [ J1939NmChannel ]
-
-42 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-*Description* Reference to the channel defined by the ComMChannel providing access to the unique channel index ComMChannelId.
-
-*Description* Defines whether the nodes attached to this channel use an initial address
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
-
-references.
-
-CAN\_ID\_32.
-
-CAN\_ID\_32.
-
-Contains the configuration of the PDU used to transmit the
-
-AddressClaimed PG. This PDU produces a meta data item of type
-
-Container for the references to
-
-DemEventParameter elements related to one J1939NmNode which shall be invoked using the API Dem\_SetEventStatus in case
-
-Contains the configuration of the PDU used to receive the AddressClaimed PG. This PDU consumes a meta data item of type
-
-Contains the configuration of the PDU used to transmit the AddressClaimed PG. This PDU produces a meta data item of type
-
-the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error
-
-*Type* Symbolic name reference to [ ComMChannel ]
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Post-build time* --
-
-0..\*
-
-*Container Name Multiplicity Scope / Dependency* 
-
-*Post-Build Variant Value* false
-
-*Included Containers* 
-
-<span id="page-42-0"></span>**10.1.6 J1939NmTxPdu**
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
-
-*Range* 0 .. 65535
-
-*Scope / Dependency* scope: ECU
-
-*Description* 
-
-s
-
-*Scope / Dependency* scope: local
-
-J1939NmNodeSpecificDemEventParameterRef
-
-J1939NmRxPdu 1
-
-J1939NmTxPdu 1
-
-*SWS Item* **ECUC\_J1939Nm\_00009 :** 
-
-*SWS Item* **ECUC\_J1939Nm\_00011 :** 
-
-*SWS Item* **ECUC\_J1939Nm\_00012 :** 
-
-CAN\_ID\_32.
-
-*Description* The PDU identifier used for TxConfirmation from CanIf.
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Container Name* J1939NmTxPdu
-
-*Name* J1939NmTxPduId *Parent Container* J1939NmTxPdu
-
-43 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
-
-*Link time* -- *Post-build time* --
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
-
-*Name* J1939NmTxPduRef *Parent Container* J1939NmTxPdu
-
-*Type* Reference to [ Pdu ]
-
-*SWS Item* **ECUC\_J1939Nm\_00010 :** 
-
-*SWS Item* **ECUC\_J1939Nm\_00014 :** 
-
-*SWS Item* **ECUC\_J1939Nm\_00013 :** 
-
-*Name* J1939NmRxPduRef *Parent Container* J1939NmRxPdu
-
-*Type* Reference to [ Pdu ]
-
-*Description* The PDU identifier used for RxIndication from CanIf.
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Description* Reference to the Pdu object representing the PDU.
-
-*Container Name* J1939NmRxPdu
-
-*Name* J1939NmRxPduId *Parent Container* J1939NmRxPdu
-
-*Multiplicity* 1
-
-*No Included Containers* 
-
-<span id="page-43-0"></span>**10.1.7 J1939NmRxPdu**
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
-
-*Multiplicity* 1
-
-*No Included Containers* 
-
-*Post-Build Variant Value* false
-
-*Scope / Dependency* scope: local
-
-*Range* 0 .. 65535
-
-*Scope / Dependency* scope: ECU
-
-*Post-Build Variant Value* false
-
-*Scope / Dependency* scope: local
-
-*Description* Reference to the Pdu object representing the PDU.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Post-build time* --
-
-*Description* Contains the configuration of the PDU used to receive the AddressClaimed
-
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
-
-*Link time* -- *Post-build time* --
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Post-build time* --
-
-PG. This PDU consumes a meta data item of type CAN\_ID\_32.
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
-
-44 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-Container for the references to DemEventParameter elements related to
-
-Dem\_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be
-
-one J1939NmNode which shall be invoked using the API
-
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-extended by vendor-specific error references.
-
-*Description* Reference to the DemEventParameter which shall be issued when the ECU failed to claim one of its addresses.
-
-<span id="page-44-0"></span>**10.1.8 J1939NmNodeSpecificDemEventParameterRefs**
-
-*Container Name* J1939NmNodeSpecificDemEventParameterRefs
-
-*Parent Container* J1939NmNodeSpecificDemEventParameterRefs
-
-*Type* Symbolic name reference to [ DemEventParameter ]
-
-*Link time* -- *Post-build time* --
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Description* Logical node representing one function handled by J1939Nm.
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Parent Container* J1939NmNodeSpecificDemEventParameterRefs
-
-*SWS Item* **ECUC\_J1939Nm\_00006 :** 
-
-*SWS Item* **ECUC\_J1939Nm\_00007 :**  *Name* J1939NM\_E\_ADDRESS\_LOST
-
-*SWS Item* **ECUC\_J1939Nm\_00053 :** 
-
-*Description* Reference to J1939NmNode.
-
-*Type* Reference to [ J1939NmNode ]
-
-*SWS Item* **ECUC\_J1939Nm\_00015 :** 
-
-*Container Name* J1939NmNode
-
-*Name* J1939NmNodeRef
-
-*Description* 
-
-*Class* 
-
-*Post-Build Variant* 
-
-*Multiplicity* true
-
-*Multiplicity Configuration* 
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*No Included Containers* 
-
-<span id="page-44-1"></span>**10.1.9 J1939NmNode**
-
-*Multiplicity* true
-
-*Multiplicity Configuration* 
-
-*Post-Build Variant* 
-
-*Class* 
-
-*Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Post-Build Variant Value* false
-
-*Scope / Dependency* scope: local
-
-45 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME
-
-*Post-build time* X VARIANT-POST-BUILD
-
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
-
-*Link time* -- *Post-build time* --
-
-*Description* Arbitrary Address Capable field of the NAME of this node.
-
-*Link time* -- *Post-build time* --
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* false
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Range* 0 .. 255 *Default value* -- *Post-Build Variant Value* true
-
-*Range* 0 .. 7 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmNode
-
-*Range* 0 .. 255 *Default value* -- *Post-Build Variant Value* false
-
-*Scope / Dependency* scope: ECU
-
-*Parent Container* J1939NmNode
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmNode
-
-*SWS Item* **ECUC\_J1939Nm\_00030 :** 
-
-*Description* Unique identifier of this node.
-
-*SWS Item* **ECUC\_J1939Nm\_00018 :** 
-
-*Type* EcucBooleanParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00024 :** 
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00022 :**  *Name* J1939NmNodeNameFunction
-
-*Type* EcucIntegerParamDef
-
-*Description* Function field of the NAME of this node.
-
-*Name* J1939NmNodeNameECUInstance
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Name* J1939NmNodeNameArbitraryAddressCapable
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Description* ECU Instance field of the NAME of this node.
-
-*Name* J1939NmNodeId *Parent Container* J1939NmNode
-
-46 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmNode
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* true
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* true
-
-*Range* 0 .. 2047
-
-*Range* 0 .. 7 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmNode
-
-*Range* 0 .. 31 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmNode
-
-*Range* 0 .. 2097151
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmNode
-
-*SWS Item* **ECUC\_J1939Nm\_00023 :** 
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00026 :** 
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00019 :** 
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00025 :** 
-
-*Type* EcucIntegerParamDef
-
-*Name* J1939NmNodeNameManufacturerCode
-
-*Description* Manufacturer Code field of the NAME of this node.
-
-*Name* J1939NmNodeNameIndustryGroup
-
-*Description* Industry Group field of the NAME of this node.
-
-*Name* J1939NmNodeNameIdentityNumber
-
-*Description* Identity Number field of the NAME of this node.
-
-*Name* J1939NmNodeNameFunctionInstance
-
-*Description* Function Instance field of the NAME of this node.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-47 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-transmission of the initial AddressClaimed, depending on the configured
-
-Please note: According to J1939/81, the 250ms delay is not required for single address CAs with desired source addresses in the ranges 0..127 or
-
-J1939NmNodePreferredAddress. If disabled, the node will start
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmNode
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Range* 0 .. 253 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: ECU
-
-*Parent Container* J1939NmNode
-
-*Range* 0 .. 15 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmNode
-
-*Range* 0 .. 127 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmNode
-
-*SWS Item* **ECUC\_J1939Nm\_00021 :** 
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00020 :** 
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00016 :**  *Name* J1939NmNodePreferredAddress
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00017 :**  *Name* J1939NmNodeStartUpDelay
-
-248..253.
-
-*Name* J1939NmNodeNameVehicleSystem
-
-*Description* Vehicle System field of the NAME of this node.
-
-*Name* J1939NmNodeNameVehicleSystemInstance
-
-*Description* Vehicle System Instance field of the NAME of this node.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Description* Source address of this node used for address claiming.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-48 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-*Description* If enabled, the node will start communication after a delay of 250ms after
-
-communication immediately at network start-up.
-
-*Multiplicity* 1
-
-*Default value* true *Post-Build Variant Value* false
-
-*Multiplicity* 1..\*
-
-*Multiplicity* false *Post-Build Variant Value* false
-
-*Scope / Dependency* scope: local
-
-<span id="page-48-0"></span>**10.1.10 J1939NmExternalNode**
-
-*SWS Item* **ECUC\_J1939Nm\_00039 :**  *Container Name* J1939NmExternalNode
-
-*SWS Item* **ECUC\_J1939Nm\_00040 :**  *Name* J1939NmExternalNodeId *Parent Container* J1939NmExternalNode
-
-channels.
-
-*Description* Unique identifier of this external node.
-
-*Multiplicity Configuration* 
-
-*No Included Containers* 
-
-*Description* 
-
-*Class* 
-
-*Post-Build Variant* 
-
-*Multiplicity* false
-
-*Multiplicity Configuration* 
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-*Default value* --
-
-*Range* 0 .. 65535
-
-*Post-Build Variant* 
-
-*Class* 
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939NmNode
-
-*Type* EcucBooleanParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00029 :**  *Name* J1939NmNodeChannelRef
-
-*Type* Reference to [ J1939NmChannel ]
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Description* Reference to the channels this node has access to.
-
-*Link time* -- *Post-build time* --
-
-*Post-build time* -- *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Post-build time* --
-
-*Pre-compile time* X VARIANT-PRE-COMPILE
-
-Logical node implemented in another ECU. Configures potential
-
-communication partners. If this container is connected to more than one channel, the external ECU is linked to the local ECU by each of these
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
-
-49 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
-
-*Pre-compile time* X All Variants
-
-*Link time* -- *Post-build time* --
-
-*Post-Build Variant Value* false
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* true
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Range* 0 .. 31 *Default value* --
-
-*Range* 0 .. 255 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Range* 0 .. 7 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Scope / Dependency* scope: ECU
-
-*Scope / Dependency* scope: local
-
-*SWS Item* **ECUC\_J1939Nm\_00041 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Type* EcucBooleanParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00042 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00043 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00044 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Type* EcucIntegerParamDef
-
-*Name* J1939NmExternalNodeNameFunction
-
-*Description* Function field of the NAME of this external node.
-
-*Name* J1939NmExternalNodeNameFunctionInstance
-
-*Name* J1939NmExternalNodeNameECUInstance
-
-*Description* ECU Instance field of the NAME of this external node.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Description* Function Instance field of the NAME of this external node.
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Link time* -- *Post-build time* --
-
-*Description* Arbitrary Address Capable field of the NAME of this external node.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Name* J1939NmExternalNodeNameArbitraryAddressCapable
-
-50 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Post-Build Variant Value* true
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* true
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Default value* -- *Post-Build Variant Value* true
-
-*Multiplicity* 1
-
-*Range* 0 .. 127
-
-*Range* 0 .. 2047
-
-*Scope / Dependency* scope: local
-
-*Range* 0 .. 7 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Scope / Dependency* scope: local
-
-*Range* 0 .. 2097151
-
-*Scope / Dependency* scope: local
-
-*SWS Item* **ECUC\_J1939Nm\_00045 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00046 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00047 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00048 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Type* EcucIntegerParamDef
-
-*Name* J1939NmExternalNodeNameVehicleSystem
-
-*Description* Vehicle System field of the NAME of this external node.
-
-*Name* J1939NmExternalNodeNameIdentityNumber
-
-*Name* J1939NmExternalNodeNameIndustryGroup
-
-*Description* Industry Group field of the NAME of this external node.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Description* Manufacturer Code field of the NAME of this external node.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Name* J1939NmExternalNodeNameManufacturerCode
-
-*Description* Identity Number field of the NAME of this external node.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-51 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Description* Vehicle System Instance field of the NAME of this external node.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Name* J1939NmExternalNodeNameVehicleSystemInstance
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Description* Reference to the channels of the local ECU this external node has access
-
-*Default value* -- *Post-Build Variant Value* true
-
-*Multiplicity* 1
-
-*Multiplicity* 1
-
-*Range* 0 .. 253 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: ECU
-
-*Multiplicity* 1..\*
-
-*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
-
-*Scope / Dependency* scope: local
-
-*SWS Item* **ECUC\_J1939Nm\_00052 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Name* J1939NmExternalNodeGatewayedChannelRef
-
-*Post-Build Variant* 
-
-*Class* 
-
-*Range* 0 .. 15 *Default value* -- *Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-*Scope / Dependency* scope: local
-
-*SWS Item* **ECUC\_J1939Nm\_00050 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00049 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Nm\_00051 :** 
-
-*Parent Container* J1939NmExternalNode
-
-*Name* J1939NmExternalNodeChannelRef
-
-to.
-
-*Type* Reference to [ J1939NmChannel ]
-
-*Name* J1939NmExternalNodePreferredAddress
-
-*Description* Source address of this external node.
-
-52 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-shall be gatewayed. The address claim from the external node will be
-
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Description* Reference to the channels on which messages to/from this external node
-
-replicated on these channels.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-The J1939 Network Management module relies on the following channel
-
-*Type* Reference to [ J1939NmChannel ]
-
-*Multiplicity* 0..\*
-
-*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
-
-*Scope / Dependency* scope: local
-
-<span id="page-52-0"></span>**10.2Configuration of NM Interface**
-
-NmActiveCoordinator: False
-
-NmNodeIdEnabled: False
-
-<span id="page-52-1"></span>**10.3Published Information**
-
-General [\[4\].](#page-7-2)
-
- NmPassiveModeEnabled: False NmRemoteSleepIndEnabled: False
-
- NmSynchronizingNetwork: False NmUserDataEnabled: False
-
-NmStateReportSignalRef: <undefined>
-
- NmShutdownDelayTimer: 0.0 NmStateReportEnabled: False
-
- NmChannelSleepMaster: True NmComControlEnabled: False
-
-configuration in the NM Interface to be operational:
-
-NmBusSynchronizationEnabled: False
-
- NmCoordClusterIndex: <undefined> NmCoordinatorSyncSupport: False NmNodeDetectionEnabled: False
-
-*No Included Containers* 
-
-*Post-Build Variant* 
-
-*Class* 
-
-53 of 53 Document ID 612:AUTOSAR\_SWS\_SAEJ1939NetworkManagement - AUTOSAR confidential -
-
-For details, refer to the chapter 10.3 "Published Information" in the SWS BSW
+J1939

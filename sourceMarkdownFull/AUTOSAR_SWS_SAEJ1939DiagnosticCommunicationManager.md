@@ -1,8 +1,28 @@
-Changed header file structure
+Clarification of LampStatus in DM1
+
+Limited retransmission of messages
+
+Fixed description of return values
+
+ Unification of DM01 configuration Improved structure of error sections Replaced error descriptions with
+
+Fixed ACK code for DM19
+
+generated tables
+
+Final to published
+
+tables
+
+ Added generic DMx support Fixed tracing to RS Diagnostics Improved API and service port
+
+Changed Document Status from
 
 Fixed "SPN support type" bit value
 
 application data elements used for
+
+Changed header file structure
 
 Separate buffer for DM35
 
@@ -10,41 +30,17 @@ Fixed API towards DEM
 
 Fixed instance reference to
 
-Clarifications, Corrections and
-
-DM1 max number of DTC to be set
-
- Support of DM53, DM54, and DM55 Extend J1939DcmBusType with
-
- DM01 handling on multiple networks DM19 updated negative response
-
-J1939Dcm\_DemTriggerOnDTCStat
-
 environmental checks Retry of failed transmissions Introduction of runtime errors
-
-Optimization
-
-to configurable
-
-new enumerators
-
-Clarifications
-
- Optimizations Editorial changes
-
-Refinement of
-
- Smaller corrections Editorial changes
-
-code
-
-us
 
 Communication Manager for
 
 **Document Title** Specification of a Diagnostic
 
 **Document Owner** AUTOSAR **Document Responsibility** AUTOSAR
+
+**Document Status** published
+
+**Part of Standard Release** R22-11
 
 **Part of AUTOSAR Standard** Classic Platform
 
@@ -62,29 +58,51 @@ Release Management
 
 Release Management
 
-**Document Identification No** 610 **Document Status** Final
+**Document Identification No** 610
 
-**Part of Standard Release** 4.4.0
+2022-11-24 R22-11 AUTOSAR
+
+2021-11-25 R21-11 AUTOSAR
+
+2020-11-30 R20-11 AUTOSAR
+
+2019-11-28 R19-11 AUTOSAR
 
 2018-10-31 4.4.0 AUTOSAR
 
 2017-12-08 4.3.1 AUTOSAR
 
-2016-11-30 4.3.0 AUTOSAR
-
-2015-07-31 4.2.2 AUTOSAR
-
-2014-10-31 4.2.1 AUTOSAR
-
-2014-03-31 4.1.3 AUTOSAR
-
 SAE J1939
 
 **Document Change History**
 
-1 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+1 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+Clarifications, Corrections and
+
+DM1 max number of DTC to be set
+
+ Support of DM53, DM54, and DM55 Extend J1939DcmBusType with
+
+ DM01 handling on multiple networks DM19 updated negative response
+
+J1939Dcm\_DemTriggerOnDTCStat
 
 Introduction of formal descriptions of
+
+Optimization
+
+to configurable
+
+new enumerators
+
+Clarifications
+
+ Optimizations Editorial changes
+
+Refinement of
+
+ Smaller corrections Editorial changes
 
 service interfaces
 
@@ -98,19 +116,39 @@ Editorial changes
 
 Configuration of further DMx
 
+code
+
+us
+
 **Document Change History**
 
 **Date Release Changed by Change Description**
 
-Administration
+Release Management
 
 Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Administration
+
+2016-11-30 4.3.0 AUTOSAR
+
+2015-07-31 4.2.2 AUTOSAR
+
+2014-10-31 4.2.1 AUTOSAR
+
+2014-03-31 4.1.3 AUTOSAR
 
 2013-10-31 4.1.2 AUTOSAR
 
 2013-03-15 4.1.1 AUTOSAR
 
-2 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+2 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 This work (specification and/or software implementation) and the material contained in it, as released by AUTOSAR, is for the purpose of information only. AUTOSAR and the companies that have contributed to it shall not be liable for any use of the
 
@@ -132,17 +170,17 @@ in writing from the publisher.
 
 work.
 
-3 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+3 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-8.7.2 Implementation Data Types [....................................................................](#page-54-0) 55 8.7.3 Ports [.......................................................................................................](#page-55-0) 56
+8.7 Service Interfaces [.........................................................................................67](#page-66-0) 8.7.1 Client-Server-Interfaces [........................................................................67](#page-66-1) 8.7.2 Implementation Data Types [..................................................................69](#page-68-0) 8.7.3 Ports [......................................................................................................69](#page-68-1)
 
-9 Sequence diagrams [.........................................................................................](#page-56-0) 57
+9 [Sequence diagrams............................................................................................70](#page-69-0)
 
-10 Configuration specification [...............................................................................](#page-57-0) 58
+10 Configuration specification [.................................................................................71](#page-70-0)
 
-10.1 [How to read this chapter.............................................................................](#page-57-1) 58 10.2 [Containers and configuration parameters...................................................](#page-57-2) 58 10.2.1 [J1939Dcm...............................................................................................](#page-59-0) 60 10.2.2 [J1939DcmConfigSet...............................................................................](#page-59-1) 60 10.2.3 [J1939DcmGeneral..................................................................................](#page-60-0) 61 10.2.4 J1939DcmChannel [.................................................................................](#page-64-0) 65 10.2.5 J1939DcmNode [......................................................................................](#page-66-0) 67 10.2.6 [J1939DcmDiagnosticMessageSupport...................................................](#page-70-0) 71 10.2.7 [J1939DcmRxPdu....................................................................................](#page-72-0) 73 10.2.8 J1939DcmTxPdu [....................................................................................](#page-73-0) 74 10.2.9 J1939DcmProcessingConditions [............................................................](#page-74-0) 75 10.2.10 J1939DcmModeCondition [.................................................................](#page-75-0) 76 10.2.11 [J1939DcmSwcSRDataElementValue................................................](#page-77-0) 78 10.2.12 [J1939DcmSwcSRDataElementArray.................................................](#page-77-1) 78 10.2.13 [J1939DcmSwcSRDataElementArrayElement](#page-78-0) ................................... 79 10.2.14 [J1939DcmSwcSRDataElementPrimitive](#page-78-1) ........................................... 79 10.2.15 J1939DcmModeRule [.........................................................................](#page-79-0) 80 10.2.16 [J1939DcmDspExternalSRDataElementClass](#page-81-0) ................................... 82 10.2.17 J1939DcmDataElementInstance [.......................................................](#page-81-1) 82 10.2.18 [J1939DcmSubElementInDataElementInstance.................................](#page-82-0) 83 10.2.19 [J1939DcmSubElementInImplDataElementInstance](#page-82-1) .......................... 83 10.3 [Published Information.................................................................................](#page-83-0) 84
+10.1 [How to read this chapter...............................................................................71](#page-70-1) 10.2 [Containers and configuration parameters](#page-70-2) ....................................................71 10.2.1 J1939Dcm [.............................................................................................73](#page-72-0) 10.2.2 J1939DcmConfigSet [.............................................................................74](#page-73-0) 10.2.3 J1939DcmGeneral [................................................................................74](#page-73-1) 10.2.4 [J1939DcmChannel................................................................................82](#page-81-0) 10.2.5 [J1939DcmNode.....................................................................................86](#page-85-0) 10.2.6 [J1939DcmDiagnosticMessageSupport.................................................94](#page-93-0) 10.2.7 [J1939DcmRxPdu...................................................................................98](#page-97-0) 10.2.8 [J1939DcmTxPdu.................................................................................100](#page-99-0) 10.2.9 J1939DcmProcessingConditions [........................................................101](#page-100-0) 10.2.10 [J1939DcmModeCondition...................................................................102](#page-101-0) 10.2.11 [J1939DcmSwcSRDataElementValue](#page-104-0) .................................................105 10.2.12 [J1939DcmSwcSRDataElementArray..................................................106](#page-105-0) 10.2.13 [J1939DcmSwcSRDataElementArrayElement](#page-105-1) ....................................106 10.2.14 [J1939DcmSwcSRDataElementPrimitive](#page-106-0) ............................................107 10.2.15 [J1939DcmModeRule...........................................................................108](#page-107-0) 10.2.16 [J1939DcmDspExternalSRDataElementClass](#page-110-0) ....................................111 10.2.17 [J1939DcmDataElementInstance.........................................................111](#page-110-1) 10.2.18 [J1939DcmSubElementInDataElementInstance..................................112](#page-111-0) 10.2.19 [J1939DcmSubElementInImplDataElementInstance...........................113](#page-112-0) 10.3 Published Information [.................................................................................114](#page-113-0)
 
-6 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+6 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 <span id="page-6-0"></span>**1 Introduction and functional overview**
 
@@ -158,7 +196,7 @@ Beside the communication when the vehicle is being repaired, it is also used dur
 
 <span id="page-6-1"></span>AUTOSAR Basic Software module J1939 Diagnostic Communication Manager.
 
-7 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+7 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 <span id="page-7-0"></span>**2 Acronyms and abbreviations**
 
@@ -176,7 +214,7 @@ SAE Society of Automotive Engineers (in charge of J1939 specification)
 
 *Abbreviation / Acronym:*
 
-8 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+8 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 <span id="page-8-0"></span>**3 Related documentation**
 
@@ -188,7 +226,7 @@ AUTOSAR\_SRS\_BSWGeneral.pdf
 
 AUTOSAR\_SWS\_BSWGeneral.pdf
 
-[5] Requirements on Diagnostic AUTOSAR\_SRS\_Diagnostic.pdf
+[5] Requirements on Diagnostics AUTOSAR\_RS\_Diagnostics.pdf
 
 AUTOSAR\_TPS\_SystemTemplate.pdf
 
@@ -222,11 +260,11 @@ AUTOSAR\_SWS\_SAEJ1939RequestManager.pdf
 
 <span id="page-8-1"></span>**3.1 Input documents** 
 
-9 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+9 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 <span id="page-9-2"></span>[16] General Specification of Basic Software Modules
 
-<span id="page-9-1"></span>[17] J1939-73 FEB2010, Application Layer – Diagnostics
+<span id="page-9-3"></span><span id="page-9-1"></span>[17] J1939-73 FEB2010, Application Layer – Diagnostics
 
 BSW General), which is also valid for SAE J1939 Transport Layer.
 
@@ -242,13 +280,13 @@ Thus, the specification SWS BSW General shall be considered as additional and
 
 **3.2 Related standards and norms**
 
-10 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+10 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 <span id="page-10-0"></span>**4 Constraints and assumptions**
 
 **4.2 Applicability to car domains**
 
-The J1939 Diagnostic Communication Manager implements only a subset of 'Diagnostic messages' as defined in [Table 1: Supported DMx messages.](#page-16-2)
+The J1939 Diagnostic Communication Manager implements only a subset of 'Diagnostic messages' as defined in [Table 1: Supported DMx messages.](#page-16-1)
 
 NACK is not provided for received DMx messages that are not supported or not
 
@@ -260,7 +298,7 @@ The DM13 does not support "Suspend Signal" "Suspend Duration".
 
 <span id="page-10-1"></span>**4.1 Limitations**
 
-11 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+11 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 <span id="page-11-0"></span>**5 Dependencies to other modules**
 
@@ -268,17 +306,15 @@ Tracer (DET).
 
 The J1939 Diagnostic Communication Manager (J1939Dcm) has interfaces towards the PDU Router (PduR, upper and lower), the J1939 Request Management module (J1939Rm), the Diagnostic Event Manager module (DEM) and the Default Error
 
-12 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+12 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 Det\_ReportError
 
-«generic\_interface» Transmit
+«derived\_generic\_interface» PduR\_J1939DcmTransmit
 
-«generic\_interface» CancelTransmit
+«derived\_generic\_interface» PduR\_J1939DcmCancelTransmit
 
 Dem\_J1939DcmClearDTC
-
-Dem\_J1939DcmGetNextDTCwithLampStatus
 
 Dem\_J1939DcmFirstDTCwithLampStatus
 
@@ -292,47 +328,9 @@ Dem\_J1939DcmGetNextSPNInFreezeFrame
 
 Dem\_J1939DcmGetNumberOfFilteredDTC
 
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
-«optional»
-
 Dem\_J1939DcmReadDiagnosticReadiness1
 
-«generic\_interface» CancelReceive
+Dem\_J1939DcmGetNextDTCwithLampStatus
 
 J1939Rm\_SendAck
 
@@ -342,6 +340,48 @@ Dem\_J1939DcmReadDiagnosticReadiness3
 
 Dem\_J1939DcmSetDTCFilter
 
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«mandatory»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
+«optional»
+
 Dem\_J1939DcmSetFreezeFrameFilter
 
 Dem\_J1939DcmSetRatioFilter
@@ -350,67 +390,95 @@ BswM\_J1939DcmBroadcastStatus
 
 Det\_ReportRuntimeError
 
-«module» J1939Dcm
+«derived\_generic\_interface» PduR\_J1939DcmCancelReceive
 
-«realize» «optional»
+«module» J1939Dcm
 
 J1939Dcm\_Types
 
-«generic\_interface» TpTxConfirmation
+«derived\_generic\_interface» J1939Dcm\_TpTxConfirmation
 
-«generic\_interface» TpRxIndication
+«derived\_generic\_interface» J1939Dcm\_TpRxIndication
 
-«generic\_interface» StartOfReception
+«derived\_generic\_interface» J1939Dcm\_StartOfReception
+
+<GenericDMxCopyTxData>
+
+<GenericDMxCopyRxData>
+
+<GenericDMxRequestIndication>
+
+<GenericDMxRxIndication>
+
+<GenericDMxStartOfReception>
+
+<GenericDMxTxConfirmation>
+
+J1939Dcm\_GenericDMxTransmit
+
+«configurable»
+
+«configurable»
+
+«configurable»
+
+«configurable»
+
+«realize»
 
 J1939Dcm\_DeInit
 
 J1939Dcm\_Init
 
-«generic\_interface» RequestIndication
+«derived\_generic\_interface» J1939Dcm\_RequestIndication
 
-«generic\_interface» RxIndication
+«derived\_generic\_interface» J1939Dcm\_TxConfirmation
 
-«generic\_interface» TxConfirmation
+«derived\_generic\_interface» J1939Dcm\_RxIndication
 
-«generic\_interface» CopyTxData
+«derived\_generic\_interface» J1939Dcm\_CopyTxData
 
-«generic\_interface» CopyRxData
+«derived\_generic\_interface» J1939Dcm\_CopyRxData
 
 J1939Dcm\_GetVersionInfo
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«realize»
+
+«configurable»
+
+«configurable»
 
 J1939Dcm\_MainFunction
 
 J1939Dcm\_SetState
 
-«realize»
-
-«realize»
-
-«realize»
-
-«realize»
-
-«realize»
-
-«realize»
-
-«realize»
-
-«realize»
-
-«realize»
-
-«realize»
-
-«realize»
-
-«realize»
-
-«realize»
-
-13 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-«mandatory»
+13 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 **Figure 1: Module dependencies of the J1939Dcm module**
 
@@ -422,9 +490,9 @@ J1939Dcm\_SetState
 
 [\[4\].](#page-8-2)
 
-**5.1.1 Code file structure**
+5.1.1 **Code file structure**
 
-**5.1.2 Header file structure**
+5.1.2 **Header file structure**
 
 The J1939 Diagnostic Communication Manager just includes header files of the PDU Router, the J1939 Request Manager, the DEM, the Default Error Tracer. The other
 
@@ -432,11 +500,11 @@ For details, refer to the section 5.1.6 "Code file structure" of the SWS BSW Gen
 
 For details, refer to the section 5.1.7 "Header file structure" of the SWS BSW General
 
-14 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+14 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-SWS\_J1939Dcm\_00048, SWS\_J1939Dcm\_00049, SWS\_J1939Dcm\_00177, SWS\_J1939Dcm\_00178, SWS\_J1939Dcm\_00179, SWS\_J1939Dcm\_00180, SWS\_J1939Dcm\_00181, SWS\_J1939Dcm\_00182, SWS\_J1939Dcm\_00183, SWS\_J1939Dcm\_00184
+SWS\_J1939Dcm\_00048, SWS\_J1939Dcm\_00049, SWS\_J1939Dcm\_00177, SWS\_J1939Dcm\_00178, SWS\_J1939Dcm\_00179, SWS\_J1939Dcm\_00180, SWS\_J1939Dcm\_00181, SWS\_J1939Dcm\_00182, SWS\_J1939Dcm\_00183, SWS\_J1939Dcm\_00184,
 
-SWS\_J1939Dcm\_00197
+SWS\_J1939Dcm\_00204, SWS\_J1939Dcm\_00205, SWS\_J1939Dcm\_00206, SWS\_J1939Dcm\_00207, SWS\_J1939Dcm\_00208, SWS\_J1939Dcm\_91001, SWS\_J1939Dcm\_91002, SWS\_J1939Dcm\_91003, SWS\_J1939Dcm\_91004, SWS\_J1939Dcm\_91005, SWS\_J1939Dcm\_91006, SWS\_J1939Dcm\_91007
 
 <span id="page-14-0"></span>**6 Requirements traceability**
 
@@ -444,27 +512,33 @@ shall support DTCs according to SAE
 
 SAE J1939 DMmessages
 
-SRS\_Diag\_04112 The DEM module
+unsupported SAE J1939 DMmessages
 
-SRS\_Diag\_04113 Support a set of
+RS\_Diag\_04112 The DEM module
+
+RS\_Diag\_04113 Support a set of
+
+RS\_Diag\_04241 Support for
 
 J1939
 
 **Requirement Description Satisfied by**
 
-15 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+SWS\_J1939Dcm\_00197
+
+SWS\_J1939Dcm\_00209
+
+15 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 **Description**
 
-This chapter defines the behavior of the J1939 Diagnostic Communication Manager. The API of the module is defined in chapter [8,](#page-39-0) while the configuration is defined in
+This chapter defines the behavior of the J1939 Diagnostic Communication Manager. The API of the module is defined in chapter [8,](#page-42-0) while the configuration is defined in
 
 The J1939 Diagnostic Communication Manager is responsible to process the diagnostic request messages and the sending of the appropriate response ACKM
 
-<span id="page-15-0"></span>**7 Functional specification**
+**[SWS\_J1939Dcm\_00209]**⌈The diagnostic (DMx) messages that are supported by
 
-<span id="page-15-2"></span>**7.1.1 Supported diagnostic messages**
-
-The following table defines the supported DMx messages.
+the J1939 Diagnostic Communication Manager are listed in [Table 1.](#page-16-1)⌋
 
 **Transmitted**
 
@@ -484,8 +558,6 @@ DM19 D300 Var. - On Request Calibration Information
 
 DM21 C100 8 - On Request Diagnostic Readiness 2
 
-DM25 FDB7 Var. - On Request Expanded Freeze Frame
-
 DM24 FDB6 8 - On Request SPN Support
 
 DM02 FECB Var. - On Request Previously Active Diagnostic Trouble Codes
@@ -496,19 +568,31 @@ DM23 FDB5 Var. - On Request Previously Active Emission Related Faults
 
 DM03 FECC - - On Request Diagnostic Data Clear/Reset for Previously Active DTCs
 
-<span id="page-15-1"></span>chapter [10.](#page-57-0)
+<span id="page-15-0"></span>**7 Functional specification**
+
+<span id="page-15-2"></span>7.1.1 **Supported diagnostic messages**
+
+<span id="page-15-1"></span>chapter [10.](#page-70-0)
 
 PGs.
 
-**Name** **PGN (Hexadecimal)**
-
-**Size Received**
-
 **7.1 Overview**
 
-16 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+(RS\_Diag\_04113)
+
+**PGN (Hexadecimal)**
+
+**Size**
+
+**Received**
+
+**Name**
+
+16 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 DM20 C200 Var. - On Request Monitor Performance Ratio SAE J1939-73 Revised SEP2006
+
+DM25 FDB7 Var. - On Request Expanded Freeze Frame
 
 DM26 FDB8 Var. - On Request Diagnostic Readiness 3
 
@@ -518,101 +602,137 @@ DM53 FCD1 Var. - On Request Active Service Only DTCs
 
 DM54 FCD2 Var. - On Request Previously Active Service Only DTCs
 
+J1939DcmGenericDMxTxConfirmationFunction.⌋(RS\_Diag\_04241)
+
+J1939DcmGenericDMxRxIndicationFunction.⌋(RS\_Diag\_04241)
+
 DM55 FCD3 Var. - On Request Diagnostic Data Clear/Reset for All Service Only DTCs
 
-**[SWS\_J1939Dcm\_00193]**⌈ DMx message with variable size are exchanged with the J1939Tp, using the TP API (PduR\_J1939DcmTransmit, J1939Dcm\_CopyTxData, J1939Dcm\_TpTxConfirmation for transmission and J1939Dcm\_StartOfReception, J1939Dcm\_CopyRxData, J1939Dcm\_TpRxIndication for reception). DMx message
+**[SWS\_J1939Dcm\_00204]**⌈If J1939DcmGenericDMxSupport is enabled, Requests for DMx messages that are not listed in [Table 1](#page-16-1) shall be forwarded via the callout configured as J1939DcmGenericDMxRequestFunction. They can be answered using J1939Dcm\_GenericDMxTransmit, which will trigger the callbacks configured via
 
-This section contains description of auxiliary functionality of the J1939 Diagnostic
+**[SWS\_J1939Dcm\_00205]**⌈If J1939DcmGenericDMxSupport is enabled, received DMx messages that are not listed in [Table 1](#page-16-1) shall be forwarded to the application using the callbacks configured via J1939DcmGenericDMxStartOfReceptionFunction,
 
-The J1939 Diagnostic Communication Manager is initialized via J1939Dcm\_Init, and de-initialized via J1939Dcm\_DeInit. Except for J1939Dcm\_GetVersionInfo and J1939Dcm\_Init, the API functions of the J1939 Diagnostic Communication Manager
-
-**[SWS\_J1939Dcm\_00002]**⌈ A call to J1939Dcm\_Init initializes all internal variables and sets the J1939 Diagnostic Communication Manager to the initialized state.⌋ ()
-
-**[SWS\_J1939Dcm\_00003]**⌈ A call to J1939Dcm\_DeInit sets the J1939 Diagnostic
-
-[**SWS\_J1939Dcm\_00005**]⌈When J1939Dcm\_Init is called in initialized state, the J1939 Diagnostic Communication Manager shall not re-initialize its internal variables. It shall instead call Det\_ReportError with the error code J1939DCM\_E\_REINIT if DET
-
-may only be called when the module has been properly initialized.
-
-Communication Manager back to the uninitialized state.⌋ ()
-
-reporting is enabled (see J1939DcmDevErrorDetect).⌋ ()
+**[SWS\_J1939Dcm\_00193]**⌈DMx message with variable size are exchanged with the J1939Tp, using the TP API (PduR\_J1939DcmTransmit, J1939Dcm\_CopyTxData, J1939Dcm\_TpTxConfirmation for transmission and J1939Dcm\_StartOfReception, J1939Dcm\_CopyRxData, J1939Dcm\_TpRxIndication for reception). DMx message
 
 with a fixed size of 8 bytes are exchanged with the CanIf, using the IF API (PduR\_J1939DcmTransmit, J1939Dcm\_TxConfirmation for transmission and
 
 DM35 9F00 Var. - On Request Immediate Fault Status
 
-<span id="page-16-2"></span>**Table 1: Supported DMx messages**
+J1939DcmGenericDMxCopyTxDataFunction and
+
+J1939DcmGenericDMxCopyRxDataFunction, and
+
+<span id="page-16-0"></span>J1939Dcm\_RxIndication for reception).⌋()
 
 **7.2 Module Handling**
 
-<span id="page-16-1"></span>Communication Manager.
+Communication Manager.
 
-**7.2.1 Initialization**
-
-<span id="page-16-0"></span>J1939Dcm\_RxIndication for reception).⌋ ()
+<span id="page-16-1"></span>**Table 1: Supported DMx messages**
 
 DM29 9E00 8 - On Request Regulated DTC Counts (Pending, Permanent, MIL-On, PMIL-On)
 
 DM28 FD80 Var. - On Request Permanent DTCs
 
-17 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+17 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-<span id="page-17-0"></span>**7.3 Message processing**
+This section contains description of auxiliary functionality of the J1939 Diagnostic
 
-<span id="page-17-1"></span>**7.3.1 Reception of Requests**
+The J1939 Diagnostic Communication Manager is initialized via J1939Dcm\_Init, and de-initialized via J1939Dcm\_DeInit. Except for J1939Dcm\_GetVersionInfo and J1939Dcm\_Init, the API functions of the J1939 Diagnostic Communication Manager
 
-[Table 1: Supported DMx messages\)](#page-16-2).
+**[SWS\_J1939Dcm\_00002]**⌈A call to J1939Dcm\_Init initializes all internal variables
 
-J1939DCM\_E\_INVALID\_PGN.⌋ ()
+and sets the J1939 Diagnostic Communication Manager to the initialized state.⌋()
 
-J1939Dcm\_MainFunction.⌋ ()
+**[SWS\_J1939Dcm\_00003]**⌈A call to J1939Dcm\_DeInit sets the J1939 Diagnostic
 
-**[\[SWS\\_J1939Dcm\\_00091\]](#page-17-3)**.
+[**SWS\_J1939Dcm\_00005**]⌈When J1939Dcm\_Init is called in initialized state, the J1939 Diagnostic Communication Manager shall not re-initialize its internal variables. It shall instead call Det\_ReportError with the error code J1939DCM\_E\_REINIT if DET
 
-current request. ⌋ ()
-
-⌋ ()
-
-J1939RM\_USER\_J1939DCM in J1939Rm. ⌋ ()
-
-18 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-**[SWS\_J1939Dcm\_00008]**⌈ When J1939Dcm\_RequestIndication is called and any other diagnostic message (apart from DM01 and DM35) is currently processed, the J1939 Diagnostic Communication Manager shall call J1939Rm\_SendAck with
+On errors and exceptions, the J1939Dcm module shall not modify its current module
 
 The J1939 Diagnostic Communication Manager receives most requests for the DMx PGs (DM01 to DM52) via J1939Dcm\_RequestIndication from the J1939 Request Manager. Exceptions are the command messages (marked in "received" column in
 
-**[SWS\_J1939Dcm\_00006]**⌈ If the configuration parameter J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_RequestIndication shall check if the requestedPgn parameter address a configured DMx message (J1939DcmDiagnsoticMessageSupport and the corresponding PGN could be found in table 1 column "PGN (Hexadecimal)"). In case of an error, the function J1939Dcm\_RequestIndication shall return without any effect and shall report the error to the Default Error Tracer with the error code
-
-<span id="page-17-4"></span>**[SWS\_J1939Dcm\_00007]**⌈ When J1939Dcm\_RequestIndication is called and the requested diagnostic message is supported (configured via DMx specific configuration switch in container *J1939DcmDiagnsoticMessageSupport*); the J1939 Diagnostic Communication Manager shall, except for DM01 and DM35 messages (see [7.7.1](#page-25-2) for DM01 and [7.7.20](#page-35-0) for DM35 handling), lock the common buffer (of **[\[SWS\\_J1939Dcm\\_00115\]](#page-17-2)**) and start to process it with next execution of
-
-Note: a NACK by J1939Dcm\_RequestIndication will not be called because the J1939Rm will send the NACK for not supported DMx messages due to
-
-<span id="page-17-2"></span>**[SWS\_J1939Dcm\_00115]**⌈ The J1939Dcm shall provide a buffer in size of *J1939DcmCommonBufferSize* for the common DMx message processing including a
-
-**[SWS\_J1939DCM\_00173]** ⌈ If the newly received Diagnostic Message is not allowed in the current mode condition (according to the configuration parameter J1939DcmDiagnosticMessageModeRuleRef), the J19393Dcm shall ignore the
-
-semaphore to lock the buffer to prevent a multiple usage of this buffer.
-
-<span id="page-17-3"></span>**[SWS\_J1939Dcm\_00091]**⌈ The configured DMx messages in J1939Dcm shall
+<span id="page-17-4"></span>**[SWS\_J1939Dcm\_00091]**⌈ The configured DMx messages in J1939Dcm shall
 
 match the *J1939RmUserPGN* configured for *J1939RmUserType*
 
-parameters 'ackCode' set to J1939RM\_ACK\_CANNOT\_RESPOND to send a
+may only be called when the module has been properly initialized.
+
+Communication Manager back to the uninitialized state.⌋()
+
+<span id="page-17-1"></span>reporting is enabled (see J1939DcmDevErrorDetect).⌋()
+
+<span id="page-17-2"></span>state but shall simply report the error event. ⌋ ( )
+
+<span id="page-17-0"></span>7.2.1 **Initialization**
+
+7.2.2 **Error handling**
+
+**[SWS\_J1939Dcm\_00089]** ⌈
+
+<span id="page-17-3"></span>**7.3 Message processing**
+
+7.3.1 **Reception of Requests**
+
+[Table 1: Supported DMx messages\)](#page-16-1).
+
+J1939RM\_USER\_J1939DCM in J1939Rm. ⌋()
+
+18 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**[SWS\_J1939Dcm\_00006]**⌈ If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_RequestIndication shall check if the requestedPgn parameter address a configured DMx message (J1939DcmDiagnosticMessageSupport and the corresponding PGN could be found in [Table 1](#page-16-1) column "PGN (Hexadecimal)"). In case of an error, the function
+
+J1939Dcm\_RequestIndication shall return without any effect and shall report the error to the Default Error Tracer with the error code J1939DCM\_E\_INVALID\_PGN.⌋()
+
+<span id="page-18-3"></span>**[SWS\_J1939Dcm\_00007]**⌈ When J1939Dcm\_RequestIndication is called and the requested diagnostic message is supported (configured via DMx specific configuration switch in container J1939DcmDiagnosticMessageSupport); the J1939 Diagnostic Communication Manager shall, except for DM01 and DM35 messages (see [7.7.1](#page-27-1) for DM01 and [7.7.20](#page-38-0) for DM35 handling), lock the common buffer (of **[\[SWS\\_J1939Dcm\\_00115\]](#page-18-1)**) and start to process it with next execution of
+
+Note: a NACK by J1939Dcm\_RequestIndication will not be called because the J1939Rm will send the NACK for not supported DMx messages due to
+
+**[SWS\_J1939DCM\_00173]** ⌈ If the newly received Diagnostic Message is not allowed
+
+<span id="page-18-1"></span>**[SWS\_J1939Dcm\_00115]**⌈The J1939Dcm shall provide a buffer in size of *J1939DcmCommonBufferSize* for the common DMx message processing including a
+
+**[SWS\_J1939Dcm\_00008]**⌈ When J1939Dcm\_RequestIndication is called and any other diagnostic message (apart from DM01 and DM35) is currently processed, the J1939 Diagnostic Communication Manager shall call J1939Rm\_SendAck with parameters 'ackCode' set to J1939RM\_ACK\_CANNOT\_RESPOND to send a
 
 J1939 diagnostic do not require positive or negative acknowledgement after request
 
-<span id="page-18-4"></span>**[SWS\_J1939Dcm\_00113]**⌈ When J1939Dcm\_RequestIndication is called with destination address (destAddress) is set to the global address (0xff), the J1939Dcm
+destination address (destAddress) is set to the global address (0xff), the J1939Dcm
+
+<span id="page-18-2"></span>**[SWS\_J1939Dcm\_00113]**⌈ When J1939Dcm\_RequestIndication is called with
+
+in the current mode condition (according to the configuration parameter
+
+semaphore to lock the buffer to prevent a multiple usage of this buffer.
+
+negative acknowledgement (considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).⌋()
+
+<span id="page-18-0"></span>shall not call J1939Rm\_SendAck to send an acknowledgement. ⌋()
+
+7.3.2 **Failed message transmission**
+
+J1939DcmDiagnosticMessageModeRuleRef), the J19393Dcm shall ignore the
+
+J1939Dcm\_MainFunction.⌋()
+
+**[\[SWS\\_J1939Dcm\\_00091\]](#page-17-4)**.
+
+current request. ⌋()
+
+to the global address
+
+⌋()
+
+19 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 **[SWS\_J1939Dcm\_00197]**⌈ When PduR\_J1939DcmTransmit returns anything but E\_OK, or when J1939Dcm\_TpTxConfirmation or J1939Dcm\_TxConfirmation reports E\_NOT\_OK, the J1939Dcm shall retry the failed transmission from the next main
 
-**[SWS\_J1939Dcm\_00009]**⌈ For messages sent via TP (Size in [Table](#page-16-2) is variable), the transmission is terminated when J1939Dcm\_TpTxConfirmation is called after transmission of a requested message which has been accepted and processed according to **[\[SWS\\_J1939Dcm\\_00007\]](#page-17-4)**, the J1939 Diagnostic Communication
+function up to J1939DcmMaxTransmitRetries ([\[ECUC\\_J1939Dcm\\_00088\]](#page-79-0)) times. ⌋
 
-Manager shall then release the buffer of **[\[SWS\\_J1939Dcm\\_00115\]](#page-17-2)**.⌋ ()
+Manager shall then release the buffer of **[\[SWS\\_J1939Dcm\\_00115\]](#page-18-1)**.⌋()
 
-<span id="page-18-2"></span>Manager shall then release the buffer of **[\[SWS\\_J1939Dcm\\_00115\]](#page-17-2)**.⌋ ()
+<span id="page-19-1"></span>Manager shall then release the buffer of **[\[SWS\\_J1939Dcm\\_00115\]](#page-18-1)**.⌋()
 
-**[SWS\_J1939Dcm\_00164]**⌈ For messages sent via IF (Size in [Table](#page-16-2) is 8), the transmission is terminated when J1939Dcm\_TxConfirmation is called after transmission of a requested message which has been accepted and processed according to **[\[SWS\\_J1939Dcm\\_00007\]](#page-17-4)**. The J1939 Diagnostic Communication
+**[SWS\_J1939Dcm\_00164]**⌈ For messages sent via IF (Size in [Table](#page-16-1) is 8), the transmission is terminated when J1939Dcm\_TxConfirmation is called after transmission of a requested message which has been accepted and processed according to **[\[SWS\\_J1939Dcm\\_00007\]](#page-18-3)**. The J1939 Diagnostic Communication
 
 **[SWS\_J1939Dcm\_00194]**⌈ Meta data items of type CAN\_ID\_32 contain the source
 
@@ -620,61 +740,13 @@ Manager shall then release the buffer of **[\[SWS\\_J1939Dcm\\_00115\]](#page-17
 
 **[SWS\_J1939Dcm\_00196]**⌈ Meta data items of type CAN\_ID\_32 contain the priority in the bits 2-4 of the first (most significant) byte, where bit 0 is the least significant bit
 
-negative acknowledgement (considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).⌋ ()
-
-<span id="page-18-0"></span>shall not call J1939Rm\_SendAck to send an acknowledgement. ⌋ ()
-
-to the global address
-
-**7.3.2 Failed message transmission**
-
-<span id="page-18-1"></span>function. ⌋ (SRS\_Diag\_04113)
-
-**7.3.3 Termination of message**
-
-**7.3.4 Handling of Meta Data**
-
-<span id="page-18-3"></span>of a byte.⌋ ()
-
-address in the fourth (least significant) byte.⌋ ()
-
-destination address in the third byte.⌋ ()
-
-**7.4 Communication State Handling**
-
-19 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
 In general, diagnostics is only active and available when the ECU is online (see [\[12\]](#page-8-3) for details). The J1939 Diagnostic Communication Manager provides an API that is used by the BSW Mode Manager (BswM) to notify the J1939 communication state.
-
-[**SWS\_J1939Dcm\_00125**]⌈During initialization via J1939Dcm\_Init, the J1939
 
 [**SWS\_J1939Dcm\_00126**]⌈A call to J1939Dcm\_SetState sets the J1939 Diagnostic
 
 [**SWS\_J1939Dcm\_00127**]⌈In the offline state, the J1939 Diagnostic Communication
 
-Note: The J1939Rm does not forward mode any request message to J1939Dcm
-
-The execution of a request can be limited depending on mode condition. This
-
-**[SWS\_J1939DCM\_00168]** ⌈ The J1939DcmModeRule shall evaluate all referenced J1939DcmModeConditions and/or nested J1939DcmModeRules either by a logical AND in case J1939DcmLogicalOperator is set to J1939DCM\_AND or by a logical OR in case the J1939DcmLogicalOperator is set to J1939DCM\_OR. In case only a single J1939DcmModeCondition or J1939DcmModeRule is referenced the
-
-**[SWS\_J1939Dcm\_CONSTR\_6201]** ⌈J1939DcmModeCondition shall have either a J1939DcmBswModeRef or a J1939DcmSwcModeRef or a
-
-**[SWS\_J1939DCM\_00169]**⌈The J1939DcmSwcModeRef and J1939DcmBswModeRef of J1939DcmModeConditions shall evaluate if the referenced Mode-Declaration is set in case of J1939DcmConditionType is set to J1939DCM\_EQUALS or is not set in case of J1939DcmConditionType is set to
-
-**[SWS\_J1939DCM\_00170]** ⌈ The J1939DcmSwcSRDataElementRef of J1939DcmModeCondition shall be evaluated if the referenced data element (by
-
-• is equal to the value represented by the J1939DcmSwcSRDataElementValue in
-
-• is unequal to the value represented by the J1939DcmSwcSRDataElementValue in
-
-• is greater than the value represented by the J1939DcmSwcSRDataElementValue in
-
-• is greater than or equal to the value represented by the J1939DcmSwcSRDataElementValue in case of J1939DcmConditionType is set to
-
-• is less than the value represented by the J1939DcmSwcSRDataElementValue in
-
-J1939DcmLogicalOperator shall not be present and therefore not be used. ⌋()
+[**SWS\_J1939Dcm\_00125**]⌈During initialization via J1939Dcm\_Init, the J1939
 
 Diagnostic Communication Manager assumes the offline state.⌋()
 
@@ -682,21 +754,79 @@ Communication Manager to online or offline state.⌋()
 
 Manager shall not progress any periodic messages.⌋()
 
-<span id="page-19-0"></span>when it assumes J1939RM\_STATE\_OFFLINE.
+**[SWS\_J1939Dcm\_00009]**⌈ For messages sent via TP (Size in [Table](#page-16-1) is variable), the transmission is terminated when J1939Dcm\_TpTxConfirmation is called after transmission of a requested message which has been accepted and processed according to **[\[SWS\\_J1939Dcm\\_00007\]](#page-18-3)**, the J1939 Diagnostic Communication
 
-**7.5 Mode dependent request execution**
+<span id="page-19-0"></span>(RS\_Diag\_04112)
 
-enables the J1939Dcm to formalize environmental checks.
+7.3.3 **Termination of message**
 
-J1939DcmSwcSRDataElementRef as external reference. ⌋()
+7.3.4 **Handling of Meta Data**
 
-case of J1939DcmConditionType is set to J1939DCM\_EQUALS
+address in the fourth (least significant) byte.⌋()
+
+**7.4 Communication State Handling**
+
+destination address in the third byte.⌋()
+
+<span id="page-19-2"></span>of a byte.⌋()
+
+20 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+Note: The J1939Rm does not forward mode any request message to J1939Dcm
+
+The execution of a request can be limited depending on mode condition. This
+
+J1939DcmLogicalOperator shall not be present and therefore not be used. ⌋()
+
+J1939DcmBswModeRef of J1939DcmModeConditions shall evaluate if the referenced Mode-Declaration is set in case of J1939DcmConditionType is set to J1939DCM\_EQUALS or is not set in case of J1939DcmConditionType is set to
+
+**[SWS\_J1939DCM\_00170]** ⌈ The J1939DcmSwcSRDataElementRef of
 
 case of J1939DcmConditionType is set to J1939DCM\_EQUALS\_NOT
 
 case of J1939DcmConditionType is set to J1939DCM\_LESS\_THAN
 
+J1939DCM\_LESS\_THAN shall not be used with a Mode reference
+
 case of J1939DcmConditionType is set to J1939DCM\_GREATER\_THAN
+
+case of J1939DcmConditionType is set to J1939DCM\_EQUALS
+
+• is greater than or equal to the value represented by the
+
+• is less than or equal to the value represented by the
+
+(J1939DcmBswModeRef or J1939DcmSwcModeRef). ⌋()
+
+J1939DcmModeCondition shall be evaluated if the referenced data element (by
+
+• is equal to the value represented by the J1939DcmSwcSRDataElementValue in
+
+• is unequal to the value represented by the J1939DcmSwcSRDataElementValue in
+
+• is greater than the value represented by the J1939DcmSwcSRDataElementValue in
+
+J1939DcmSwcSRDataElementValue in case of J1939DcmConditionType is set to
+
+• is less than the value represented by the J1939DcmSwcSRDataElementValue in
+
+J1939DcmSwcSRDataElementValue in case of J1939DcmConditionType is set to
+
+**[SWS\_J1939Dcm\_CONSTR\_06202]**⌈The values J1939DCM\_GREATER\_THAN,
+
+J1939DCM\_GREATER\_OR\_EQUAL, J1939DCM\_LESS\_OR\_EQUAL and
+
+**[SWS\_J1939DCM\_00168]** ⌈ The J1939DcmModeRule shall evaluate all referenced J1939DcmModeConditions and/or nested J1939DcmModeRules either by a logical AND in case J1939DcmLogicalOperator is set to J1939DCM\_AND or by a logical OR in case the J1939DcmLogicalOperator is set to J1939DCM\_OR. In case only a single
+
+**[SWS\_J1939Dcm\_CONSTR\_06201]** ⌈J1939DcmModeCondition shall have either a
+
+<span id="page-20-0"></span>when it assumes J1939RM\_STATE\_OFFLINE.
+
+**7.5 Mode dependent request execution**
+
+enables the J1939Dcm to formalize environmental checks.
+
+J1939DcmBswModeRef or a J1939DcmSwcModeRef or a J1939DcmSwcSRDataElementRef as external reference. ⌋()
 
 J1939DCM\_EQUALS\_NOT. ⌋()
 
@@ -704,37 +834,55 @@ J1939DcmExternalSRDataElementClass):
 
 J1939DCM\_GREATER\_OR\_EQUAL
 
-20 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+J1939DCM\_LESS\_OR\_EQUAL. ⌋()
 
-• is less than or equal to the value represented by the J1939DcmSwcSRDataElementValue in case of J1939DcmConditionType is set to
+**[SWS\_J1939DCM\_00169]**⌈The J1939DcmSwcModeRef and
 
-**[SWS\_J1939Dcm\_CONSTR\_6202]**⌈The values J1939DCM\_GREATER\_THAN, J1939DCM\_GREATER\_OR\_EQUAL, J1939DCM\_LESS\_OR\_EQUAL and J1939DCM\_LESS\_THAN shall not be used with a Mode reference
+J1939DcmModeCondition or J1939DcmModeRule is referenced the
+
+21 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 Note: The current mode of the referenced ModeDeclarationGroupPrototypes could be read by either the API SchM\_Mode (in case of J1939DcmBswModeRef) or by the
 
-**[SWS\_J1939DCM\_00171]** ⌈ In case multiple J1939DcmModeConditions are referenced within a J1939DcmModeRule they shall be evaluated in order of the index
+referenced within a J1939DcmModeRule they shall be evaluated in order of the index
 
-**[SWS\_J1939DCM\_00172]** ⌈ The J1939Dcm shall create for commonly used ModeDeclarationGroupPrototype of each J1939DcmSwcModeRef of J1939DcmModeConditions a required mode switch port referencing this ModeDeclarationGroupPrototype. The name pattern of this port prototype shall be J1939DcmModeUser\_<ModeDeclarationGroupPrototype>" in case the ModeDeclarationGroupPrototype short name is unique. Otherwise, the name pattern is implementation specific, except the required prefix "J1939DcmModeUser\_". ⌋()
+**[SWS\_J1939DCM\_00171]** ⌈ In case multiple J1939DcmModeConditions are
+
+**[SWS\_J1939DCM\_00172]** ⌈ The J1939Dcm shall create for commonly used
+
+ModeDeclarationGroupPrototype. The name pattern of this port prototype shall be
+
+ModeDeclarationGroupPrototype short name is unique. Otherwise, the name pattern is implementation specific, except the required prefix "J1939DcmModeUser\_". ⌋()
 
 Note: ModeDeclarationGroupPrototypes are not necessarily unique, wherefore the
 
-Many diagnostic messages report DTC information from Diagnostic Event Manger. Most of these messages are structured identically, wherefore the same API
+Many diagnostic messages report DTC information from Diagnostic Event Manger.
 
 **[SWS\_J1939Dcm\_00133]**⌈ The J1939Dcm shall ensure that access to the DEM is
 
-Note: This is implicitly achieved by locking the global buffer (see **[\[SWS\\_J1939Dcm\\_00007\]](#page-17-4)**) for all diagnostic messages apart from DM01, DM03, DM11, and DM35. Thus, the implementation must take care that DM01, DM03, DM11, and DM35 execution does not start while the global buffer is locked, and vice
+**[\[SWS\\_J1939Dcm\\_00007\]](#page-18-3)**) for all diagnostic messages apart from DM01, DM03, DM11, and DM35. Thus, the implementation must take care that DM01, DM03, DM11, and DM35 execution does not start while the global buffer is locked, and vice
 
-strictly serialized, i.e. that only one DEM sequence is executed in parallel.⌋ ()
+<span id="page-21-0"></span>exception is required to avoid name clashes in the J1939Dcm Service-SWC.
+
+Most of these messages are structured identically, wherefore the same API
+
+strictly serialized, i.e. that only one DEM sequence is executed in parallel.⌋()
+
+Note: This is implicitly achieved by locking the global buffer (see
 
 **DTCStatusFilter**
 
-<span id="page-20-0"></span>exception is required to avoid name clashes in the J1939Dcm Service-SWC.
+DEM\_J1939DTC\_
+
+DEM\_J1939DTC\_ PREVIOUSLY\_ACTIVE
+
+PERMANENT
 
 attributes of the EcucReferenceValues for J1939DcmArgumentRef. ⌋()
 
-J1939DCM\_LESS\_OR\_EQUAL. ⌋()
+ModeDeclarationGroupPrototype of each J1939DcmSwcModeRef of J1939DcmModeConditions a required mode switch port referencing this
 
-(J1939DcmBswModeRef or J1939DcmSwcModeRef). ⌋()
+J1939DcmModeUser\_<ModeDeclarationGroupPrototype>" in case the
 
 API Rte\_Mode (in case of J1939DcmSwcModeRef).
 
@@ -742,49 +890,15 @@ API Rte\_Mode (in case of J1939DcmSwcModeRef).
 
 sequences are used.
 
-**7.6.1 DTC status**
+7.6.1 **DTC status**
 
 **Diagnostic message**
 
 DM01 Active Diagnostic
 
-<span id="page-20-1"></span>versa.
+Codes
 
-21 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-**Parameter DTCKind DTCOrigin**
-
-PRIMARY\_MEMORY
-
-Trouble Codes DEM\_J1939DTC\_ACTIVE DEM\_DTC\_KIND\_ALL\_DTCS DEM\_DTC\_ORIGIN\_
-
-DEM\_DTC\_KIND\_EMISSION
-
-DEM\_DTC\_KIND\_EMISSION
-
-LY\_ACTIVE DEM\_DTC\_KIND\_ALL\_DTCS DEM\_DTC\_ORIGIN\_
-
-PREVIOUSLY\_ACTIVE DEM\_DTC\_KIND\_ALL\_DTCS
-
-SLY\_ACTIVE DEM\_DTC\_KIND\_ALL\_DTCS
-
-\_ REL\_DTCS
-
-\_ REL\_DTCS
-
-\_ REL\_DTCS
-
-\_ REL\_DTCS
-
-DM02
-
-DM06
-
-node.⌋ ()
-
-⌋ ()
-
-J1939Dcm.
+DM23 Previously Active
 
 Previously Active Diagnostic Trouble
 
@@ -796,27 +910,61 @@ Emission Related Faults
 
 DM28 Permanent DTCs DEM\_J1939DTC\_
 
-<span id="page-21-0"></span>**Table 2: Filter criteria for diagnostic messages**
+<span id="page-21-1"></span>versa.
 
-message layout according to SAE J1939-73.
+DM02
 
-DM35 Immediate Fault Status DEM\_J1939DTC\_CURRENT
+DM06
 
-DEM\_J1939DTC\_
-
-DEM\_J1939DTC\_ PREVIOUSLY\_ACTIVE
-
-PERMANENT
+22 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 Pending DTCs DEM\_J1939DTC\_PENDING DEM\_DTC\_KIND\_EMISSION
 
 DTCs DEM\_J1939DTC\_ACTIVE DEM\_DTC\_KIND\_EMISSION
 
+**Parameter DTCKind DTCOrigin**
+
+\_ REL\_DTCS
+
+\_ REL\_DTCS
+
+\_ REL\_DTCS
+
+\_ REL\_DTCS
+
+DEM\_DTC\_KIND\_EMISSION
+
+DEM\_DTC\_KIND\_EMISSION
+
+PRIMARY\_MEMORY
+
+DEM\_DTC\_ORIGIN\_ PRIMARY\_MEMORY
+
+DEM\_DTC\_ORIGIN\_ PRIMARY\_MEMORY
+
+DEM\_DTC\_ORIGIN\_ PRIMARY\_MEMORY
+
+DEM\_DTC\_ORIGIN\_ PRIMARY\_MEMORY
+
+DEM\_DTC\_ORIGIN\_ PRIMARY\_MEMORY
+
+Trouble Codes DEM\_J1939DTC\_ACTIVE DEM\_DTC\_KIND\_ALL\_DTCS DEM\_DTC\_ORIGIN\_
+
+PREVIOUSLY\_ACTIVE DEM\_DTC\_KIND\_ALL\_DTCS
+
+LY\_ACTIVE DEM\_DTC\_KIND\_ALL\_DTCS DEM\_DTC\_ORIGIN\_
+
+DM35 Immediate Fault Status DEM\_J1939DTC\_CURRENT
+
+<span id="page-22-0"></span>**Table 2: Filter criteria for diagnostic messages**
+
+message layout according to SAE J1939-73.
+
 DTCs DEM\_J1939DTC\_ACTIVE DEM\_DTC\_KIND\_ALL\_DTCS
 
 **[SWS\_J1939Dcm\_00010]**⌈ On start of DTC status sequence, the J1939 Diagnostic Communication Manager shall call the Dem\_J1939DcmSetDTCFilter with the parameters 'DTCStatusFilter' and 'DTCKind' defined by the DMx message that triggered the sequence, as well as the assigned 'DemClient' of the requested
 
-**[SWS\_J1939Dcm\_00011]**⌈ In case the Dem\_J1939DcmSetRatioFilter, Dem\_J1939DcmSetDTCFilter or Dem\_J1939DcmSetFreezeFrameFilter returns E\_OK, the values in parameter 'LampStatus' shall be encoded into the response
+**[SWS\_J1939Dcm\_00011]**⌈In case the Dem\_J1939DcmSetRatioFilter, Dem\_J1939DcmSetDTCFilter or Dem\_J1939DcmSetFreezeFrameFilter returns E\_OK, the values in parameter 'LampStatus' shall be encoded into the response
 
 The high byte is the Byte 1 in the response message. The low byte is the Byte 2 of
 
@@ -826,39 +974,37 @@ Note: The bit-structure of parameter 'LampStatus' is already structured accordin
 
 The J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextFilteredDTC, till the returned value is
 
+**[SWS\_J1939Dcm\_00014]**⌈ If the returned value is DEM\_FILTERED\_OK, the parameter 'J1939DTC' and 'OccurenceCounter' shall be copied to the response
+
 The calls may be distributed over several calls of J1939Dcm\_MainFunction.
 
+message defined by the DMx message that triggered the sequence.⌋()
+
+SLY\_ACTIVE DEM\_DTC\_KIND\_ALL\_DTCS
+
 DEM\_J1939DTC\_PREVIOU
-
-Codes
-
-DM23 Previously Active
 
 DM53 Active Service Only
 
 the response message.
 
-**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).⌋ ()
+**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).⌋()
 
 'DEM\_NO\_SUCH\_ELEMENT'.
 
+node.⌋()
+
+⌋()
+
+J1939Dcm.
+
 DM54 Previously Active Service Only DTCs
 
-22 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+23 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-Manager for SAE J1939 AUTOSAR CP Release 4.4.0
+Manager for SAE J1939 AUTOSAR CP R22-11
 
-> DEM\_DTC\_ORIGIN\_ PRIMARY\_MEMORY
-
-> DEM\_DTC\_ORIGIN\_ PRIMARY\_MEMORY
-
-> DEM\_DTC\_ORIGIN\_ PRIMARY\_MEMORY
-
-> DEM\_DTC\_ORIGIN\_ PRIMARY\_MEMORY
-
-> DEM\_DTC\_ORIGIN\_ PRIMARY\_MEMORY
-
-> PRIMARY\_MEMORY
+PRIMARY\_MEMORY
 
 Origin definition from J1939DcmServiceOnl yDTCsMemoryDestin
 
@@ -867,12 +1013,12 @@ Origin definition from J1939DcmServiceOnl yDTCsMemoryDestin
 ationRef
 
 ationRef
-
-**[SWS\_J1939Dcm\_00014]**⌈ If the returned value is DEM\_FILTERED\_OK, the parameter 'J1939DTC' and 'OccurenceCounter' shall be copied to the response
 
 **[SWS\_J1939Dcm\_00015]**⌈ The J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextFilteredDTC, except the maximum sequence counter threshold per MainFunction is reached (see *J1939DcmMaxDTCsPerMainFunction*) or the returned value is 'DEM\_PENDING'. In this case, the execution is postponed to
 
-**[SWS\_J1939Dcm\_00016]**⌈ If the returned value is 'DEM\_NO\_SUCH\_ELEMENT' the J1939 Diagnostic Communication Manager shall call PduR\_J1939DcmTransmit with the PduId of the requested message and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the destination of the request was 0xFF, or to 0xFF (broadcast) for spontaneous DM1 messages.⌋ ()
+**[SWS\_J1939Dcm\_00016]**⌈If the returned value is 'DEM\_NO\_SUCH\_ELEMENT' the J1939 Diagnostic Communication Manager shall call PduR\_J1939DcmTransmit with the PduId of the requested message and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the destination of
+
+the request was 0xFF, or to 0xFF (broadcast) for spontaneous DM1 messages.⌋()
 
 Note: In case the same DTC needs to be reported from different nodes, each node
 
@@ -886,63 +1032,57 @@ Note: In case the same DTC needs to be reported from different nodes, each node
 
 This FreezeFrameKind is used by DM04 and DM25
 
-message defined by the DMx message that triggered the sequence.⌋ ()
+the next J1939Dcm\_MainFunction call. ⌋()
 
-the next J1939Dcm\_MainFunction call. ⌋ ()
+<span id="page-23-0"></span>would require its own EventId.
 
-<span id="page-22-0"></span>would require its own EventId.
+'DemClient' of the requested 'node'.⌋()
 
-'DemClient' of the requested 'node'.⌋ ()
-
-**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).⌋ ()
+**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).⌋()
 
 'DEM\_NO\_SUCH\_ELEMENT'.
 
-**7.6.2 FreezeFrame**
+7.6.2 **FreezeFrame**
 
-23 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+24 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-The calls may spread over several calls of J1939Dcm\_MainFunction. ⌋ ()
+The calls may spread over several calls of J1939Dcm\_MainFunction. ⌋()
 
 **[SWS\_J1939Dcm\_00201]**⌈ In case the Dem\_J1939DcmSetRatioFilter, Dem\_J1939DcmSetDTCFilter or Dem\_J1939DcmSetFreezeFrameFilter returns E\_OK and the 'FreezeFrameKind' is set to 'DEM\_J1939DCM\_FREEZEFRAME' or 'DEM\_J1939DCM\_EXPANDED\_FREEZEFRAME', the J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextFreezeFrame, till the returned value is
 
 **[SWS\_J1939Dcm\_00020]**⌈ If the returned value is DEM\_FILTERED\_OK and the 'FreezeFrameKind' is set to 'DEM\_J1939DCM\_FREEZEFRAME' or 'DEM\_J1939DCM\_EXPANDED\_FREEZEFRAME', the parameter 'BufSize', 'DestBuffer, 'J1939DTC' and 'OccurenceCounter' shall be encoded into the response
 
-**[SWS\_J1939Dcm\_00021]**⌈ The J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextFreezeFrame, except the maximum sequence counter threshold per MainFunction is reached (see *J1939DcmMaxFreezeFramesPerMainFunction*) or the returned value is
+**[SWS\_J1939Dcm\_00021]**⌈The J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextFreezeFrame, except the maximum sequence counter threshold per MainFunction is reached (see *J1939DcmMaxFreezeFramesPerMainFunction*) or the returned value is
 
-**[SWS\_J1939Dcm\_00022]**⌈ If the returned value is 'DEM\_NO\_SUCH\_ELEMENT' and the 'FreezeFrameKind' is set to 'DEM\_J1939DCM\_FREEZEFRAME' or 'DEM\_J1939DCM\_EXPANDED\_FREEZEFRAME' the J1939 Diagnostic Communication Manager shall trigger PduR\_J1939DcmTransmit with the PduId of the requested message and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the destination of the request
+**[SWS\_J1939Dcm\_00022]**⌈If the returned value is 'DEM\_NO\_SUCH\_ELEMENT' and the 'FreezeFrameKind' is set to 'DEM\_J1939DCM\_FREEZEFRAME' or 'DEM\_J1939DCM\_EXPANDED\_FREEZEFRAME' the J1939 Diagnostic Communication Manager shall trigger PduR\_J1939DcmTransmit with the PduId of the requested message and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the destination of the request
 
 **'DEM\_J1939DCM\_SPNS\_IN\_EXPANDED\_FREEZEFRAME'**
 
-The calls may spread over several calls of J1939Dcm\_MainFunction.⌋ ()
+The calls may spread over several calls of J1939Dcm\_MainFunction.⌋()
 
-**[SWS\_J1939Dcm\_00202]**⌈ In case the Dem\_J1939DcmSetRatioFilter, Dem\_J1939DcmSetDTCFilter or Dem\_J1939DcmSetFreezeFrameFilter returns E\_OK and the 'FreezeFrameKind' is set to 'DEM\_J1939DCM\_SPNS\_IN\_EXPANDED\_FREEZEFRAME', the J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextSPNInFreezeFrame, till the returned value is
+**[SWS\_J1939Dcm\_00202]**⌈In case the Dem\_J1939DcmSetRatioFilter, Dem\_J1939DcmSetDTCFilter or Dem\_J1939DcmSetFreezeFrameFilter returns E\_OK and the 'FreezeFrameKind' is set to 'DEM\_J1939DCM\_SPNS\_IN\_EXPANDED\_FREEZEFRAME', the J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextSPNInFreezeFrame, till the returned value is
 
-<span id="page-23-0"></span>**[SWS\_J1939Dcm\_00094]**⌈ If the returned value is DEM\_FILTERED\_OK and the 'FreezeFrameKind' is set to 'DEM\_J1939DCM\_SPNS\_IN\_EXPANDED\_FREEZEFRAME', the parameter 'SPNSupported' and 'SPNDataLength' shall be encoded into the response message layout according to SAE J1939-73 and the bit 1 'Supported in Expanded Freeze
+message layout according to SAE J1939-73.⌋()
 
-**[SWS\_J1939Dcm\_00095]**⌈ In addition to **[\[SWS\\_J1939Dcm\\_00094\]](#page-23-0)** the bit 2 'Supported in Data Stream' in 'SPN support type' shall be set to 0 in case the SPN is also contained in the list of configuration parameters J1939DcmSPNsInDataStream.
+'DEM\_PENDING'.⌋()
 
-message layout according to SAE J1939-73.⌋ ()
-
-'DEM\_PENDING'.⌋ ()
-
-was 0xFF.⌋ ()
-
-⌋ ()
+was 0xFF.⌋()
 
 **7.6.2.2 'FreezeFrameKind' is set to** 
 
 This FreezeFrameKind is used by DM24
 
-Frame' in 'SPN support type' shall be set to 0.⌋ ()
+Frame' in 'SPN support type' shall be set to 0.⌋()
 
 'DEM\_NO\_SUCH\_ELEMENT'.
 
-24 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+25 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-**[SWS\_J1939Dcm\_00096]**⌈ If the returned value is 'DEM\_NO\_SUCH\_ELEMENT' and the 'FreezeFrameKind' is set to
+<span id="page-24-0"></span>**[SWS\_J1939Dcm\_00094]**⌈If the returned value is DEM\_FILTERED\_OK and the 'FreezeFrameKind' is set to 'DEM\_J1939DCM\_SPNS\_IN\_EXPANDED\_FREEZEFRAME', the parameter 'SPNSupported' and 'SPNDataLength' shall be encoded into the response message layout according to SAE J1939-73 and the bit 1 'Supported in Expanded Freeze
 
-'DEM\_J1939DCM\_SPNS\_IN\_EXPANDED\_FREEZEFRAME' the J1939 Diagnostic Communication Manager shall add to the response message all SPNs which are only supported in J1939DcmSPNsInDataStream and not in the ExpandedFreezFrame
+**[SWS\_J1939Dcm\_00095]**⌈In addition to **[\[SWS\\_J1939Dcm\\_00094\]](#page-24-0)** the bit 2 'Supported in Data Stream' in 'SPN support type' shall be set to 0 in case the SPN is also contained in the list of configuration parameters J1939DcmSPNsInDataStream.
+
+**[SWS\_J1939Dcm\_00096]**⌈If the returned value is 'DEM\_NO\_SUCH\_ELEMENT' and the 'FreezeFrameKind' is set to 'DEM\_J1939DCM\_SPNS\_IN\_EXPANDED\_FREEZEFRAME' the J1939 Diagnostic Communication Manager shall add to the response message all SPNs which are only supported in J1939DcmSPNsInDataStream and not in the ExpandedFreezFrame
 
 The bit 2 'Supported in Data Stream' in 'SPN support type' shall be set to 0 and the
 
@@ -956,135 +1096,145 @@ Afterwards PduR\_J1939DcmTransmit shall be triggered with the PduId of the reque
 
 **[SWS\_J1939Dcm\_00025]**⌈ In case the Dem\_J1939DcmSetRatioFilter, Dem\_J1939DcmSetDTCFilter or Dem\_J1939DcmSetFreezeFrameFilter returns E\_NOT\_OK, the J1939 Diagnostic Communication Manager shall call J1939Rm\_SendAck with parameters 'ackCode' set to J1939RM\_ACK\_NEGATIVE to send a negative acknowledgement (NACK) (considering
 
+<span id="page-25-0"></span>acknowledgement (NACK) (considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**). ⌋()
+
+⌋()
+
+0xFF.⌋()
+
+7.6.3 **Ratio**
+
+(returned by **[\[SWS\\_J1939Dcm\\_00094\]](#page-24-0)**).
+
+assigned 'DemClient' of the requested 'node'.⌋()
+
+message layout according to SAE J1939-73.⌋()
+
+**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).⌋()
+
+'SPN Data Length' shall be set to 0x00.
+
+26 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
 **[SWS\_J1939Dcm\_00203]**⌈ The J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextFilteredRatio, till the returned value is
 
 **[SWS\_J1939Dcm\_00027]**⌈ If the returned value is DEM\_FILTERED\_OK, the parameter 'SPN', 'Numerator' and 'Denumerator' shall be copied to the response
 
-The calls may spread over several calls of J1939Dcm\_MainFunction.⌋ ()
+**[SWS\_J1939Dcm\_00028]**⌈ The J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextFilteredRatio, except the maximum sequence counter threshold per MainFunction is reached (see *J1939DcmMaxRatiosPerMainFunction*)
 
-message defined by the DMx message that triggered the sequence. ⌋ ()
-
-<span id="page-24-0"></span>acknowledgement (NACK) (considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**). ⌋ ()
-
-(returned by **[\[SWS\\_J1939Dcm\\_00094\]](#page-23-0)**).
-
-assigned 'DemClient' of the requested 'node'.⌋ ()
-
-message layout according to SAE J1939-73.⌋ ()
-
-**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).⌋ ()
-
-'DEM\_NO\_SUCH\_ELEMENT'.
-
-'SPN Data Length' shall be set to 0x00.
-
-0xFF.⌋ ()
-
-**7.6.3 Ratio**
-
-25 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-**[SWS\_J1939Dcm\_00028]**⌈ The J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextFilteredRatio, except the maximum sequence counter
-
-threshold per MainFunction is reached (see *J1939DcmMaxRatiosPerMainFunction*)
-
-**[SWS\_J1939Dcm\_00029]**⌈ If the returned value is 'DEM\_NO\_SUCH\_ELEMENT' the J1939 Diagnostic Communication Manager shall call PduR\_J1939DcmTransmit with the PduId of the requested message and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the
+**[SWS\_J1939Dcm\_00029]**⌈ If the returned value is 'DEM\_NO\_SUCH\_ELEMENT' the J1939 Diagnostic Communication Manager shall call PduR\_J1939DcmTransmit with the PduId of the requested message and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the destination of
 
 J1939 has the concept of 'Service only DTCs'. These DTCs are considered to be stored in any of the user defined fault memories of the Dem (Dem\_DTCOriginType with DEM\_DTC\_ORIGIN\_USERDEFINED\_MEMORY\_<Name>). All other DTCs are considered to be stored in the primary fault memory (Dem\_DTCOriginType with
 
 **[SWS\_J1939Dcm\_00177]**⌈ While processing DM53, DM54 or DM55, the SAEJ1939Dcm shall call the Dem APIs Dem\_J1939DcmClearDTC and J1939DcmSetDTCFilter with the Dem\_DTCOriginType corresponding to the DemUserDefinedMemory referenced by
 
-**[SWS\_J1939Dcm\_CONSTR\_6203]**⌈ The J1939DcmServiceOnlyDTCsMemoryDestinationRef shall reference an event memory
+**[SWS\_J1939Dcm\_CONSTR\_06203]**⌈ The J1939DcmServiceOnlyDTCsMemoryDestinationRef shall reference an event memory
 
-The DM01 is used to broadcast periodically and on change the active DTCs and the
+assigned to the DemEventMemorySet of the current J1939DcmDemClientRef.⌋()
 
-**[SWS\_J1939Dcm\_00030]**⌈ On reception of request for DM01 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall lock the dedicated DM01 buffer and use the common sequence of chapter [7.6.1](#page-20-1) ['DTC status'](#page-20-1) with the parameters 'DTCStatusFilter' and 'DTCKind' according to [Table](#page-21-0) 
+J1939DcmServiceOnlyDTCsMemoryDestinationRef.⌋(RS\_Diag\_04112)
 
-<span id="page-25-1"></span>assigned to the DemEventMemorySet of the current J1939DcmDemClientRef.⌋()
+The calls may spread over several calls of J1939Dcm\_MainFunction.⌋()
 
-J1939DcmServiceOnlyDTCsMemoryDestinationRef.⌋ (SRS\_Diag\_04112)
+message defined by the DMx message that triggered the sequence. ⌋()
 
-or the returned value is 'DEM\_PENDING'.⌋ ()
+'DEM\_NO\_SUCH\_ELEMENT'.
 
-<span id="page-25-0"></span>destination of the request was 0xFF.⌋ ()
+or the returned value is 'DEM\_PENDING'.⌋()
 
 DEM\_DTC\_ORIGIN\_PRIMARY\_MEMORY).
 
 J1939 Dcm/Dem interaction in the J1939Dcm:
 
-**7.7.1 Diagnostic message 1 (DM01)**
+<span id="page-26-0"></span>the request was 0xFF.⌋()
+
+7.6.4 **Service Only DTCs**
+
+27 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+<span id="page-27-1"></span><span id="page-27-0"></span>**7.7 Diagnostic messages**
+
+7.7.1 **Diagnostic message 1 (DM01)**
 
 summarized lamp status of this ECU.
 
-[2.](#page-21-0)⌋ ()
+**[\[SWS\\_J1939Dcm\\_00031\]](#page-27-5)**.⌋()
 
-<span id="page-25-2"></span>**7.7 Diagnostic messages**
+[2.](#page-22-0)⌋()
 
-**7.6.4 Service Only DTCs**
+The DM01 is used to broadcast periodically and on change the active DTCs and the
 
-26 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**[SWS\_J1939Dcm\_00030]**⌈ On reception of request for DM01 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall lock the dedicated DM01 buffer and use the common sequence of chapter [7.6.1](#page-21-1) ['DTC status'](#page-21-1) with the parameters 'DTCStatusFilter' and 'DTCKind' according to [Table](#page-22-0) 
 
-<span id="page-25-3"></span>**[SWS\_J1939Dcm\_00031]**⌈ The J1939 Diagnostic Communication Manager shall lock the dedicated DM01 buffer, collect all active DTCs and the summarized lamp
+<span id="page-27-5"></span>**[SWS\_J1939Dcm\_00031]**⌈ The J1939 Diagnostic Communication Manager shall lock the dedicated DM01 buffer, collect all active DTCs and the lamp status in this buffer according to SAEJ1939-73 [\[17\],](#page-9-3) and transmit the DM01 message with a period of 1s as defined by **[\[SWS\\_J1939Dcm\\_00033\]](#page-27-2)**, **[\[SWS\\_J1939Dcm\\_00032\]](#page-27-3)**,
 
-**7.7.1.1 Periodic collection and transmission of DM01 message**
+<span id="page-27-4"></span>**[SWS\_J1939Dcm\_00114]**⌈The J1939Dcm shall provide a buffer in size of *J1939DcmDM01BufferSize* for the parallel DM01 processing to support
 
-status in this buffer, and transmit the DM01 message with a period of 1s as defined by **[\[SWS\\_J1939Dcm\\_00033\]](#page-26-1)**, **[\[SWS\\_J1939Dcm\\_00032\]](#page-26-2)**,
+<span id="page-27-3"></span>**[SWS\_J1939Dcm\_00032]**⌈ When DEM calls [J1939Dcm\\_DemTriggerOnDTCStatus,](#page-58-1) the DM01 message shall be transmitted (additionally to the regular periodic transmission) for the corresponding 'node' of the reported 'DemClient' for all configured channels, except J1939Dcm\_DemTriggerOnDTCStatus for the same DTC is triggered more than once per second. The separate DM01 buffer shall be used. ⌋()
 
-<span id="page-26-3"></span>**[SWS\_J1939Dcm\_00114]**⌈ The J1939Dcm shall provide a buffer in size of *J1939DcmDM01BufferSize* for the parallel DM01 processing to support
+<span id="page-27-2"></span>**[SWS\_J1939Dcm\_00033]**⌈ The DM01 shall use for all configured DM1 messages (J1939DcmDmxSupport == J1939DCM\_DM01\_SUPPORT) on all nodes (J1939DcmNode) and on all channels
 
-<span id="page-26-2"></span>**[SWS\_J1939Dcm\_00032]**⌈ When DEM calls [J1939Dcm\\_DemTriggerOnDTCStatus,](#page-51-4) the DM01 message shall be transmitted (additionally to the regular periodic transmission) for the corresponding 'node' of the reported 'DemClient' for all configured channels, except J1939Dcm\_DemTriggerOnDTCStatus for the same DTC is triggered more than once per second. The separate DM01 buffer shall be used. ⌋ ()
-
-<span id="page-26-1"></span>**[SWS\_J1939Dcm\_00033]**⌈ The DM01 shall use for all configured DM1 messages (J1939DcmDmxSupport == J1939DCM\_DM01\_SUPPORT) on all nodes (J1939DcmNode) and on all channels
-
-common sequence of chapter [7.6.1](#page-20-1) ['DTC status'](#page-20-1) with the parameters
+common sequence of chapter [7.6.1](#page-21-1) ['DTC status'](#page-21-1) with the parameters
 
 Note: The periodic DM1 messages is broadcasted on all configured networks for all configured nodes. Example: Node\_A will transmit periodically DTC\_A and DTC\_B on
 
-The requested DM1 message is only transmitted on the requested channel for the
+**7.7.1.1 Periodic collection and transmission of DM01 message**
 
-<span id="page-26-4"></span>**[SWS\_J1939Dcm\_00034]**⌈ The return values 'J1939DTC' and 'OccurenceCounter'
-
-To enable the ECU to use BAM for anything else than cyclic DM01 transmission, the maximum number of DTCs shall be restricted. 20 DTCs require about 2/3 of the
-
-**[SWS\_J1939Dcm\_00116]**⌈ After transmission of configured DTCs in parameter J1939DcmDM01MaxDTCs [**[ECUC\\_J1939Dcm\\_00050](#page-61-0) :** ] the transmission shall be
-
-channel\_1 and channel\_2, but node\_B will only transmit DTC\_C on channel\_2.
-
-shall be encoded into the DM01 layout according to SAE J1939-73.⌋ ()
-
-<span id="page-26-0"></span>Note: The transmit request to PduR is covered by the common sequence
-
-**[\[SWS\\_J1939Dcm\\_00114\]](#page-26-3)** and **[\[SWS\\_J1939Dcm\\_00034\]](#page-26-4)**.⌋ ()
+**[\[SWS\\_J1939Dcm\\_00114\]](#page-27-4)** and **[\[SWS\\_J1939Dcm\\_00034\]](#page-28-2)**.⌋()
 
 Note: The exception prevents a too high busload.
 
 (J1939DcmDiagnosticMessageSupportChannelRef) the
 
-'DTCStatusFilter' and 'DTCKind' according to [Table 2.](#page-21-0)⌋ ()
+'DTCStatusFilter' and 'DTCKind' according to [Table 2.](#page-22-0)⌋()
 
-**[\[SWS\\_J1939Dcm\\_00031\]](#page-25-3)**.⌋ ()
+28 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-requested node.
+channel\_1 and channel\_2, but node\_B will only transmit DTC\_C on channel\_2.
 
-stopped.⌋ ()
+The requested DM1 message is only transmitted on the requested channel for the
 
-available bandwidth of BAM.
+<span id="page-28-2"></span>**[SWS\_J1939Dcm\_00034]**⌈The return values 'J1939DTC' and 'OccurenceCounter'
 
-**7.7.2 Diagnostic message 2 (DM02)**
+To enable the ECU to use BAM for anything else than cyclic DM01 transmission, the maximum number of DTCs shall be restricted. 20 DTCs require about 2/3 of the
 
-The DM02 message reports previously active DTCs.
-
-'DTCStatusFilter' and 'DTCKind' according to table [Table 2](#page-21-0)⌋ ()
-
-27 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-**[SWS\_J1939Dcm\_00035]**⌈ On reception of request for DM02 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter [7.6.1](#page-20-1) ['DTC status'](#page-20-1) with the parameters
+**[SWS\_J1939Dcm\_00035]**⌈ On reception of request for DM02 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter [7.6.1](#page-21-1) ['DTC status'](#page-21-1) with the parameters
 
 **[SWS\_J1939Dcm\_00036]**⌈ The return values 'J1939DTC' and 'OccurenceCounter'
 
-**[SWS\_J1939Dcm\_00037]**⌈ On reception of request for DM03 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall trigger Dem\_J1939DcmClearDTC with parameter DTCTypeFilter set to
+**[SWS\_J1939Dcm\_00037]**⌈ On reception of request for DM03 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall trigger Dem\_J1939DcmClearDTC with parameter DTCTypeFilter set to
 
-**[SWS\_J1939Dcm\_00038]**⌈ If the return value of the function Dem\_J1939DcmClearDTC is DEM\_PENDING, the J1939 Diagnostic Communication Manager shall retrigger Dem\_J1939DcmClearDTC (with parameter DTCTypeFilter set to DEM\_J1939DTC\_CLEAR\_PREVIOUSLY\_ACTIVE) in the next call of
+**[SWS\_J1939Dcm\_00116]**⌈ After transmission of configured DTCs in parameter J1939DcmDM01MaxDTCs [**[ECUC\\_J1939Dcm\\_00050](#page-75-0) :** ] the transmission shall be
+
+<span id="page-28-0"></span>Note: The transmit request to PduR is covered by the common sequence
+
+shall be encoded into the DM01 layout according to SAE J1939-73.⌋()
+
+requested node.
+
+stopped.⌋()
+
+available bandwidth of BAM.
+
+7.7.2 **Diagnostic message 2 (DM02)**
+
+7.7.3 **Diagnostic message 3 (DM03)**
+
+The DM03 message clears previously active DTCs
+
+DEM\_J1939DTC\_CLEAR\_PREVIOUSLY\_ACTIVE.⌋()
+
+The DM02 message reports previously active DTCs.
+
+'DTCStatusFilter' and 'DTCKind' according to table [Table 2](#page-22-0)⌋()
+
+<span id="page-28-1"></span>shall be encoded into the DM02 layout according to SAE J1939-73.⌋()
+
+29 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**[SWS\_J1939Dcm\_00038]**⌈ If the return value of the function Dem\_J1939DcmClearDTC is DEM\_PENDING, the J1939 Diagnostic Communication Manager shall retrigger Dem\_J1939DcmClearDTC (with parameter DTCTypeFilter
+
+set to DEM\_J1939DTC\_CLEAR\_PREVIOUSLY\_ACTIVE) in the next call of
 
 **[SWS\_J1939Dcm\_00039]**⌈ If the return value of the function Dem\_J1939DcmClearDTC is E\_OK, the J1939 Diagnostic Communication Manager shall send a positive acknowledgement (PACK) by J1939Rm\_SendAck with
 
@@ -1092,97 +1242,89 @@ The DM02 message reports previously active DTCs.
 
 Note: In case the destination address of the request was broadcast (0xFF), no acknowledgement shall be send according to SAE J1939-73 (refer
 
-**[SWS\_J1939Dcm\_00041]**⌈ On reception of request for DM04 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter ["7.6.2](#page-22-0) [FreezeFrame"](#page-22-0) with the parameters
+**[SWS\_J1939Dcm\_00041]**⌈ On reception of request for DM04 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter ["7.6.2](#page-23-0) [FreezeFrame"](#page-23-0) with the parameters
 
-<span id="page-27-0"></span>shall be encoded into the DM02 layout according to SAE J1939-73.⌋ ()
+**[SWS\_J1939Dcm\_00042]**⌈ On reception of request for DM05 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall call Dem\_J1939DcmReadDiagnosticReadiness1 with the assigned 'DemClient' of the
 
-**7.7.3 Diagnostic message 3 (DM03)**
+parameters 'ackCode' set to J1939RM\_ACK\_POSITIVE.⌋()
 
-J1939Dcm\_MainFunction.⌋ ()
+'ackCode' set to J1939RM\_ACK\_NEGATIVE.⌋()
 
-<span id="page-27-1"></span>**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).
+7.7.4 **Diagnostic message 4 (DM04)**
 
-The DM03 message clears previously active DTCs
-
-DEM\_J1939DTC\_CLEAR\_PREVIOUSLY\_ACTIVE.⌋ ()
-
-parameters 'ackCode' set to J1939RM\_ACK\_POSITIVE.⌋ ()
-
-'ackCode' set to J1939RM\_ACK\_NEGATIVE.⌋ ()
-
-**7.7.4 Diagnostic message 4 (DM04)**
-
-**7.7.5 Diagnostic message 5 (DM05)**
+<span id="page-29-1"></span>7.7.5 **Diagnostic message 5 (DM05)**
 
 The DM05 message reports the diagnostic readiness.
 
+requested 'node' latest on next J1939Dcm\_MainFunction.⌋()
+
 The DM04 message reports the stored FreezeFrame(s).
 
-<span id="page-27-2"></span>'FreezeFrameKind' set to 'DEM\_J1939DCM\_FREEZEFRAME'.⌋ ()
+'FreezeFrameKind' set to 'DEM\_J1939DCM\_FREEZEFRAME'.⌋()
 
-28 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+J1939Dcm\_MainFunction.⌋()
 
-**[SWS\_J1939Dcm\_00042]**⌈ On reception of request for DM05 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall call Dem\_J1939DcmReadDiagnosticReadiness1 with the assigned 'DemClient' of the
+<span id="page-29-0"></span>**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).
+
+30 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 **[SWS\_J1939Dcm\_00043]**⌈ If the return value of Dem\_J1939DcmReadDiagnosticReadiness1 is E\_OK, the return parameter
 
-Afterwards PduR\_J1939DcmTransmit with the PduId of the requested message shall be called with the destination address (via MetaData) set according to the source address of the request, or to 0xFF when the destination of the request was 0xFF.⌋ ()
+'DataValue' shall be encoded into the DM05 layout according to SAE J1939-73.
+
+Afterwards PduR\_J1939DcmTransmit with the PduId of the requested message shall be called with the destination address (via MetaData) set according to the source address of the request, or to 0xFF when the destination of the request was 0xFF.⌋()
 
 **[SWS\_J1939Dcm\_00045]**⌈ If the return value of Dem\_J1939DcmReadDiagnosticReadiness1 is unequal E\_OK, the J1939 Diagnostic Communication Manager shall call J1939Rm\_SendAck with parameters 'ackCode' set to J1939RM\_ACK\_NEGATIVE to send a negative acknowledgement (NACK)
 
-**[SWS\_J1939Dcm\_00046]**⌈ On reception of request for DM06 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter [7.6.1](#page-20-1) ['DTC status'](#page-20-1) with the parameters
+**[SWS\_J1939Dcm\_00046]**⌈ On reception of request for DM06 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter [7.6.1](#page-21-1) ['DTC status'](#page-21-1) with the parameters
 
 **[SWS\_J1939Dcm\_00047]**⌈ The return values 'J1939DTC' and 'OccurenceCounter'
 
 The DM11 message should at least clear all applicable diagnostic data pertaining to
 
-**[SWS\_J1939Dcm\_00048]**⌈ On reception of request for DM11 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according Table 1 column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall trigger Dem\_J1939DcmClearDTC with parameter DTCTypeFilter set to
+**[SWS\_J1939Dcm\_00048]**⌈ On reception of request for DM11 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table 1](#page-16-1) column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall trigger Dem\_J1939DcmClearDTC with parameter DTCTypeFilter set to
 
-'DataValue' shall be encoded into the DM05 layout according to SAE J1939-73.
+**[SWS\_J1939Dcm\_00049]**⌈ If return value of the function Dem\_J1939DcmClearDTC is DEM\_PENDING, the J1939 Diagnostic Communication Manager shall retrigger Dem\_J1939DcmClearDTC (with parameter DTCTypeFilter set to 'DEM\_J1939DTC\_CLEAR\_ACTIVE') in the next call of
 
-requested 'node' latest on next J1939Dcm\_MainFunction.⌋ ()
+(considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).⌋()
 
-(considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).⌋ ()
+<span id="page-30-0"></span>7.7.6 **Diagnostic message 6 (DM06)**
 
-<span id="page-28-0"></span>**7.7.6 Diagnostic message 6 (DM06)**
-
-**7.7.7 Diagnostic message 11 (DM11)**
+7.7.7 **Diagnostic message 11 (DM11)**
 
 The DM06 message reports OBD-relevant pending DTCs.
 
-'DTCStatusFilter' and 'DTCKind' according to [Table 2.](#page-21-0)⌋ ()
+'DTCStatusFilter' and 'DTCKind' according to [Table 2.](#page-22-0)⌋()
 
-<span id="page-28-1"></span>shall be encoded into the DM06 layout according to SAE J1939-73.⌋ ()
+<span id="page-30-1"></span>shall be encoded into the DM06 layout according to SAE J1939-73.⌋()
 
 active DTCs (further affected diagnostic data refer SAE J1939-73).
 
-'DEM\_J1939DTC\_CLEAR\_ACTIVE'.⌋ (SRS\_Diag\_04112)
+'DEM\_J1939DTC\_CLEAR\_ACTIVE'.⌋(RS\_Diag\_04112)
 
-29 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+J1939Dcm\_MainFunction.⌋(RS\_Diag\_04112)
 
-**[SWS\_J1939Dcm\_00049]**⌈ If return value of the function Dem\_J1939DcmClearDTC is DEM\_PENDING, the J1939 Diagnostic Communication Manager shall retrigger Dem\_J1939DcmClearDTC (with parameter DTCTypeFilter set to
-
-'DEM\_J1939DTC\_CLEAR\_ACTIVE') in the next call of
+31 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 **[SWS\_J1939Dcm\_00050]**⌈ If the return value of the function Dem\_J1939DcmClearDTC is E\_OK, the J1939 Diagnostic Communication Manager shall send a positive acknowledgement (PACK) by J1939Rm\_SendAck with
 
-**[SWS\_J1939Dcm\_00051]**⌈ If return value of the function Dem\_J1939DcmClearDTC is other than E\_OK, the J1939 Diagnostic Communication Manager shall send a negative acknowledgement (NACK) by J1939Rm\_SendAck with parameters
+**[SWS\_J1939Dcm\_00051]**⌈If return value of the function Dem\_J1939DcmClearDTC is other than E\_OK, the J1939 Diagnostic Communication Manager shall send a negative acknowledgement (NACK) by J1939Rm\_SendAck with parameters
 
 Note: In case the destination address of the request was broadcast (0xFF), no acknowledgement shall be sent according to SAE J1939-73 (refer
 
-**[SWS\_J1939Dcm\_00052]**⌈ On reception of request for DM12 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter [7.6.1](#page-20-1) ['DTC status'](#page-20-1) with the parameters
+**[SWS\_J1939Dcm\_00052]**⌈ On reception of request for DM12 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter [7.6.1](#page-21-1) ['DTC status'](#page-21-1) with the parameters
 
 **[SWS\_J1939Dcm\_00053]**⌈ The return values 'J1939DTC' and 'OccurenceCounter'
 
 The DM13 message stops and starts the broadcast of messages to certain networks.
 
-J1939Dcm\_MainFunction.⌋ (SRS\_Diag\_04112)
+parameters 'ackCode' set to J1939RM\_ACK\_POSITIVE.⌋()
 
-'ackCode' set to J1939RM\_ACK\_NEGATIVE.⌋ ()
+'ackCode' set to J1939RM\_ACK\_NEGATIVE.⌋()
 
-**7.7.8 Diagnostic message 12 (DM12)**
+7.7.8 **Diagnostic message 12 (DM12)**
 
-**7.7.9 Diagnostic message 13 (DM13)**
+7.7.9 **Diagnostic message 13 (DM13)**
 
 7. Other, Manufacture Specified Port
 
@@ -1198,1643 +1340,2345 @@ J1939Dcm\_MainFunction.⌋ (SRS\_Diag\_04112)
 
 The DM12 message reports OBD-relevant active DTCs.
 
-'DTCStatusFilter' and 'DTCKind' according to [Table 2.](#page-21-0)⌋ ()
+'DTCStatusFilter' and 'DTCKind' according to [Table 2.](#page-22-0)⌋()
 
-<span id="page-29-1"></span>shall be encoded into the DM12 layout according to SAE J1939-73.⌋ ()
+<span id="page-31-1"></span>shall be encoded into the DM12 layout according to SAE J1939-73.⌋()
 
 The following networks are available: (see also J1939DcmBusType)
 
-<span id="page-29-0"></span>**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).
+<span id="page-31-0"></span>**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).
 
-parameters 'ackCode' set to J1939RM\_ACK\_POSITIVE.⌋ ()
+32 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-30 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**[SWS\_J1939Dcm\_00129]**⌈The J1939Dcm shall maintain the *broadcast status information* of the DM13 command message. The initial value of the *broadcast status* 
 
-**[SWS\_J1939Dcm\_00129]**⌈ The J1939Dcm shall maintain the *broadcast status information* of the DM13 command message. The initial value of the *broadcast status* 
+<span id="page-32-4"></span>**[SWS\_J1939Dcm\_00054]**⌈ On reception of DM13 command message via call of J1939Dcm\_RxIndication with parameter RxPduId set to the configured J1939DcmRxPduId and the hold signal set to 'not available', the J1939 Diagnostic Communication Manager shall start timeout supervision and call BswM\_J1939DcmBroadcastStatus with the updated *broadcast status information*; see also **[\[SWS\\_J1939Dcm\\_00055\]](#page-32-0)**, **[\[SWS\\_J1939Dcm\\_00056\]](#page-32-1)**,
 
-<span id="page-30-4"></span>**[SWS\_J1939Dcm\_00054]**⌈ On reception of DM13 command message via call of J1939Dcm\_RxIndication with parameter RxPduId set to the configured J1939DcmRxPduId and the hold signal set to 'not available', the J1939 Diagnostic Communication Manager shall start timeout supervision and call BswM\_J1939DcmBroadcastStatus with the updated *broadcast status information*; see also **[\[SWS\\_J1939Dcm\\_00055\]](#page-30-0)**, **[\[SWS\\_J1939Dcm\\_00056\]](#page-30-1)**,
-
-<span id="page-30-0"></span>**[SWS\_J1939Dcm\_00055]**⌈ For network "Current Data Link", the corresponding ComMChannelId of received DM13 command message determines the network bit
+<span id="page-32-0"></span>**[SWS\_J1939Dcm\_00055]**⌈ For network "Current Data Link", the corresponding ComMChannelId of received DM13 command message determines the network bit
 
 **[SWS\_J1939Dcm\_00092]**⌈ For other bus types in the DM13 command message, if there is an adequate J1939DcmBusType the corresponding referenced ComMChannelId of J1939DcmComMChannelRef shall represent the network bit in
 
-<span id="page-30-1"></span>**[SWS\_J1939Dcm\_00056]**⌈ A 'Stop Broadcast' shall result in a '0' in the bit associated with the network in the *broadcast status information* provided to BswM.⌋ ()
+<span id="page-32-1"></span>**[SWS\_J1939Dcm\_00056]**⌈ A 'Stop Broadcast' shall result in a '0' in the bit
 
-<span id="page-30-2"></span>**[SWS\_J1939Dcm\_00057]**⌈ A 'Start Broadcast' shall result in a '1' in the bit associated with the network in the *broadcast status information* provided to BswM.⌋ ()
+associated with the network in the *broadcast status information* provided to BswM.⌋()
 
-<span id="page-30-3"></span>**[SWS\_J1939Dcm\_00058]**⌈ A 'Don't Care/take no action (leave as is)' in the bit associated with the network in the *broadcast status information* shall not update the
+<span id="page-32-2"></span>**[SWS\_J1939Dcm\_00057]**⌈ A 'Start Broadcast' shall result in a '1' in the bit
 
-**[SWS\_J1939Dcm\_00134]** ⌈ On reception of DM13 command message via call of J1939Dcm\_RxIndication with parameter RxPduId set to the configured J1939DcmRxPduId and the hold signal set to 'all devices' or to 'devices whose broadcast state has been modified', the J1939 Diagnostic Communication Manager
+associated with the network in the *broadcast status information* provided to BswM.⌋()
 
-Note: Timeout supervision is only started when the node has been addressed as described by **[\[SWS\\_J1939Dcm\\_00054\]](#page-30-4)**. When the node was not addressed by a DM13 message without hold signal, it will therefore not be affected by the hold signal
+<span id="page-32-3"></span>**[SWS\_J1939Dcm\_00058]**⌈A 'Don't Care/take no action (leave as is)' in the bit
 
-**[SWS\_J1939Dcm\_00135]** ⌈ When timeout occurs after 6 seconds without another DM13 message, all buses shall be set back to broadcast mode by calling BswM\_J1939DcmBroadcastStatus with a *broadcast status information* where all
+associated with the network in the *broadcast status information* shall not update the
 
-the NetworkMask reported to BswM. Otherwise the request is ignored.⌋ ()
+**[SWS\_J1939Dcm\_00134]**⌈On reception of DM13 command message via call of J1939Dcm\_RxIndication with parameter RxPduId set to the configured J1939DcmRxPduId and the hold signal set to 'all devices' or to 'devices whose broadcast state has been modified', the J1939 Diagnostic Communication Manager shall restart timeout
 
-*information* is the normal broadcasting mode for all networks.⌋ ()
+the NetworkMask reported to BswM. Otherwise the request is ignored.⌋()
 
-**[\[SWS\\_J1939Dcm\\_00057\]](#page-30-2)**, and **[\[SWS\\_J1939Dcm\\_00058\]](#page-30-3)**.⌋ ()
-
-J1939Dcm internal broadcast status information.⌋ ()
+J1939Dcm internal broadcast status information.⌋()
 
 'devices whose broadcast state has been modified'.
 
-shall restart timeout supervision.⌋ ()
+*information* is the normal broadcasting mode for all networks.⌋()
 
-buses are set to '1'.⌋ ()
+**[\[SWS\\_J1939Dcm\\_00057\]](#page-32-2)**, and **[\[SWS\\_J1939Dcm\\_00058\]](#page-32-3)**.⌋()
 
-time.
+reported to BswM.⌋()
 
-reported to BswM.⌋ ()
+supervision.⌋()
 
-31 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+33 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+Note: Timeout supervision is only started when the node has been addressed as described by **[\[SWS\\_J1939Dcm\\_00054\]](#page-32-4)**. When the node was not addressed by a DM13 message without hold signal, it will therefore not be affected by the hold signal
+
+**[SWS\_J1939Dcm\_00135]** ⌈When timeout occurs after 6 seconds without another DM13 message, all buses shall be set back to broadcast mode by calling BswM\_J1939DcmBroadcastStatus with a *broadcast status information* where all
 
 Note: It's up to the application to use the broadcast state reported to BswM in order to avoid setting diagnostic trouble codes because some signals where not received in
 
-<span id="page-31-0"></span>**7.7.10 Diagnostic message 19 (DM19)**
+**[SWS\_J1939Dcm\_00059]**⌈ On reception of request for DM19 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall trigger the operation GetCalibrationVerificationNumber of port prototype
 
-<span id="page-31-1"></span>**7.7.11 Diagnostic message 20 (DM20)**
+J1939Dcm\_CalibrationInformation to collect the CVN (see also chapter [8.7.3.1\)](#page-68-2).⌋()
 
-<span id="page-31-2"></span>use the common sequence of chapter ["7.6.3](#page-24-0) [Ratio"](#page-24-0).⌋ ()
+**[SWS\_J1939Dcm\_00060]**⌈ If the returned value is E\_NOT\_READY, the J1939 Diagnostic Communication Manager shall send the acknowledgement by J1939Rm\_SendAck with parameters 'ackCode' set to J1939RM\_ACK\_CANNOT\_RESPOND (considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).⌋()
 
-**7.7.12 Diagnostic message 21 (DM21)**
+**[SWS\_J1939Dcm\_00210]**⌈If the returned value is E\_NOT\_OK, the J1939 Diagnostic Communication Manager shall ignore the return parameters and report 'CalibrationVerificationNumber' with zeros (0x00) and 'CalibrationID' with high values
 
-The DM21 message reports the diagnostic readiness.
-
-store the last calculated CVN(s).
-
-part of the CVN.⌋ ()
-
-SAE J1939-73.
-
-The DM19 message reports the Calibration Verification Number.
-
-**[SWS\_J1939Dcm\_00059]**⌈ On reception of request for DM19 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall trigger the operation GetCalibrationVerificationNumber of port prototype J1939Dcm\_CalibrationInformation to collect the CVN (see also chapter [8.7.3.1\)](#page-55-1).⌋ ()
-
-**[SWS\_J1939Dcm\_00060]**⌈ If the returned value is any value other than E\_OK or E\_NEXT, the J1939 Diagnostic Communication Manager shall send the acknowledgement by J1939Rm\_SendAck with parameters 'ackCode' set to
+Afterwards PduR\_J1939DcmTransmit with the PduId of the requested message shall be triggered and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the destination of the request was
 
 Note: Some regulations require that the last computed value be stored and reported while a current cycle calculation is underway. For this case, the application needs to
 
 **[SWS\_J1939Dcm\_00061]**⌈ If the returned value is E\_NEXT, the J1939 Diagnostic Communication Manager shall encode the return parameter 'CalibrationVerificationNumber' and 'CalibrationID' into the DM19 layout according to SAE J1939-73. Afterwards the operation GetCalibrationVerificationNumber of port prototype J1939Dcm\_CalibrationInformation shall be re-triggered to collect the next
 
-**[SWS\_J1939Dcm\_00062]**⌈ If the returned value is E\_OK, the J1939 Diagnostic Communication Manager shall encode the return parameter 'CalibrationVerificationNumber' and 'CalibrationID' into the DM19 layout according to
+buses are set to '1'.⌋()
 
-Afterwards PduR\_J1939DcmTransmit with the PduId of the requested message shall be triggered and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the destination of the request was 0xFF.⌋ ()
+7.7.10 **Diagnostic message 19 (DM19)**
 
-**[SWS\_J1939Dcm\_00063]**⌈ On reception of request for DM20 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall
+(i.e. 0xFF) according to SAE J1939-73.
 
-The DM20 message reports the In-Use-Monitor Performance Ratio (IUMPR).
+store the last calculated CVN(s).
 
-J1939RM\_ACK\_NEGATIVE (considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).⌋ ()
+part of the CVN.⌋()
 
-32 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+The DM19 message reports the Calibration Verification Number.
 
-**[SWS\_J1939Dcm\_00064]**⌈ On reception of request for DM21 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall call Dem\_J1939DcmReadDiagnosticReadiness2 with the assigned 'DemClient' of the
+<span id="page-33-0"></span>time.
 
-**[SWS\_J1939Dcm\_00065]**⌈ If the return value of Dem\_J1939DcmReadDiagnosticReadiness2 is E\_OK, the return parameter
+0xFF.⌋()
+
+34 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**[SWS\_J1939Dcm\_00062]**⌈If the returned value is E\_OK, the J1939 Diagnostic Communication Manager shall encode the return parameter 'CalibrationVerificationNumber' and 'CalibrationID' into the DM19 layout according to
+
+Afterwards PduR\_J1939DcmTransmit with the PduId of the requested message shall be triggered and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the destination of the request was 0xFF.⌋()
+
+**[SWS\_J1939Dcm\_00063]**⌈On reception of request for DM20 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall
+
+**[SWS\_J1939Dcm\_00064]**⌈ On reception of request for DM21 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall call Dem\_J1939DcmReadDiagnosticReadiness2 with the assigned 'DemClient' of the
+
+**[SWS\_J1939Dcm\_00065]**⌈If the return value of Dem\_J1939DcmReadDiagnosticReadiness2 is E\_OK, the return parameter
 
 Afterwards PduR\_J1939DcmTransmit with the PduId of DM21 shall be triggered and the destination address shall be set (via MetaData) to the source address of the
 
-**[SWS\_J1939Dcm\_00067]**⌈ If the return value of Dem\_J1939DcmReadDiagnosticReadiness2 is unequal E\_OK, the J1939 Diagnostic Communication Manager shall call J1939Rm\_SendAck with parameters 'ackCode' set to J1939RM\_ACK\_NEGATIVE to send a negative acknowledgement (NACK)
-
-**[SWS\_J1939Dcm\_00068]**⌈ On reception of request for DM23 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter [7.6.1](#page-20-1) ['DTC status'](#page-20-1) with the parameters
-
-**[SWS\_J1939Dcm\_00069]**⌈ The return values 'J1939DTC' and 'OccurenceCounter'
-
-**[SWS\_J1939Dcm\_00118]**⌈ On reception of request for DM24 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter ["7.6.2](#page-22-0) [FreezeFrame"](#page-22-0) with the parameters 'FreezeFrameKind' set to
+**[SWS\_J1939Dcm\_00067]**⌈If the return value of Dem\_J1939DcmReadDiagnosticReadiness2 is unequal E\_OK, the J1939 Diagnostic Communication Manager shall call J1939Rm\_SendAck with parameters 'ackCode' set to J1939RM\_ACK\_NEGATIVE to send a negative acknowledgement (NACK)
 
 'DataValue' shall be encoded into the DM21 layout according to SAE J1939-73.
 
-requested 'node' latest on next J1939Dcm\_MainFunction cycle.⌋ ()
+The DM20 message reports the In-Use-Monitor Performance Ratio (IUMPR).
 
-request, or to 0xFF when the destination of the request was 0xFF.⌋ ()
+<span id="page-34-0"></span>7.7.11 **Diagnostic message 20 (DM20)**
 
-The DM23 message reports OBD-relevant previously-active DTCs.
+<span id="page-34-1"></span>use the common sequence of chapter ["7.6.3](#page-25-0) [Ratio"](#page-25-0).⌋()
 
-<span id="page-32-1"></span>shall be encoded into the DM23 layout according to SAE J1939-73.⌋ ()
+7.7.12 **Diagnostic message 21 (DM21)**
 
-The DM24 message reports supported SPNs of DM25 and DataStream.
+(considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).⌋()
 
-<span id="page-32-2"></span>'DEM\_J1939DCM\_SPNS\_IN\_EXPANDED\_FREEZEFRAME'.⌋ ()
+The DM21 message reports the diagnostic readiness.
 
-<span id="page-32-0"></span>(considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).⌋ ()
+requested 'node' latest on next J1939Dcm\_MainFunction cycle.⌋()
 
-**7.7.13 Diagnostic message 23 (DM23)**
+request, or to 0xFF when the destination of the request was 0xFF.⌋()
 
-'DTCStatusFilter' and 'DTCKind' according to [Table 2.](#page-21-0)⌋ ()
+SAE J1939-73.
 
-**7.7.14 Diagnostic message 24 (DM24)**
+35 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-**7.7.15 Diagnostic message 25 (DM25)**
+<span id="page-35-0"></span>7.7.13 **Diagnostic message 23 (DM23)**
 
-The DM25 reports the data of the expanded Freeze Frame
+'DTCStatusFilter' and 'DTCKind' according to [Table 2.](#page-22-0)⌋()
 
-33 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+7.7.14 **Diagnostic message 24 (DM24)**
 
-**[SWS\_J1939Dcm\_00117]**⌈ On reception of request for DM25 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter ["7.6.2](#page-22-0) [FreezeFrame"](#page-22-0) with the parameters
+7.7.15 **Diagnostic message 25 (DM25)**
 
-**[SWS\_J1939Dcm\_00070]**⌈ On reception of request for DM26 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall call Dem\_J1939DcmReadDiagnosticReadiness3 with the assigned 'DemClient' of the
-
-**[SWS\_J1939Dcm\_00071]**⌈ If the return value of Dem\_J1939DcmReadDiagnosticReadiness3 is E\_OK, the return parameter
-
-Afterwards PduR\_J1939DcmTransmit with the PduId of DM26 shall be triggered and the destination address (via MetaData) set according to the source address of the
-
-**[SWS\_J1939Dcm\_00073]**⌈ If the return value of Dem\_J1939DcmReadDiagnosticReadiness3 is unequal E\_OK, the J1939 Diagnostic Communication Manager shall call J1939Rm\_SendAck with parameters 'ackCode' set to J1939RM\_ACK\_NEGATIVE to send a negative acknowledgement (NACK)
-
-**[SWS\_J1939Dcm\_00074]**⌈ On reception of request for DM28 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter [7.6.1](#page-20-1) ['DTC status'](#page-20-1) with the parameters
-
-**[SWS\_J1939Dcm\_00075]**⌈ The return values 'J1939DTC' and 'OccurenceCounter'
-
-'DataValue' shall be encoded into the DM26 layout according to SAE J1939-73.
-
-'FreezeFrameKind' set to 'DEM\_J1939DCM\_EXPANDED\_FREEZEFRAME'.⌋ ()
-
-<span id="page-33-0"></span>**7.7.16 Diagnostic message 26 (DM26)**
-
-<span id="page-33-1"></span>(considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).⌋ ()
-
-**7.7.17 Diagnostic message 28 (DM28)**
-
-The DM28 message reports OBD-relevant permanent DTCs.
-
-'DTCStatusFilter' and 'DTCKind' according to [Table 2.](#page-21-0)⌋ ()
-
-**7.7.18 Diagnostic message 29 (DM29)**
-
-<span id="page-33-2"></span>shall be encoded into the DM28 layout according to SAE J1939-73.⌋ ()
-
-The DM29 message reports the count of DTCs in each category.
+<span id="page-35-3"></span>7.7.16 **Diagnostic message 26 (DM26)**
 
 The DM26 message reports the diagnostic readiness.
 
-requested 'node' latest on next J1939Dcm\_MainFunction cycle.⌋ ()
+The DM25 reports the data of the expanded Freeze Frame
 
-request, or to 0xFF when the destination of the request was 0xFF.⌋ ()
+The DM23 message reports OBD-relevant previously-active DTCs.
 
-34 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+<span id="page-35-1"></span>shall be encoded into the DM23 layout according to SAE J1939-73.⌋()
 
-REL\_DTCS
+The DM24 message reports supported SPNs of DM25 and DataStream.
 
-REL\_DTCS
+<span id="page-35-2"></span>'DEM\_J1939DCM\_SPNS\_IN\_EXPANDED\_FREEZEFRAME'.⌋()
 
-REL\_DTCS
+**[SWS\_J1939Dcm\_00068]**⌈ On reception of request for DM23 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter [7.6.1](#page-21-1) ['DTC status'](#page-21-1) with the parameters
 
-REL\_DTCS
+**[SWS\_J1939Dcm\_00069]**⌈The return values 'J1939DTC' and 'OccurenceCounter'
 
-DEM\_DTC\_KIND\_EMISSION\_
+**[SWS\_J1939Dcm\_00118]**⌈On reception of request for DM24 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter ["7.6.2](#page-23-0) [FreezeFrame"](#page-23-0) with the parameters 'FreezeFrameKind' set to
 
-**[SWS\_J1939Dcm\_00076]**⌈ On reception of request for DM29 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall call for each byte in the response message the Dem\_J1939DcmSetDTCFilter with
+**[SWS\_J1939Dcm\_00117]**⌈On reception of request for DM25 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter ["7.6.2](#page-23-0) [FreezeFrame"](#page-23-0) with the parameters
 
-Byte 1 Pending DTCs DEM\_J1939DTC\_PENDING DEM\_DTC\_KIND\_EMISSION\_
+'FreezeFrameKind' set to 'DEM\_J1939DCM\_EXPANDED\_FREEZEFRAME'.⌋()
 
-Byte 2 All Pending DTCs DEM\_J1939DTC\_PENDING DEM\_DTC\_KIND\_ALL\_DTCS Byte 3 MIL-On DTCs DEM\_J1939DTC\_ACTIVE DEM\_DTC\_KIND\_EMISSION\_
+36 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-Byte 5 Permanent DTCs DEM\_J1939DTC\_PERMANENT DEM\_DTC\_KIND\_EMISSION\_
+**[SWS\_J1939Dcm\_00070]**⌈ On reception of request for DM26 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall
 
-**[SWS\_J1939Dcm\_00077]**⌈ After each call of Dem\_J1939DcmSetDTCFilter, the J1939 Diagnostic Communication Manager shall call Dem\_J1939DcmGetNumberOfFilteredDTC to get the current count of matching
+call Dem\_J1939DcmReadDiagnosticReadiness3 with the assigned 'DemClient' of the
 
-**[SWS\_J1939Dcm\_00078]**⌈ If the returned value is DEM\_NUMBER\_OK, the J1939 Diagnostic Communication Manager shall copy the value of return parameter NumberOfFilteredDTC to the corresponding byte in the response message of
+**[SWS\_J1939Dcm\_00071]**⌈If the return value of Dem\_J1939DcmReadDiagnosticReadiness3 is E\_OK, the return parameter
 
-**[SWS\_J1939Dcm\_00079]**⌈ If the returned value is DEM\_NUMBER\_PENDING, the J1939 Diagnostic Communication Manager shall retrigger Dem\_J1939DcmGetNumberOfFilteredDTC in the next call of
+Afterwards PduR\_J1939DcmTransmit with the PduId of DM26 shall be triggered and the destination address (via MetaData) set according to the source address of the
 
-**Dem\_J1939DcmSetDTCFilter parameters DTCStatusFilter DTCKind**
+**[SWS\_J1939Dcm\_00073]**⌈If the return value of Dem\_J1939DcmReadDiagnosticReadiness3 is unequal E\_OK, the J1939 Diagnostic Communication Manager shall call J1939Rm\_SendAck with parameters 'ackCode' set to J1939RM\_ACK\_NEGATIVE to send a negative acknowledgement (NACK)
 
-the parameters 'DTCStatusFilter' and 'DTCKind' as defined by [Table 3.](#page-34-1)⌋ ()
+**[SWS\_J1939Dcm\_00074]**⌈ On reception of request for DM28 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter [7.6.1](#page-21-1) ['DTC status'](#page-21-1) with the parameters
 
-DEM\_J1939DTC\_ PREVIOUSLY\_ACTIVE
+**[SWS\_J1939Dcm\_00075]**⌈The return values 'J1939DTC' and 'OccurenceCounter'
+
+**[SWS\_J1939Dcm\_00076]**⌈On reception of request for DM29 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall call for each byte in the response message the Dem\_J1939DcmSetDTCFilter with
+
+'DataValue' shall be encoded into the DM26 layout according to SAE J1939-73.
+
+requested 'node' latest on next J1939Dcm\_MainFunction cycle.⌋()
+
+request, or to 0xFF when the destination of the request was 0xFF.⌋()
+
+<span id="page-36-0"></span>(considering **[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).⌋()
+
+7.7.17 **Diagnostic message 28 (DM28)**
+
+The DM28 message reports OBD-relevant permanent DTCs.
+
+'DTCStatusFilter' and 'DTCKind' according to [Table 2.](#page-22-0)⌋()
+
+7.7.18 **Diagnostic message 29 (DM29)**
 
 **Byte-**
 
 **position Count of:**
 
-Byte 6 0xFF Byte 7 0xFF Byte 8 0xFF
+<span id="page-36-1"></span>shall be encoded into the DM28 layout according to SAE J1939-73.⌋()
 
-DTCs.⌋ ()
+The DM29 message reports the count of DTCs in each category.
 
-DM29.⌋ ()
+the parameters 'DTCStatusFilter' and 'DTCKind' as defined by [Table 3.](#page-37-1)⌋()
 
-streaming.⌋ ()
+37 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-J1939Dcm\_MainFunction.
+Byte 1 Pending DTCs DEM\_J1939DTC\_PENDING DEM\_DTC\_KIND\_EMISSION\_
+
+**Dem\_J1939DcmSetDTCFilter parameters DTCStatusFilter DTCKind**
+
+REL\_DTCS
+
+REL\_DTCS
+
+REL\_DTCS
+
+REL\_DTCS
+
+Byte 2 All Pending DTCs DEM\_J1939DTC\_PENDING DEM\_DTC\_KIND\_ALL\_DTCS Byte 3 MIL-On DTCs DEM\_J1939DTC\_ACTIVE DEM\_DTC\_KIND\_EMISSION\_
+
+Byte 5 Permanent DTCs DEM\_J1939DTC\_PERMANENT DEM\_DTC\_KIND\_EMISSION\_
+
+**[SWS\_J1939Dcm\_00077]**⌈After each call of Dem\_J1939DcmSetDTCFilter, the J1939 Diagnostic Communication Manager shall call Dem\_J1939DcmGetNumberOfFilteredDTC to get the current count of matching
+
+**[SWS\_J1939Dcm\_00078]**⌈If the returned value is DEM\_NUMBER\_OK, the J1939 Diagnostic Communication Manager shall copy the value of return parameter NumberOfFilteredDTC to the corresponding byte in the response message of
+
+**[SWS\_J1939Dcm\_00079]**⌈If the returned value is DEM\_NUMBER\_PENDING, the J1939 Diagnostic Communication Manager shall retrigger Dem\_J1939DcmGetNumberOfFilteredDTC in the next call of
+
+**[SWS\_J1939Dcm\_00080]**⌈On reception of request for DM31 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall call the function Dem\_J1939DcmFirstDTCwithLampStatus to start the data
+
+**[SWS\_J1939Dcm\_00120]**⌈The J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the Dem\_J1939DcmGetNextDTCwithLampStatus, except the maximum sequence counter threshold per MainFunction is reached (see
+
+DEM\_J1939DTC\_ PREVIOUSLY\_ACTIVE
 
 Byte 4 Previously MIL-On DTCs
 
-<span id="page-34-1"></span>**Table 3: Response message structure of DM29**
+<span id="page-37-1"></span>**Table 3: Response message structure of DM29**
 
-<span id="page-34-0"></span>The unused bytes 6 to 8 shall be set to 0xFF.⌋ ()
+Byte 6 0xFF Byte 7 0xFF Byte 8 0xFF
 
-**7.7.19 Diagnostic message 31 (DM31)**
+DTCs.⌋()
+
+DM29.⌋()
+
+streaming.⌋()
+
+J1939Dcm\_MainFunction.
+
+<span id="page-37-0"></span>The unused bytes 6 to 8 shall be set to 0xFF.⌋()
+
+7.7.19 **Diagnostic message 31 (DM31)**
 
 The DM31 message reports DTC to Lamp Association.
 
-35 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+38 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-**[SWS\_J1939Dcm\_00120]**⌈ The J1939 Diagnostic Communication Manager shall continue the sequence by subsequent calling the
+Manager for SAE J1939 AUTOSAR CP R22-11
 
-**[SWS\_J1939Dcm\_00080]**⌈ On reception of request for DM31 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall call the function Dem\_J1939DcmFirstDTCwithLampStatus to start the data
+DEM\_DTC\_KIND\_EMISSION\_
 
-Dem\_J1939DcmGetNextDTCwithLampStatus, except the maximum sequence counter threshold per MainFunction is reached (see *J1939DcmMaxDTCsPerMainFunction*) or the returned value is 'DEM\_PENDING'. In this case, the execution is postponed to the next J1939Dcm\_MainFunction call.⌋ ()
+*J1939DcmMaxDTCsPerMainFunction*) or the returned value is 'DEM\_PENDING'. In
 
-**[SWS\_J1939Dcm\_00081]**⌈ The return values 'J1939DTC', 'OccurenceCounter' and 'LampStatus' of each function call Dem\_J1939DcmGetNextDTCwithLampStatus shall be subsequently encoded into the DM31 layout according to SAE J1939-73.⌋ ()
+**[SWS\_J1939Dcm\_00081]**⌈The return values 'J1939DTC', 'OccurenceCounter' and 'LampStatus' of each function call Dem\_J1939DcmGetNextDTCwithLampStatus shall be subsequently encoded into the DM31 layout according to SAE J1939-73.⌋()
 
-**[SWS\_J1939Dcm\_00121]**⌈ If the returned value is 'DEM\_NO\_SUCH\_ELEMENT' the J1939 Diagnostic Communication Manager shall call PduR\_J1939DcmTransmit with the PduId of the requested message and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the
+**[SWS\_J1939Dcm\_00121]**⌈ If the returned value is 'DEM\_NO\_SUCH\_ELEMENT' the J1939 Diagnostic Communication Manager shall call PduR\_J1939DcmTransmit with the PduId of the requested message and set the destination address (via MetaData) according to the source address of the request, or to 0xFF when the destination of
 
-<span id="page-35-2"></span>**[SWS\_J1939Dcm\_00082]**⌈ On reception of request for DM35 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-2)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall start to collect all immediate DTCs and the summarized lamp status using the separate DM35 buffer and transmit the DM35 message with a period of 1s until
+<span id="page-38-2"></span>**[SWS\_J1939Dcm\_00082]**⌈On reception of request for DM35 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table](#page-16-1)  column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall start to collect all immediate DTCs and the summarized lamp status using the separate DM35 buffer and transmit the DM35 message with a period of 1s until
 
 Note: AUTOSAR has chosen the option to transmit this message only once per
 
-**[SWS\_J1939Dcm\_00200]** ⌈ The J1939Dcm shall provide a buffer in size of J1939DcmDM35BufferSize for the parallel DM35 processing to support
+**[SWS\_J1939Dcm\_00200]** ⌈The J1939Dcm shall provide a buffer in size of J1939DcmDM35BufferSize for the parallel DM35 processing to support
 
-**[SWS\_J1939Dcm\_00083]**⌈ The DM35 shall use the common sequence of chapter [7.6.1](#page-20-1) ['DTC status'](#page-20-1) with the parameters 'DTCStatusFilter' and 'DTCKind' according to
+**[SWS\_J1939Dcm\_00083]**⌈The DM35 shall use the common sequence of chapter [7.6.1](#page-21-1) ['DTC status'](#page-21-1) with the parameters 'DTCStatusFilter' and 'DTCKind' according to
 
-**[SWS\_J1939Dcm\_00084]**⌈ The return values 'J1939DTC' and 'OccurenceCounter'
+**[SWS\_J1939Dcm\_00084]**⌈The return values 'J1939DTC' and 'OccurenceCounter'
 
-<span id="page-35-1"></span>shall be encoded into the DM35 layout according to SAE J1939-73.⌋ ()
+<span id="page-38-1"></span>shall be encoded into the DM35 layout according to SAE J1939-73.⌋()
 
-**7.7.21 Active Service Only DTCs (DM53)**
+7.7.21 **Active Service Only DTCs (DM53)**
 
 The DM53 message reports active service only DTCs.
 
-destination of the request was 0xFF.⌋ ()
+the request was 0xFF.⌋()
 
-module shutdown. ⌋ ()
+module shutdown. ⌋()
 
-table [Table 2.](#page-21-0)⌋ ()
-
-**[\[SWS\\_J1939Dcm\\_00082\]](#page-35-2)**.⌋ ()
+**[\[SWS\\_J1939Dcm\\_00082\]](#page-38-2)**.⌋()
 
 second.
 
-<span id="page-35-0"></span>**7.7.20 Diagnostic message 35 (DM35)**
+table [Table 2.](#page-22-0)⌋()
+
+<span id="page-38-0"></span>7.7.20 **Diagnostic message 35 (DM35)**
 
 The DM35 message reports the immediate fault status.
 
-36 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+this case, the execution is postponed to the next J1939Dcm\_MainFunction call.⌋()
 
-**[SWS\_J1939Dcm\_00178]** ⌈ On reception of request for DM53 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according Table 1 column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter 7.5.1 'DTC status' with the parameters
+39 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-'DTCStatusFilter', 'DTCOrigin' and 'DTCKind' according to table [Table 2](#page-21-0) ⌋
+**[SWS\_J1939Dcm\_00178]** ⌈ On reception of request for DM53 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table 1](#page-16-1) column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter 7.5.1 'DTC status' with the parameters 'DTCStatusFilter', 'DTCOrigin' and 'DTCKind' according to table [Table 2](#page-22-0) ⌋
 
-**[SWS\_J1939Dcm\_00179]**⌈ The return values 'J1939DTC' and 'OccurrenceCounter' shall be encoded into the DM53 layout according to SAE J1939-73. ⌋
+**[SWS\_J1939Dcm\_00179]**⌈ The return values 'J1939DTC' and 'OccurrenceCounter'
 
-**[SWS\_J1939Dcm\_00180]** ⌈ On reception of request for DM54 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according Table 1 column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter 7.5.1 'DTC status' with the parameters 'DTCStatusFilter', 'DTCOrigin' and 'DTCKind' according to table [Table 2.](#page-21-0) ⌋
+shall be encoded into the DM53 layout according to SAE J1939-73. ⌋
 
-**[SWS\_J1939Dcm\_00181]**⌈ The return values 'J1939DTC' and 'OccurrenceCounter' shall be encoded into the DM54 layout according to SAE J1939-73. ⌋
+**[SWS\_J1939Dcm\_00180]** ⌈ On reception of request for DM54 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table 1](#page-16-1) column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall use the common sequence of chapter 7.5.1 'DTC status' with the parameters 'DTCStatusFilter', 'DTCOrigin' and 'DTCKind' according to table [Table 2.](#page-22-0) ⌋
 
-**[SWS\_J1939Dcm\_00182]** ⌈ On reception of request for DM55 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according Table 1 column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall trigger Dem\_J1939DcmClearDTC with parameter DTCTypeFilter set to DEM\_J1939DTC\_CLEAR\_ACTIVE\_AND\_PREVIOUSLY\_ACTIVE and DTCOrigin set to definition from J1939DcmServiceOnlyDTCsMemoryDestinationRef. ⌋
+**[SWS\_J1939Dcm\_00181]**⌈ The return values 'J1939DTC' and 'OccurrenceCounter'
 
-**[SWS\_J1939Dcm\_00183]** ⌈ If the return value of the function Dem\_J1939DcmClearDTC is DEM\_PENDING, the J1939 Diagnostic Communication Manager shall retrigger Dem\_J1939DcmClearDTC (with parameter DTCTypeFilter set to DEM\_J1939DTC\_CLEAR\_ACTIVE\_AND\_PREVIOUSLY\_ACTIVE) in the next
+shall be encoded into the DM54 layout according to SAE J1939-73. ⌋
 
-**[SWS\_J1939Dcm\_00184]** ⌈ If the return value of the function Dem\_J1939DcmClearDTC is E\_OK or DEM\_PENDING, the J1939 Diagnostic Communication Manager shall send a positive acknowledgement (PACK) by J1939Rm\_SendAck with parameters 'ackCode' set to J1939RM\_ACK\_POSITIVE.⌋
+**[SWS\_J1939Dcm\_00182]** ⌈ On reception of request for DM55 (call of J1939Dcm\_RequestIndication with parameter requestedPgn set according [Table 1](#page-16-1) column "PGN (Hexadecimal)") the J1939 Diagnostic Communication Manager shall trigger Dem\_J1939DcmClearDTC with parameter DTCTypeFilter set to DEM\_J1939DTC\_CLEAR\_ACTIVE\_AND\_PREVIOUSLY\_ACTIVE and DTCOrigin set to definition from J1939DcmServiceOnlyDTCsMemoryDestinationRef. ⌋
 
-**7.7.23 Diagnostic Data Clear/Reset for All Service Only DTCs** 
+7.7.23 **Diagnostic Data Clear/Reset for All Service Only DTCs** 
 
-**7.7.22 Previously Active Service Only DTCs (DM54)**
+7.7.22 **Previously Active Service Only DTCs (DM54)**
 
 The DM54 message reports previously active service only DTCs.
 
-(SRS\_Diag\_04112)
+(RS\_Diag\_04112)
 
-<span id="page-36-0"></span>(SRS\_Diag\_04112)
+<span id="page-39-0"></span>(RS\_Diag\_04112)
 
-(SRS\_Diag\_04112)
+(RS\_Diag\_04112)
 
-<span id="page-36-1"></span>(SRS\_Diag\_04112)
+<span id="page-39-1"></span>(RS\_Diag\_04112)
 
 **(DM55)**
 
-(SRS\_Diag\_04112)
-
-(SRS\_Diag\_04112)
+(RS\_Diag\_04112)
 
 The DM55 message clears all service only DTCs.
 
-call of J1939Dcm\_MainFunction.⌋ (SRS\_Diag\_04112)
+40 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-37 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**[SWS\_J1939Dcm\_00183]** ⌈ If the return value of the function Dem\_J1939DcmClearDTC is DEM\_PENDING, the J1939 Diagnostic Communication Manager shall retrigger Dem\_J1939DcmClearDTC (with parameter DTCTypeFilter
+
+set to DEM\_J1939DTC\_CLEAR\_ACTIVE\_AND\_PREVIOUSLY\_ACTIVE) in the next
+
+**[SWS\_J1939Dcm\_00184]** ⌈ If the return value of the function Dem\_J1939DcmClearDTC is E\_OK or DEM\_PENDING, the J1939 Diagnostic Communication Manager shall send a positive acknowledgement (PACK) by J1939Rm\_SendAck with parameters 'ackCode' set to J1939RM\_ACK\_POSITIVE.⌋
 
 **[SWS\_J1939Dcm\_00185]**⌈ If return value is other than E\_OK or DEM\_PENDING, the J1939 Diagnostic Communication Manager shall send a negative acknowledgement (NACK) by J1939Rm\_SendAck with parameters 'ackCode' set to
 
 Note: In case the destination address of the request was broadcast (0xFF), no acknowledgement shall be send according to SAE J1939-73 (refer
 
-On errors and exceptions, the J1939Dcm module shall not modify its current module
+Section 7.2 "Error Handling" of the document "General Specification of Basic Software Modules" [\[4\]](#page-8-2) describes the error handling of the Basic Software in detail. Above all, it constitutes a classification scheme consisting of five error types which
 
-**[SWS\_J1939Dcm\_00090]**⌈ J1939Dcm shall use the following development errors:
+Based on this foundation, this section specifies particular errors arranged in the
 
-*Type or error Related error code Value [hex]*
+*Type of error Related error code Error* 
 
-Dem\_Init used in initialized state J1939DCM\_E\_REINIT 0x21
+API service called with or in a wrong state J1939DCM\_E\_INVALID\_STATE 0x06
 
-J1939DCM\_E\_INVALID\_PDU\_SDU\_ID 0x01
+API service called with wrong node parameter J1939DCM\_E\_INVALID\_NODE 0x08
 
-J1939DCM\_E\_PARAM\_POINTER 0x11
+parameter J1939DCM\_E\_INVALID\_CHANNEL 0x0B
 
-J1939DCM\_E\_INIT\_FAILED 0x14
+API service called with wrong PGN parameter J1939DCM\_E\_INVALID\_PGN 0x0D
 
-J1939DCM\_E\_UNINIT 0x20
+API function called with a NULL Pointer J1939DCM\_E\_PARAM\_POINTER 0x11
 
-J1939DCM\_E\_INVALID\_STATE 0x06
+J1939Dcm initialisation failed J1939DCM\_E\_INIT\_FAILED 0x14
 
-J1939DCM\_E\_INVALID\_NODE 0x08
+API service called with wrong PDU or SDU. J1939DCM\_E\_INVALID\_PDU\_SDU\_
 
-J1939DCM\_E\_INVALID\_CHANNEL 0x0B
+call of J1939Dcm\_MainFunction.⌋(RS\_Diag\_04112)
 
-J1939DCM\_E\_INVALID\_PGN 0x0D
+(RS\_Diag\_04112)
 
-The J1939Dcm module supports reporting of development and runtime errors.
+J1939RM\_ACK\_NEGATIVE.⌋()
 
-J1939RM\_ACK\_NEGATIVE.⌋ ()
-
-<span id="page-37-0"></span>**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-4)**).
+<span id="page-40-0"></span>**[\[SWS\\_J1939Dcm\\_00113\]](#page-18-2)**).
 
 **7.8 Error Classification**
 
-**[SWS\_J1939Dcm\_00089]** ⌈
+may occur in BSW modules.
 
-**7.8.1 Development Errors**
+<span id="page-40-1"></span>respective subsections below.
 
-API service called with wrong PDU
+7.8.1 **Development Errors**
 
-API function called with a NULL
+API service called with wrong channel
 
-Dem initialisation failed (refer to
+**[SWS\_J1939Dcm\_00090]**⌈
 
-API service used in un-initialized
+41 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-API service called with or in a
+Manager for SAE J1939 AUTOSAR CP R22-11
 
-API service called with wrong
+*value*
 
-**7.8.2 Runtime Errors**
+ID 0x01
 
-API service called with wrong node
+API service used in un-initialized state J1939DCM\_E\_UNINIT 0x20
 
-API service called with wrong PGN
+J1939Dcm\_Init used in initialized state J1939DCM\_E\_REINIT 0x21
 
-or SDU.
-
-state
-
-wrong state
-
-parameter
-
-parameter
-
-<span id="page-37-2"></span>⌋()
-
-channel parameter
-
-Pointer (refer to [SWS\_BSW\_00212])
-
-[SWS\_BSW\_00050])
-
-<span id="page-37-1"></span>state but shall simply report the error event. ⌋ ( )
-
-38 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-[SWS\_J1939Dcm\_00198]⌈ Table of runtime errors used by the J1939Dcm module: *Type of error Related error code Value [hex]*
+*Type of error Related error code Error value*
 
 Buffer too small J1939DCM\_E\_BUFFER\_TOO\_SMALL 0x0E
 
-<span id="page-38-0"></span>⌋ ()
+<span id="page-41-0"></span>⌋()
 
-**7.8.3 Transient Faults**
+<span id="page-41-1"></span>⌋()
 
-<span id="page-38-1"></span>There are no transient faults.
+7.8.2 **Runtime Errors**
 
-**7.8.4 Production Errors**
+**[SWS\_J1939Dcm\_00198]**⌈
 
-<span id="page-38-2"></span>There are no production errors.
+7.8.3 **Transient Faults**
 
-**7.8.5 Extended Production Errors**
+<span id="page-41-2"></span>There are no transient faults.
+
+7.8.4 **Production Errors**
+
+<span id="page-41-3"></span>There are no production errors.
+
+7.8.5 **Extended Production Errors**
 
 There are no extended production errors.
 
-39 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+42 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-<span id="page-39-0"></span>**8 API specification**
+<span id="page-42-0"></span>**8 API specification**
 
-<span id="page-39-1"></span>**8.1 Imported types** 
+<span id="page-42-1"></span>**8.1 Imported types** 
 
-**[SWS\_J1939Dcm\_00085]** ⌈
+**[SWS\_J1939Dcm\_00085]**⌈
 
-<span id="page-39-2"></span>⌋ ()
+ComStack\_Types
 
-**8.2 Type definitions**
+Dem
 
-«structure» J1939Dcm\_Types:: J1939Dcm\_ConfigType + implementation specific
+J1939Rm
 
-**Figure 2: Overview of type definitions**
+Std
 
-<span id="page-39-3"></span>**8.2.1 J1939Dcm\_ConfigType**
-
-*Name:* J1939Dcm\_ConfigType
-
-**[SWS\_J1939Dcm\_00111]** ⌈
+⌋()
 
 In this chapter, all types included from the following modules are listed:
 
-ComStackTypes.h PduIdType ComStackTypes.h PduInfoType ComStackTypes.h PduLengthType ComStackTypes.h RetryInfoType Dem Dem.h Dem\_J1939DcmDTCStatusFilterType
+ComStack\_Types.h PduIdType
 
-ComStackTypes.h NetworkHandleType
+ComStack\_Types.h PduInfoType
 
-Dem\_J1939Dcm.h Dem\_DTCKindType Rte\_Dem\_Type.h Dem\_DTCOriginType
+ComStack\_Types.h PduLengthType
+
+ComStack\_Types.h RetryInfoType
+
+ComStack\_Types.h TpDataStateType
+
+Dem\_J1939Dcm.h Dem\_DTCKindType
+
+Rte\_Dem\_Type.h Dem\_DTCOriginType
+
+Rte\_J1939Rm\_Type.h J1939Rm\_AckCode
+
+Rte\_J1939Rm\_Type.h J1939Rm\_ExtIdType
+
+Std\_Types.h Std\_VersionInfoType
+
+Std\_Types.h Std\_ReturnType
 
 Rte\_J1939Rm\_Type.h J1939Rm\_ExtIdInfoType
 
-«enumeration» J1939Dcm\_Types::J1939Dcm\_StateType
+Dem.h Dem\_J1939DcmDTCStatusFilterType
 
-> J1939DCM\_STATE\_ONLINE = 0x00 J1939DCM\_STATE\_OFFLINE = 0x01
+Dem.h Dem\_J1939DcmLampStatusType
 
-StandardTypes.h Std\_VersionInfoType
+Dem.h Dem\_J1939DcmSetClearFilterType
 
-J1939Rm Rte\_J1939Rm\_Type.h J1939Rm\_AckCode
+Dem.h Dem\_J1939DcmDiagnosticReadiness1Type
 
-«range»
+Dem.h Dem\_J1939DcmDiagnosticReadiness2Type
 
-Std\_Types StandardTypes.h Std\_ReturnType
-
-Dem.h Dem\_J1939DcmDiagnosticReadiness1Type Dem.h Dem\_J1939DcmDiagnosticReadiness2Type Dem.h Dem\_J1939DcmDiagnosticReadiness3Type
+Dem.h Dem\_J1939DcmDiagnosticReadiness3Type
 
 Dem.h Dem\_J1939DcmSetFreezeFrameFilterType
 
-Dem.h Dem\_J1939DcmLampStatusType Dem.h Dem\_J1939DcmSetClearFilterType
+ComStack\_Types.h BufReq\_ReturnType
 
-*Module Header File Imported Type* ComStack\_Types ComStackTypes.h BufReq\_ReturnType
+ComStack\_Types.h NetworkHandleType
 
-40 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+*Module Header File Imported Type*
 
---
+43 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-A pointer to an instance of this structure will be used in the initialization of the
+«enumeration» J1939Dcm\_Types::J1939Dcm\_StateType J1939DCM\_STATE\_ONLINE = 0x00 J1939DCM\_STATE\_OFFLINE = 0x01
+
+*Type* --
+
+*Comment* --
+
+This is the base type for the configuration of the J1939 Diagnostic Communication
+
+A pointer to an instance of this structure will be used in the initialization of the J1939
 
 The content of this structure is defined in chapter 10 Configuration specification.
 
-*Type:* Structure
+<span id="page-43-0"></span>**8.2 Type definitions**
 
-*Available via:* J1939Dcm.h
+«structure» J1939Dcm\_Types:: J1939Dcm\_ConfigType «bswNoModeledType» + implementation specific
 
-**8.2.2 J1939Dcm\_StateType**
+**Figure 2: Overview of type definitions**
 
-*Name:* J1939Dcm\_StateType
+<span id="page-43-1"></span>8.2.1 **J1939Dcm\_ConfigType**
 
-**[SWS\_J1939Dcm\_00123]** ⌈
-
-*Type:* Enumeration
-
-*Available via:* J1939Dcm.h
-
-**8.3 Function definitions**
-
-**8.3.1 J1939Dcm\_Init**
-
-*Service ID[hex]:* 0x01
-
-*Parameters (out):* None *Return value:* None
-
-*Parameters (inout):*
-
-⌋ ()
-
-**[SWS\_J1939Dcm\_00098]** ⌈ *Service name:* J1939Dcm\_Init
-
-*Sync/Async:* Synchronous *Reentrancy:* Non Reentrant
-
-*Available via:* J1939Dcm.h
-
-See section [7.2.1](#page-16-1) for details.
-
-*Syntax:* void J1939Dcm\_Init(
-
-None
-
-)
-
-<span id="page-40-0"></span>⌋ ()
-
-<span id="page-40-1"></span>⌋ ()
-
-*Element:* void implementation
+*Name* J1939Dcm\_ConfigType
 
 Manager.
 
-specific
+8.2.2 **J1939Dcm\_StateType**
 
-J1939 Diagnostic Communication Manager.
-
-*Range:* J1939DCM\_STATE\_ONLINE 0x00 Normal communication
+*Name* J1939Dcm\_StateType
 
 Communication Manager.
 
-<span id="page-40-2"></span>This is a list of functions provided for upper layer modules.
+**[SWS\_J1939Dcm\_00123]**⌈
 
-*Parameters (in):* configPtr Pointer to selected configuration structure
+*Kind* Enumeration
 
-*Description:* This type represents the communication state of the J1939 Diagnostic
+*via* J1939Dcm.h
 
-*Description:* This is the base type for the configuration of the J1939 Diagnostic Communication
+*via* J1939Dcm.h
+
+implementation specific
+
+Diagnostic Communication Manager.
+
+**[SWS\_J1939Dcm\_00111]**⌈
+
+*Kind* Structure
+
+*Elements*
+
+*Description*
+
+*Available* 
+
+<span id="page-43-2"></span>⌋()
+
+*Range*
+
+*Available* 
+
+44 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+*Description* This type represents the communication state of the J1939 Diagnostic
+
+J1939DCM\_STATE\_ONLINE 0x00 Normal communication
 
 J1939DCM\_STATE\_OFFLINE 0x01 No diagnostic communication
 
-41 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+<span id="page-44-0"></span>⌋()
 
-*Description:* This function initializes the J1939 Diagnostic Communication Manager.
+*Syntax*
 
-const J1939Dcm\_ConfigType\* configPtr
+⌋()
 
-<span id="page-41-0"></span>**8.3.2 J1939Dcm\_DeInit**
+*Syntax*
 
-**[SWS\_J1939Dcm\_00099]** ⌈
+**8.3 Function definitions**
 
-*Sync/Async:* Synchronous *Reentrancy:* Non Reentrant
+8.3.1 **J1939Dcm\_Init**
 
-*Available via:* J1939Dcm.h
+**[SWS\_J1939Dcm\_00098]**⌈
 
-<span id="page-41-1"></span>See section [7.2.1](#page-16-1) for details
+*Service ID [hex]* 0x01
 
-**[SWS\_J1939Dcm\_00100]** ⌈
+*Parameters (inout)* None
 
-*Sync/Async:* Synchronous *Reentrancy:* Non Reentrant
+*Parameters (out)* None
 
-*Available via:* J1939Dcm.h
+*Return value* None
 
-**8.3.4 J1939Dcm\_SetState**
+<span id="page-44-2"></span>See section [7.2.1](#page-17-0) for details.
 
-*Service name:* J1939Dcm\_SetState
+8.3.2 **J1939Dcm\_DeInit**
 
-)
+**[SWS\_J1939Dcm\_00099]**⌈
 
-**[SWS\_J1939Dcm\_00124]** ⌈
+*Service ID [hex]* 0x02
 
-*Service ID[hex]:* 0x0b
+*Parameters (in)* None
 
-*Sync/Async:* Synchronous
+*Sync/Async* Synchronous
 
-*Service ID[hex]:* 0x03
+*Reentrancy* Non Reentrant
 
-*Parameters (in):* None
-
-*Return value:* None
-
-*Parameters (inout):*
-
-<span id="page-41-2"></span>⌋ ()
-
-*Service ID[hex]:* 0x02
-
-*Parameters (in):* None
-
-*Parameters (out):* None *Return value:* None
-
-*Parameters (inout):*
-
-⌋ ()
-
-*Service name:* J1939Dcm\_DeInit
+*Service Name* J1939Dcm\_DeInit
 
 )
-
-None
-
-**8.3.3 J1939Dcm\_GetVersionInfo**
-
-*Service name:* J1939Dcm\_GetVersionInfo
-
-)
-
-None
-
-*Syntax:* void J1939Dcm\_DeInit(
 
 void
 
-uninitialized state.
+*Available via* J1939Dcm.h
 
-*Syntax:* void J1939Dcm\_GetVersionInfo(
+*Service Name* J1939Dcm\_Init
 
-*Description:* Returns the version information of this module.
+*Sync/Async* Synchronous
 
-*Syntax:* Std\_ReturnType J1939Dcm\_SetState(
+*Reentrancy* Non Reentrant
+
+)
+
+<span id="page-44-1"></span>This is a list of functions provided for upper layer modules.
+
+void J1939Dcm\_Init (
+
+*Parameters (in)* configPtr Pointer to selected configuration structure
+
+void J1939Dcm\_DeInit (
+
+*Description* This function initializes the J1939 Diagnostic Communication Manager.
+
+const J1939Dcm\_ConfigType\* configPtr
+
+45 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+*Parameters* 
+
+⌋()
+
+*Syntax*
+
+<span id="page-45-1"></span>⌋()
+
+*Syntax*
+
+*(inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+*Available via* J1939Dcm.h
+
+<span id="page-45-0"></span>See section [7.2.1](#page-17-0) for details
+
+**[SWS\_J1939Dcm\_00100]**⌈
+
+*Service ID [hex]* 0x03
+
+*Parameters (in)* None
+
+*Parameters (inout)* None
+
+*Return value* None
+
+*Available via* J1939Dcm.h
+
+8.3.4 **J1939Dcm\_SetState**
+
+*Service Name* J1939Dcm\_SetState
 
 uint8 node,
 
-*Description:* This function resets the J1939 Diagnostic Communication Manager to the
+**[SWS\_J1939Dcm\_00124]**⌈
 
-Std\_VersionInfoType \* versioninfo
+*Sync/Async* Synchronous
 
-*Parameters (out):* versioninfo Pointer to where to store the version information of this module.
+*Reentrancy* Non Reentrant
 
-42 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+8.3.3 **J1939Dcm\_GetVersionInfo**
 
-NetworkHandleType channel,
+*Service Name* J1939Dcm\_GetVersionInfo
+
+)
+
+46 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+Std\_ReturnType J1939Dcm\_SetState ( NetworkHandleType channel,
 
 J1939Dcm\_StateType newState
 
-channel Channel for which the state shall be changed. node Node for which the state shall be changed.
+*Description* This function resets the J1939 Diagnostic Communication Manager to the
 
-Std\_ReturnType E\_OK: New communication state was set
+void J1939Dcm\_GetVersionInfo (
 
-**[SWS\_J1939Dcm\_00130]**⌈ The J1939 Diagnostic Manager shall reject the state change by returning E\_NOT\_OK when the 'newState' is not in the valid range. If DET is enabled via J1939DcmDevErrorDetect, the DET error
+Std\_VersionInfoType \* versioninfo
 
-**[SWS\_J1939Dcm\_00147]** ⌈ If the configuration parameter J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_SetState shall check if the node parameter is configured (J1939DcmNmNodeRef [**[ECUC\\_J1939Dcm\\_00013 :](#page-67-0)** ]). In case of an error, the function J1939Dcm\_SetState shall return without any effect and shall report the error to the Default Error Tracer with the error code J1939DCM\_E\_INVALID\_NODE. ⌋ ()
+*Parameters (out)* versioninfo Pointer to where to store the version information of this module.
 
-**[SWS\_J1939Dcm\_00148]** ⌈ If the configuration parameter J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_SetState shall check if the channel parameter is configured (J1939DcmNodeChannelRef) for the requested node parameter. In case of an error, the function J1939Dcm\_SetState shall return without any effect and shall report the error to the Default Error Tracer with the error code
+*Description* Returns the version information of this module.
 
-module. *Description:* Changes the communication state of J1939Dcm to offline or online.
+uninitialized state.
+
+)
+
+*Service ID* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* Std\_-
+
+*Available via* J1939Dcm.h
+
+J1939DCM\_E\_INVALID\_NODE. ⌋()
+
+code J1939DCM\_E\_INVALID\_CHANNEL⌋()
+
+ReturnType
 
 J1939DCM\_E\_INVALID\_STATE shall be reported.⌋()
 
-newState New state the J1939Dcm shall enter, see definition of J1939Dcm\_StateType for available states.
+*(in)*
 
-> E\_NOT\_OK: Communication state was not changed due to wrong value in NewState or wrong initialization state of the
+⌋()
 
-*Reentrancy:* Reentrant
+*[hex]* 0x0b
 
-*Parameters (out):* None
+*Sync/Async* Synchronous
 
-*Available via:* J1939Dcm.h
+*Reentrancy* Reentrant
 
-None
+47 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-J1939DCM\_E\_INVALID\_CHANNEL⌋ ()
+channel Channel for which the state shall be changed.
 
-This is a list of functions provided for other modules.
+newState New state the J1939Dcm shall enter, see definition of J1939Dcm\_
 
-*Syntax:* void J1939Dcm\_RequestIndication( uint8 node,
+E\_NOT\_OK: Communication state was not changed due to wrong value in NewState or wrong initialization state of the module.
 
-<span id="page-42-1"></span>**8.4.1 J1939Dcm\_RequestIndication**
+E\_OK: New communication state was set
 
-*Service name:* J1939Dcm\_RequestIndication
+**[SWS\_J1939Dcm\_00130]**⌈The J1939 Diagnostic Manager shall reject the state change by returning E\_NOT\_OK when the 'newState' is not in the valid range. If DET is enabled via J1939DcmDevErrorDetect, the DET error
 
-<span id="page-42-0"></span>**8.4 Call-back notifications**
+**[SWS\_J1939Dcm\_00147]**⌈ If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_SetState shall check if the node parameter is configured (J1939DcmNmNodeRef [\[ECUC\\_J1939Dcm\\_00013\]](#page-90-0)). In case of an error, the function J1939Dcm\_SetState shall return without any effect and shall report the error to the Default Error Tracer with the error code
 
-**[SWS\_J1939Dcm\_00101]** ⌈
+**[SWS\_J1939Dcm\_00148]**⌈If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_SetState shall check if the channel parameter is configured (J1939DcmNodeChannelRef) for the requested node parameter. In case of an error, the function J1939Dcm\_SetState shall return without any effect and shall report the error to the Default Error Tracer with the error
 
-*Parameters (in):*
+node Node for which the state shall be changed.
 
-*Parameters (inout):*
+StateType for available states.
 
-*Return value:*
+*Description* Changes the communication state of J1939Dcm to offline or online.
 
-⌋ ()
+<span id="page-47-0"></span>8.3.5 **J1939Dcm\_GenericDMxTransmit**
 
-43 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+*Service Name* J1939Dcm\_GenericDMxTransmit
+
+)
+
+uint8 dmId, uint8 node,
+
+Std\_ReturnType J1939Dcm\_GenericDMxTransmit (
+
+dmId Number of the J1939 diagnostic message.
+
+node Node by which the message shall be sent.
+
+or 0xFF for broadcast.
+
+priority Priority of the diagnostic message.
+
+channel Channel on which the message shall be transmitted
+
+destAddress Address of the node that shall receive the diagnostic message
+
+E\_OK: Transmit request has been accepted.
+
+E\_NOT\_OK: Transmit request has not been accepted.
+
+NetworkHandleType channel,
+
+uint8 destAddress, uint8 priority
+
+**[SWS\_J1939Dcm\_91007]**⌈
+
+*Service ID [hex]* 0x49
+
+*Parameters (in)*
+
+*Parameters* 
+
+*Parameters* 
+
+⌋(RS\_Diag\_04241)
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* Std\_Return-
+
+*Available via* J1939Dcm.h
+
+Type
+
+*Description* Requests transmission of a diagnostic message
+
+J1939DCM\_E\_INVALID\_PGN.⌋ (RS\_Diag\_04241)
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+*Syntax*
+
+48 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**[SWS\_J1939Dcm\_00207]**⌈ If the configuration parameter J1939DcmDevErrorDetect
+
+[\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_GenericDMxTransmit
+
+**[SWS\_J1939Dcm\_00206]**⌈ If the configuration parameter J1939DcmDevErrorDetect
+
+[\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_GenericDMxTransmit shall check if the dmId parameter addresses a configured but unsupported DMx message (J1939DcmDiagnosticMessageSupport that cannot be found in [Table 1\)](#page-16-1). In case of an error, the function J1939Dcm\_GenericDMxTransmit shall return without any effect and shall report the error to the Default Error Tracer with the error code
+
+shall check if the node parameter is configured (J1939DcmNmNodeRef
+
+J1939Dcm\_GenericDMxTransmit shall return without any effect and shall report the error to the Default Error Tracer with the error code J1939DCM\_E\_INVALID\_NODE.⌋
+
+**[SWS\_J1939Dcm\_00208]**⌈If the configuration parameter J1939DcmDevErrorDetect
+
+J1939Dcm\_GenericDMxTransmit shall return without any effect and shall report the
+
+void J1939Dcm\_RequestIndication (
+
+const J1939Rm\_ExtIdInfoType\* extIdInfo,
+
+node Node by which the request was received.
+
+channel Channel on which the request was received.
+
+sourceAddress Address of the node that sent the Request PG.
+
+destAddress Address of this node or 0xFF for broadcast.
 
 NetworkHandleType channel,
 
 uint32 requestedPgn,
 
-const J1939Rm\_ExtIdInfoType\* extIdInfo,
+uint8 sourceAddress, uint8 destAddress, uint8 priority
 
-node Node by which the request was received. channel Channel on which the request was received.
+[\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_GenericDMxTransmit shall check if the channel parameter is configured (J1939DcmNodeChannelRef) for
 
-sourceAddress Address of the node that sent the Request PG. destAddress Address of this node or 0xFF for broadcast.
+[\[ECUC\\_J1939Dcm\\_00013\]](#page-90-0)). In case of an error, the function
 
-requestedPgn PGN of the requested PG. extIdInfo Extended identifier bytes.
-
-priority Priority of the Request PG.
-
-**[SWS\_J1939Dcm\_00138]**⌈ When the interface J1939Dcm\_RequestIndication is called while the J1939Dcm is in offline state (refer API [J1939Dcm\\_SetState\)](#page-41-2), the J1939 Diagnostic Communication Manager shall ignore the request message. Further a call to DET with parameter J1939DCM\_E\_INVALID\_STATE shall be
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_RequestIndication shall check if the node parameter is configured
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_RequestIndication shall check if the channel parameter is configured (J1939DcmNodeChannelRef) for the requested node parameter. In case of an error, the function J1939Dcm\_RequestIndication shall return without any effect and shall
-
-(J1939DcmNmNodeRef [ECUC\_J1939Dcm\_00013]). In case of an error, the function J1939Dcm\_RequestIndication shall return without any effect and shall report the
-
-*Description:* Indicates reception of a Request or Request2 PG.
-
-triggered if the configuration parameter J1939DcmDevErrorDetect
-
-**[SWS\_J1939Dcm\_00149]**⌈ If the configuration parameter
-
-**[SWS\_J1939Dcm\_00150]**⌈ If the configuration parameter
-
-report the error to the Default Error Tracer with the error code
-
-The parameter *requestedPgn* is verified in SWS\_J1939Dcm\_00006.
+the requested node parameter. In case of an error, the function
 
 error to the Default Error Tracer with the error code
 
-J1939DCM\_E\_INVALID\_NODE.⌋()
+<span id="page-48-1"></span>This is a list of functions provided for other modules.
 
-J1939DCM\_E\_INVALID\_CHANNEL.⌋()
+8.4.1 **J1939Dcm\_RequestIndication**
 
-requires therefore no special verification
-
-uint8 sourceAddress, uint8 destAddress, uint8 priority
+*Service Name* J1939Dcm\_RequestIndication
 
 )
 
-None
+uint8 node,
 
-[**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled.⌋ ()
+**8.4 Call-back notifications**
 
-*Service ID[hex]:* 0x47
+**[SWS\_J1939Dcm\_00101]**⌈
 
-*Parameters (out):* None *Return value:* None
+*Service ID [hex]* 0x47
 
-*Available via:* J1939Dcm.h
+*Parameters (in)*
 
-*Parameters (in):*
+*Sync/Async* Synchronous
 
-*Parameters (inout):*
+*Reentrancy* Reentrant
 
-⌋ ()
+*Syntax*
 
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
+<span id="page-48-0"></span>J1939DCM\_E\_INVALID\_CHANNEL.⌋ (RS\_Diag\_04241)
 
-44 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+(RS\_Diag\_04241)
+
+49 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+requestedPgn PGN of the requested PG.
+
+extIdInfo Extended identifier bytes.
+
+priority Priority of the Request PG.
+
+**[SWS\_J1939Dcm\_00138]**⌈When the interface J1939Dcm\_RequestIndication is called while the J1939Dcm is in offline state (refer API [J1939Dcm\\_SetState\)](#page-45-1), the J1939 Diagnostic Communication Manager shall ignore the request message. Further a call to DET with parameter J1939DCM\_E\_INVALID\_STATE shall be
+
+**[SWS\_J1939Dcm\_00149]**⌈If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_RequestIndication shall
+
+J1939Dcm\_RequestIndication shall return without any effect and shall report the
+
+**[SWS\_J1939Dcm\_00150]**⌈If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_RequestIndication shall check if the channel parameter is configured (J1939DcmNodeChannelRef) for the
+
+J1939Dcm\_RequestIndication shall return without any effect and shall report the
 
 The parameter *destAddress* is only used to determine the broadcast address and
 
 The parameter *sourceAddress* is used to set the destAddress for the transmission,
 
-<span id="page-44-0"></span>The parameter *priority* needs not to be verified, because it is not considered at all.
+The parameter *priority* needs not to be verified, because it is not considered at all.
 
-but is already verified in J1939Rm.
+*Description* Indicates reception of a Request or Request2 PG.
 
-**8.4.2 J1939Dcm\_RxIndication**
+triggered if the configuration parameter J1939DcmDevErrorDetect
 
-*Service name:* J1939Dcm\_RxIndication
+check if the node parameter is configured (J1939DcmNmNodeRef
 
-)
+[ECUC\_J1939Dcm\_00013]). In case of an error, the function
 
-None
+requested node parameter. In case of an error, the function
 
-*Syntax:* void J1939Dcm\_RxIndication(
-
-PduIdType RxPduId,
-
-RxPduId ID of the received PDU.
-
-this PDU.
-
-**[SWS\_J1939Dcm\_00151]**⌈ If the configuration parameter
-
-J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋ ()
-
-<span id="page-44-1"></span>**8.4.3 J1939Dcm\_TxConfirmation**
-
-*Service name:* J1939Dcm\_TxConfirmation
-
-*Syntax:* void J1939Dcm\_TxConfirmation(
-
-PduIdType TxPduId,
-
-**[SWS\_J1939Dcm\_00145]** ⌈
-
-const PduInfoType\* PduInfoPtr
-
-*Description:* Indication of a received PDU from a lower layer communication interface module.
-
-**[SWS\_J1939Dcm\_00139]**⌈ When the interface J1939Dcm\_RxIndication is called while the J1939Dcm is in offline state (refer API [J1939Dcm\\_SetState\)](#page-41-2), the J1939 Diagnostic Communication Manager shall ignore the command message. Further a call to DET with parameter J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_RxIndication shall check if the RxPduId parameter is not configured
-
-(J1939DcmRxPduId) on any DMx message (J1939DcmDiagnosticMessageSupport). In case of an error, the function J1939Dcm\_RxIndication shall return without any effect and shall report the error to the Default Error Tracer with the error code
-
-PduInfoPtr Contains the length (SduLength) of the received PDU, a pointer to a
-
-buffer (SduDataPtr) containing the PDU, and the MetaData related to
-
-*Reentrancy:* Reentrant for different PduIds. Non reentrant for the same PduId.
-
-**[SWS\_J1939Dcm\_00128]** ⌈
-
-*Service ID[hex]:* 0x42
-
-*Parameters (out):* None *Return value:* None
-
-*Available via:* J1939Dcm.h
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-enabled.⌋ ()
-
-⌋ ()
-
-*Sync/Async:* Synchronous
-
-45 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-Std\_ReturnType result
-
-PDU, or the failure to transmit a PDU.
-
-Diagnostic Communication Manager shall release the buffer (of **[\[SWS\\_J1939Dcm\\_00115\]](#page-17-2)**). Further a call to DET with parameter
-
-**[SWS\_J1939Dcm\_00162]**⌈ If the configuration parameter
-
-message over TP protocol. In case of an error, the function
-
-*Syntax:* BufReq\_ReturnType J1939Dcm\_StartOfReception(
-
-const PduInfoType\* info, PduLengthType TpSduLength, PduLengthType\* bufferSizePtr
-
-PduIdType id,
-
-J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋ ()
-
-<span id="page-45-0"></span>**8.4.4 J1939Dcm\_StartOfReception**
-
-*Service name:* J1939Dcm\_StartOfReception
-
-)
-
-**[SWS\_J1939Dcm\_00102]** ⌈
-
-*Service ID[hex]:* 0x46
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled.⌋ ()
-
-*Reentrancy:* Reentrant for different PduIds. Non reentrant for the same PduId.
-
-result E\_OK: The PDU was transmitted.
-
-TxPduId ID of the PDU that has been transmitted.
-
-*Description:* The lower layer communication interface module confirms the transmission of a
-
-**[SWS\_J1939Dcm\_00146]**⌈ When the interface J1939Dcm\_TxConfirmation is called while the J1939Dcm is in offline state (refer API [J1939Dcm\\_SetState\)](#page-41-2), the J1939
-
-J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_TxConfirmation shall check if the id parameter is not configured
-
-effect and shall report the error to the Default Error Tracer with the error code
-
-is called out of context i.e. if the J1939Dcm is currently transmitting a response
-
-J1939Dcm\_TxConfirmation shall return return without any effect. Further a call to DET with parameter J1939DCM\_E\_INVALID\_STATE shall be triggered if the
-
-configuration parameter J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is
-
-(J1939DcmTxPduId) on any DMx message (J1939DcmDiagnosticMessageSupport). In case of an error, the function J1939Dcm\_TxConfirmation shall return without any
-
-**[SWS\_J1939Dcm\_00163]**⌈ The function J1939Dcm\_TxConfirmation shall check if it
-
-E\_NOT\_OK: Transmission of the PDU failed.
-
-)
-
-None
-
-*Service ID[hex]:* 0x40
-
-*Parameters (out):* None *Return value:* None
-
-*Available via:* J1939Dcm.h
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-enabled.⌋ ()
-
-⌋ ()
-
-*Sync/Async:* Synchronous
-
-46 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-data (without protocol information) and payload length of the first frame or single frame of a transport protocol I-PDU reception, and the MetaData related to this PDU. If neither first/single frame data nor MetaData are available, this
-
-parameter will be used to compute the Block Size (BS) in the
-
-indicates the available receive buffer; reception is continued. If no buffer of the requested size is available, a receive buffer
-
-BUFREQ\_E\_NOT\_OK: Connection has been rejected; reception is aborted. bufferSizePtr remains unchanged. BUFREQ\_E\_OVFL: No buffer of the required length can be provided; reception is aborted. bufferSizePtr remains
-
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
-
-None
-
-id Identification of the I-PDU.
-
-info Pointer to a PduInfoType structure containing the payload
-
-parameter is set to NULL\_PTR.
-
-bufferSizePtr Available receive buffer in the receiving module. This
-
-BufReq\_ReturnTypeBUFREQ\_OK: Connection has been accepted. bufferSizePtr
-
-fragmented into multiple N-PDUs (FF with one or more following CFs) or might consist of a single N-PDU (SF). The service shall provide the currently available
-
-maximum buffer size when invoked with TpSduLength equal to 0.
-
-size of 0 shall be indicated by bufferSizePtr.
-
-transport protocol module.
-
-TpSduLength Total length of the N-SDU to be received.
-
-unchanged. *Description:* This function is called at the start of receiving an N-SDU. The N-SDU might be
-
-**[SWS\_J1939Dcm\_00140]**⌈ When the interface J1939Dcm\_StartOfReception is called while the J1939Dcm is in offline state (refer API [J1939Dcm\\_SetState\)](#page-41-2), the J1939 Diagnostic Communication Manager shall reject this command message by
-
-J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_StartOfReception shall check if the id parameter is not configured
-
-In case of an error, the function J1939Dcm\_StartOfReception shall return with
-
-Error Tracer with the error code J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋()
-
-the TpSduLength parameter is smaller or equal as the configured buffer size
-
-(J1939DcmCommonBufferSize). In case of an error, the function J1939Dcm\_StartOfReception shall return with BUFREQ\_E\_OVFL.⌋()
-
-(J1939DcmRxPduId) on any DMx message (J1939DcmDiagnosticMessageSupport).
-
-BUFREQ\_E\_NOT\_OK and without any effect and shall report the error to the Default
-
-[**SWS\_J1939Dcm\_00153**]⌈ The function J1939Dcm\_StartOfReception shall check if
-
-returning BUFREQ\_E\_NOT\_OK. Further a call to DET with parameter
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled.⌋ ()
-
-**[SWS\_J1939Dcm\_00152]**⌈ If the configuration parameter
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-*Parameters (out):*
-
-*Return value:*
-
-⌋ ()
-
-*Available via:* J1939Dcm.h
-
-47 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-[**SWS\_J1939Dcm\_00155**]⌈ If the configuration parameter J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_StartOfReception shall check if the J1939Dcm is the right state to receive a command message over
-
-TP protocol. In case of an error, the function J1939Dcm\_StartOfReception shall return with BUFREQ\_E\_NOT\_OK and without any effect and shall report the error to
-
-the Default Error Tracer with the error code J1939DCM\_E\_INVALID\_STATE.⌋()
-
-no further action shall be taken.⌋()
-
-<span id="page-47-0"></span>**8.4.5 J1939Dcm\_CopyRxData**
-
-*Service name:* J1939Dcm\_CopyRxData
-
-)
-
-None
-
-to the upper layer.
-
-bufferSizePtr.
-
-*Syntax:* BufReq\_ReturnType J1939Dcm\_CopyRxData( PduIdType id,
-
-> const PduInfoType\* info, PduLengthType\* bufferSizePtr
-
-id Identification of the received I-PDU.
-
-*Parameters (out):* bufferSizePtr Available receive buffer after data has been copied.
-
-BufReq\_ReturnTypeBUFREQ\_OK: Data copied successfully
-
-Each call to this function provides the next part of the I-PDU data. The size of the remaining buffer is written to the position indicated by
-
-error occurred. *Description:* This function is called to provide the received data of an I-PDU segment (N-PDU)
-
-**[SWS\_J1939Dcm\_00141]**⌈ The function J1939Dcm\_CopyRxData shall check if it is called out of context i.e. if the J1939Dcm is currently receiving a command message over TP protocol. In case of an error, the function J1939Dcm\_CopyRxData shall
-
-J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function
-
-return BUFREQ\_E\_NOT\_OK. Further a call to DET with parameter
-
-**[SWS\_J1939Dcm\_00154]**⌈ If the configuration parameter
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled.⌋ ()
-
-J1939Dcm\_CopyRxData shall check if the id parameter is not configured
-
-In case of an error, the function J1939Dcm\_CopyRxData shall return with
-
-info Provides the source buffer (SduDataPtr) and the number of bytes to be copied (SduLength).
-
-SduDataPtr may be a NULL\_PTR.
-
-An SduLength of 0 can be used to query the current amount of available buffer in the upper layer module. In this case, the
-
-BUFREQ\_E\_NOT\_OK: Data was not copied because an
-
-**[SWS\_J1939Dcm\_00103]** ⌈
-
-*Service ID[hex]:* 0x44
-
-*Parameters (in):*
-
-*Parameters (inout):*
-
-*Return value:*
-
-⌋ ()
-
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
-
-*Available via:* J1939Dcm.h
-
-**[SWS\_J1939Dcm\_00186]** ⌈ When the API J1939Dcm\_StartOfReception is invoked with TpSduLength equal to 0, the value BUFREQ\_E\_NOT\_OK shall be returned and
-
-48 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-(J1939DcmRxPduId) on any DMx message (J1939DcmDiagnosticMessageSupport).
-
-BUFREQ\_E\_NOT\_OK and without any effect and shall report the error to the Default
-
-<span id="page-48-0"></span>Error Tracer with the error code J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋ ()
-
-**8.4.6 J1939Dcm\_TpRxIndication**
-
-*Service name:* J1939Dcm\_TpRxIndication
-
-)
-
-None
-
-*Syntax:* void J1939Dcm\_TpRxIndication(
-
-PduIdType id,
-
-*Parameters (in):* id Identification of the received I-PDU.
-
-result Result of the reception.
-
-*Description:* Called after an I-PDU has been received via the TP API, the result indicates
-
-**[SWS\_J1939Dcm\_00142]**⌈ The function J1939Dcm\_ TpRxIndication shall check if
-
-TpRxIndication shall return without any effect. Further a call to DET with parameter J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter
-
-[**SWS\_J1939Dcm\_00156**]⌈ If the configuration parameter J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_TpRxIndication shall check if the id parameter is not configured (J1939DcmRxPduId) on any DMx message (J1939DcmDiagnosticMessageSupport). In case of an error, the function J1939Dcm\_TpRxIndication shall return and without any effect and shall report the
-
-whether the transmission was successful or not.
-
-it is called out of context i.e. if the J1939Dcm is currently receiving a response
-
-message over TP protocol. In case of an error, the function J1939Dcm\_
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled.⌋ ()
+The parameter *requestedPgn* is verified in SWS\_J1939Dcm\_00006.
 
 error to the Default Error Tracer with the error code
 
-*Syntax:* BufReq\_ReturnType J1939Dcm\_CopyTxData( PduIdType id,
+error to the Default Error Tracer with the error code
 
-> const PduInfoType\* info, const RetryInfoType\* retry, PduLengthType\* availableDataPtr
+J1939DCM\_E\_INVALID\_CHANNEL.⌋()
 
-<span id="page-48-1"></span>J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋ ()
+requires therefore no special verification
 
-**8.4.7 J1939Dcm\_CopyTxData**
+but is already verified in J1939Rm.
 
-*Service name:* J1939Dcm\_CopyTxData
+*Parameters (inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+⌋()
+
+*Available via* J1939Dcm.h
+
+[\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled.⌋()
+
+J1939DCM\_E\_INVALID\_NODE.⌋()
+
+50 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+<span id="page-50-0"></span>8.4.2 **J1939Dcm\_RxIndication**
+
+*Service Name* J1939Dcm\_RxIndication
+
+RxPdu
+
+Pdu InfoPtr
 
 )
 
-**[SWS\_J1939Dcm\_00105]** ⌈
+void J1939Dcm\_RxIndication (
 
-Std\_ReturnType result
+const PduInfoType\* PduInfoPtr
 
-**[SWS\_J1939Dcm\_00104]** ⌈
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
 
-*Service ID[hex]:* 0x45
+Contains the length (SduLength) of the received PDU, a pointer to a buffer (SduDataPtr) containing the PDU, and the MetaData related to this
 
-*Parameters (out):* None *Return value:* None
+PduIdType RxPduId,
 
-*Parameters (inout):*
+Id ID of the received PDU.
 
-⌋ ()
+PDU.
 
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
+**[SWS\_J1939Dcm\_00128]**⌈
 
-*Available via:* J1939Dcm.h
+*Syntax*
 
-49 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+*Service ID* 
 
-If not enough transmit data is available, no data is copied by the upper layer module and BUFREQ\_E\_BUSY is returned.
+*Parameters* 
 
-An SduLength of 0 can be used to indicate state changes in the retry parameter or to query the current amount of available data in the upper layer module. In this case, the
+*Parameters* 
 
-If the retry parameter is a NULL\_PTR, it indicates that the transmit data can be removed from the buffer immediately after it has been copied. Otherwise, the retry parameter
+*Parameters* 
 
-If TpDataState indicates TP\_CONFPENDING, the previously copied data must remain in the TP buffer to be available for
+*(inout)* None
 
-TP\_DATACONF indicates that all data that has been copied before this call is confirmed and can be removed from the TP buffer. Data copied by this API call is excluded and will
+*(out)* None
 
-TP\_DATARETRY indicates that this API call shall copy previously copied data in order to recover from an error. In this case TxTpDataCnt specifies the offset in bytes from the
+*Return value* None
 
-the upper layer module's Tx buffer. availableDataPtr can be used by TP modules that support dynamic payload lengths (e.g. FrIsoTp) to determine the size of the following CFs.
+*Available via* J1939Dcm.h
 
-BUFREQ\_E\_BUSY: Request could not be fulfilled, because the required amount of Tx data is not available. The lower layer module may retry this call later on. No data has been
+*(in)*
 
-BUFREQ\_E\_NOT\_OK: Data has not been copied. Request
+⌋()
 
-id Identification of the transmitted I-PDU.
+enabled.⌋()
 
-error recovery.
+*[hex]* 0x42
 
-be confirmed later.
+*Sync/Async* Synchronous
 
-current data copy position.
+51 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-completely as requested.
+**[SWS\_J1939Dcm\_00151]**⌈If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_RxIndication shall check if the RxPduId parameter is not configured (J1939DcmRxPduId) on any DMx message
 
-copied.
+J1939Dcm\_RxIndication shall return without any effect and shall report the error to
+
+*Description* Indication of a received PDU from a lower layer communication interface module.
+
+**[SWS\_J1939Dcm\_00139]**⌈ When the interface J1939Dcm\_RxIndication is called while the J1939Dcm is in offline state (refer API [J1939Dcm\\_SetState\)](#page-45-1), the J1939 Diagnostic Communication Manager shall ignore the command message. Further a call to DET with parameter J1939DCM\_E\_INVALID\_STATE shall be triggered if the
+
+configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is
+
+(J1939DcmDiagnosticMessageSupport). In case of an error, the function
+
+the Default Error Tracer with the error code J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋()
+
+<span id="page-51-0"></span>8.4.3 **J1939Dcm\_TxConfirmation**
+
+*Service Name* J1939Dcm\_TxConfirmation
+
+)
+
+void J1939Dcm\_TxConfirmation (
+
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+PDU failed.
+
+PDU, or the failure to transmit a PDU.
+
+Diagnostic Communication Manager shall release the buffer (of **[\[SWS\\_J1939Dcm\\_00115\]](#page-18-1)**). Further a call to DET with parameter
+
+J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled.⌋()
+
+the Default Error Tracer with the error code J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋()
+
+TxPduId ID of the PDU that has been transmitted.
+
+*Description* The lower layer communication interface module confirms the transmission of a
+
+**[SWS\_J1939Dcm\_00146]**⌈When the interface J1939Dcm\_TxConfirmation is called while the J1939Dcm is in offline state (refer API [J1939Dcm\\_SetState\)](#page-45-1), the J1939
+
+J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter
+
+**[SWS\_J1939Dcm\_00162]**⌈If the configuration parameter J1939DcmDevErrorDetect
+
+[\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_TxConfirmation shall check if the id parameter is not configured (J1939DcmTxPduId) on any DMx
+
+message (J1939DcmDiagnosticMessageSupport). In case of an error, the function J1939Dcm\_TxConfirmation shall return without any effect and shall report the error to
+
+result E\_OK: The PDU was transmitted. E\_NOT\_OK: Transmission of the
+
+PduIdType TxPduId, Std\_ReturnType result
+
+**[SWS\_J1939Dcm\_00145]**⌈
+
+*Service ID [hex]* 0x40
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* None
+
+*Available via* J1939Dcm.h
+
+*Parameters (in)*
+
+*Parameters* 
+
+*Parameters* 
+
+⌋()
+
+*Sync/Async* Synchronous
+
+*Syntax*
+
+52 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**[SWS\_J1939Dcm\_00163]**⌈ The function J1939Dcm\_TxConfirmation shall check if it
+
+is called out of context i.e. if the J1939Dcm is currently transmitting a response
+
+BufReq\_ReturnType J1939Dcm\_StartOfReception (
+
+Pointer to a PduInfoType structure containing the payload data (without protocol information) and payload length of the first frame or single frame of a transport protocol I-PDU reception, and the MetaData related to this PDU. If neither first/single frame data nor MetaData are available, this
+
+Available receive buffer in the receiving module. This parameter will be used to compute the Block Size (BS) in the transport protocol module.
+
+BUFREQ\_OK: Connection has been accepted. bufferSizePtr indicates the available receive buffer; reception is continued. If no buffer of the requested size is available, a receive buffer size of 0 shall be indicated
+
+BUFREQ\_E\_NOT\_OK: Connection has been rejected; reception is
+
+BUFREQ\_E\_OVFL: No buffer of the required length can be provided;
+
+J1939Dcm\_TxConfirmation shall return return without any effect. Further a call to DET with parameter J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is
+
+message over TP protocol. In case of an error, the function
+
+<span id="page-52-0"></span>8.4.4 **J1939Dcm\_StartOfReception**
+
+*Name* J1939Dcm\_StartOfReception
+
+PduIdType id,
+
+const PduInfoType\* info, PduLengthType TpSduLength, PduLengthType\* bufferSizePtr
+
+id Identification of the I-PDU.
+
+by bufferSizePtr.
+
+parameter is set to NULL\_PTR.
+
+Length Total length of the N-SDU to be received.
+
+**[SWS\_J1939Dcm\_00102]**⌈
+
+)
+
+*Sync/Async* Synchronous
+
+info
+
+TpSdu
+
+buffer SizePtr
+
+BufReq\_- Return-Type
+
+*Reentrancy* Reentrant
+
+enabled.⌋()
+
+*Service* 
+
+*Syntax*
+
+*Service ID* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Return value*
+
+*(out)*
+
+*(inout)* None
+
+*(in)*
+
+*[hex]* 0x46
+
+53 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+aborted. bufferSizePtr remains unchanged.
+
+reception is aborted. bufferSizePtr remains unchanged.
+
+This function is called at the start of receiving an N-SDU. The N-SDU might be fragmented into multiple N-PDUs (FF with one or more following CFs) or might consist of a single N-PDU (SF). The service shall provide the currently available
+
+maximum buffer size when invoked with TpSduLength equal to 0.
+
+**[SWS\_J1939Dcm\_00140]**⌈ When the interface J1939Dcm\_StartOfReception is called while the J1939Dcm is in offline state (refer API [J1939Dcm\\_SetState\)](#page-45-1), the J1939 Diagnostic Communication Manager shall reject this command message by
+
+J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter
+
+**[SWS\_J1939Dcm\_00152]**⌈If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_StartOfReception shall check if the id parameter is not configured (J1939DcmRxPduId) on any DMx
+
+message (J1939DcmDiagnosticMessageSupport). In case of an error, the function J1939Dcm\_StartOfReception shall return with BUFREQ\_E\_NOT\_OK and without any effect and shall report the error to the Default Error Tracer with the error code
+
+[**SWS\_J1939Dcm\_00153**]⌈The function J1939Dcm\_StartOfReception shall check if
+
+[**SWS\_J1939Dcm\_00155**]⌈If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_StartOfReception shall check if the J1939Dcm is the right state to receive a command message over TP protocol. In case of an error, the function J1939Dcm\_StartOfReception shall return with BUFREQ\_E\_NOT\_OK and without any effect and shall report the error to the
+
+**[SWS\_J1939Dcm\_00186]** ⌈When the API J1939Dcm\_StartOfReception is invoked with TpSduLength equal to 0, the value BUFREQ\_E\_NOT\_OK shall be returned and
+
+the TpSduLength parameter is smaller or equal as the configured buffer size
+
+Default Error Tracer with the error code J1939DCM\_E\_INVALID\_STATE.⌋()
+
+(J1939DcmCommonBufferSize). In case of an error, the function J1939Dcm\_StartOfReception shall return with BUFREQ\_E\_OVFL.⌋()
+
+returning BUFREQ\_E\_NOT\_OK. Further a call to DET with parameter
+
+J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled.⌋()
+
+J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋()
+
+<span id="page-53-0"></span>no further action shall be taken.⌋()
+
+8.4.5 **J1939Dcm\_CopyRxData**
+
+*Name* J1939Dcm\_CopyRxData
+
+**[SWS\_J1939Dcm\_00103]**⌈
+
+*Service* 
+
+*Description*
+
+⌋()
+
+*Available via* J1939Dcm.h
+
+54 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+Provides the source buffer (SduDataPtr) and the number of bytes to be copied (SduLength). An SduLength of 0 can be used to query the current amount of available buffer in the upper layer module. In this
+
+BUFREQ\_E\_NOT\_OK: Data was not copied because an error
+
+This function is called to provide the received data of an I-PDU segment (N-PDU) to the upper layer. Each call to this function provides the next part of the I-PDU data. The size of the remaining buffer is written to the position indicated by bufferSizePtr.
+
+BufReq\_ReturnType J1939Dcm\_CopyRxData (
+
+id Identification of the received I-PDU.
+
+case, the SduDataPtr may be a NULL\_PTR.
+
+Ptr Available receive buffer after data has been copied.
+
+BUFREQ\_OK: Data copied successfully
+
+**[SWS\_J1939Dcm\_00141]**⌈The function J1939Dcm\_CopyRxData shall check if it is called out of context i.e. if the J1939Dcm is currently receiving a command message over TP protocol. In case of an error, the function J1939Dcm\_CopyRxData shall
+
+J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter
+
+**[SWS\_J1939Dcm\_00154]**⌈If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_CopyRxData shall check if the id parameter is not configured (J1939DcmRxPduId) on any DMx message
+
+J1939Dcm\_CopyRxData shall return with BUFREQ\_E\_NOT\_OK and without any effect and shall report the error to the Default Error Tracer with the error code
+
+return BUFREQ\_E\_NOT\_OK. Further a call to DET with parameter
+
+(J1939DcmDiagnosticMessageSupport). In case of an error, the function
+
+J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled.⌋()
+
+J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋()
+
+PduIdType id,
+
+)
+
+*Sync/Async* Synchronous
+
+info
+
+bufferSize
+
+BufReq\_- Return-Type
+
+occurred.
+
+*Reentrancy* Reentrant
+
+const PduInfoType\* info, PduLengthType\* bufferSizePtr
+
+*Syntax*
+
+*Service ID* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Return value*
+
+*Description*
+
+*Available via* J1939Dcm.h
+
+*(out)*
+
+⌋()
+
+*(inout)* None
+
+*(in)*
+
+*[hex]* 0x44
+
+55 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+<span id="page-55-0"></span>8.4.6 **J1939Dcm\_TpRxIndication**
+
+*Service Name* J1939Dcm\_TpRxIndication
+
+)
+
+PduIdType id,
 
 failed.
 
-*Description:* This function is called to acquire the transmit data of an I-PDU segment (N-PDU).
+void J1939Dcm\_TpRxIndication (
 
-availableDataPtr Indicates the remaining number of bytes that are available in
+id Identification of the received I-PDU.
 
-BufReq\_ReturnType BUFREQ\_OK: Data has been copied to the transmit buffer
+*Description* Called after an I-PDU has been received via the TP API, the result indicates
 
-Each call to this function provides the next part of the I-PDU data unless retry- >TpDataState is TP\_DATARETRY. In this case the function restarts to copy the
+**[SWS\_J1939Dcm\_00142]**⌈ The function J1939Dcm\_ TpRxIndication shall check if it
 
->TxTpDataCnt. The size of the remaining data is written to the position indicated
+TpRxIndication shall return without any effect. Further a call to DET with parameter J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter
 
-data beginning at the offset from the current position indicated by retry-
+[**SWS\_J1939Dcm\_00156**]⌈If the configuration parameter J1939DcmDevErrorDetect
 
-info Provides the destination buffer (SduDataPtr) and the number of bytes to be copied (SduLength).
+message (J1939DcmDiagnosticMessageSupport). In case of an error, the function J1939Dcm\_TpRxIndication shall return and without any effect and shall report the
 
-The lower layer module may retry the call.
+[\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_TpRxIndication shall check if the id parameter is not configured (J1939DcmRxPduId) on any DMx
 
-to retransmit data after transmission problems.
+is called out of context i.e. if the J1939Dcm is currently receiving a response message over TP protocol. In case of an error, the function J1939Dcm\_
 
-must point to a valid RetryInfoType element.
+J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled.⌋()
 
-SduDataPtr may be a NULL\_PTR. retry This parameter is used to acknowledge transmitted data or
+error to the Default Error Tracer with the error code
 
-*Service ID[hex]:* 0x43
+J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋()
 
-*Parameters (in):*
+whether the transmission was successful or not.
 
-*Parameters (inout):*
+result E\_OK: The PDU was received. E\_NOT\_OK: Reception of the PDU
 
-*Parameters (out):*
+Std\_ReturnType result
 
-*Return value:*
+**[SWS\_J1939Dcm\_00104]**⌈
 
-⌋ ()
+*Syntax*
 
-None
+*Service ID* 
 
-by availableDataPtr.
+*Parameters (in)*
 
-*Available via:* J1939Dcm.h
+*Parameters* 
 
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
+*Parameters* 
 
-50 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+⌋()
 
-**[SWS\_J1939Dcm\_00143]**⌈ The function J1939Dcm\_CopyTxData shall check if it is
+*[hex]* 0x45
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* None
+
+*Available via* J1939Dcm.h
+
+56 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+Provides the destination buffer (SduDataPtr) and the number of bytes to be copied (SduLength). If not enough transmit data is available, no data is copied by the upper layer module and BUFREQ\_E\_BUSY is returned. The lower layer module may retry the call. An SduLength of 0 can be used to indicate state changes in the retry parameter or to query the current amount of available data in the upper layer module. In this case,
+
+This parameter is used to acknowledge transmitted data or to retransmit
+
+If the retry parameter is a NULL\_PTR, it indicates that the transmit data can be removed from the buffer immediately after it has been copied. Otherwise, the retry parameter must point to a valid RetryInfoType
+
+If TpDataState indicates TP\_CONFPENDING, the previously copied data must remain in the TP buffer to be available for error recovery. TP\_ DATACONF indicates that all data that has been copied before this call is confirmed and can be removed from the TP buffer. Data copied by this API call is excluded and will be confirmed later. TP\_DATARETRY indicates that this API call shall copy previously copied data in order to recover from an error. In this case TxTpDataCnt specifies the offset in
+
+Indicates the remaining number of bytes that are available in the upper layer module's Tx buffer. availableDataPtr can be used by TP modules that support dynamic payload lengths (e.g. FrIsoTp) to determine the
+
+BUFREQ\_OK: Data has been copied to the transmit buffer completely
+
+BUFREQ\_E\_NOT\_OK: Data has not been copied. Request failed.
+
+BUFREQ\_E\_BUSY: Request could not be fulfilled, because the required amount of Tx data is not available. The lower layer module may retry
+
+<span id="page-56-0"></span>8.4.7 **J1939Dcm\_CopyTxData**
+
+*Name* J1939Dcm\_CopyTxData
+
+PduIdType id,
+
+const PduInfoType\* info, const RetryInfoType\* retry, PduLengthType\* availableDataPtr
+
+BufReq\_ReturnType J1939Dcm\_CopyTxData (
+
+id Identification of the transmitted I-PDU.
+
+the SduDataPtr may be a NULL\_PTR.
+
+data after transmission problems.
+
+element.
+
+**[SWS\_J1939Dcm\_00105]**⌈
+
+)
+
+*Sync/Async* Synchronous
+
+info
+
+retry
+
+available DataPtr
+
+BufReq\_- Return-Type
+
+*Reentrancy* Reentrant
+
+*Service* 
+
+*Syntax*
+
+*Service ID* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*(out)*
+
+*Return value*
+
+*(inout)* None
+
+*(in)*
+
+*[hex]* 0x43
+
+57 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+this call later on. No data has been copied.
+
+bytes from the current data copy position.
+
+size of the following CFs.
+
+as requested.
+
+This function is called to acquire the transmit data of an I-PDU segment (N-PDU). Each call to this function provides the next part of the I-PDU data unless retry->Tp DataState is TP\_DATARETRY. In this case the function restarts to copy the data beginning at the offset from the current position indicated by retry->TxTpDataCnt. The size of the remaining data is written to the position indicated by availableDataPtr.
+
+**[SWS\_J1939Dcm\_00143]**⌈The function J1939Dcm\_CopyTxData shall check if it is
 
 message over TP protocol. In case of an error, the function J1939Dcm\_CopyTxData
+
+**[SWS\_J1939Dcm\_00158]**⌈If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_CopyTxData shall check if
+
+the id parameter is not configured (J1939DcmTxPduId) on any DMx message (J1939DcmDiagnosticMessageSupport). In case of an error, the function
+
+J1939Dcm\_CopyTxData shall return with BUFREQ\_E\_NOT\_OK and without any effect and shall report the error to the Default Error Tracer with the error code
+
+J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter
 
 called out of context i.e. if the J1939Dcm is currently transmiting a response
 
 shall return BUFREQ\_E\_NOT\_OK. Further a call to DET with parameter
 
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled.⌋ ()
+J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled.⌋()
 
-J1939Dcm\_CopyTxData shall check if the id parameter is not configured
+void J1939Dcm\_TpTxConfirmation (
 
-In case of an error, the function J1939Dcm\_CopyTxData shall return with
-
-<span id="page-50-0"></span>Error Tracer with the error code J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋()
+id Identification of the transmitted I-PDU.
 
 Std\_ReturnType result
 
-result Result of the transmission of the I-PDU.
+PDU failed.
 
-*Description:* This function is called after the I-PDU has been transmitted on its network, the result indicates whether the transmission was successful or not.
+<span id="page-57-0"></span>J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋()
 
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function J1939Dcm\_TpTxConfirmation shall check if the id parameter is not configured
+8.4.8 **J1939Dcm\_TpTxConfirmation**
 
-In case of an error, the function J1939Dcm\_TpTxConfirmation shall return and
+*Service Name* J1939Dcm\_TpTxConfirmation
 
-(J1939DcmTxPduId) on any DMx message (J1939DcmDiagnosticMessageSupport).
+PduIdType id,
 
-without any effect and shall report the error to the Default Error Tracer with the error
-
-**[SWS\_J1939Dcm\_00161]**⌈ The function J1939Dcm\_TpTxConfirmation shall check if it is called out of context i.e. if the J1939Dcm is currently transmitting a response
-
-J1939Dcm\_TpTxConfirmation shall return and without any effect. Further a call to DET with parameter J1939DCM\_E\_INVALID\_STATE shall be triggered if the
-
-configuration parameter J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is
-
-**[SWS\_J1939Dcm\_00158]**⌈ If the configuration parameter
-
-**8.4.8 J1939Dcm\_TpTxConfirmation**
-
-*Service name:* J1939Dcm\_TpTxConfirmation
+**[SWS\_J1939Dcm\_00106]**⌈
 
 )
 
-None
+*Syntax*
 
-*Syntax:* void J1939Dcm\_TpTxConfirmation( PduIdType id,
+*Service ID* 
 
-*Parameters (in):* id Identification of the transmitted I-PDU.
+*Parameters* 
 
-**[SWS\_J1939Dcm\_00160]**⌈ If the configuration parameter
+*Parameters* 
 
-message over TP protocol. In case of an error, the function
+*(inout)* None
 
-code J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋()
+*(in)*
 
-**[SWS\_J1939Dcm\_00106]** ⌈
+*[hex]* 0x48
 
-*Service ID[hex]:* 0x48
+*Sync/Async* Synchronous
 
-*Parameters (out):* None *Return value:* None
-
-*Parameters (inout):*
-
-enabled.⌋ ()
-
-⌋ ()
-
-*Sync/Async:* Synchronous *Reentrancy:* Reentrant
-
-*Available via:* J1939Dcm.h
-
-J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter
-
-J1939DcmDevErrorDetect [**[ECUC\\_J1939Dcm\\_00003 :](#page-60-1)** ] is enabled, the function
-
-(J1939DcmTxPduId) on any DMx message (J1939DcmDiagnosticMessageSupport).
-
-BUFREQ\_E\_NOT\_OK and without any effect and shall report the error to the Default
-
-51 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-<span id="page-51-0"></span>**8.4.9 Call-back notifications from DEM** 
-
-<span id="page-51-4"></span>**8.4.9.1 J1939Dcm\_DemTriggerOnDTCStatus**
-
-*Service name:* J1939Dcm\_DemTriggerOnDTCStatus
-
-*Syntax:* void J1939Dcm\_DemTriggerOnDTCStatus( uint32 DTC, uint8 ClientId
-
-*Parameters (in):* DTC Diagnostic Trouble Code in UDS format.
-
-*Reentrancy:* Re-entrant for different ClientIDs, Non re-entrant for same ClientId.
-
-*Description:* Trigger for DM01 message that a UDS status change has happened.
-
-These functions are directly called by Basic Software Scheduler. The following functions shall have no return value and no parameters. All functions shall be non-
-
-*Description:* Main function of the J1939 Diagnostic Communication Manager. Used for
-
-**[SWS\_J1939Dcm\_00108]**⌈ The frequency of invocations of J1939Dcm\_MainFunction is determined by the configuration parameter
-
-scheduling purposes and timeout supervision.
-
-In this chapter all external interfaces required from other modules are listed.
-
-ClientId DemClientId value that references the fault memory assigned to the DTC.
-
-**[SWS\_J1939Dcm\_00122]** ⌈
-
-*Service ID[hex]:* 0x0a
-
-*Parameters (out):* None *Return value:* None
-
-*Parameters (inout):*
-
-<span id="page-51-1"></span>⌋ ()
-
-<span id="page-51-2"></span>reentrant.
-
-⌋ ()
-
-*Sync/Async:* Synchronous
-
-)
-
-None
-
-*Available via:* J1939Dcm\_Dem.h
-
-**8.5 Scheduled functions**
-
-**8.5.1 J1939Dcm\_MainFunction**
-
-*Service name:* J1939Dcm\_MainFunction
-
-)
-
-*Available via:* SchM\_J1939Dcm.h
-
-<span id="page-51-3"></span>J1939DcmMainFunctionPeriod. ⌋ ()
-
-**8.6 Expected Interfaces**
-
-*Syntax:* void J1939Dcm\_MainFunction( void
-
-**[SWS\_J1939Dcm\_00107]** ⌈
-
-*Service ID[hex]:* 0x04
-
-52 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-This chapter defines all external interfaces which are required to fulfill a mandatory
+*Reentrancy* Reentrant
 
 *Description*
 
-Det\_ReportRuntimeError Det.h Service to report runtime errors. If a callout has been
+*Available* 
+
+⌋()
+
+*via* J1939Dcm.h
+
+58 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+result E\_OK: The PDU was transmitted. E\_NOT\_OK: Transmission of the
+
+*Parameters* 
+
+⌋()
+
+<span id="page-58-0"></span>enabled.⌋()
+
+*Syntax*
+
+*(out)* None
+
+*Return value* None
+
+*Available via* J1939Dcm.h
+
+59 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+DemClientId value that references the fault memory assigned to the
+
+*Description* This function is called after the I-PDU has been transmitted on its network, the result indicates whether the transmission was successful or not.
+
+**[SWS\_J1939Dcm\_00160]**⌈If the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is enabled, the function J1939Dcm\_TpTxConfirmation shall
+
+message (J1939DcmDiagnosticMessageSupport). In case of an error, the function J1939Dcm\_TpTxConfirmation shall return and without any effect and shall report the
+
+**[SWS\_J1939Dcm\_00161]**⌈The function J1939Dcm\_TpTxConfirmation shall check if it is called out of context i.e. if the J1939Dcm is currently transmitting a response
+
+J1939Dcm\_TpTxConfirmation shall return and without any effect. Further a call to DET with parameter J1939DCM\_E\_INVALID\_STATE shall be triggered if the configuration parameter J1939DcmDevErrorDetect [\[ECUC\\_J1939Dcm\\_00003\]](#page-74-0) is
+
+void J1939Dcm\_DemTriggerOnDTCStatus (
+
+*Reentrancy* Re-entrant for different ClientIDs, Non re-entrant for same ClientId.
+
+DTC Diagnostic Trouble Code in UDS format.
+
+check if the id parameter is not configured (J1939DcmTxPduId) on any DMx
+
+error to the Default Error Tracer with the error code
+
+message over TP protocol. In case of an error, the function
+
+J1939DCM\_E\_INVALID\_PDU\_SDU\_ID.⌋()
+
+8.4.9 **Call-back notifications from DEM** 
+
+<span id="page-58-1"></span>**8.4.9.1 J1939Dcm\_DemTriggerOnDTCStatus**
+
+)
+
+Client Id
+
+*Service Name* J1939Dcm\_DemTriggerOnDTCStatus
+
+uint32 DTC, uint8 ClientId
+
+DTC.
+
+**[SWS\_J1939Dcm\_00122]**⌈
+
+*Service ID [hex]* 0x0a
+
+*(inout)* None
+
+*Parameters (in)*
+
+*Parameters* 
+
+*Sync/Async* Synchronous
+
+*Parameters (out)* None
+
+*Return value* None
+
+<span id="page-59-0"></span>⌋()
+
+<span id="page-59-1"></span>reentrant.
+
+*Syntax*
+
+⌋()
+
+*Service ID* 
+
+*[hex]* 0x04
+
+*Available via* J1939Dcm\_Dem.h
+
+**8.5 Scheduled functions**
+
+8.5.1 **J1939Dcm\_MainFunction**
+
+*Service Name* J1939Dcm\_MainFunction
+
+void
+
+)
+
+*Available via* SchM\_J1939Dcm.h
+
+**8.6 Expected Interfaces**
+
+8.6.1 **Mandatory Interfaces**
+
+functionality of the module.
+
+**[SWS\_J1939Dcm\_00199]**⌈
+
+*API Function Header* 
+
+void J1939Dcm\_MainFunction (
+
+*Description* Main function of the J1939 Diagnostic Communication Manager. Used for
+
+**[SWS\_J1939Dcm\_00108]**⌈The frequency of invocations of J1939Dcm\_MainFunction
+
+<span id="page-59-2"></span>is determined by the configuration parameter J1939DcmMainFunctionPeriod. ⌋()
+
+<span id="page-59-3"></span>In this chapter all external interfaces required from other modules are listed.
+
+*File Description*
+
+scheduling purposes and timeout supervision.
+
+**[SWS\_J1939Dcm\_00107]**⌈
+
+*Description* Trigger for DM01 message that a UDS status change has happened.
+
+These functions are directly called by Basic Software Scheduler. The following functions shall have no return value and no parameters. All functions shall be non-
+
+60 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+This chapter defines all external interfaces which are required to fulfill a mandatory
+
+This API tells the BswM the desired communication status of the available networks. The status will typically be
+
+Clears the status of all event(s) related to the specified DTC(s), as well as all associated event memory entries for
+
+Gets the next filtered J1939 DTC for DM31 including
+
+The function sets the filter to the first applicable DTC for the
+
+Gets next freeze frame data. The function stores the data in
+
+Gets the number of currently filtered DTCs set by the
+
+Service to report the value of Diagnostic Readiness 1
+
+Service to report the value of Diagnostic Readiness 2
+
+Service to report the value of Diagnostic Readiness 3
+
+function Dem\_J1939DcmSetDTCFilter.
+
+(DM05) computed by the Dem.
+
+(DM21) computed by the Dem.
+
+(DM26) computed by the Dem.
+
+activated via COM I-PDU group switches.
+
+DM31 response for a specific node.
+
+RuntimeError Det.h Service to report runtime errors. If a callout has been configured then this callout shall be called.
 
 This chapter defines all external interfaces which are required to fulfill an optional
 
-BswM\_J1939DcmBroadcastStatus BswM\_J1939Dcm.h This API tells the BswM the desired
+these event(s).
 
-Dem\_J1939DcmClearDTC Dem\_J1939Dcm.h Clears the status of all event(s)
+current LampStatus.
 
-Dem\_J1939DcmFirstDTCwithLampStatus Dem\_J1939Dcm.h The function sets the filter to the first
+the provided DestBuffer.
 
-Dem\_J1939DcmGetNextDTCwithLampStatus Dem\_J1939Dcm.h Gets the next filtered J1939 DTC for
+J1939Dcm.h Gets the next filtered J1939 DTC.
 
-Dem\_J1939DcmGetNumberOfFilteredDTC Dem\_J1939Dcm.h Gets the number of currently filtered
+J1939Dcm.h Gets the next filtered Ratio.
 
-Dem\_J1939DcmReadDiagnosticReadiness1 Dem\_J1939Dcm.h Service to report the value of
+J1939Dcm.h Gets next SPN.
 
-Dem\_J1939DcmReadDiagnosticReadiness2 Dem\_J1939Dcm.h Service to report the value of
+Det\_Report-
 
-Dem\_J1939DcmReadDiagnosticReadiness3 Dem\_J1939Dcm.h Service to report the value of
-
-Dem\_J1939DcmGetNextFilteredDTC Dem\_J1939Dcm.h Gets the next filtered J1939 DTC. Dem\_J1939DcmGetNextFilteredRatio Dem\_J1939Dcm.h Gets the next filtered Ratio. Dem\_J1939DcmGetNextFreezeFrame Dem\_J1939Dcm.h Gets next freeze frame data. The
-
-Dem\_J1939DcmGetNextSPNInFreezeFrame Dem\_J1939Dcm.h Gets next SPN.
-
-*API function Header File Description*
-
-configured then this callout shall be called.
-
-<span id="page-52-0"></span>**8.6.1 Mandatory Interfaces**
+8.6.2 **Optional Interfaces**
 
 functionality of the module.
 
-**[SWS\_J1939Dcm\_00199]** ⌈
+**[SWS\_J1939Dcm\_00132]**⌈
 
-**8.6.2 Optional Interfaces**
+BswM\_J1939Dcm-BroadcastStatus
 
-functionality of the module.
+Dem\_J1939Dcm-
 
-**[SWS\_J1939Dcm\_00132]** ⌈
+Dem\_J1939DcmFirst-DTCwithLampStatus
 
-<span id="page-52-1"></span>⌋ ()
+Dem\_J1939DcmGet-NextDTCwithLamp-
 
-*API function Header* 
+Dem\_J1939DcmGet-NextFilteredDTC
 
-*File*
+Dem\_J1939DcmGet-NextFilteredRatio
 
-53 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+Dem\_J1939DcmGet-NextFreezeFrame
 
-Dem\_J1939DcmSetDTCFilter Dem\_J1939Dcm.h The function sets the DTC filter for a
+Dem\_J1939DcmGet-NextSPNInFreeze-
 
-Manager for SAE J1939 AUTOSAR CP Release 4.4.0
+Dem\_J1939DcmGet-NumberOfFilteredDT-
 
-communication status of the available networks. The status will typically be activated via COM I-
+Dem\_J1939Dcm-ReadDiagnostic-Readiness1
 
-related to the specified DTC(s), as well as all associated event memory
+Dem\_J1939Dcm-ReadDiagnostic-Readiness2
 
-DM31 including current LampStatus.
+Dem\_J1939Dcm-ReadDiagnostic-Readiness3
 
-PDU group switches.
+ClearDTC
 
-entries for these event(s).
+Status
 
-applicable DTC for the DM31 response for a specific node.
+Frame
 
-function stores the data in the
+C
 
-Diagnostic Readiness 1 (DM05)
+*API Function Header File Description*
 
-Diagnostic Readiness 2 (DM21)
+BswM\_ J1939Dcm.h
 
-Diagnostic Readiness 3 (DM26)
+Dem\_ J1939Dcm.h
 
-specific node and returns the composite lamp status of the filtered
+Dem\_ J1939Dcm.h
 
-provided DestBuffer.
+Dem\_ J1939Dcm.h
 
-DTCs set by the function Dem\_J1939DcmSetDTCFilter.
+Dem\_
 
-computed by the Dem.
+Dem\_
 
-computed by the Dem.
+Dem\_ J1939Dcm.h
 
-computed by the Dem.
+Dem\_
 
-filter for a specific node.
+Dem\_ J1939Dcm.h
 
-Acknowledgement PG.
+Dem\_ J1939Dcm.h
 
-transport protocol module.
+Dem\_ J1939Dcm.h
 
-a specific node and returns the corresponding Ignition Cycle Counter and General Denominator.
+Dem\_ J1939Dcm.h
 
-reception of a PDU in a lower layer
+<span id="page-60-0"></span>⌋()
 
-transmission of a PDU in a lower layer communication module.
+61 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-DTCs.
+The function sets the DTC filter for a specific node and returns the composite lamp status of the filtered DTCs.
 
-errors.
+The function sets the Ratio filter for a specific node and returns the corresponding Ignition Cycle Counter and
 
-Dem\_J1939DcmSetFreezeFrameFilter Dem\_J1939Dcm.h The function sets the FreezeFrame
+Requests cancellation of an ongoing reception of a PDU in
 
-Dem\_J1939DcmSetRatioFilter Dem\_J1939Dcm.h The function sets the Ratio filter for
+Requests cancellation of an ongoing transmission of a PDU
 
-PduR\_J1939DcmCancelReceive PduR\_J1939Dcm.h Requests cancellation of an ongoing
+J1939Dcm.h The function sets the FreezeFrame filter for a specific node.
 
-PduR\_J1939DcmCancelTransmit PduR\_J1939Dcm.h Requests cancellation of an ongoing
+a lower layer transport protocol module.
 
-PduR\_J1939DcmTransmit PduR\_J1939Dcm.h Requests transmission of a PDU.
+in a lower layer communication module.
 
-**[SWS\_J1939Dcm\_00167]**⌈ The parameter "broadcast" of J1939Rm\_SendAck shall
+General Denominator.
+
+J1939Rm\_SendAck J1939Rm.h Requests transmission of an Acknowledgement PG.
+
+J1939Dcm.h Requests transmission of a PDU.
+
+**[SWS\_J1939Dcm\_00167]**⌈The parameter "broadcast" of J1939Rm\_SendAck shall
+
+⌈The parameter "extIdInfo" of J1939Rm\_SendAck shall always be set to NULL\_PTR.
 
 Background: The ACKM message is never sent as response to a broadcast request. This is precluded by SAE J1939-21 for negative acknowledgements, and by SAE
 
-⌈ The parameter "extIdInfo" of J1939Rm\_SendAck shall always be set to
+This section lists all interfaces where the target function can be configured. The target function is usually a call-back function. The name of this kind of interfaces is
 
-<span id="page-53-0"></span>J1939-73 for positive acknowledgements of DM3, DM11, and DM55.
+void <GenericDMxRequestIndication> (
 
-The *J1939Dcm Service Component* shall provide the port interface *J1939Dcm\_CalibrationInformation*, if DM19 is configured (refer
+NetworkHandleType channel,
 
-<span id="page-53-1"></span>The J1939Dcm does not have any configurable interfaces.
+uint8 sourceAddress, uint8 destAddress,
 
-⌋ ()
+<span id="page-61-0"></span>J1939-73 for positive acknowledgements of DM3, DM11, and DM55.
 
-always be set to FALSE.⌋ ()
+Dem\_J1939DcmSet-
+
+Dem\_J1939DcmSet-FreezeFrameFilter
+
+Dem\_J1939DcmSet-
+
+PduR\_J1939Dcm-CancelReceive
+
+PduR\_J1939Dcm-CancelTransmit
+
+PduR\_J1939Dcm-
+
+always be set to FALSE.⌋()
 
 **[SWS\_J1939Dcm\_00187]**
 
-**8.6.3 Configurable interfaces**
+8.6.3 **Configurable interfaces**
 
-<span id="page-53-2"></span>**8.7.1 Client-Server-Interfaces**
+**[SWS\_J1939Dcm\_91001]**⌈
+
+*Syntax*
+
+not fixed because they are configurable.
+
+**8.6.3.1 <GenericDMxRequestIndication>**
+
+*Service Name* <GenericDMxRequestIndication>
+
+uint8 dmId,
+
+Transmit
+
+⌋()
+
+⌋()
+
+Dem\_ J1939Dcm.h
+
+Dem\_
+
+Dem\_ J1939Dcm.h
+
+PduR\_ J1939Dcm.h
+
+PduR\_ J1939Dcm.h
+
+PduR\_
+
+Det\_ReportError Det.h Service to report development errors.
+
+DTCFilter
+
+RatioFilter
+
+62 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+dmId Number of the requested J1939 diagnostic message.
+
+channel Channel on which the request was received.
+
+destAddress Address of this node or 0xFF for broadcast.
+
+*Description* Indicates reception of a Request or Request2 PG for an unsupported diagnostic
+
+priority Priority of the Request PG.
+
+BufReq\_ReturnType <GenericDMxCopyTxData> (
+
+dmId Number of the J1939 diagnostic message
+
+channel Channel on which the message is transmitted
+
+NetworkHandleType channel, const PduInfoType info, const RetryInfoType\* retry, PduLengthType\* availableDataPtr
+
+sourceAddress Address of the node that sent the Request PG.
+
+uint8 priority
+
+)
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+*Parameters (in)*
+
+*Parameters* 
+
+*(inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+⌋(RS\_Diag\_04241)
+
+*Service* 
+
+*Syntax*
+
+*Parameters* 
+
+*(in)*
+
+*Available via* J1939Dcm.h
+
+**[SWS\_J1939Dcm\_91005]**⌈
+
+)
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+info
+
+**8.6.3.2 <GenericDMxCopyTxData>**
+
+*Name* <GenericDMxCopyTxData>
+
+uint8 dmId,
+
+message.
+
+63 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+Provides the destination buffer (SduDataPtr) and the number of bytes to be copied (SduLength). If not enough transmit data is available, no data is copied by the upper layer module and BUFREQ\_E\_BUSY is returned. The lower layer module may retry the call. An SduLength of 0 can be used to indicate state changes in the retry parameter or to query the
+
+current amount of available data in the upper layer module. In this case,
+
+This parameter is used to acknowledge transmitted data or to retransmit
+
+If the retry parameter is a NULL\_PTR, it indicates that the transmit data can be removed from the buffer immediately after it has been copied. Otherwise, the retry parameter must point to a valid RetryInfoType
+
+If TpDataState indicates TP\_CONFPENDING, the previously copied data must remain in the TP buffer to be available for error recovery. TP\_ DATACONF indicates that all data that has been copied before this call is confirmed and can be removed from the TP buffer. Data copied by this API call is excluded and will be confirmed later. TP\_DATARETRY indicates that this API call shall copy previously copied data in order to recover from an error. In this case TxTpDataCnt specifies the offset in
+
+Indicates the remaining number of bytes that are available in the upper layer module's Tx buffer. availableDataPtr can be used by TP modules that support dynamic payload lengths (e.g. FrIsoTp) to determine the
+
+BUFREQ\_OK: Data has been copied to the transmit buffer completely
+
+BUFREQ\_E\_NOT\_OK: Data has not been copied. Request failed.
+
+This function is called to acquire the transmit data of a diagnostic message segment. Each call to this function provides the next part of the diagnostic message data unless retry->TpDataState is TP\_DATARETRY. In this case the function restarts to copy the data beginning at the offset from the current position indicated by retry->Tx TpDataCnt. The size of the remaining data is written to the position indicated by
+
+BUFREQ\_E\_BUSY: Request could not be fulfilled, because the required amount of Tx data is not available. The lower layer module may retry
+
+the SduDataPtr may be a NULL\_PTR.
+
+bytes from the current data copy position.
+
+this call later on. No data has been copied.
+
+size of the following CFs.
+
+as requested.
+
+data after transmission problems.
+
+element.
+
+retry
+
+available DataPtr
+
+BufReq\_- Return-Type
+
+availableDataPtr.
+
+**8.6.3.3 <GenericDMxTxConfirmation>**
+
+*Service Name* <GenericDMxTxConfirmation>
+
+uint8 dmId,
+
+*Parameters* 
+
+*Parameters* 
+
+*(out)*
+
+*Return value*
+
+*Description*
+
+*Available* 
+
+*Syntax*
+
+*via* J1939Dcm.h
+
+**[SWS\_J1939Dcm\_91003]**⌈
+
+)
+
+*Sync/Async* Synchronous
+
+⌋(RS\_Diag\_04241)
+
+*(inout)* None
+
+64 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+void <GenericDMxTxConfirmation> (
+
+NetworkHandleType channel, Std\_ReturnType result
+
+*Reentrancy* Non Reentrant
+
+dmId Number of the J1939 diagnostic message.
+
+PDU failed.
+
+channel Channel on which the message is transmitted.
+
+*Description* Called after a diagnostic message has been transmitted, the result indicates
+
+BufReq\_ReturnType <GenericDMxStartOfReception> (
+
+whether the transmission was successful or not.
+
+result E\_OK: The PDU was transmitted. E\_NOT\_OK: Transmission of the
+
+*Parameters (in)*
+
+*Parameters* 
+
+*Parameters* 
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* None
+
+⌋(RS\_Diag\_04241)
+
+*Service* 
+
+*Syntax*
+
+*Parameters* 
+
+*Parameters* 
+
+*(inout)* None
+
+*(in)*
+
+*Available via* J1939Dcm.h
+
+**[SWS\_J1939Dcm\_91004]**⌈
+
+)
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+source
+
+*Parameters* bufferSize Available receive buffer.
+
+**8.6.3.4 <GenericDMxStartOfReception>**
+
+*Name* <GenericDMxStartOfReception>
+
+uint8 mId,
+
+NetworkHandleType channel, PduLengthType length,
+
+uint8 sourceAddress,
+
+uint8 priority
+
+PduLengthType bufferSizePtr,
+
+mId Number of the J1939 diagnostic message.
+
+channel Channel on which the message is received.
+
+priority Priority of the diagnostic message.
+
+length Total length of the diagnostic message to be received.
+
+Address Address of the node that sent the diagnostic message.
+
+65 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+BUFREQ\_OK: Connection has been accepted. bufferSizePtr indicates the available receive buffer; reception is continued. If no buffer of the requested size is available, a receive buffer size of 0 shall be indicated by bufferSizePtr. BUFREQ\_E\_NOT\_OK: Connection has been rejected; reception is aborted. bufferSizePtr remains unchanged. BUFREQ\_E\_ OVFL: No buffer of the required length can be provided; reception is
+
+Provides the source buffer (SduDataPtr) and the number of bytes to be copied (SduLength). An SduLength of 0 can be used to query the current amount of available buffer in the upper layer module. In this
+
+BUFREQ\_OK: Data copied successfully BUFREQ\_E\_NOT\_OK: Data
+
+This function is called to provide the received data of a diagnostic message segment to the upper layer. Each call to this function provides the next part of the diagnostic message data. The size of the remaining buffer is written to the position indicated by
+
+aborted. bufferSizePtr remains unchanged.
+
+*Description* This function is called at the start of receiving an diagnostic message.
+
+BufReq\_ReturnType <GenericDMxCopyRxData> (
+
+dmId Number of the J1939 diagnostic message.
+
+channel Channel on which the message is received.
+
+case, the SduDataPtr may be a NULL\_PTR.
+
+Ptr Available receive buffer after data has been copied.
+
+was not copied because an error occurred.
+
+NetworkHandleType channel, const PduInfoType\* info, PduLengthType\* bufferSizePtr
+
+*(out)* Ptr
+
+BufReq\_- Return-Type
+
+**8.6.3.5 <GenericDMxCopyRxData>**
+
+*Name* <GenericDMxCopyRxData>
+
+uint8 dmId,
+
+*Available via* J1939Dcm.h
+
+**[SWS\_J1939Dcm\_91002]**⌈
+
+)
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+info
+
+bufferSize
+
+BufReq\_- Return-Type
+
+bufferSizePtr.
+
+*Available via* J1939Dcm.h
+
+⌋(RS\_Diag\_04241)
+
+*Service* 
+
+*Syntax*
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Return value*
+
+*Description*
+
+*(out)*
+
+*(inout)* None
+
+*(in)*
+
+*Return value*
+
+66 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+⌋(RS\_Diag\_04241)
+
+*Syntax*
+
+*Parameters (in)*
+
+*Parameters* 
+
+*Parameters* 
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* None
+
+<span id="page-66-0"></span>⌋(RS\_Diag\_04241)
+
+*Available via* J1939Dcm.h
+
+<span id="page-66-1"></span>**8.7 Service Interfaces**
+
+8.7.1 **Client-Server-Interfaces**
 
 **8.7.1.1 J1939Dcm\_CalibrationInformation**
 
-**8.7 Service Interfaces**
+**8.6.3.6 <GenericDMxRxIndication>**
 
-**[SWS\_J1939Dcm\_00097]** ⌈
+*Service Name* <GenericDMxRxIndication>
 
-NULL\_PTR.⌋ ()
+)
 
-Det\_ReportError Det.h Service to report development
+*Sync/Async* Synchronous
 
-J1939Rm\_SendAck J1939Rm.h Requests transmission of an
+*Reentrancy* Non Reentrant
 
-54 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+uint8\* dmId,
 
-**[ECUC\\_J1939Dcm\\_00042 :](#page-70-1)** J1939DcmDmxSupport == J1939DcmDm19Support).
+void <GenericDMxRxIndication> (
 
-Name J1939Dcm\_CalibrationInformation
+NetworkHandleType channel, Std\_ReturnType result
 
-J1939DcmDm19Support
+result Result of the reception.
 
-1 E\_NOT\_READY
+the reception was successful or not.
+
+The *J1939Dcm Service Component* shall provide the port interface *J1939Dcm\_CalibrationInformation*, if DM19 is configured (refer
+
+[\[ECUC\\_J1939Dcm\\_00042\]](#page-93-1) J1939DcmDmxSupport == J1939DcmDm19Support).
+
+dmId Number of the J1939 diagnostic message.
+
+channel Channel on which the message is received.
+
+*Description* Called after a diagnostic message has been received, the result indicates whether
+
+**[SWS\_J1939Dcm\_91006]**⌈
+
+67 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+E\_NOT\_READY is used if the CVN calculation is not finished yet.
+
+**[SWS\_J1939Dcm\_00097]**⌈
+
+1
+
+*Comment* --
+
+*Mapped to API* --
+
+*Variation* --
+
+*Comment* --
+
+*Possible Errors*
+
+*Parameters*
+
+*Possible Errors*
+
+⌋()
+
+*IsService* true
+
+*Name* J1939Dcm\_CalibrationInformation
+
+E\_NOT\_ READY
+
+*Variation* {ecuc(J1939Dcm/J1939DcmConfigSet/J1939DcmNode/J1939DcmDiagnostic
+
+CVNs returned yet.
 
 CalibrationVerificationNumber
 
-CalibrationID
+*Type* uint32
+
+*Direction* OUT
+
+*Comment* --
+
+*Variation* --
+
+*Direction* OUT
+
+*Comment* --
+
+*Variation* --
 
 E\_NOT\_READY
 
-<span id="page-54-0"></span>**8.7.2 Implementation Data Types**
+*Type* CalibrationIDArrayType
 
-**8.7.2.1 CalibrationIDArrayType**
+CalibrationID
 
-0 E\_OK
+E\_OK
 
-2 E\_NEXT
+E\_NEXT
 
-GetCalibrationVerificationNumber
+0 E\_OK Operation successful
 
-{ecuc(J1939Dcm/J1939DcmConfigSet/J1939DcmNode/
+*Operation* GetCalibrationVerificationNumber
 
-J1939DcmDiagnosticMessageSupport.J1939DcmDmxSupport)} ==
+MessageSupport.J1939DcmDmxSupport)} == J1939DcmDm19Support
 
-Comment --
+The tool needs to send the request again.
 
-Variation --
+<sup>2</sup> E\_NEXT E\_NEXT is used if the CVN calculation is finished, but not all
 
-Comment --
+68 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-Variation --
-
-E\_OK E\_OK is used if the CVN calculation is finished and
-
-E\_NEXT E\_NEXT is used if the CVN calculation is finished, but not all CVNs returned yet.
-
-completed.
-
-again.
-
-Direction OUT
-
-Direction OUT
-
-Type CalibrationIDArrayType
-
-E\_NOT\_READY is used if the CVN calculation is not finished yet. The tool needs to send the request
-
-Type uint32
-
-Comment --
-
-Variation
-
-Possible Errors
-
-Operations
-
-Comments --
-
-Variation --
-
-Parameters
-
-Possible Errors
-
-⌋ ()
-
-IsService true
-
-55 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-The *J1939Dcm Service Component* shall provide the implementation data type CalibrationIDArrayType, if DM19 is configured (refer **[ECUC\\_J1939Dcm\\_00042 :](#page-70-1)** 
-
-Kind Array Element type uint8
+<span id="page-68-0"></span>8.7.2 **Implementation Data Types**
 
 J1939DcmDmxSupport == J1939DcmDm19Support).
 
-Name CalibrationIDArrayType
+*Name* CalibrationIDArrayType
 
-Available via Rte\_J1939Dcm\_Type.h
+*Available via* Rte\_J1939Dcm\_Type.h
 
-<span id="page-55-1"></span>**8.7.3.1 J1939Dcm\_CalibrationInformation**
+<span id="page-68-2"></span>**8.7.3.1 J1939Dcm\_CalibrationInformation**
 
-Name J1939Dcm\_CalibrationInformation
-
-J1939DcmDm19Support
+*Name* J1939Dcm\_CalibrationInformation
 
 The J1939Dcm Service Component shall provide the port prototype J1939Dcm\_CalibrationInformation, if DM19 is configured (refer
 
-Kind RequiredPort Interface J1939Dcm\_CalibrationInformation
+[\[ECUC\\_J1939Dcm\\_00042\]](#page-93-1) J1939DcmDmxSupport == J1939DcmDm19Support).
 
-{ecuc(J1939Dcm/J1939DcmConfigSet/J1939DcmNode/
+*Kind* RequiredPort *Interface* J1939Dcm\_CalibrationInformation
 
-**[ECUC\\_J1939Dcm\\_00042 :](#page-70-1)** J1939DcmDmxSupport == J1939DcmDm19Support).
+Support.J1939DcmDmxSupport)} == J1939DcmDm19Support
 
-Description Port to retrieve the Calibration Verification Numbers (CVNs) from the application.
+*Description* Port to retrieve the Calibration Verification Numbers (CVNs) from the application.
 
-J1939DcmDiagnosticMessageSupport.J1939DcmDmxSupport)} ==
+*Variation* {ecuc(J1939Dcm/J1939DcmConfigSet/J1939DcmNode/J1939DcmDiagnosticMessage
 
-Size 16 Elements
+*Size* 16 Elements
 
-**[SWS\_J1939Dcm\_00136]** ⌈
+The *J1939Dcm Service Component* shall provide the implementation data type CalibrationIDArrayType, if DM19 is configured (refer [\[ECUC\\_J1939Dcm\\_00042\]](#page-93-1)
 
-Description --
+*Kind* Array *Element type* uint8
 
-Variation --
+**8.7.2.1 CalibrationIDArrayType**
 
-**[SWS\_J1939Dcm\_00137]** ⌈
+**[SWS\_J1939Dcm\_00136]**⌈
 
-<span id="page-55-0"></span>⌋ ()
+*Description* --
 
-**8.7.3 Ports**
+*Variation* --
 
-Variation
+**[SWS\_J1939Dcm\_00137]**⌈
 
-⌋ ()
+<span id="page-68-1"></span>⌋()
 
-56 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+⌋()
 
-<span id="page-56-0"></span>**9 Sequence diagrams**
+8.7.3 **Ports**
+
+69 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+<span id="page-69-0"></span>**9 Sequence diagrams**
 
 This version of the J1939 SWS does not include sequence diagrams.
 
-57 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+70 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-<span id="page-57-0"></span>**10 Configuration specification**
+<span id="page-70-0"></span>**10 Configuration specification**
 
 Diagnostic Communication Manager.
 
@@ -2844,9 +3688,9 @@ described in chapters [7](#page-15-0) and [7.](#page-15-0)
 
 **10.2Containers and configuration parameters**
 
-<span id="page-57-1"></span>Manager
+<span id="page-70-1"></span>Manager
 
-<span id="page-57-2"></span>SWS\_BSWGeneral.
+<span id="page-70-2"></span>SWS\_BSWGeneral.
 
 In general, this chapter defines configuration parameters and their clustering into containers. In order to support the specification section 10.1 describes fundamentals. It also specifies a template (table) you shall use for the parameter specification. We
 
@@ -2860,47 +3704,15 @@ Section 10.3 specifies published information of the J1939 Diagnostic Communicati
 
 intend to leave section 10.1 in the specification to guarantee comprehension.
 
-58 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+71 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-J1939DcmVersionInfoApi: EcucBooleanParamDef defaultValue = false J1939DcmDevErrorDetect: EcucBooleanParamDef defaultValue = false J1939DcmMainFunctionPeriod: EcucFloatParamDef
-
-> max = INF min = 0
+defaultValue = false J1939DcmDevErrorDetect:
 
 +parameter
-
-+parameter
-
-+parameter
-
-+parameter
-
-+parameter
-
-+parameter
-
-+parameter
-
-min = 1 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1
-
-min = 1 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1
-
-min = 1 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1
-
-min = 1 max = 65535
-
-min = 1 max = 65535 lowerMultiplicity = 0 upperMultiplicity = 1
-
-min = 1 max = 255 lowerMultiplicity = 1 upperMultiplicity = 1 defaultValue = 20
-
-+parameter
-
-+parameter
-
-+parameter
-
-min = 1 max = 65535 lowerMultiplicity = 0 upperMultiplicity = 1
 
 J1939DcmMaxDTCsPerMainFunction: EcucIntegerParamDef
+
++parameter
 
 J1939DcmMaxFreezeFramesPerMainFunction: EcucIntegerParamDef
 
@@ -2914,63 +3726,69 @@ J1939DcmDM01MaxDTCs: EcucIntegerParamDef
 
 J1939DcmDM35BufferSize: EcucIntegerParamDef
 
+EcucBooleanParamDef defaultValue = false
+
+> min = 1 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1
+
+> min = 1 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1
+
+> min = 1 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1
+
+min = 1 max = 65535
+
+min = 1 max = 65535 lowerMultiplicity = 0 upperMultiplicity = 1
+
++parameter
+
++parameter
+
++parameter
+
++parameter
+
++parameter
+
++parameter
+
++parameter
+
+min = 1 max = 255 defaultValue = 20 lowerMultiplicity = 0 upperMultiplicity = 1
+
+min = 1 max = 65535 lowerMultiplicity = 0 upperMultiplicity = 1
+
+min = 0 max = 255 defaultValue = 10
+
++parameter
+
++parameter
+
++parameter
+
+J1939DcmGenericDMxSupport: EcucBooleanParamDef defaultValue = false J1939DcmMaxTransmitRetries: EcucIntegerParamDef
+
 J1939Dcm: EcucModuleDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+J1939DcmConfigSet: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 1
+
++container
 
 J1939DcmGeneral: EcucParamConfContainerDef upperMultiplicity = 1 lowerMultiplicity = 1
 
 +container
 
-59 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+72 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-J1939DcmConfigSet: EcucParamConfContainerDef
+Manager for SAE J1939 AUTOSAR CP R22-11
 
-lowerMultiplicity = 1 upperMultiplicity = 1
+> J1939DcmVersionInfoApi: EcucBooleanParamDef
 
-+container
+J1939DcmMainFunctionPeriod: EcucFloatParamDef
 
-<span id="page-59-0"></span>**10.2.1 J1939Dcm**
+> max = INF min = 0
 
-*Module Name J1939Dcm*
+VARIANT-LINK-TIME, VARIANT-POST-BUILD, VARIANT-PRE-
 
-J1939DcmConfigSet: EcucParamConfContainerDef
-
-<span id="page-59-1"></span>**10.2.2 J1939DcmConfigSet**
-
-*Configuration Parameters* 
-
-*Included Containers* 
-
-*SWS Item* **ECUC\_J1939Dcm\_00009 :** 
-
-*Container Name* J1939DcmConfigSet
-
-lowerMultiplicity = 1 upperMultiplicity = 1
-
-*Post-Build Variant Support* true
-
-*Included Containers* 
-
-*SWS Item* **ECUC\_J1939Dcm\_00005 :** 
-
-*Module Description* The SAE J1939 Dcm module
-
-*Container Name Multiplicity Scope / Dependency* 
-
-*Supported Config Variants* VARIANT-LINK-TIME, VARIANT-POST-BUILD, VARIANT-PRE-COMPILE
-
-J1939DcmConfigSet 1 This container contains the configuration parameters and sub
-
-J1939DcmGeneral 1 Contains the general configuration parameters of the module.
-
-+subContainer
-
-+subContainer
-
-+subContainer
-
-+subContainer
-
-containers of the AUTOSAR J1939Dcm module.
+This container contains the configuration parameters and sub
 
 J1939DcmNode: EcucParamConfContainerDef
 
@@ -2988,329 +3806,591 @@ lowerMultiplicity = 0 upperMultiplicity = 1
 
 lowerMultiplicity = 0 upperMultiplicity = 1
 
-60 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+containers of the AUTOSAR J1939Dcm module.
 
-J1939DcmChannel 1..\* Contains the J1939DcmChannel parameters. J1939DcmDspExternalSRDataElementClas 0..1 This container defines the source of data in a
+General <sup>1</sup> Contains the general configuration parameters of the module.
 
-*Description* This container contains the configuration parameters and sub containers of
++subContainer
 
-the AUTOSAR J1939Dcm module.
++subContainer
 
-*Container Name Multiplicity Scope / Dependency* 
++subContainer
 
-This container shall contain either one
++subContainer
 
-arbitration functionality of the J1939Dcm
+<span id="page-72-0"></span>10.2.1 **J1939Dcm**
 
-J1939DcmDataElementInstance
+**Post-Build Variant** 
 
-target of data in a required port which shall be
+**Supported Config** 
 
-J1939DcmSubElementInDataElementInstance
+**Included Containers**
 
-J1939DcmSubElementInImplDataElementInstance
+ConfigSet <sup>1</sup>
 
-s provided port which shall be read respectively the
+**Variants**
 
-J1939DcmNode 1..\* Contains the parameters for the support of a
+**Container** 
 
-*Description* Contains the general configuration parameters of the module.
+J1939Dcm-
 
-<span id="page-60-1"></span>*Link time* -- *Post-build time* --
+J1939Dcm-
 
-*Description* Switches the development error detection and notification on or off.
+**Module Name** J1939Dcm
+
+**Support** true
+
+J1939DcmConfigSet: EcucParamConfContainerDef
+
+lowerMultiplicity = 1 upperMultiplicity = 1
+
+**SWS Item** [ECUC\_J1939Dcm\_00005]
+
+**Description** The SAE J1939 Dcm module
+
+**Name Multiplicity Scope / Dependency**
+
+COMPILE
+
+73 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+This container defines the source of data in a provided port which shall be read respectively the target of data in a required
+
+0..1 This container contains the configuration for mode arbitration
+
+This container shall contain either one J1939DcmSubElementIn DataElementInstance OR J1939DcmDataElementInstance OR J1939DcmSubElementInImplDataElementInstance reference.
+
+<span id="page-73-0"></span>10.2.2 **J1939DcmConfigSet**
+
+**SWS Item** [ECUC\_J1939Dcm\_00009]
+
+**Name** J1939DcmConfigSet
+
+**Container** J1939Dcm
+
+**Configuration Parameters**
+
+**Included Containers**
+
+J1939DcmDsp-ExternalSRData-ElementClass
+
+J1939Dcm-Processing-Conditions
+
+**Container** 
+
+**Parent** 
+
+74 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Description** Contains the general configuration parameters of the module.
+
+**Description** This container contains the configuration parameters and sub containers of the
+
+port which shall be written.
+
+functionality of the J1939Dcm
+
+J1939DcmNode 1..\* Contains the parameters for the support of a logical J1939
+
+AUTOSAR J1939Dcm module.
+
+J1939DcmChannel 1..\* Contains the J1939DcmChannel parameters.
+
+node.
+
+**Container Name Multiplicity Scope / Dependency**
+
+0..1
+
+<span id="page-73-1"></span>10.2.3 **J1939DcmGeneral**
+
+**Container Name** J1939DcmGeneral
+
+**Parent Container** J1939Dcm
+
+**Configuration Parameters**
+
+**SWS Item** [ECUC\_J1939Dcm\_00001]
+
+**SWS Item** [ECUC\_J1939Dcm\_00040]
+
+**Parameter Name** J1939DcmCommonBufferSize
+
+**Description** Size of common buffer (in Bytes). The buffer size should be as large as the
+
+**Pre-compile time** X All Variants
+
+Switches the development error detection and notification on or off.
 
 true: detection and notification is enabled.
 
 false: detection and notification is disabled.
 
-*Description* Size of common buffer (in Bytes). The buffer size should be as large as the longest command or response message.
+**Pre-compile time** X All Variants
 
-<span id="page-60-0"></span>**10.2.3 J1939DcmGeneral**
+longest command or response message.
 
-*Configuration Parameters* 
+**Link time** --
 
-*Multiplicity* 1
+<span id="page-74-0"></span>**Post-build time** --
 
-*Default value* -- *Post-Build Variant Value* false
+**Parent Container** J1939DcmGeneral
 
-*Multiplicity* 1
+**Type** EcucIntegerParamDef
 
-*Default value* false *Post-Build Variant Value* false
+**Multiplicity** 1
 
-*Range* 1 .. 65535
+**Default value** --
 
-*Scope / Dependency* scope: local
+**Value** false
 
-*Parent Container* J1939DcmGeneral
+**Post-Build Variant** 
 
-*Type* EcucBooleanParamDef
+**Value Configuration** 
 
-*SWS Item* **ECUC\_J1939Dcm\_00001 :** 
+**Class**
 
-*SWS Item* **ECUC\_J1939Dcm\_00040 :**  *Name* J1939DcmCommonBufferSize
+**Description**
 
-*Container Name* J1939DcmGeneral
+**Range** 1 .. 65535
 
-*Parent Container* J1939DcmGeneral
+**Scope / Dependency** scope: local
 
-*Type* EcucIntegerParamDef
+**Multiplicity** 1
 
-*SWS Item* **ECUC\_J1939Dcm\_00003 :**  *Name* J1939DcmDevErrorDetect
+**Default value** false
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Post-Build Variant Value** false
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Scope / Dependency** scope: local
 
-J1939DcmProcessingConditions 0..1 This container contains the configuration for mode
+**Parent Container** J1939DcmGeneral
 
-written.
+**SWS Item** [ECUC\_J1939Dcm\_00041]
 
-OR
+**Parameter Name** J1939DcmDM01BufferSize
 
-OR
+**Value Configuration Class**
 
-reference.
+**SWS Item** [ECUC\_J1939Dcm\_00003]
 
-logical J1939 node.
+**Parameter Name** J1939DcmDevErrorDetect
 
-61 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**Parent Container** J1939DcmGeneral
 
-*Link time* -- *Post-build time* --
+**Type** EcucBooleanParamDef
 
-*Scope / Dependency* scope: local
+75 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-*Multiplicity* 0..1
+**Link time** --
 
-*Default value* --
+**Post-build time** --
 
-*Multiplicity Configuration* 
+**Description** Size of DM01 buffer (in Bytes). The buffer size should be as large as the
 
-*Multiplicity* 1
+**Pre-compile time** X All Variants
 
-*Range* 1 .. 255 *Default value* 20 *Post-Build Variant Value* false
+**Pre-compile time** X All Variants
 
-*Scope / Dependency* scope: local
+dependency: Shall be present if J1939DcmDmxSupport is set to J1939DCM\_DM01\_SUPPORT for at least one J1939DcmDiagnostic
 
-*Multiplicity* 0..1
+**Link time** --
 
-*Default value* --
+**Post-build time** --
 
-*Multiplicity Configuration* 
+**Link time** --
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Post-build time** --
 
-*Post-Build Variant* 
+scope: local
 
-*Class* 
+**SWS Item** [ECUC\_J1939Dcm\_00050]
 
-*Range* 1 .. 65535
+**Parameter Name** J1939DcmDM01MaxDTCs
 
-*Parent Container* J1939DcmGeneral
+message.
 
-*Type* EcucIntegerParamDef
+**Parent Container** J1939DcmGeneral
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Type** EcucIntegerParamDef
 
-*Post-Build Variant* 
-
-*Class* 
-
-*Range* 1 .. 65535
-
-*Scope / Dependency* scope: local
-
-*Parent Container* J1939DcmGeneral
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Dcm\_00073 :**  *Name* J1939DcmDM35BufferSize
-
-*SWS Item* **ECUC\_J1939Dcm\_00050 :**  *Name* J1939DcmDM01MaxDTCs
-
-*Parent Container* J1939DcmGeneral
-
-*Type* EcucIntegerParamDef
-
-*SWS Item* **ECUC\_J1939Dcm\_00041 :**  *Name* J1939DcmDM01BufferSize
-
-*Description* Size of DM01 buffer (in Bytes). The buffer size should be as large as the
-
-*Pre-compile time* X All Variants
-
-*Description* Configuration value of limitation of maximum DTCs to be reported in the
-
-*Description* Size of DM35 buffer (in Bytes). The buffer size should be as large as the
-
-longest DM35 response message.
-
-*Link time* -- *Post-build time* --
-
-*Link time* -- *Post-build time* --
-
-*Value Configuration Class Pre-compile time* X All Variants
+<span id="page-75-0"></span>MessageSupport.
 
 longest DM01 response message.
 
-*Link time* -- *Post-build time* --
+**Multiplicity** 0..1
 
-<span id="page-61-0"></span>*Link time* -- *Post-build time* --
+**Default value** --
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Multiplicity** false
 
-DM01 message.
+**Value** false
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Post-Build Variant** 
 
-*Link time* -- *Post-build time* --
+**Post-Build Variant** 
 
-62 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**Configuration Class**
 
-*Pre-compile time* X All Variants
+**Value Configuration** 
 
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+**Scope / Dependency**
 
-*Scope / Dependency* scope: local
+**Multiplicity** 0..1
 
-*Multiplicity* 1
+**Range** 1 .. 255
 
-*Default value* -- *Post-Build Variant Value* false
+**Default value** 20
 
-*Range* ]0 .. INF[
+**Post-Build Variant Value** false
 
-*Scope / Dependency* scope: ECU
+**Value** 
 
-*Multiplicity* 0..1
+**Class**
 
-*Post-Build Variant* 
+**Configuration** 
 
-*Class* 
+**Multiplicity** 
 
-*Range* 1 .. 255 *Default value* --
+**Class**
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Range** 1 .. 65535
 
-*Scope / Dependency* scope: local
+**Type** EcucIntegerParamDef
 
-*Multiplicity* 0..1
+76 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-*Post-Build Variant* 
+**Link time** --
 
-*Class* 
+**Post-build time** --
 
-*Range* 1 .. 255 *Default value* --
+**Pre-compile time** X All Variants
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Description** Configuration value of limitation of maximum DTCs to be reported in the DM01
 
-*Scope / Dependency* scope: local
+dependency: Shall be present if J1939DcmDmxSupport is set to J1939DCM\_ DM01\_SUPPORT for at least one J1939DcmDiagnosticMessageSupport.
 
-*Multiplicity Configuration* 
+**Description** Size of DM35 buffer (in Bytes). The buffer size should be as large as the
 
-*Parent Container* J1939DcmGeneral
+**Pre-compile time** X All Variants
 
-*Type* EcucIntegerParamDef
+**Pre-compile time** X All Variants
 
-*SWS Item* **ECUC\_J1939Dcm\_00007 :** 
+Switches the support for all DMx messages that are not directly implemented in J1939Dcm. True: Unsupported DMx messages are handled by a CDD. False:
+
+**Link time** --
+
+**Post-build time** --
+
+**Link time** --
+
+**Post-build time** --
+
+longest DM35 response message.
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_J1939Dcm\_00073]
+
+**Parameter Name** J1939DcmDM35BufferSize
+
+**Parent Container** J1939DcmGeneral
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 0..1
+
+**Default value** --
+
+**Multiplicity** false
+
+**Value** false
+
+**Scope / Dependency** scope: local
+
+**Parent Container** J1939DcmGeneral
+
+**Type** EcucBooleanParamDef
+
+**SWS Item** [ECUC\_J1939Dcm\_00081]
+
+**Parameter Name** J1939DcmGenericDMxSupport
+
+**Post-Build Variant** 
+
+**Post-Build Variant** 
+
+**Configuration Class**
+
+**Value Configuration** 
+
+**Multiplicity** 
+
+**Class**
+
+**Description**
+
+**Multiplicity** 1
+
+**Default value** false
+
+**Post-Build** false
+
+**Range** 1 .. 65535
+
+77 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+Unsupported DMx messages are ignored/rejected.
+
+VARIANT-LINK-TIME, VARIANT-POST-
+
+**Pre-compile time** X All Variants
+
+**time** <sup>X</sup> VARIANT-PRE-COMPILE
+
+BUILD
+
+**Link time** --
+
+**Post-build time** --
+
+**Description** Call cycle in seconds of J1939Dcm\_MainFunction.
+
+**Pre-compile** 
+
+**SWS Item** [ECUC\_J1939Dcm\_00006]
+
+**Parent Container** J1939DcmGeneral
+
+**Type** EcucIntegerParamDef
+
+**Parameter Name** J1939DcmMaxDTCsPerMainFunction
 
 cycle.
 
-*Multiplicity Configuration* 
+**Link time** X
 
-*Parent Container* J1939DcmGeneral
+**Post-build time** --
 
-*Type* EcucIntegerParamDef
+**Variant Value**
 
-*Parent Container* J1939DcmGeneral
+**Configuration** 
 
-*Type* EcucFloatParamDef
+**Dependency** scope: local
 
-*SWS Item* **ECUC\_J1939Dcm\_00004 :**  *Name* J1939DcmMainFunctionPeriod
+**Multiplicity** 1
 
-*SWS Item* **ECUC\_J1939Dcm\_00006 :** 
+**Default value** --
 
-*Name* J1939DcmMaxDTCsPerMainFunction
+**Value Configuration** 
 
-*Description* Call cycle in seconds of J1939Dcm\_MainFunction.
+**Class**
 
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+**Post-Build Variant Value** false
 
-*Post-build time* --
+**Scope / Dependency** scope: ECU
 
-*Description* Maximum threshold of DTCs filtered in a single MainFunction cycle.
+**Multiplicity** 0..1
 
-*Link time* -- *Post-build time* --
+**Range** 1 .. 255
 
-*Link time* -- *Post-build time* --
+**Default value** --
 
-*Description* Maximum threshold of FreezeFrames filtered in a single MainFunction
+**Post-Build Variant Multiplicity** false
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Range** ]0 .. INF[
 
-*Name* J1939DcmMaxFreezeFramesPerMainFunction
+**SWS Item** [ECUC\_J1939Dcm\_00004]
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Parent Container** J1939DcmGeneral
 
-*Pre-compile time* X All Variants
+**Type** EcucFloatParamDef
 
-63 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**Parameter Name** J1939DcmMainFunctionPeriod
 
-*Pre-compile time* X All Variants
+**Value** 
 
-*Link time* -- *Post-build time* --
+**Class**
 
-*Link time* -- *Post-build time* --
+**Scope /** 
 
-*SWS Item* **ECUC\_J1939Dcm\_00008 :** 
+78 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-*Parent Container* J1939DcmGeneral
+**Description** Maximum threshold of DTCs filtered in a single MainFunction
 
-*Type* EcucIntegerParamDef
+**Pre-compile time** X All Variants
 
-*Multiplicity* 0..1
+**Pre-compile time** X All Variants
 
-*Post-Build Variant* 
+**Pre-compile time** X All Variants
 
-*Class* 
+**Pre-compile time** X All Variants
 
-*Range* 1 .. 255 *Default value* --
+**Link time** --
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Post-build time** --
 
-*Scope / Dependency* scope: local
+**Link time** --
 
-*SWS Item* **ECUC\_J1939Dcm\_00002 :**  *Name* J1939DcmVersionInfoApi *Parent Container* J1939DcmGeneral
+**Post-build time** --
 
-*Type* EcucBooleanParamDef
+**Link time** --
 
-*Multiplicity Configuration* 
+**Post-build time** --
 
-*Multiplicity* 1
+**Link time** --
 
-*No Included Containers* 
+**Post-build time** --
 
-*Default value* false *Post-Build Variant Value* false
+**Post-Build Variant Value** false
 
-*Scope / Dependency* scope: local
+**Scope / Dependency** scope: local
 
-*Name* J1939DcmMaxRatiosPerMainFunction
+**Parent Container** J1939DcmGeneral
 
-*Description* Maximum threshold of Ratios filtered in a single MainFunction cycle.
+**Type** EcucIntegerParamDef
 
-*Pre-compile time* X All Variants
+**Multiplicity** 0..1
 
-*Link time* -- *Post-build time* --
+**Range** 1 .. 255
 
-*Link time* -- *Post-build time* --
+**Default value** --
 
-*Description* Pre-processor switch for enabling version info API support.
+**Multiplicity** false
 
-*Link time* -- *Post-build time* --
+**Post-Build Variant Value** false
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Multiplicity Configuration** 
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Value Configuration Class**
 
-64 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_J1939Dcm\_00008]
+
+**Parent Container** J1939DcmGeneral
+
+**Parameter Name** J1939DcmMaxRatiosPerMainFunction
+
+**Post-Build Variant** 
+
+**Class**
+
+**SWS Item** [ECUC\_J1939Dcm\_00007]
+
+**Parameter Name** J1939DcmMaxFreezeFramesPerMainFunction
+
+Function cycle.
+
+**Description** Maximum threshold of FreezeFrames filtered in a single Main
+
+**Multiplicity Configuration** 
+
+**Value Configuration Class**
+
+**Class**
+
+79 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Description** Maximum threshold of Ratios filtered in a single MainFunction
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+**Link time** --
+
+<span id="page-79-0"></span>**Post-build time** --
+
+**Description** Maximum number of retries to send a diagnostic message in case PduR\_ J1939DcmTransmit returns E\_NOT\_OK.
+
+cycle.
+
+**Multiplicity** 0..1
+
+**Range** 1 .. 255
+
+**Default value** --
+
+**Post-Build Variant Multiplicity** false
+
+**Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**Parent Container** J1939DcmGeneral
+
+**Type** EcucIntegerParamDef
+
+**SWS Item** [ECUC\_J1939Dcm\_00088]
+
+**Parameter Name** J1939DcmMaxTransmitRetries
+
+**Multiplicity Configuration** 
+
+**Value Configuration Class**
+
+**Multiplicity** 1
+
+**Range** 0 .. 255
+
+**Default value** 10
+
+**Value** false
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_J1939Dcm\_00002]
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+**Class**
+
+**Type** EcucIntegerParamDef
+
+80 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Link time** --
+
+**Post-build time** --
+
+**Pre-compile time** X All Variants
+
+**Parameter Name** J1939DcmVersionInfoApi
+
+**Type** EcucBooleanParamDef
+
+**Description** Pre-processor switch for enabling version info API support.
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+**Parent Container** J1939DcmGeneral
+
+**Multiplicity** 1
+
+**Default value** false
+
+**Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+81 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 +parameter
 
@@ -3337,10 +4417,6 @@ J1939DCM\_J1939\_NETWORK\_4: EcucEnumerationLiteralDef
 J1939DCM\_PROPRIETARY\_NETWORK\_1: EcucEnumerationLiteralDef
 
 J1939DCM\_PROPRIETARY\_NETWORK\_2: EcucEnumerationLiteralDef
-
-communications port.
-
-communication port.
 
 J1939DcmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
@@ -3378,95 +4454,41 @@ J1939DcmBusType:
 
 +parameter
 
-<span id="page-64-0"></span>**10.2.4 J1939DcmChannel**
+<span id="page-81-0"></span>10.2.4 **J1939DcmChannel**
 
-*Configuration Parameters* 
+**Configuration Parameters**
 
-*Multiplicity* 1
+**SWS Item** [ECUC\_J1939Dcm\_00011]
 
-*SWS Item* **ECUC\_J1939Dcm\_00011 :** 
+**Description** Contains the J1939DcmChannel parameters.
 
-*Description* Contains the J1939DcmChannel parameters.
+**Container Name** J1939DcmChannel
 
-*Container Name* J1939DcmChannel
+**Parent Container** J1939DcmConfigSet
 
-*SWS Item* **ECUC\_J1939Dcm\_00039 :** 
+**SWS Item** [ECUC\_J1939Dcm\_00039]
 
-*Type* EcucEnumerationParamDef
+**Parameter Name** J1939DcmBusType
 
-*Description* Identifies the communication port
+**Parent Container** J1939DcmChannel
 
-*Name* J1939DcmBusType *Parent Container* J1939DcmChannel
+82 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-65 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-J1939DCM\_J1587 Identifies the J1587
-
-*Range* J1939DCM\_ISO9141 Identifies the ISO 9141
-
-Manager for SAE J1939 AUTOSAR CP Release 4.4.0
+Manager for SAE J1939 AUTOSAR CP R22-11
 
 > ComMChannelId: EcucIntegerParamDef symbolicNameValue = true max = 255 min = 0
 
-J1939DCM\_J1850 Identifies the J1850
+Identifies the J1939 Network #1, Primary Vehicle Network communication port.
 
-J1939DCM\_J1922 Identifies the J1922
+Identifies the J1939 Network #2
 
-J1939DCM\_OTHER Identifies the "Other,
+Identifies the J1939 Network #3
 
-J1939DCM\_PROPRIETARY\_NETWORK\_1 Identifies the Proprietary
+Identifies the J1939 Network #4
 
-J1939DCM\_PROPRIETARY\_NETWORK\_2 Identifies the Proprietary
+Identifies the Proprietary Network #1
 
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-*Pre-compile time* X All Variants
-
-*Link time* -- *Post-build time* --
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Post-Build* 
-
-*Configuration* 
-
-*Value* 
-
-*Class* 
-
-*Scope / Dependency* 
-
-*Variant Value* false
-
-*Multiplicity* 1
-
-*No Included Containers* 
-
-*Post-Build Variant Value* true
-
-*Scope / Dependency* scope: ECU
-
-scope: local
-
-*Parent Container* J1939DcmChannel
-
-*SWS Item* **ECUC\_J1939Dcm\_00038 :**  *Name* J1939DcmComMChannelRef
-
-*Description* Reference to the ComMChannel.
-
-*Type* Symbolic name reference to [ ComMChannel ]
-
-J1939DCM\_J1939\_NETWORK\_1 Identifies the J1939 Network #1,
-
-J1939DCM\_J1939\_NETWORK\_2 Identifies the J1939 Network #2
-
-J1939DCM\_J1939\_NETWORK\_3 Identifies the J1939 Network #3
-
-J1939DCM\_J1939\_NETWORK\_4 Identifies the J1939 Network #4
-
-66 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-Manager for SAE J1939 AUTOSAR CP Release 4.4.0
+Identifies the Proprietary Network #2
 
 communication port.
 
@@ -3478,15 +4500,89 @@ communication port.
 
 communication port.
 
-communication port.
+Port" communication port.
 
-Manufacture Specified Port"
+J1939DCM\_OTHER Identifies the "Other, Manufacture Specified
 
-Network #1 communication port.
+J1939DCM\_ISO9141 Identifies the ISO 9141 communications port.
 
-Network #2 communication port.
+J1939DCM\_J1587 Identifies the J1587 communication port.
 
-Primary Vehicle Network communication port.
+J1939DCM\_J1850 Identifies the J1850 communication port.
+
+J1939DCM\_J1922 Identifies the J1922 communication port.
+
+**Description** Identifies the communication port
+
+J1939DCM\_J1939\_ NETWORK\_1
+
+J1939DCM\_J1939\_ NETWORK\_2
+
+J1939DCM\_J1939\_ NETWORK\_3
+
+J1939DCM\_J1939\_ NETWORK\_4
+
+NETWORK\_1
+
+NETWORK\_2
+
+**SWS Item** [ECUC\_J1939Dcm\_00038]
+
+**Parent Container** J1939DcmChannel
+
+**Parameter Name** J1939DcmComMChannelRef
+
+**Description** Reference to the ComMChannel.
+
+**Type** Symbolic name reference to ComMChannel
+
+J1939DCM\_PROPRIETARY\_
+
+J1939DCM\_PROPRIETARY\_
+
+**Link time** --
+
+**Post-build time** --
+
+**Type** EcucEnumerationParamDef
+
+**Multiplicity** 1
+
+**Range**
+
+**Post-Build Variant Value** false
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Configuration** 
+
+**Dependency** scope: local
+
+**Multiplicity** 1
+
+83 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Post-Build Variant Value** true
+
+**Scope / Dependency** scope: ECU
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+84 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 J1939DcmChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
@@ -3500,17 +4596,17 @@ J1939DcmTxPduRef: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1
 
 min = 0 max = 65535 symbolicNameValue = true
 
-+parameter
-
-+parameter
-
-+parameter
+min = 0 max = 65535 symbolicNameValue = true
 
 +reference
 
++parameter
+
 +destination
 
-min = 0 max = 65535 symbolicNameValue = true
++reference
+
++parameter
 
 J1939NmNodeId: EcucIntegerParamDef min = 0 max = 255 symbolicNameValue = true
 
@@ -3521,14 +4617,6 @@ J1939NmNode: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity =
 +destination
 
 +reference
-
-+subContainer
-
-+subContainer
-
-+destination
-
-+destination
 
 J1939DcmTxPdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
@@ -3542,11 +4630,13 @@ J1939DcmRxPdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity
 
 J1939RmDcmUser: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-*Description* Contains the parameters for the support of a logical J1939 node.
-
-*Description* Defines the SPNs available in data stream for use in DM24.
-
 DemClient: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 255
+
+J1939DcmGenericDMxCopyTxDataFunction: EcucFunctionNameDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+J1939DcmGenericDMxStartOfReceptionFunction: EcucFunctionNameDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+J1939DcmGenericDMxRxIndicationFunction: EcucFunctionNameDef lowerMultiplicity = 0 upperMultiplicity = 1
 
 J1939DcmNmNodeRef: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1 requiresSymbolicNameValue = true
 
@@ -3566,43 +4656,43 @@ J1939DcmServiceOnlyDTCsMemoryDestinationRef: EcucReferenceDef
 
 J1939DcmNodeRmUserRef: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1 requiresSymbolicNameValue = true
 
-J1939DcmDemClientRef: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1 requiresSymbolicNameValue = true
+J1939DcmDemClientRef: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1 requiresSymbolicNameValue = true J1939DcmGenericDMxRequestFunction: EcucFunctionNameDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-*SWS Item* **ECUC\_J1939Dcm\_00010 :** 
++parameter
 
-*SWS Item* **ECUC\_J1939Dcm\_00047 :**  *Name* J1939DcmSPNsInDataStream
++parameter
+
++parameter
 
 +reference
-
-<span id="page-66-0"></span>**10.2.5 J1939DcmNode**
-
-*Configuration Parameters* 
-
-*Multiplicity* 0..\*
-
-*Default value* --
-
-*Multiplicity* false *Post-Build Variant Value* false
-
-*Post-Build Variant* 
-
-*Container Name* J1939DcmNode
-
-*Parent Container* J1939DcmNode
-
-*Range* 0 .. 524287
-
-*Type* EcucIntegerParamDef
 
 +reference
 
 +subContainer
 
+J1939DcmGenericDMxTxConfirmationFunction: EcucFunctionNameDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+J1939DcmGenericDMxCopyRxDataFunction: EcucFunctionNameDef lowerMultiplicity = 0 upperMultiplicity = 1
+
++parameter
+
++parameter
+
++parameter
+
++subContainer
+
++subContainer
+
++destination
+
++destination
+
 J1939DcmNode: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
-67 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+85 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-Manager for SAE J1939 AUTOSAR CP Release 4.4.0
+Manager for SAE J1939 AUTOSAR CP R22-11
 
 > Pdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
 
@@ -3610,121 +4700,485 @@ Manager for SAE J1939 AUTOSAR CP Release 4.4.0
 
 +destination
 
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+<span id="page-85-0"></span>10.2.5 **J1939DcmNode**
 
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+**Container Name** J1939DcmNode
 
-*Pre-compile time* X All Variants
+**Configuration Parameters**
 
-*Link time* -- *Post-build time* --
+**Multiplicity** 0..1
 
-*Link time* -- *Post-build time* --
+**Default value** --
 
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+**Regular Expression** --
 
-<span id="page-67-0"></span>*Post-build time* --
+**Multiplicity** false
 
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+**Value** false
 
-*Post-build time* --
+**Scope / Dependency** scope: local
 
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+**Parent Container** J1939DcmNode
 
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+**SWS Item** [ECUC\_J1939Dcm\_00083]
 
-*Description* Reference to the J1939RmUser used by J1939Dcm.
+**Parameter Name** J1939DcmGenericDMxCopyTxDataFunction
 
-*Type* Symbolic name reference to [ J1939RmDcmUser ]
+GenericDMxSupport is enabled.
 
-*Name* J1939DcmServiceOnlyDTCsMemoryDestinationRef
+**Post-Build Variant** 
 
-*Type* Symbolic name reference to [ DemUserDefinedMemory ]
+**Post-Build Variant** 
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Configuration Class**
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Value Configuration** 
 
-*Description* Reference to the corresponding Dem Client.
+**Multiplicity** 
 
-*Description* Reference to the corresponding J1939Nm node.
+**Class**
 
-*Type* Symbolic name reference to [ J1939NmNode ]
+**Description**
 
-*Type* Symbolic name reference to [ DemClient ]
+**Parent Container** J1939DcmConfigSet
 
-*Multiplicity Configuration* 
+**Parent Container** J1939DcmNode
 
-*Multiplicity* 1
+**Type** EcucFunctionNameDef
 
-*Multiplicity* 1
+**SWS Item** [ECUC\_J1939Dcm\_00010]
 
-*Multiplicity* 1
+**SWS Item** [ECUC\_J1939Dcm\_00086]
 
-*Post-Build Variant Value* true
+**Parameter Name** J1939DcmGenericDMxCopyRxDataFunction
 
-*Multiplicity* 0..1
+**Description** Contains the parameters for the support of a logical J1939 node.
 
-*Post-Build Variant Value* false
+**Description** Provides part of the data of an unsupported DMx message. Required if J1939DcmGenericDMxSupport is enabled.
 
-*Scope / Dependency* scope: local
+**Pre-compile time** X All Variants
 
-*Parent Container* J1939DcmNode
+**Pre-compile time** X All Variants
 
-*Post-Build Variant Value* false
+Requests to provide part of the data of an unsupported DMx message, following a call to J1939Dcm\_GenericDMxTransmit. Required if J1939Dcm
 
-*Scope / Dependency* scope: local
+**Link time** --
 
-*Parent Container* J1939DcmNode
+**Post-build time** --
 
-*Post-Build Variant Value* false
+**Link time** --
 
-*Scope / Dependency* scope: local
+**Post-build time** --
 
-*Scope / Dependency* scope: local
+86 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-*Parent Container* J1939DcmNode
+**Multiplicity** 0..1
 
-*SWS Item* **ECUC\_J1939Dcm\_00072 :**  *Name* J1939DcmDemClientRef
+**Default value** --
 
-*SWS Item* **ECUC\_J1939Dcm\_00013 :**  *Name* J1939DcmNmNodeRef *Parent Container* J1939DcmNode
+**Regular Expression** --
 
-*SWS Item* **ECUC\_J1939Dcm\_00049 :**  *Name* J1939DcmNodeRmUserRef
+**Post-Build Variant Multiplicity** false
 
-*SWS Item* **ECUC\_J1939Dcm\_00051 :** 
+**Post-Build Variant Value** false
 
-*Class* 
+**Multiplicity Configuration** 
 
-68 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**Class**
 
-*Description* Reference to the user defined memory used for the Service Only DTCs handled by DM53, DM54, and DM55.
+**Value** 
 
-dependency: The referenced event memory shall be assigned to the
+**Class**
 
-DemEventMemorySet of the DemClient referenced by
+**Scope /** 
+
+**Configuration** 
+
+**Dependency** scope: local
+
+**Parent Container** J1939DcmNode
+
+**Type** EcucFunctionNameDef
+
+**Multiplicity** 0..1
+
+**Default value** --
+
+**Regular Expression** --
+
+**Multiplicity** false
+
+**Value** false
+
+**Post-Build Variant** 
+
+**Post-Build Variant** 
+
+**Configuration Class**
+
+**Multiplicity** 
+
+**SWS Item** [ECUC\_J1939Dcm\_00082]
+
+**Parameter Name** J1939DcmGenericDMxRequestFunction
+
+**Type** EcucFunctionNameDef
+
+87 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Link time** --
+
+**Post-build time** --
+
+**Value Configuration Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+**Link time** --
+
+**Post-build time** --
+
+**Description** Indicates the reception of a request for an unsupported DMx message.
+
+Required if J1939DcmGenericDMxSupport is enabled.
+
+**Class Link time** --
+
+**Parameter Name** J1939DcmGenericDMxRxIndicationFunction
+
+**Scope / Dependency** scope: local
+
+**Parent Container** J1939DcmNode
+
+**Type** EcucFunctionNameDef
+
+**Multiplicity** 0..1
+
+**Default value** --
+
+**Regular Expression** --
+
+**Multiplicity** false
+
+**Value** false
+
+**Post-Build Variant** 
+
+**Post-Build Variant** 
+
+**Configuration Class**
+
+**Value Configuration** 
+
+**Scope / Dependency** scope: local
+
+**Parent Container** J1939DcmNode
+
+**Type** EcucFunctionNameDef
+
+**Multiplicity** 0..1
+
+**Default value** --
+
+**SWS Item** [ECUC\_J1939Dcm\_00085]
+
+**Parameter Name** J1939DcmGenericDMxStartOfReceptionFunction
+
+**Multiplicity** 
+
+**Class**
+
+**SWS Item** [ECUC\_J1939Dcm\_00087]
+
+**Post-build time** --
+
+**Description** Confirms complete reception of an unsupported DMx message. Required if J1939DcmGenericDMxSupport is enabled.
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+**Link time** --
+
+**Post-build time** --
+
+**Description** Indicates reception of an unsupported DMx message. Required if J1939DcmGenericDMxSupport is enabled.
+
+88 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+**Link time** --
+
+**Post-build time** --
+
+**Description** Confirms transmission of an unsupported DMx message. Required if J1939DcmGenericDMxSupport is enabled.
+
+**Regular Expression** --
+
+**Multiplicity** false
+
+**Value** false
+
+**Scope / Dependency** scope: local
+
+**Parent Container** J1939DcmNode
+
+**Type** EcucFunctionNameDef
+
+**Multiplicity** 0..1
+
+**Default value** --
+
+**Regular Expression** --
+
+**Multiplicity** false
+
+**Value** false
+
+**Scope / Dependency** scope: local
+
+**Post-Build Variant** 
+
+**Post-Build Variant** 
+
+**Configuration Class**
+
+**Value Configuration** 
+
+**Multiplicity** 
+
+**Class**
+
+**SWS Item** [ECUC\_J1939Dcm\_00084]
+
+**Parameter Name** J1939DcmGenericDMxTxConfirmationFunction
+
+**Post-Build Variant** 
+
+**Post-Build Variant** 
+
+**Configuration Class**
+
+**Value Configuration** 
+
+**Multiplicity** 
+
+**Class**
+
+89 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Link time** --
+
+**Post-build time** --
+
+**Link time** --
+
+**Post-build time** --
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+**SWS Item** [ECUC\_J1939Dcm\_00047]
+
+**Parent Container** J1939DcmNode
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 0..\*
+
+**Default value** --
+
+**Post-Build Variant Multiplicity** false
+
+**Post-Build Variant Value** false
+
+**Multiplicity Configuration Class**
+
+**Value Configuration Class**
+
+**Multiplicity** 1
+
+**Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**Value Configuration** 
+
+**Class**
+
+**Range** 0 .. 524287
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_J1939Dcm\_00072]
+
+**Description** Reference to the corresponding Dem Client.
+
+**Pre-compile** 
+
+**Link time** X
+
+**Post-build time** --
+
+**Type** Symbolic name reference to DemClient
+
+**Parameter Name** J1939DcmDemClientRef
+
+**Parent Container** J1939DcmNode
+
+**Parameter Name** J1939DcmSPNsInDataStream
+
+**Description** Defines the SPNs available in data stream for use in DM24.
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+**Link time** --
+
+**Post-build time** --
+
+90 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**time** <sup>X</sup> VARIANT-PRE-COMPILE
+
+BUILD
+
+VARIANT-LINK-TIME, VARIANT-POST-
+
+VARIANT-LINK-TIME, VARIANT-POST-
+
+<span id="page-90-0"></span>**SWS Item** [ECUC\_J1939Dcm\_00013]
+
+**Description** Reference to the corresponding J1939Nm node.
+
+**Type** Symbolic name reference to J1939NmNode
+
+**Pre-compile** 
+
+**SWS Item** [ECUC\_J1939Dcm\_00049]
+
+**Parameter Name** J1939DcmNodeRmUserRef
+
+**Parent Container** J1939DcmNode
+
+**Link time** X
+
+**Post-build time** --
+
+**Description** Reference to the J1939RmUser used by J1939Dcm.
+
+**Type** Symbolic name reference to J1939RmDcmUser
+
+**Parameter Name** J1939DcmServiceOnlyDTCsMemoryDestinationRef
+
+**time** <sup>X</sup> VARIANT-PRE-COMPILE
+
+BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Parameter Name** J1939DcmNmNodeRef
+
+**Parent Container** J1939DcmNode
+
+**Multiplicity** 1
+
+**Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**Multiplicity** 1
+
+**Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_J1939Dcm\_00051]
+
+**Parent Container** J1939DcmNode
+
+**Multiplicity** 0..1
+
+**Value Configuration Class**
+
+**Value Configuration** 
+
+**Class**
+
+91 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Description** Reference to the user defined memory used for the Service Only DTCs
+
+handled by DM53, DM54, and DM55.
+
+**Type** Symbolic name reference to DemUserDefinedMemory
+
+**Pre-compile time** X All Variants
+
+dependency: The referenced event memory shall be assigned to the Dem EventMemorySet of the DemClient referenced by J1939DcmDemClientRef.
 
 message support
 
-*Link time* -- *Post-build time* --
+**Link time** --
 
-t 1..\* Contains parameters to configure the diagnostic
+**Post-build time** --
+
+Support 1..\* Contains parameters to configure the diagnostic
 
 DemUserDefinedMemory is changed to DemEventMemory. If the RFC#72884 is
 
-J1939DcmDemClientRef.
-
 Remark for implementation: According to RFC#72884, the reference to
 
-*Container Name Multiplicity Scope / Dependency* 
+scope: local
 
-*Scope / Dependency* scope: local
+**Container Name Multiplicity Scope / Dependency**
 
-J1939DcmDiagnosticMessageSuppor
+**Post-Build Variant Value** false
+
+**Value** 
+
+**Class**
+
+**Scope / Dependency**
+
+**Configuration** 
+
+**Included Containers**
+
+J1939DcmDiagnosticMessage-
 
 implemented, this should be renamed.
 
-*Included Containers* 
-
-69 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+92 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 J1939DcmDiagnosticMessageSupport: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
@@ -3940,7 +5394,7 @@ J1939DCM\_DM54\_SUPPORT: EcucEnumerationLiteralDef
 
 J1939DCM\_DM56\_SUPPORT: EcucEnumerationLiteralDef
 
-70 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+93 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 +literal
 
@@ -3956,393 +5410,585 @@ J1939DCM\_DM56\_SUPPORT: EcucEnumerationLiteralDef
 
 J1939DcmModeRule: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
+<span id="page-93-0"></span>10.2.6 **J1939DcmDiagnosticMessageSupport**
+
+**Description** Contains parameters to configure the diagnostic message support
+
+**Description** This parameter is used to identify the actual DMx message.
+
+SUPPORT DM01: Active Diagnostic Trouble Codes
+
 Codes
 
-DTCs
+SUPPORT DM04: Freeze Frame Parameters
 
-DTCs
+SUPPORT DM05: Diagnostic Readiness 1
 
-Trouble Codes
+SUPPORT DM06: Emission Related Pending DTCs
+
+SUPPORT DM09: Oxygen Sensor Test Results
 
 Monitored Test
 
-for Active DTCs
+Monitored Systems
 
-Active DTCs
+Test Identifiers Support
 
-for Previously Active DTCs
+J1939DCM\_DM11\_ DM11: Diagnostic Data Clear/Reset for Active
 
-continuously Monitored Systems
+DM02: Previously Active Diagnostic Trouble
 
-System Test Identifiers Support
+DM03: Diagnostic Data Clear/Reset for
 
-Active and Previously Active DTC
+DM07: Command Non-continuously
 
-J1939DCM\_DM02\_SUPPORT DM02: Previously Active Diagnostic
+DM08: Test Results for Non-continuously
 
-J1939DCM\_DM03\_SUPPORT DM03: Diagnostic Data Clear/Reset
+DM10: Non-continuously Monitored System
 
-J1939DCM\_DM07\_SUPPORT DM07: Command Non-continuously
+Previously Active DTCs
 
-J1939DCM\_DM09\_SUPPORT DM09: Oxygen Sensor Test Results J1939DCM\_DM10\_SUPPORT DM10: Non-continuously Monitored
+**Container Name** J1939DcmDiagnosticMessageSupport
 
-J1939DCM\_DM11\_SUPPORT DM11: Diagnostic Data Clear/Reset
+**Parent Container** J1939DcmDiagnosticMessageSupport
 
-J1939DCM\_DM12\_SUPPORT DM12: Emissions Related Active
+J1939DCM\_DM01\_
 
-J1939DCM\_DM13\_SUPPORT DM13: Stop Start Broadcast J1939DCM\_DM14\_SUPPORT DM14: Memory Access Request J1939DCM\_DM15\_SUPPORT DM15: Memory Access Response J1939DCM\_DM16\_SUPPORT DM16: Binary Data Transfer J1939DCM\_DM17\_SUPPORT DM17: Boot Load Data J1939DCM\_DM18\_SUPPORT DM18: Data Security
+J1939DCM\_DM02\_
 
-J1939DCM\_DM19\_SUPPORT DM19: Calibration Information J1939DCM\_DM20\_SUPPORT DM20: Monitor Performance Ratio J1939DCM\_DM21\_SUPPORT DM21: Diagnostic Readiness 2 J1939DCM\_DM22\_SUPPORT DM22: Individual Clear/Reset of
+J1939DCM\_DM03\_
 
-J1939DCM\_DM23\_SUPPORT DM23: Emission Related Previously
+J1939DCM\_DM04\_
 
-J1939DCM\_DM25\_SUPPORT DM25: Expanded Freeze Frame J1939DCM\_DM26\_SUPPORT DM26: Diagnostic Readiness 3 J1939DCM\_DM27\_SUPPORT DM27: All Pending DTCs J1939DCM\_DM28\_SUPPORT DM28: Permanent DTCs J1939DCM\_DM29\_SUPPORT DM29: Regulated DTC Counts
+J1939DCM\_DM05\_
 
-J1939DCM\_DM08\_SUPPORT DM08: Test Results for Non-
+J1939DCM\_DM06\_
 
-J1939DCM\_DM04\_SUPPORT DM04: Freeze Frame Parameters J1939DCM\_DM05\_SUPPORT DM05: Diagnostic Readiness 1 J1939DCM\_DM06\_SUPPORT DM06: Emission Related Pending
+J1939DCM\_DM07\_
 
-<span id="page-70-0"></span>**10.2.6 J1939DcmDiagnosticMessageSupport**
+J1939DCM\_DM08\_
 
-*Container Name* J1939DcmDiagnosticMessageSupport
+J1939DCM\_DM09\_
 
-*Description* This parameter is used to identify the actual DMx message.
+J1939DCM\_DM10\_
 
-*Description* Contains parameters to configure the diagnostic message support
+SUPPORT
 
-*Range* J1939DCM\_DM01\_SUPPORT DM01: Active Diagnostic Trouble
+SUPPORT
 
-*SWS Item* **ECUC\_J1939Dcm\_00014 :** 
+SUPPORT
 
-*Parent Container* J1939DcmDiagnosticMessageSupport
+SUPPORT
 
-<span id="page-70-1"></span>*SWS Item* **ECUC\_J1939Dcm\_00042 :**  *Name* J1939DcmDmxSupport
+SUPPORT
 
-*Type* EcucEnumerationParamDef
+**SWS Item** [ECUC\_J1939Dcm\_00014]
 
-*Configuration Parameters* 
+<span id="page-93-1"></span>**SWS Item** [ECUC\_J1939Dcm\_00042]
 
-*Multiplicity* 1
+**Type** EcucEnumerationParamDef
 
-71 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**Parameter Name** J1939DcmDmxSupport
 
-J1939DCM\_DM24\_SUPPORT DM24: SPN Support
+**Parent Container** J1939DcmNode
 
-Level Exceedance
+**Configuration Parameters**
 
-- Vehicle (HRWV)
+**Multiplicity** 1
 
-- System (HRWS)
+**Range**
 
-System (HCMI)
+94 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-Counts (HB1C)
+DM22: Individual Clear/Reset of Active and
 
-Active
+DM23: Emission Related Previously Active
 
-Active
+Previously Active DTC
 
-Active
+SUPPORT DTCs
 
-Active
+SUPPORT DM12: Emissions Related Active DTCs
 
-Only DTCs
+SUPPORT DM13: Stop Start Broadcast
 
-Certification Information
+SUPPORT DM14: Memory Access Request
 
-J1939DCM\_DM30\_SUPPORT DM30: Scaled Test Results J1939DCM\_DM31\_SUPPORT DM31: DTC to Lamp Association J1939DCM\_DM32\_SUPPORT DM32: Regulated Exhaust Emission
+SUPPORT DM15: Memory Access Response
 
-J1939DCM\_DM34\_SUPPORT DM34: NTE Status
+SUPPORT DM16: Binary Data Transfer
 
-J1939DCM\_DM33\_SUPPORT DM33: Emission Increasing Auxiliary
+SUPPORT DM19: Calibration Information
 
-J1939DCM\_DM37\_SUPPORT DM37: Harmonized Roadworthiness
+SUPPORT DM20: Monitor Performance Ratio
 
-J1939DCM\_DM35\_SUPPORT iDM35: Immediate Fault Status J1939DCM\_DM36\_SUPPORT DM36: Harmonized Roadworthiness
+DTCs
 
-J1939DCM\_DM38\_SUPPORT DM38: Harmonized Global
+SUPPORT DM25: Expanded Freeze Frame
 
-J1939DCM\_DM39\_SUPPORT DM39: Harmonized Cumulative
+SUPPORT DM26: Diagnostic Readiness 3
 
-J1939DCM\_DM40\_SUPPORT DM40: Harmonized B1 Failure
+SUPPORT DM27: All Pending DTCs
 
-J1939DCM\_DM42\_SUPPORT DM42: DTCs - A, Confirmed and
+SUPPORT DM28: Permanent DTCs
 
-J1939DCM\_DM43\_SUPPORT DM43: DTCs - A, Previously Active
+SUPPORT DM29: Regulated DTC Counts
 
-J1939DCM\_DM45\_SUPPORT DM45: DTCs - B1, Confirmed and
+J1939DCM\_DM31\_ DM31: DTC to Lamp Association
 
-J1939DCM\_DM46\_SUPPORT DM46: DTCs - B1, Previously Active
+SUPPORT DM30: Scaled Test Results
 
-J1939DCM\_DM48\_SUPPORT DM48: DTCs - B2, Confirmed and
+SUPPORT DM21: Diagnostic Readiness 2
 
-J1939DCM\_DM49\_SUPPORT DM49: DTCs - B2, Previously Active
+SUPPORT DM17: Boot Load Data
 
-J1939DCM\_DM51\_SUPPORT DM51: DTCs - C, Confirmed and
+SUPPORT DM18: Data Security
 
-J1939DCM\_DM52\_SUPPORT DM52: DTCs - C, Previously Active J1939DCM\_DM53\_SUPPORT DM53: Active Service Only DTCs J1939DCM\_DM54\_SUPPORT DM54: Previously Active Service
+SUPPORT DM24: SPN Support
 
-J1939DCM\_DM55\_SUPPORT DM55: Clear All Service Only DTCs
+J1939DCM\_DM12\_
 
-J1939DCM\_DM41\_SUPPORT DM41: DTCs - A, Pending
+J1939DCM\_DM13\_
 
-J1939DCM\_DM44\_SUPPORT DM44: DTCs - B1, Pending
+J1939DCM\_DM14\_
 
-J1939DCM\_DM47\_SUPPORT DM47: DTCs - B2, Pending
+J1939DCM\_DM15\_
 
-J1939DCM\_DM50\_SUPPORT DM50: DTCs - C, Pending
+J1939DCM\_DM16\_
 
-J1939DCM\_DM56\_SUPPORT DM56: Engine Emissions
+J1939DCM\_DM17\_
 
-J1939DCM\_DM57\_SUPPORT DM57: OBD Information
+J1939DCM\_DM18\_
 
-*Pre-compile time* X All Variants
+J1939DCM\_DM19\_
 
-*Link time* -- *Post-build time* --
+J1939DCM\_DM20\_
 
-*Post-Build Variant Value* false
+J1939DCM\_DM21\_
 
-*Multiplicity* 0..1
+J1939DCM\_DM22\_
 
-scope: local
+J1939DCM\_DM23\_
 
-*SWS Item* **ECUC\_J1939Dcm\_00070 :** 
+J1939DCM\_DM24\_
 
-*Name* J1939DcmDiagnosticMessageModeRuleRef *Parent Container* J1939DcmDiagnosticMessageSupport
+J1939DCM\_DM25\_
+
+J1939DCM\_DM26\_
+
+J1939DCM\_DM27\_
+
+J1939DCM\_DM28\_
+
+J1939DCM\_DM29\_
+
+J1939DCM\_DM30\_
+
+SUPPORT
+
+SUPPORT
+
+95 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+DM32: Regulated Exhaust Emission Level
+
+DM36: Harmonized Roadworthiness - Vehicle
+
+DM37: Harmonized Roadworthiness - System
+
+DM38: Harmonized Global Regulation
+
+DM39: Harmonized Cumulative Continuous Malfunction Indicator - System (HCMI)
+
+DM33: Emission Increasing Auxiliary Emission Control Device Active Time
+
+Exceedance
+
+SUPPORT DM34: NTE Status
+
+SUPPORT iDM35: Immediate Fault Status
+
+SUPPORT DM41: DTCs - A, Pending
+
+SUPPORT DM44: DTCs - B1, Pending
+
+SUPPORT DM47: DTCs - B2, Pending
+
+(HRWV)
+
+(HRWS)
+
+Description (HGRD)
+
+SUPPORT DM40: Harmonized B1 Failure Counts (HB1C)
+
+SUPPORT DM42: DTCs - A, Confirmed and Active
+
+SUPPORT DM45: DTCs - B1, Confirmed and Active
+
+SUPPORT DM48: DTCs - B2, Confirmed and Active
+
+SUPPORT DM49: DTCs - B2, Previously Active
+
+J1939DCM\_DM51\_ DM51: DTCs - C, Confirmed and Active
+
+SUPPORT DM46: DTCs - B1, Previously Active
+
+SUPPORT DM43: DTCs - A, Previously Active
+
+SUPPORT
+
+SUPPORT
+
+SUPPORT
+
+SUPPORT
+
+SUPPORT
+
+SUPPORT
+
+SUPPORT
+
+J1939DCM\_DM32\_
+
+J1939DCM\_DM33\_
+
+J1939DCM\_DM34\_
+
+J1939DCM\_DM35\_
+
+J1939DCM\_DM36\_
+
+J1939DCM\_DM37\_
+
+J1939DCM\_DM38\_
+
+J1939DCM\_DM39\_
+
+J1939DCM\_DM40\_
+
+J1939DCM\_DM41\_
+
+J1939DCM\_DM42\_
+
+J1939DCM\_DM43\_
+
+J1939DCM\_DM44\_
+
+J1939DCM\_DM45\_
+
+J1939DCM\_DM46\_
+
+J1939DCM\_DM47\_
+
+J1939DCM\_DM48\_
+
+J1939DCM\_DM49\_
+
+J1939DCM\_DM50\_
+
+96 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+SUPPORT DM50: DTCs - C, Pending
+
+DM56: Engine Emissions Certification
+
+VARIANT-PRE-COMPILE, VARIANT-POST-
+
+VARIANT-PRE-COMPILE, VARIANT-POST-
+
+SUPPORT DM52: DTCs - C, Previously Active
+
+SUPPORT DM53: Active Service Only DTCs
+
+SUPPORT DM55: Clear All Service Only DTCs
+
+SUPPORT DM57: OBD Information
+
+**Pre-compile time** X All Variants
+
+**Description** Reference to a J1939DcmModeRule which controls the execution of a
+
+SUPPORT DM54: Previously Active Service Only DTCs
+
+Information
+
+SUPPORT
+
+J1939DCM\_DM52\_
+
+J1939DCM\_DM53\_
+
+J1939DCM\_DM54\_
+
+J1939DCM\_DM55\_
+
+J1939DCM\_DM56\_
+
+J1939DCM\_DM57\_
+
+**Link time** --
+
+**Post-build time** --
+
+**Parameter Name** J1939DcmDiagnosticMessageModeRuleRef
 
 DiagnosticMessage.
 
-*Configuration* 
+**Parent Container** J1939DcmDiagnosticMessageSupport
 
-*Value* 
+**Type** Reference to J1939DcmModeRule
 
-*Class* 
+**Pre-compile** 
 
-*Scope / Dependency* 
+**Pre-compile** 
 
-72 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**time** <sup>X</sup>
 
-*Description* Reference to a J1939DcmModeRule which controls the execution of a
+**Post-build time** --
 
-Manager for SAE J1939 AUTOSAR CP Release 4.4.0
+**time** <sup>X</sup>
 
-Emission Control Device Active Time
+SUPPORT
 
-Regulation Description (HGRD)
+**SWS Item** [ECUC\_J1939Dcm\_00070]
 
-Continuous Malfunction Indicator -
+**Post-Build Variant Value** false
 
-*Pre-compile time* X VARIANT-PRE-COMPILE, VARIANT-
+**Value** 
 
-*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+**Class**
 
-> Contains parameters to configure the J1939DcmRxPdu. This PDU consumes meta data items of type CAN\_ID\_32 for
+**Scope /** 
 
-SOURCE\_ADDRESS\_16, TARGET\_ADDRESS\_16, and
+**Configuration** 
 
-Contains parameters to configure the J1939DcmTxPdu. This PDU produces meta data items of type CAN\_ID\_32 for
+**Dependency** scope: local
 
-SOURCE\_ADDRESS\_16, TARGET\_ADDRESS\_16, and
+**Multiplicity** 0..1
 
-PDUs received from CanIf, and of type
+**Multiplicity** false
 
-PDUs transmitted via CanIf, and of type
+**Post-Build Variant Value** false
+
+**Post-Build Variant** 
+
+**Configuration Class**
+
+**Value Configuration** 
+
+**Multiplicity** 
+
+**Class**
+
+97 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Link time** X VARIANT-LINK-TIME
+
+BUILD
+
+BUILD
+
+**Link time** X VARIANT-LINK-TIME
+
+**Description** Reference to J1939DcmChannel for which this diagnostic message is
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
 
 Contains parameters to configure the J1939DcmRxPdu.
 
-received from CanIf, and of type SOURCE\_ADDRESS\_16,
+Contains parameters to configure the J1939DcmTxPdu.
 
-This PDU consumes meta data items of type CAN\_ID\_32 for PDUs
+This PDU consumes meta data items of type CAN\_ID\_32 for PDUs received from CanIf, and of type SOURCE\_ADDRESS\_16, TARGET\_ ADDRESS\_16, and PRIORITY\_8 for PDUs received from J1939Tp.
 
-TARGET\_ADDRESS\_16, and PRIORITY\_8 for PDUs received from
+This PDU produces meta data items of type CAN\_ID\_32 for PDUs transmitted via CanIf, and of type SOURCE\_ADDRESS\_16, TARGET\_ ADDRESS\_16, and PRIORITY\_8 for PDUs transmitted via J1939Tp.
 
-PRIORITY\_8 for PDUs received from J1939Tp.
+**Link time** X VARIANT-LINK-TIME, VARIANT-POST-BUILD
 
-PRIORITY\_8 for PDUs transmitted via J1939Tp.
+**Post-build time** --
 
-*Link time* X VARIANT-LINK-TIME
+**Parameter Name** J1939DcmDiagnosticMessageSupportChannelRef
 
-*Link time* X VARIANT-LINK-TIME
+**Post-build time** --
 
-*Post-build time* --
-
-*Post-build time* --
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-*Post-build time* --
-
-*Name* J1939DcmDiagnosticMessageSupportChannelRef
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE, VARIANT-
-
-*Description* Reference to J1939DcmChannel for which this diagnostic message is
-
-POST-BUILD
-
-POST-BUILD
-
-*Type* Reference to [ J1939DcmModeRule ]
-
-*Post-Build Variant* 
-
-*Class* 
-
-*Multiplicity* false *Post-Build Variant Value* false
-
-*Scope / Dependency* scope: ECU
-
-*Multiplicity* 1
-
-*Included Containers* 
-
-*Description* 
-
-*Configuration Parameters* 
-
-*Post-Build Variant Value* false
-
-*Scope / Dependency* scope: local
-
-J1939DcmRxPdu 0..1
-
-J1939DcmTxPdu 0..1
-
-<span id="page-72-0"></span>**10.2.7 J1939DcmRxPdu**
-
-*Container Name* J1939DcmRxPdu
-
-*SWS Item* **ECUC\_J1939Dcm\_00046 :** 
-
-J1939Tp.
-
-*SWS Item* **ECUC\_J1939Dcm\_00048 :** 
-
-*Parent Container* J1939DcmDiagnosticMessageSupport
+**Parent Container** J1939DcmDiagnosticMessageSupport
 
 supported.
 
-*Type* Reference to [ J1939DcmChannel ]
+**Type** Reference to J1939DcmChannel
 
-*Container Name Multiplicity Scope / Dependency* 
+**Scope / Dependency** scope: ECU
 
-*Multiplicity Configuration* 
+**Multiplicity** 1
 
-73 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**Value** false
 
-*SWS Item* **ECUC\_J1939Dcm\_00016 :** 
+**Scope / Dependency** scope: local
 
-*SWS Item* **ECUC\_J1939Dcm\_00017 :** 
+<span id="page-97-0"></span>10.2.7 **J1939DcmRxPdu**
 
-*Name* J1939DcmRxPduRef *Parent Container* J1939DcmRxPdu
+**Name** J1939DcmRxPdu
 
-*Type* Reference to [ Pdu ]
+**SWS Item** [ECUC\_J1939Dcm\_00046]
 
-*Description* The I-PDU identifier used for communication with PduR.
+**Parent** J1939DcmDiagnosticMessageSupport
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Name Multiplicity Scope / Dependency**
 
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+**Post-Build Variant** 
 
-*Link time* -- *Post-build time* --
+**Value Configuration** 
 
-*Description* Reference to the global Pdu element in the Ecuc module.
+**Included Containers**
 
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+**Container** 
 
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+J1939Dcm-RxPdu 0..1
+
+J1939Dcm-TxPdu 0..1
+
+**Container** 
+
+**Class**
+
+**SWS Item** [ECUC\_J1939Dcm\_00048]
+
+98 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+Contains parameters to configure the J1939DcmRxPdu.
+
+**Description** The I-PDU identifier used for communication with PduR.
+
+**Type** EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+**Link time** --
+
+**Post-build time** --
+
+**Description** Reference to the global Pdu element in the Ecuc module.
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Link time** X VARIANT-LINK-TIME
+
+**Post-build time** X VARIANT-POST-BUILD
+
+PRIORITY\_8 for PDUs received from J1939Tp.
+
+**SWS Item** [ECUC\_J1939Dcm\_00016]
+
+**Parameter Name** J1939DcmRxPduId
+
+**Parent Container** J1939DcmRxPdu
+
+This PDU consumes meta data items of type CAN\_ID\_32 for PDUs received from CanIf, and of type SOURCE\_ADDRESS\_16, TARGET\_ADDRESS\_16, and
+
+**Container**
+
+**Description**
+
+**Configuration Parameters**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value Configuration Class**
+
+**Post-Build Variant Value** false
+
+**Range** 0 .. 65535
+
+**Scope / Dependency** scope: ECU
+
+**Multiplicity** 1
+
+**Post-Build Variant Value** true
+
+**Value Configuration Class**
+
+**SWS Item** [ECUC\_J1939Dcm\_00017]
+
+**Parameter Name** J1939DcmRxPduRef
+
+**Parent Container** J1939DcmRxPdu
+
+**Type** Reference to Pdu
+
+**Scope / Dependency** scope: local
+
+99 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**No Included Containers**
+
+**Container** 
+
+**Description**
+
+**Parent** 
+
+<span id="page-99-0"></span>10.2.8 **J1939DcmTxPdu**
+
+**Name** J1939DcmTxPdu
+
+**Configuration Parameters**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value Configuration Class**
+
+**Post-Build Variant Value** false
+
+**Range** 0 .. 65535
+
+**Scope / Dependency** scope: ECU
+
+**SWS Item** [ECUC\_J1939Dcm\_00043]
+
+**Parameter Name** J1939DcmTxPduRef
+
+**Parent Container** J1939DcmTxPdu
+
+**SWS Item** [ECUC\_J1939Dcm\_00045]
+
+**Container** J1939DcmDiagnosticMessageSupport
+
+**SWS Item** [ECUC\_J1939Dcm\_00044]
+
+**Parameter Name** J1939DcmTxPduId
+
+**Parent Container** J1939DcmTxPdu
 
 Contains parameters to configure the J1939DcmTxPdu.
 
-This PDU produces meta data items of type CAN\_ID\_32 for PDUs transmitted via CanIf, and of type SOURCE\_ADDRESS\_16,
+PRIORITY\_8 for PDUs transmitted via J1939Tp.
 
-TARGET\_ADDRESS\_16, and PRIORITY\_8 for PDUs transmitted via
+**Description** The I-PDU identifier used to identify the Tx message.
 
-*Name* J1939DcmRxPduId *Parent Container* J1939DcmRxPdu
+**Type** EcucIntegerParamDef (Symbolic Name generated for this parameter)
 
-*Multiplicity* 1
+**Link time** --
 
-*Default value* -- *Post-Build Variant Value* false
+**Post-build time** --
 
-*Multiplicity* 1
+**Pre-compile time** X All Variants
 
-*No Included Containers* 
+This PDU produces meta data items of type CAN\_ID\_32 for PDUs transmitted via CanIf, and of type SOURCE\_ADDRESS\_16, TARGET\_ADDRESS\_16, and
 
-*Description* 
+100 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-*Configuration Parameters* 
+**Description** Reference to the global Pdu element in the Ecuc module.
 
-*Multiplicity* 1
+**Pre-compile time** X VARIANT-PRE-COMPILE
 
-*Default value* -- *Post-Build Variant Value* false
+**Link time** X VARIANT-LINK-TIME
 
-*Range* 0 .. 65535
-
-*Post-Build Variant Value* true
-
-*Scope / Dependency* scope: local
-
-<span id="page-73-0"></span>**10.2.8 J1939DcmTxPdu**
-
-*Container Name* J1939DcmTxPdu
-
-*SWS Item* **ECUC\_J1939Dcm\_00045 :** 
-
-*SWS Item* **ECUC\_J1939Dcm\_00044 :** 
-
-*Name* J1939DcmTxPduId *Parent Container* J1939DcmTxPdu
-
-J1939Tp.
-
-*Description* The I-PDU identifier used to identify the Tx message.
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Range* 0 .. 65535
-
-*Scope / Dependency* scope: ECU
-
-74 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-*Link time* --
-
-*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
-
-*Post-build time* --
-
-*Description* Reference to the global Pdu element in the Ecuc module.
-
-*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
-
-J1939DcmLogicalOperator: EcucEnumerationParamDef lowerMultiplicity = 0 upperMultiplicity = 1
-
-J1939DcmArgumentRef: EcucChoiceReferenceDef upperMultiplicity = \* lowerMultiplicity = 1 requiresIndex = true
-
-J1939DcmConditionType: EcucEnumerationParamDef lowerMultiplicity = 1 upperMultiplicity = 1
-
-lowerMultiplicity = 0 upperMultiplicity = 1 destinationType = MODE-DECLARATION
-
-lowerMultiplicity = 0 upperMultiplicity = 1 destinationType = MODE-DECLARATION destinationContext = MODE-DECLARATION-GROUP-PROTOTYPE
-
-J1939DcmSwcSRDataElementRef: EcucReferenceDef upperMultiplicity = 1 lowerMultiplicity = 0
-
-+destination +reference
-
-J1939DcmSwcSRDataElementValue: EcucChoiceContainerDef
-
-+subContainer
-
-<span id="page-74-0"></span>**10.2.9 J1939DcmProcessingConditions**
-
-*Container Name Multiplicity Scope / Dependency* 
-
-of the J1939Dcm
-
-*SWS Item* **ECUC\_J1939Dcm\_00052 :**  *Container Name* J1939DcmProcessingConditions
-
-*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
-
-> J1939DCM\_AND: EcucEnumerationLiteralDef J1939DCM\_OR: EcucEnumerationLiteralDef
+J1939DCM\_AND: EcucEnumerationLiteralDef J1939DCM\_OR: EcucEnumerationLiteralDef
 
 J1939DcmModeRuleNrcValue: EcucIntegerParamDef lowerMultiplicity = 0 upperMultiplicity = 1 min = 1 max = 255
 
@@ -4374,13 +6020,13 @@ destinationContext = ROOT-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE P-PORT
 
 +subContainer
 
-or an environmental conditions which can be used as
-
 J1939DcmSwcSRDataElementPrimitive: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1 J1939DcmSwcSRDataElementArray: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
 +choice
 
 +choice
+
+**Post-build time** X VARIANT-POST-BUILD
 
 J1939DCM\_EQUALS\_NOT: EcucEnumerationLiteralDef
 
@@ -4394,25 +6040,55 @@ J1939DcmSwcSRDataElementArrayElementIndex: EcucIntegerParamDef J1939DcmSwcSRData
 
 +parameter +parameter
 
-*Scope / Dependency* scope: ECU
+**Multiplicity** 1
 
-*Multiplicity* 1
+**Post-Build Variant Value** true
 
-*No Included Containers* 
+**Value Configuration Class**
+
+**No Included Containers**
 
 +subContainer
 
 +subContainer
-
-*Configuration Parameters* 
-
-*Included Containers* 
 
 J1939DcmProcessingConditions: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-*Post-Build Variant Value* true
+**Parent** 
 
-*Scope / Dependency* scope: local
+**Type** Reference to Pdu
+
+**Scope / Dependency** scope: local
+
+J1939DcmLogicalOperator: EcucEnumerationParamDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+J1939DcmArgumentRef: EcucChoiceReferenceDef upperMultiplicity = \* lowerMultiplicity = 1 requiresIndex = true
+
+J1939DcmConditionType: EcucEnumerationParamDef lowerMultiplicity = 1 upperMultiplicity = 1
+
+lowerMultiplicity = 0 upperMultiplicity = 1 destinationType = MODE-DECLARATION
+
+lowerMultiplicity = 0 upperMultiplicity = 1 destinationType = MODE-DECLARATION destinationContext = MODE-DECLARATION-GROUP-PROTOTYPE
+
+J1939DcmSwcSRDataElementRef: EcucReferenceDef upperMultiplicity = 1 lowerMultiplicity = 0
+
++destination +reference
+
+J1939DcmSwcSRDataElementValue: EcucChoiceContainerDef
+
++subContainer
+
+<span id="page-100-0"></span>10.2.9 **J1939DcmProcessingConditions**
+
+**SWS Item** [ECUC\_J1939Dcm\_00052]
+
+**Container** J1939DcmConfigSet
+
+**Configuration Parameters**
+
+**Container Name** J1939DcmProcessingConditions
+
+J1939Dcm
 
 J1939DcmModeCondition: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
@@ -4432,525 +6108,647 @@ J1939DcmModeCondition: EcucParamConfContainerDef lowerMultiplicity = 1 upperMult
 
 J1939DcmModeRule: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
 
-*SWS Item* **ECUC\_J1939Dcm\_00043 :** 
+101 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-*Name* J1939DcmTxPduRef *Parent Container* J1939DcmTxPdu
+**Description** This container contains the configuration for mode arbitration functionality of the
 
-*Type* Reference to [ Pdu ]
+This container contains the configuration of a mode condition or an environmental conditions which can be used as argument in J1939Dcm
 
-75 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+Please note that the J1939Dcm acts as well as mode manager. Therefore the references J1939DcmSwcModeRef or one J1939Dcm BswModeRef might point to provided ModeDeclarationGroupPrototypes of the J1939Dcm itself as well as to provided ModeDeclarationGroup
 
-J1939DcmModeCondition 1..\* This container contains the configuration of a mode condition
+Ref only the J1939DcmConditionType J1939DCM\_EQUALS or
 
-*Description* This container contains the configuration for mode arbitration functionality
+This container contains the configuration of a mode rule which represents a logical expression with J1939DcmModeConditions or
 
-One J1939DcmModeCondition shall contain either one J1939DcmSwcModeRef or one J1939DcmBswModeRef or
+Prototypes of other Bsw Modules or software components.
 
-Please note that the J1939Dcm acts as well as mode
+J1939DCM\_EQUALS\_NOT are applicable.
 
-one J1939DcmBswModeRef might point to provided
+other J1939DcmModeRules as arguments.
 
-In case of a configured J1939DcmSwcModeRef or
+ConditionType are possible.
 
-manager. Therefore the references J1939DcmSwcModeRef or
+One J1939DcmModeCondition shall contain either one J1939DcmSwc ModeRef or one J1939DcmBswModeRef or one J1939DcmSwcSRData
 
-ModeDeclarationGroupPrototypes of the J1939Dcm itself as well as to provided ModeDeclarationGroupPrototypes of other
+In case of a configured J1939DcmSwcModeRef or J1939DcmBswMode
 
-J1939DcmBswModeRef only the J1939DcmConditionType J1939DCM\_EQUALS or J1939DCM\_EQUALS\_NOT are
+In case of J1939DcmSwcSRDataElementRef all literals of J1939Dcm
 
-In case of J1939DcmSwcSRDataElementRef all literals of
+All arguments are processed with the operator defined by DcmLogical Operator, for instance: Argument\_A AND Argument\_B AND Argument\_
 
-This container contains the configuration of a mode rule which
+**Included Containers**
 
-J1939DcmModeConditions or other J1939DcmModeRules as
+**Name Multiplicity Scope / Dependency**
 
-All arguments are processed with the operator defined by
+ModeRules.
 
-Argument\_A AND Argument\_B AND Argument\_C
+ElementRef.
 
-This container contains the configuration of a mode condition or an environmental conditions which can be used as argument in
+C
 
-J1939DcmSwcModeRef or one J1939DcmBswModeRef or one
+<span id="page-101-0"></span>10.2.10 **J1939DcmModeCondition**
 
-Please note that the J1939Dcm acts as well as mode manager. Therefore the references J1939DcmSwcModeRef or one J1939DcmBswModeRef might point to provided ModeDeclarationGroupPrototypes of the
+**SWS Item** [ECUC\_J1939Dcm\_00071]
 
-J1939Dcm itself as well as to provided ModeDeclarationGroupPrototypes
+**Name** J1939DcmModeCondition
 
-One J1939DcmModeCondition shall contain either one
+**Container** J1939DcmProcessingConditions
 
-of other Bsw Modules or software components.
-
-In case of a configured J1939DcmSwcModeRef or
-
-J1939DcmBswModeRef only the J1939DcmConditionType
-
-In case of J1939DcmSwcSRDataElementRef all literals of
-
-J1939DCM\_EQUALS or J1939DCM\_EQUALS\_NOT are applicable.
-
-argument in J1939DcmModeRules.
-
-one J1939DcmSwcSRDataElementRef.
-
-Bsw Modules or software components.
-
-J1939DcmConditionType are possible.
-
-represents a logical expression with
-
-DcmLogicalOperator, for instance:
+components.
 
 applicable.
 
-arguments.
+are possible.
 
-J1939DcmModeRules.
+**Container** 
 
-J1939DcmSwcSRDataElementRef.
+J1939Dcm-Mode-Condition
 
-J1939DcmModeRule 1..\*
+J1939Dcm-ModeRule 1..\*
 
-*Description* 
+**Container** 
 
-*Configuration Parameters* 
+**Description**
 
-*SWS Item* **ECUC\_J1939Dcm\_00057 :**  *Name* J1939DcmConditionType
+**Parent** 
 
-<span id="page-75-0"></span>**10.2.10 J1939DcmModeCondition**
+1..\*
 
-*SWS Item* **ECUC\_J1939Dcm\_00071 :**  *Container Name* J1939DcmModeCondition
+102 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-76 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+This container contains the configuration of a mode condition or an environmental
 
-J1939DcmConditionType are possible.
+One J1939DcmModeCondition shall contain either one J1939DcmSwcModeRef or
 
-*Description* This parameter specifies what kind of comparison that is made for the evaluation of
+In case of a configured J1939DcmSwcModeRef or J1939DcmBswModeRef only the J1939DcmConditionType J1939DCM\_EQUALS or J1939DCM\_EQUALS\_NOT are
 
-*Pre-compile time* X All Variants
+In case of J1939DcmSwcSRDataElementRef all literals of J1939DcmConditionType
 
-*Description* This parameter references a mode of a ModeDeclarationGroupPrototype
+conditions which can be used as argument in J1939DcmModeRules.
 
-*Pre-compile time* X All Variants
+one J1939DcmBswModeRef or one J1939DcmSwcSRDataElementRef. Please note that the J1939Dcm acts as well as mode manager. Therefore the references J1939DcmSwcModeRef or one J1939DcmBswModeRef might point to provided ModeDeclarationGroupPrototypes of the J1939Dcm itself as well as to provided ModeDeclarationGroupPrototypes of other Bsw Modules or software
 
-provided by a Basic Software Module used for the condition.
+**Configuration Parameters**
+
+**Multiplicity** 1
+
+**Range**
+
+**Class**
+
+**Description**
+
+**Multiplicity** 0..1
+
+**Multiplicity** false
+
+**Post-Build Variant** false
+
+**Post-Build Variant** 
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Value** false
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_J1939Dcm\_00059]
+
+**Parameter Name** J1939DcmBswModeRef
+
+**Parent Container** J1939DcmModeCondition
+
+**SWS Item** [ECUC\_J1939Dcm\_00057]
+
+**Parameter Name** J1939DcmConditionType
+
+**Parent Container** J1939DcmModeCondition
+
+**Type** EcucEnumerationParamDef
+
+**Description** This parameter specifies what kind of comparison that is made for the
+
+J1939DCM\_EQUALS --
+
+J1939DCM\_EQUALS\_NOT --
+
+J1939DCM\_GREATER\_OR\_EQUAL --
+
+J1939DCM\_GREATER\_THAN --
+
+J1939DCM\_LESS\_OR\_EQUAL --
+
+J1939DCM\_LESS\_THAN --
+
+**Link time** --
+
+**Post-build time** --
+
+**Pre-compile time** X All Variants
+
+This parameter references a mode of a ModeDeclarationGroupPrototype
 
 Please note that such ModeDeclarationGroupPrototype are owned by a Basic Software Module Description in the role providedModeGroup.
 
-J1939DCM\_EQUALS\_NOT -- J1939DCM\_GREATER\_OR\_EQUAL -- J1939DCM\_GREATER\_THAN -- J1939DCM\_LESS\_OR\_EQUAL -- J1939DCM\_LESS\_THAN --
+provided by a Basic Software Module used for the condition.
 
-*Link time* -- *Post-build time* --
+evaluation of the mode condition.
 
-*Type* Instance reference to [ MODE-DECLARATION context: MODE-DECLARATION-GROUP-PROTOTYPE ]
+103 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-> *Link time* -- *Post-build time* --
+**Type** Instance reference to MODE-DECLARATION context: MODE-DECLARATION-GROUP-PROTOTYPE
 
-> *Link time* -- *Post-build time* --
+**Pre-compile time** X All Variants
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Pre-compile time** X All Variants
 
-*Parent Container* J1939DcmModeCondition
+Instance reference to MODE-DECLARATION context: ROOT-SW-
 
-*Type* EcucEnumerationParamDef
+PROTOTYPE MODE-DECLARATION-GROUP-PROTOTYPE
 
-scope: local
+**Pre-compile time** X All Variants
 
-*SWS Item* **ECUC\_J1939Dcm\_00059 :**  *Name* J1939DcmBswModeRef *Parent Container* J1939DcmModeCondition
+**Pre-compile time** X All Variants
 
-*Multiplicity* 1
+**Link time** --
 
-*Post-Build Variant Value* false
+**Post-build time** --
 
-*Multiplicity* 0..1
+**Link time** --
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Post-build time** --
 
-*Scope / Dependency* scope: local
+COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE P-PORT-
 
-*Multiplicity* 0..1
+**Link time** --
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Post-build time** --
 
-*Multiplicity Configuration* 
+**Link time** --
 
-*Post-Build Variant* 
+**Post-build time** --
 
-*Class* 
+**Description** This parameter references a mode in a particular mode request port of a software component that is used for the condition.
 
-*SWS Item* **ECUC\_J1939Dcm\_00058 :**  *Name* J1939DcmSwcModeRef *Parent Container* J1939DcmModeCondition
+**Value**
 
-*Multiplicity Configuration* 
+**Class**
 
-*Post-Build Variant* 
+**Type**
 
-*Class* 
+**Multiplicity** 
 
-*Configuration* 
+**Configuration Class**
 
-*Value* 
+**Value Configuration** 
 
-*Class* 
+**Multiplicity** 0..1
 
-*Scope / Dependency*  the mode condition.
+**Post-Build Variant Multiplicity** false
 
-*Range* J1939DCM\_EQUALS --
+**Post-Build Variant Value** false
 
-77 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**Multiplicity Configuration** 
 
-*Pre-compile time* X All Variants
+**Class**
 
-*Description* This parameter references a mode in a particular mode request port of a software component that is used for the condition.
+**Value** 
 
-> COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE P-PORT-PROTOTYPE MODE-DECLARATION-GROUP-PROTOTYPE ]
+**Class**
 
-*Type* Instance reference to [ MODE-DECLARATION context: ROOT-SW-
+**Scope /** 
 
-*Link time* -- *Post-build time* --
+**Configuration** 
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Dependency** scope: local
 
-It is possible to reference a S/R Receiver-Port to read physical values and compare (equal, greater, less,...) them with a configured value that is
+**SWS Item** [ECUC\_J1939Dcm\_00060]
 
-<sup>1</sup>This container contains the configuration of a S/R
+**Parent Container** J1939DcmModeCondition
+
+**Parameter Name** J1939DcmSwcSRDataElementRef
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_J1939Dcm\_00058]
+
+**Parameter Name** J1939DcmSwcModeRef
+
+**Parent Container** J1939DcmModeCondition
+
+104 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+This container contains the configuration of a S/R
+
+Reference to environmental conditions. It is possible to reference a S/R Receiver-Port to read physical values and compare (equal, greater, less,...) them with a configured value that is defined by J1939DcmSwcSRDataElement
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+compare value.
+
+**Description**
+
+**Multiplicity** 0..1
+
+**Post-Build Variant Multiplicity** false
+
+**Post-Build Variant Value** false
+
+**Multiplicity Configuration** 
+
+**Class**
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Configuration** 
+
+**Included Containers**
+
+J1939DcmSwcSRData-
+
+**Container Choices**
+
+J1939DcmSwcSRData-
+
+**Dependency** scope: local
+
+ElementValue <sup>1</sup>
+
+Value.
+
+**Type** Reference to J1939DcmDspExternalSRDataElementClass
+
+**Link time** --
+
+**Post-build time** --
+
+**Link time** --
+
+**Post-build time** --
+
+**Container Name Multiplicity Scope / Dependency**
+
+<span id="page-104-0"></span>10.2.11 **J1939DcmSwcSRDataElementValue**
+
+**Choice Container Name** J1939DcmSwcSRDataElementValue
+
+**Container Name Multiplicity Scope / Dependency**
+
+**SWS Item** [ECUC\_J1939Dcm\_00074]
+
+**Parent Container** J1939DcmModeCondition
+
+105 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+data element compare value.
+
+ElementArray 0..1 This container contains the configuration of a array SR
+
+**Description** This container contains the configuration of a S/R compare value.
+
+ElementPrimitive 0..1 This container contains the configuration of a primitive
+
+**Description** This container contains the configuration of a array SR data element compare
+
+ElementArrayElement 0..\* This container contains the configuration of a array
+
+**Description** This container contains the configuration of a array element SR data element
+
+**Parameter Name** J1939DcmSwcSRDataElementArrayElementIndex
+
+**Parent Container** J1939DcmSwcSRDataElementArrayElement
+
+**Description** Index to an array SR data element.
+
+element SR data element compare value.
+
+<span id="page-105-0"></span>10.2.12 **J1939DcmSwcSRDataElementArray**
+
+**Container Name Multiplicity Scope / Dependency**
+
+**Name** J1939DcmSwcSRDataElementArrayElement
+
+**SWS Item** [ECUC\_J1939Dcm\_00078]
+
+**Container** J1939DcmSwcSRDataElementArray
+
+compare value.
+
+<span id="page-105-1"></span>10.2.13 **J1939DcmSwcSRDataElementArrayElement**
+
+**SWS Item** [ECUC\_J1939Dcm\_00076]
+
+value.
+
+**SWS Item** [ECUC\_J1939Dcm\_00080]
+
+**Configuration Parameters**
+
+**Included Containers**
+
+J1939DcmSwcSRData-
+
+**Configuration Parameters**
+
+**Multiplicity** 1
+
+**Container** 
+
+**Parent** 
+
+**Container Name** J1939DcmSwcSRDataElementArray
+
+**Container** J1939DcmSwcSRDataElementValue
 
 SR data element compare value.
 
-0..1 This container contains the configuration of a primitive SR data element compare value.
+J1939DcmSwcSRData-
 
-*Link time* -- *Post-build time* --
+**Parent** 
 
-*Type* Reference to [ J1939DcmDspExternalSRDataElementClass ]
+106 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-*Link time* -- *Post-build time* --
+**Pre-compile time** X All Variants
 
-*Link time* -- *Post-build time* --
+**Pre-compile time** X All Variants
 
-*Description* This container contains the configuration of a S/R compare value.
+**Link time** --
 
-J1939DcmSwcSRDataElementArray 0..1 This container contains the configuration of a array
+**Post-build time** --
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Link time** --
 
-*Container Name Multiplicity Scope / Dependency* 
+**Post-build time** --
 
-<span id="page-77-0"></span>**10.2.11 J1939DcmSwcSRDataElementValue**
+**Type** EcucIntegerParamDef
 
-*Choice container Name* J1939DcmSwcSRDataElementValue
+**Default value** --
 
-<span id="page-77-1"></span>**10.2.12 J1939DcmSwcSRDataElementArray**
+**Multiplicity** 1
 
-*Container Name* J1939DcmSwcSRDataElementArray
+**Default value** --
 
-compare value.
+**Value Configuration Class**
 
-*SWS Item* **ECUC\_J1939Dcm\_00076 :** 
+**Scope / Dependency**
 
-*Container Name Multiplicity Scope / Dependency* 
+**No Included Containers**
 
-*SWS Item* **ECUC\_J1939Dcm\_00074 :** 
+**Parent** 
 
-defined by J1939DcmSwcSRDataElementValue.
+**Post-Build Variant Value** false
 
-*Pre-compile time* X All Variants
+**SWS Item** [ECUC\_J1939Dcm\_00075]
 
-compare value.
+**Container Name** J1939DcmSwcSRDataElementPrimitive
 
-*Scope / Dependency* scope: local
+**Container** J1939DcmSwcSRDataElementValue
 
-*Multiplicity* 0..1
+**Value Configuration Class**
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Scope / Dependency**
 
-*Scope / Dependency* scope: local
+**Post-Build Variant Value** false
 
-J1939DcmSwcSRDataElementValu
+**Range** 0 .. 18446744073709551615
 
-J1939DcmSwcSRDataElementPrimitiv
+**SWS Item** [ECUC\_J1939Dcm\_00079]
 
-*Configuration Parameters* 
+**Type** EcucIntegerParamDef
 
-*Multiplicity Configuration* 
+**Range** 0 .. 18446744073709551615
 
-*Post-Build Variant* 
+<span id="page-106-0"></span>10.2.14 **J1939DcmSwcSRDataElementPrimitive**
 
-*Included Containers* 
+**Parameter Name** J1939DcmSwcSRDataElementArrayElementValue
 
-*Container Choices* 
+**Description** Value of an array SR data element compare value.
 
-*Class* 
+**Parent Container** J1939DcmSwcSRDataElementArrayElement
 
-e
+107 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-e
+**Pre-compile time** X All Variants
 
-*SWS Item* **ECUC\_J1939Dcm\_00060 :**  *Name* J1939DcmSwcSRDataElementRef
+**Link time** --
 
-*Description* Reference to environmental conditions.
+**Post-build time** --
 
-*Parent Container* J1939DcmModeCondition
+This container contains the configuration of a mode rule which represents a logical expression with J1939DcmModeConditions or other J1939DcmModeRules as
 
-78 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+All arguments are processed with the operator defined by DcmLogicalOperator, for
 
-*Description* This container contains the configuration of a array SR data element
+**Description** This container contains the configuration of a primitive SR data element compare
 
-array element SR data element compare value.
+value.
 
-*Included Containers* 
+**SWS Item** [ECUC\_J1939Dcm\_00077]
 
-*Configuration Parameters* 
+**Type** EcucIntegerParamDef
 
-*Multiplicity* 1
+**Range** 0 .. 18446744073709551615
 
-*Range* 0 ..
+**Parameter Name** J1939DcmSwcSRDataElementPrimitiveValue
 
-*Default value* -- *Post-Build Variant Value* false
+**Description** Reference to a primitive SR data element compare value.
 
-*Multiplicity* 1
+**Parent Container** J1939DcmSwcSRDataElementPrimitive
 
-*Range* 0 ..
+**Configuration Parameters**
 
-*Default value* -- *Post-Build Variant Value* false
+**Multiplicity** 1
 
-*Scope / Dependency* 
+**Default value** --
 
-*No Included Containers* 
+**Value Configuration Class**
 
-*Scope / Dependency* 
+**Scope / Dependency**
 
-J1939DcmSwcSRDataElementArrayElemen
+**No Included Containers**
 
-*SWS Item* **ECUC\_J1939Dcm\_00080 :** 
+**Container** 
 
-*SWS Item* **ECUC\_J1939Dcm\_00078 :** 
+**Description**
 
-*SWS Item* **ECUC\_J1939Dcm\_00079 :** 
+**Configuration Parameters**
 
-*Type* EcucIntegerParamDef
+**Parent** 
 
-*Type* EcucIntegerParamDef
+**Post-Build Variant Value** false
 
-*Description* Index to an array SR data element.
+<span id="page-107-0"></span>10.2.15 **J1939DcmModeRule**
 
-*Container Name Multiplicity Scope / Dependency* 
+**SWS Item** [ECUC\_J1939Dcm\_00053]
 
-<span id="page-78-0"></span>**10.2.13 J1939DcmSwcSRDataElementArrayElement**
+**Container** J1939DcmProcessingConditions
 
-element compare value.
+**SWS Item** [ECUC\_J1939Dcm\_00054]
 
-*Name* J1939DcmSwcSRDataElementArrayElementIndex *Parent Container* J1939DcmSwcSRDataElementArrayElement
+arguments.
 
-18446744073709551615
+**Name** J1939DcmModeRule
 
-*Link time* -- *Post-build time* --
+108 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-*Value Configuration Class Pre-compile time* X All Variants
+instance: Argument\_A AND Argument\_B AND Argument\_C
 
-*Name* J1939DcmSwcSRDataElementArrayElementValue *Parent Container* J1939DcmSwcSRDataElementArrayElement *Description* Value of an array SR data element compare value.
+This parameter specifies the logical operator to be used in the logical expression. If the expression only consists of a single condition this
 
-18446744073709551615
+**Pre-compile time** X All Variants
 
-*Link time* -- *Post-build time* --
+**Pre-compile time** X All Variants
 
-*Value Configuration Class Pre-compile time* X All Variants
+**Parameter Name** J1939DcmLogicalOperator
 
-<span id="page-78-1"></span>**10.2.14 J1939DcmSwcSRDataElementPrimitive**
+**Type** EcucEnumerationParamDef
 
-*Container Name* J1939DcmSwcSRDataElementPrimitive
+parameter shall not be used.
 
-*SWS Item* **ECUC\_J1939Dcm\_00075 :** 
-
-*Container Name* J1939DcmSwcSRDataElementArrayElement
-
-t 0..\* This container contains the configuration of a
-
-*Description* This container contains the configuration of a array element SR data
-
-79 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-This container contains the configuration of a mode rule which represents
-
-a logical expression with J1939DcmModeConditions or other
-
-the expression only consists of a single condition this parameter shall not be used.
-
-All arguments are processed with the operator defined by
-
-Argument\_A AND Argument\_B AND Argument\_C
-
-*Description* This parameter specifies the logical operator to be used in the logical expression. If
-
-*Description* This container contains the configuration of a primitive SR data element
-
-compare value.
-
-*Name* J1939DcmSwcSRDataElementPrimitiveValue *Parent Container* J1939DcmSwcSRDataElementPrimitive
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Description* Reference to a primitive SR data element compare value.
-
-18446744073709551615
-
-*Link time* -- *Post-build time* --
-
-J1939DcmModeRules as arguments.
-
-DcmLogicalOperator, for instance:
+J1939DCM\_AND --
 
 J1939DCM\_OR --
 
-*Link time* -- *Post-build time* --
+**Link time** --
 
-*Link time* -- *Post-build time* --
+**Post-build time** --
 
-*SWS Item* **ECUC\_J1939Dcm\_00077 :** 
+**Link time** --
 
-*Type* EcucIntegerParamDef
+**Post-build time** --
 
-<span id="page-79-0"></span>**10.2.15 J1939DcmModeRule**
+**Parent Container** J1939DcmModeRule
 
-*SWS Item* **ECUC\_J1939Dcm\_00054 :**  *Name* J1939DcmLogicalOperator *Parent Container* J1939DcmModeRule
+**Description**
 
-*Type* EcucEnumerationParamDef
+**Range**
 
-*Range* J1939DCM\_AND --
+**Multiplicity** 0..1
 
-*SWS Item* **ECUC\_J1939Dcm\_00053 :**  *Container Name* J1939DcmModeRule
+**Post-Build Variant** 
 
-*Configuration Parameters* 
+**Post-Build Variant** 
 
-*Multiplicity* 1
+**Configuration Class**
 
-*Range* 0 ..
+**Value Configuration** 
 
-*Default value* -- *Post-Build Variant Value* false
+**Dependency** scope: local
 
-*Scope / Dependency* 
+**Multiplicity** 0..1
 
-*Description* 
+**Range** 1 .. 255
 
-*Configuration Parameters* 
+**Default value** --
 
-*Multiplicity* 0..1
+**Multiplicity** false
 
-*Post-Build Variant Multiplicity* false
+**Post-Build Variant Value** false
 
-*Post-Build Variant Value* false
+**Post-Build Variant** 
 
-*Multiplicity Configuration* 
+**SWS Item** [ECUC\_J1939Dcm\_00056]
 
-*Configuration* 
+**Parent Container** J1939DcmModeRule
 
-*Class* 
+**Type** EcucIntegerParamDef
 
-*Value* 
+**Parameter Name** J1939DcmModeRuleNrcValue
 
-*Class* 
+**Multiplicity** 
 
-*No Included Containers* 
+**Class**
 
-80 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+**Scope /** 
 
-*Pre-compile time* X All Variants
+**Multiplicity** false
 
-*Pre-compile time* X All Variants
+**Value** false
 
-*Scope / Dependency*  scope: local
+109 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-*SWS Item* **ECUC\_J1939Dcm\_00056 :**  *Name* J1939DcmModeRuleNrcValue
-
-*Description* Optional parameter which defines the NRC to be sent in case the mode
-
-*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME
-
-*Link time* X VARIANT-LINK-TIME
+**Description** Optional parameter which defines the NRC to be sent in case the mode
 
 rule condition is not valid.
 
-*Post-build time* -- *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+**Pre-compile time** X VARIANT-PRE-COMPILE
 
-*Post-build time* --
+**Pre-compile time** X VARIANT-PRE-COMPILE
 
-rule serving as sub-expression.
+This is a choice reference either to a mode condition or a an other mode
 
-*Link time* -- *Post-build time* --
+**Link time** X VARIANT-LINK-TIME
 
-*Link time* -- *Post-build time* --
+**Link time** X VARIANT-LINK-TIME
 
-> lowerMultiplicity = 1 upperMultiplicity = 1
+**Post-build time** --
 
-lowerMultiplicity = 1 upperMultiplicity = 1
+**Post-build time** --
 
-lowerMultiplicity = 1 upperMultiplicity = 1
+rule serving as sub-expression. **Attributes:** requiresIndex=true
 
-destinationType = AUTOSAR-DATA-PROTOTYPE
+**Type** Choice reference to [ J1939DcmModeCondition, J1939DcmModeRule ]
 
-destinationType = APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE
+**Link time** --
 
-*Description* This is a choice reference either to a mode condition or a an other mode
+**Post-build time** --
 
-*Type* Choice reference to [ J1939DcmModeCondition , J1939DcmModeRule ]
+**Link time** --
 
-*Pre-compile time* X All Variants
+**Post-build time** --
 
-*Parent Container* J1939DcmModeRule
+**Pre-compile time** X All Variants
 
-*Type* EcucIntegerParamDef
+**Pre-compile time** X All Variants
 
-*Multiplicity* 0..1
+**Multiplicity** 
 
-*Post-Build Variant* 
+**Class**
 
-*Class* 
+**Description**
 
-*Range* 1 .. 255 *Default value* --
+**Post-Build Variant** 
 
-*Multiplicity* false *Post-Build Variant Value* false
+**Post-Build Variant** 
 
-*Scope / Dependency* scope: ECU
+**Configuration Class**
 
-*Multiplicity* 1..\*
+**Value Configuration** 
 
-*Multiplicity* false *Post-Build Variant Value* false
+**No Included Containers**
 
-*Scope / Dependency* scope: local
+**Multiplicity** 
 
-J1939DcmSubElementInDataElementInstance: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+**Class**
 
-+choice +reference
+**Multiplicity** 1..\*
 
-+choice +reference
+**Multiplicity** false
 
-+reference +choice
+**Value** false
 
-J1939DcmDataElementInstance: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+**Scope / Dependency** scope: local
 
-J1939DcmSubElementInImplDataElementInstance: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+**Configuration Class**
 
-*Multiplicity Configuration* 
+**Value Configuration** 
 
-*No Included Containers* 
+**Scope / Dependency** scope: ECU
 
-J1939DcmDspExternalSRDataElementClass: EcucChoiceContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+**SWS Item** [ECUC\_J1939Dcm\_00055]
 
-*Post-Build Variant* 
+**Parameter Name** J1939DcmArgumentRef
 
-*Class* 
+**Parent Container** J1939DcmModeRule
 
-*SWS Item* **ECUC\_J1939Dcm\_00055 :**  *Name* J1939DcmArgumentRef *Parent Container* J1939DcmModeRule
-
-**Attributes:**
-
-requiresIndex=true
-
-*Value Configuration Class Pre-compile time* X All Variants
-
-*Multiplicity Configuration* 
-
-81 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-destinationType = IMPLEMENTATION-DATA-TYPE-ELEMENT
-
-J1939DcmDataElementInstanceRef: EcucInstanceReferenceDef
+110 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 J1939DcmSubElementInDataElementInstanceRef: EcucInstanceReferenceDef
 
@@ -4960,216 +6758,274 @@ J1939DcmSubElementInImplDataElementInstanceRef: EcucInstanceReferenceDef
 
 destinationContext = ROOT-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE PORT-PROTOTYPE AUTOSAR-DATA-PROTOTYPE IMPLEMENTATION-DATA-TYPE-ELEMENT\*
 
-destinationContext = ROOT-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE PORT-PROTOTYPE
-
-This container defines the source of data in a provided port which shall be read respectively the target of data in a required port which shall be
-
-<span id="page-81-0"></span>**10.2.16 J1939DcmDspExternalSRDataElementClass**
-
-This container shall contain either one
-
-J1939DcmDataElementInstance
-
-*Container Name Multiplicity Scope / Dependency* 
-
-ImplementationDataType.
-
-J1939DcmSubElementInDataElementInstance
-
-J1939DcmSubElementInImplDataElementInstance
-
-0..1
-
-is typed with an ApplicationPrimitveDataType or an
-
-Instance Reference to the primitive data in a port where the data element
-
-Supported are VariableDataPrototypes in SenderReceiverInterfaces and NvDataInterfaces and ParameterDataPrototypes in ParameterInterfaces
-
-This reference is applicable if the AutosarDataPrototype is typed with a ApplicationPrimitiveDataType of category VALUE or BOOLEAN or if the AutosarDataPrototype is typed with a ImplementationDataType of category
-
-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE
-
-VALUE or TYPE\_REFERENCE that in turn boils down to VALUE
-
-*Choice container Name* J1939DcmDspExternalSRDataElementClass
-
-written.
-
-OR
-
-OR
-
-J1939DcmDataElementInstance 0..1
-
-J1939DcmSubElementInDataElementInstance 0..1
-
-<span id="page-81-1"></span>**10.2.17 J1939DcmDataElementInstance**
-
-*SWS Item* **ECUC\_J1939Dcm\_00064 :**  *Container Name* J1939DcmDataElementInstance
-
-*SWS Item* **ECUC\_J1939Dcm\_00067 :** 
-
-*Name* J1939DcmDataElementInstanceRef *Parent Container* J1939DcmDataElementInstance
-
-(read only).
-
-PORT-PROTOTYPE ]
-
-J1939DcmSubElementInImplDataElementInstanc
-
-reference.
-
-*SWS Item* **ECUC\_J1939Dcm\_00062 :** 
-
-*Description* 
-
-*Container Choices* 
-
-e
-
-*Description* 
-
-*Configuration Parameters* 
-
-*Multiplicity* 1
-
-82 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
-
-*Type* Instance reference to [ AUTOSAR-DATA-PROTOTYPE context: ROOT-
-
-*Description* Instance Reference to the primitive data which shall be read or written.
-
-Manager for SAE J1939 AUTOSAR CP Release 4.4.0
-
 Instance Reference to the primitive data in a port where the data element is typed with an ApplicationPrimitveDataType or
 
-Instance Reference to the primitve subelement (at any level) of composite data in a port where the data element is typed with an ApplicationCompositeDataType.
+Instance Reference to the primitve sub-element (at any level) of composite data in a port where the data element is typed
 
-Instance Reference to the primitve subelement (at any level) of composite data in a port where the data element is typed
+Instance Reference to the primitve sub-element (at any level) of composite data in a port where the data element is typed
 
-with an ImplementationDataType.
+J1939DcmDataElementInstanceRef: EcucInstanceReferenceDef
+
+destinationContext = ROOT-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE PORT-PROTOTYPE
+
+This container defines the source of data in a provided port which shall be read
+
+respectively the target of data in a required port which shall be written. This container shall contain either one J1939DcmSubElementInDataElement Instance OR J1939DcmDataElementInstance OR J1939DcmSubElementInImpl
 
 an ImplementationDataType.
 
-Instance Reference to the primitve sub-element (at any level) of composite
+with an ApplicationCompositeDataType.
 
-Supported are VariableDataPrototypes in SenderReceiverInterfaces and NvDataInterfaces and ParameterDataPrototypes in ParameterInterfaces
+with an ImplementationDataType.
 
-This reference is applicable if the AutosarDataPrototype is typed with a
+lowerMultiplicity = 1 upperMultiplicity = 1
 
-PROTOTYPE context: ROOT-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE PORT-PROTOTYPE AUTOSAR-DATA-PROTOTYPE APPLICATION-COMPOSITE-ELEMENT-DATA-
+lowerMultiplicity = 1 upperMultiplicity = 1
 
-Instance Reference to the primitve sub-element (at any level) of composite
+<span id="page-110-0"></span>10.2.16 **J1939DcmDspExternalSRDataElementClass**
 
-data in a port where the data element is typed with an
+J1939DcmDspExternalSRDataElementClass
 
-*Description* Instance Reference to the primitve sub-element (at any level) of composite
+DataElementInstance reference.
 
-*Post-Build Variant Value* false
+**Container Name Multiplicity Scope / Dependency**
 
-*Scope / Dependency* 
+0..1
 
-*Description* 
+0..1
 
-<span id="page-82-0"></span>*No Included Containers* 
+<span id="page-110-1"></span>10.2.17 **J1939DcmDataElementInstance**
 
-*Configuration Parameters* 
+**Container** J1939DcmDspExternalSRDataElementClass
 
-*Multiplicity* 1
+**SWS Item** [ECUC\_J1939Dcm\_00064]
 
-*Post-Build Variant Value* false
+**Name** J1939DcmDataElementInstance
 
-*Scope / Dependency* 
+lowerMultiplicity = 1 upperMultiplicity = 1
 
-*Description* 
+J1939DcmSubElementInDataElementInstance: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-<span id="page-82-1"></span>*No Included Containers* 
++choice +reference
 
-*Configuration Parameters* 
++choice +reference
 
-*Value Configuration Class Pre-compile time* X All Variants
++reference +choice
 
-**10.2.18 J1939DcmSubElementInDataElementInstance**
+J1939DcmDspExternalSRDataElementClass: EcucChoiceContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-*Container Name* J1939DcmSubElementInDataElementInstance
+**Choice Container Name**
 
-*Name* J1939DcmSubElementInDataElementInstanceRef *Parent Container* J1939DcmSubElementInDataElementInstance
+**Parent** 
 
-(read only).
+**Description**
 
-PROTOTYPE\* ]
+**Container Choices**
 
-*Value Configuration Class Pre-compile time* X All Variants
+J1939DcmData-
 
-*SWS Item* **ECUC\_J1939Dcm\_00065 :** 
+J1939DcmSub-ElementInData-ElementInstance
 
-*SWS Item* **ECUC\_J1939Dcm\_00068 :** 
+J1939DcmSub-ElementInImplData-ElementInstance
 
-*SWS Item* **ECUC\_J1939Dcm\_00063 :** 
+**Container** 
 
-*SWS Item* **ECUC\_J1939Dcm\_00066 :** 
+**Parent** 
 
-*Link time* -- *Post-build time* --
+ElementInstance 0..1
 
-ApplicationCompositeDataType.
+J1939DcmDataElementInstance: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-data in a port which shall be read.
+J1939DcmSubElementInImplDataElementInstance: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
 
-ApplicationCompositeDataType.
+**SWS Item** [ECUC\_J1939Dcm\_00062]
 
-*Link time* -- *Post-build time* --
+**Container** J1939DcmConfigSet
 
-**10.2.19 J1939DcmSubElementInImplDataElementInstance**
+destinationType = AUTOSAR-DATA-PROTOTYPE
 
-*Container Name* J1939DcmSubElementInImplDataElementInstance
+destinationType = IMPLEMENTATION-DATA-TYPE-ELEMENT
 
-ImplementationDataType.
+destinationType = APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE
 
-*Name* J1939DcmSubElementInImplDataElementInstanceRef
+111 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
-*Type* Instance reference to [ APPLICATION-COMPOSITE-ELEMENT-DATA-
+**Description** Instance Reference to the primitive data in a port where the data element is typed with an ApplicationPrimitveDataType or an ImplementationDataType.
 
-83 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
+> Instance Reference to the primitive data which shall be read or written. Supported are VariableDataPrototypes in SenderReceiverInterfaces and NvDataInterfaces and ParameterDataPrototypes in ParameterInterfaces (read only). This reference is applicable if the AutosarDataPrototype is typed with a ApplicationPrimitiveData Type of category VALUE or BOOLEAN or if the AutosarDataPrototype is typed with a ImplementationDataType of category VALUE or TYPE\_REFERENCE that
 
-data in a port where the data element is typed with an
+Instance reference to AUTOSAR-DATA-PROTOTYPE context: ROOT-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE PORT-
 
-Supported are VariableDataPrototypes in SenderReceiverInterfaces and NvDataInterfaces and ParameterDataPrototypes in ParameterInterfaces
+**Pre-compile time** X All Variants
 
-This reference is applicable if the AutosarDataPrototype is typed with a
+**Link time** --
 
-context: ROOT-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE PORT-PROTOTYPE AUTOSAR-DATA-PROTOTYPE
+**Post-build time** --
 
-ImplementationDataType of category STRUCTURE or ARRAY. Please note that in case of ARRAY the index attribute in the target
+<span id="page-111-0"></span>10.2.18 **J1939DcmSubElementInDataElementInstance**
+
+**Configuration Parameters**
+
+**Parameter** 
+
+**Description**
+
+**Type**
+
+**Value** 
+
+**Class**
+
+**Scope / Dependency**
+
+**Container** 
+
+**Parent** 
+
+**Post-Build** 
+
+**Configuration** 
+
+**Multiplicity** 1
+
+**Variant Value** false
+
+**No Included Containers**
+
+**SWS Item** [ECUC\_J1939Dcm\_00063]
+
+**Name** J1939DcmSubElementInDataElementInstance
+
+**Container** J1939DcmDspExternalSRDataElementClass
+
+**Parent** 
+
+**SWS Item** [ECUC\_J1939Dcm\_00067]
+
+**Name** J1939DcmDataElementInstanceRef
+
+in turn boils down to VALUE
+
+**Container** J1939DcmDataElementInstance
+
+PROTOTYPE
+
+112 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Description** Instance Reference to the primitve sub-element (at any level) of composite data in a
+
+port where the data element is typed with an ApplicationCompositeDataType.
+
+Instance Reference to the primitve sub-element (at any level) of composite data in a port which shall be read. Supported are VariableDataPrototypes in Sender ReceiverInterfaces and NvDataInterfaces and ParameterDataPrototypes in ParameterInterfaces (read only). This reference is applicable if the AutosarData
+
+Prototype is typed with a ApplicationCompositeDataType.
+
+Instance reference to APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE context: ROOT-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE PORT-PROTOTYPE AUTOSAR-DATA-
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+<span id="page-112-0"></span>10.2.19 **J1939DcmSubElementInImplDataElementInstance**
+
+**Name** J1939DcmSubElementInImplDataElementInstance
+
+**Container** J1939DcmDspExternalSRDataElementClass
+
+PROTOTYPE APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE\*
+
+**Configuration Parameters**
+
+**Parameter** 
+
+**Description**
+
+**Type**
+
+**Value** 
+
+**Class**
+
+**Scope / Dependency**
+
+**Container** 
+
+**Parent** 
+
+**Post-Build** 
+
+**Configuration** 
+
+**Multiplicity** 1
+
+**Variant Value** false
+
+**No Included Containers**
+
+**Configuration Parameters**
+
+**SWS Item** [ECUC\_J1939Dcm\_00065]
+
+**Parent** 
+
+**SWS Item** [ECUC\_J1939Dcm\_00066]
+
+**Name** J1939DcmSubElementInDataElementInstanceRef
+
+**Container** J1939DcmSubElementInDataElementInstance
+
+113 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
+
+**Description** Instance Reference to the primitve sub-element (at any level) of composite data in a port where the data element is typed with an ImplementationDataType.
+
+Instance Reference to the primitve sub-element (at any level) of composite data in a port which shall be read. Supported are VariableDataPrototypes in Sender ReceiverInterfaces and NvDataInterfaces and ParameterDataPrototypes in ParameterInterfaces (read only). This reference is applicable if the AutosarData Prototype is typed with a ImplementationDataType of category STRUCTURE or ARRAY. Please note that in case of ARRAY the index attribute in the target
+
+Instance reference to IMPLEMENTATION-DATA-TYPE-ELEMENT context: ROOT-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE PORT-PROTOTYPE AUTOSAR-DATA-PROTOTYPE IMPLEMENTATION-DATA-
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+**SWS Item** [ECUC\_J1939Dcm\_00068]
+
+**Name** J1939DcmSubElementInImplDataElementInstanceRef
 
 reference has to be set to select a single array element.
 
-*Parent Container* J1939DcmSubElementInImplDataElementInstance
+**Container** J1939DcmSubElementInImplDataElementInstance
 
-(read only).
+TYPE-ELEMENT\*
 
-*Value Configuration Class Pre-compile time* X All Variants
+false
 
-*Multiplicity* 1
+**Parameter** 
 
-*Post-Build Variant Value* false
+**Description**
 
-<span id="page-83-0"></span>**10.3Published Information**
+**Type**
 
-*Scope / Dependency* 
+**Value** 
 
-*No Included Containers* 
+**Class**
 
-*Description* Instance Reference to the primitve sub-element (at any level) of composite
+**Scope / Dependency**
 
-data in a port which shall be read.
+**Post-Build Variant Value**
 
-*Type* Instance reference to [ IMPLEMENTATION-DATA-TYPE-ELEMENT
+**Configuration** 
+
+**No Included Containers**
+
+<span id="page-113-0"></span>**10.3Published Information**
+
+**Multiplicity** 1
+
+**Parent** 
+
+114 of 114 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager
 
 For details, refer to the chapter 10.3 "Published Information" in *SWS\_BSWGeneral.*
-
-*Link time* -- *Post-build time* --
-
-IMPLEMENTATION-DATA-TYPE-ELEMENT\* ]
-
-84 of 84 Document ID 610: AUTOSAR\_SWS\_SAEJ1939DiagnosticCommunicationManager - AUTOSAR confidential -
