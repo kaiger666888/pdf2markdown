@@ -35,9 +35,20 @@ if ($mdFiles.Count -gt 0) {
                 Move-Item -Path $baseName -Destination "GenOutputs"
                 Start-Sleep -Seconds 1
                 Write-Host "已将 '$baseName' 目录移动到 'GenOutputs' 中"
+            
+                # 删除sourceMarkdownFull中同名的markdown文件
+                $sourceFile = "sourceMarkdownFull\$baseName.md"
+                if (Test-Path -Path $sourceFile) {
+                    Remove-Item -Path $sourceFile -Force
+                    Write-Host "已删除 '$sourceFile'"
+                } else {
+                    Write-Host "未找到源文件 '$sourceFile'，无需删除"
+                }
             } else {
                 Write-Host "错误: 无法找到重命名后的目录 '$baseName'，移动操作失败"
             }
+            
+            
         } catch {
             Write-Host "发生错误: $_"
         }
