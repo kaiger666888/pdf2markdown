@@ -4,4 +4,3 @@
 
 第二步: 将[目标Markdown]中的plantUML替换成[水印图像输出文件夹](./output/image_water)中的同名图片,并调整其宽度确保与最长文字行宽度一致;若图片不存在则 运行 [imgAddCopyRight.ps1](./imgAddCopyRight.ps1);
 
-第三步: 按照[GenReviewMarkdown](./GenReviewMarkdown.md)执行
