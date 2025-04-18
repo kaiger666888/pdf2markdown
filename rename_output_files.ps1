@@ -20,6 +20,14 @@ if ($mdFiles.Count -gt 0) {
     # 检查GenOutputs中是否已存在同名目录
     if (Test-Path -Path "GenOutputs\$baseName") {
         Write-Host "错误: GenOutputs目录中已存在 '$baseName'，无法移动。请先移除或重命名该目录。"
+        # 删除sourceMarkdownFull中同名的markdown文件
+        $sourceFile = "sourceMarkdownFull\$baseName.md"
+        if (Test-Path -Path $sourceFile) {
+            Remove-Item -Path $sourceFile -Force
+            Write-Host "已删除 '$sourceFile'"
+        } else {
+            Write-Host "未找到源文件 '$sourceFile'，无需删除"
+        }
     } else {
         try {
             # 直接重命名output目录
