@@ -4,10 +4,18 @@ $genOutputsPath = Join-Path -Path $rootPath -ChildPath "GenOutputs"
 $destinationPath = Join-Path -Path $genOutputsPath -ChildPath "Uploaded\AsToFix"
 $diagramDetector = Join-Path -Path $scriptPath -ChildPath "diagram_detector.py"
 
-# 设置并行作业的最大数量
-$maxJobs = 8 # 可根据CPU核心数调整
+# 要排除的特殊文件夹名称
+$excludeFolders = @("Uploaded", "AsToFix", "ToUpload")
 
-Write-Host "开始处理，使用PowerShell Jobs进行并行处理..."
+# 设置并行作业的最大数量
+$maxJobs = 1 # 减少到1，便于调试问题
+
+# 启用详细调试模式
+$debugMode = $true
+$logFile = Join-Path -Path $rootPath -ChildPath "diagram_detection_log.txt"
+"开始处理时间: $(Get-Date)" | Out-File -FilePath $logFile -Encoding UTF8
+
+Write-Host "开始处理，启用详细调试输出..."
 
 # 确保目标目录存在
 if (-not (Test-Path $destinationPath)) {
@@ -17,14 +25,16 @@ if (-not (Test-Path $destinationPath)) {
 
 # 获取GenOutputs下的所有子文件夹
 $subDirs = Get-ChildItem -Path $genOutputsPath -Directory | Where-Object { 
-    # 排除目标路径和其父目录
+    # 排除目标路径和其父目录，以及特殊文件夹
     $_.FullName -ne $destinationPath -and 
-    $_.FullName -ne (Split-Path -Parent $destinationPath)
+    $_.FullName -ne (Split-Path -Parent $destinationPath) -and
+    $excludeFolders -notcontains $_.Name
 }
 $totalDirs = $subDirs.Count
 $currentDir = 0
 
 Write-Host "找到 $totalDirs 个子文件夹需要处理"
+"找到 $totalDirs 个子文件夹需要处理" | Out-File -FilePath $logFile -Append
 
 # 创建临时批处理文件，加速Python调用
 $batchScript = @"
@@ -37,7 +47,9 @@ $batchScript | Out-File -FilePath $batchFile -Encoding ASCII -Force
 
 foreach ($dir in $subDirs) {
     $currentDir++
-    Write-Host "正在处理文件夹 [$currentDir/$totalDirs]: $($dir.Name)"
+    $dirInfo = "正在处理文件夹 [$currentDir/$totalDirs]: $($dir.Name)"
+    Write-Host $dirInfo
+    $dirInfo | Out-File -FilePath $logFile -Append
     
     $imageWaterPath = Join-Path -Path $dir.FullName -ChildPath "image_water"
     $shouldMove = $false
@@ -48,84 +60,46 @@ foreach ($dir in $subDirs) {
         
         if ($pngFiles.Count -eq 0) {
             # 如果没有找到PNG文件，也应该移动
-            Write-Host "  文件夹 $($dir.Name)\image_water 中没有找到PNG文件，将移动文件夹"
+            $emptyMsg = "  文件夹 $($dir.Name)\image_water 中没有找到PNG文件，将移动文件夹"
+            Write-Host $emptyMsg
+            $emptyMsg | Out-File -FilePath $logFile -Append
             $shouldMove = $true
         } else {
-            # 使用Jobs并行检测PNG文件
-            Write-Host "  检测 $($pngFiles.Count) 个PNG文件..."
+            # 检测PNG文件
+            $pngCountMsg = "  检测 $($pngFiles.Count) 个PNG文件..."
+            Write-Host $pngCountMsg
+            $pngCountMsg | Out-File -FilePath $logFile -Append
             
             $foundDiagram = $false
-            $jobs = @()
-            $jobIndex = 0
-            $resultsMap = @{}
             
-            # 创建检测作业
             foreach ($pngFile in $pngFiles) {
-                # 管理作业数量，确保不超过最大并行数
-                while ((Get-Job -State Running).Count -ge $maxJobs) {
-                    # 等待任意一个作业完成
-                    $completedJobs = Wait-Job -Any
-                    foreach ($job in $completedJobs) {
-                        $result = Receive-Job -Job $job
-                        $filePath = $resultsMap[$job.Id]
-                        $fileName = Split-Path -Leaf $filePath
-                        
-                        if ($result -eq "true") {
-                            Write-Host "  检测到符合条件的图像: $fileName" -ForegroundColor Yellow
-                            $foundDiagram = $true
-                        }
-                        
-                        Remove-Job -Job $job
-                        $resultsMap.Remove($job.Id)
-                    }
+                $pngMsg = "  正在检测文件: $($pngFile.Name)"
+                Write-Host $pngMsg
+                $pngMsg | Out-File -FilePath $logFile -Append
+                
+                # 直接调用Python脚本而不使用作业，以便更好地调试
+                $pngFullPath = $pngFile.FullName
+                $pngDetectionCmd = "python $diagramDetector `"$pngFullPath`""
+                $pngDetectionMsg = "  执行命令: $pngDetectionCmd"
+                $pngDetectionMsg | Out-File -FilePath $logFile -Append
+                
+                try {
+                    $result = (& python $diagramDetector $pngFile.FullName)
+                    $resultMsg = "  检测结果: $result for $($pngFile.Name)"
+                    $resultMsg | Out-File -FilePath $logFile -Append
                     
-                    if ($foundDiagram) {
+                    if ($result -eq "true") {
+                        $trueMsg = "  检测到符合条件的图像: $($pngFile.Name)"
+                        Write-Host $trueMsg -ForegroundColor Yellow
+                        $trueMsg | Out-File -FilePath $logFile -Append
+                        $foundDiagram = $true
                         break
                     }
+                } catch {
+                    $errorMsg = "  检测发生错误: $_"
+                    Write-Host $errorMsg -ForegroundColor Red
+                    $errorMsg | Out-File -FilePath $logFile -Append
                 }
-                
-                # 如果已找到图表，停止创建新作业
-                if ($foundDiagram) {
-                    break
-                }
-                
-                # 创建新的检测作业
-                $jobScript = {
-                    param($batchFile, $pngPath)
-                    & $batchFile $pngPath
-                    if ($LASTEXITCODE -eq 0) {
-                        "true"
-                    } else {
-                        "false"
-                    }
-                }
-                
-                $job = Start-Job -ScriptBlock $jobScript -ArgumentList $batchFile, $pngFile.FullName
-                $resultsMap[$job.Id] = $pngFile.FullName
-                $jobs += $job
-                $jobIndex++
-            }
-            
-            # 等待所有剩余作业完成
-            if (-not $foundDiagram -and $jobs.Count -gt 0) {
-                $remainingJobs = $jobs | Where-Object { $_.State -eq "Running" }
-                
-                if ($remainingJobs.Count -gt 0) {
-                    foreach ($job in $remainingJobs) {
-                        $result = Receive-Job -Job $job -Wait
-                        $filePath = $resultsMap[$job.Id]
-                        $fileName = Split-Path -Leaf $filePath
-                        
-                        if ($result -eq "true") {
-                            Write-Host "  检测到符合条件的图像: $fileName" -ForegroundColor Yellow
-                            $foundDiagram = $true
-                            break
-                        }
-                    }
-                }
-                
-                # 清理所有作业
-                Get-Job | Remove-Job -Force
             }
             
             # 设置是否应该移动文件夹
@@ -135,19 +109,26 @@ foreach ($dir in $subDirs) {
             
             # 如果所有PNG文件检测结果都为false，检查finalMarkdownModified文件夹
             if (-not $foundDiagram) {
-                Write-Host "  所有图像检测结果均为false，检查finalMarkdownModified文件夹"
+                $checkMDMsg = "  所有图像检测结果均为false，检查finalMarkdownModified文件夹"
+                Write-Host $checkMDMsg
+                $checkMDMsg | Out-File -FilePath $logFile -Append
+                
                 $markdownPath = Join-Path -Path $dir.FullName -ChildPath "finalMarkdownModified"
                 
                 # 检查finalMarkdownModified文件夹是否存在
                 if (-not (Test-Path $markdownPath)) {
-                    Write-Host "  未找到finalMarkdownModified文件夹，将移动文件夹"
+                    $noMDFolderMsg = "  未找到finalMarkdownModified文件夹，将移动文件夹"
+                    Write-Host $noMDFolderMsg
+                    $noMDFolderMsg | Out-File -FilePath $logFile -Append
                     $shouldMove = $true
                 } else {
                     # 检查是否存在markdown文件
                     $mdFiles = Get-ChildItem -Path $markdownPath -Filter "*.md"
                     
                     if ($mdFiles.Count -eq 0) {
-                        Write-Host "  finalMarkdownModified文件夹中未找到markdown文件，将移动文件夹"
+                        $noMDFileMsg = "  finalMarkdownModified文件夹中未找到markdown文件，将移动文件夹"
+                        Write-Host $noMDFileMsg
+                        $noMDFileMsg | Out-File -FilePath $logFile -Append
                         $shouldMove = $true
                     } else {
                         # 检查markdown文件大小是否大于3KB
@@ -155,13 +136,17 @@ foreach ($dir in $subDirs) {
                         foreach ($mdFile in $mdFiles) {
                             if ($mdFile.Length -gt 3KB) {
                                 $validMdFile = $true
-                                Write-Host "  找到大于3KB的markdown文件: $($mdFile.Name)"
+                                $validMDMsg = "  找到大于3KB的markdown文件: $($mdFile.Name)"
+                                Write-Host $validMDMsg
+                                $validMDMsg | Out-File -FilePath $logFile -Append
                                 break
                             }
                         }
                         
                         if (-not $validMdFile) {
-                            Write-Host "  所有markdown文件都小于等于3KB，将移动文件夹"
+                            $smallMDMsg = "  所有markdown文件都小于等于3KB，将移动文件夹"
+                            Write-Host $smallMDMsg
+                            $smallMDMsg | Out-File -FilePath $logFile -Append
                             $shouldMove = $true
                         }
                     }
@@ -169,20 +154,27 @@ foreach ($dir in $subDirs) {
             }
         }
     } else {
-        Write-Host "  文件夹 $($dir.Name) 中没有找到image_water子文件夹"
+        $noImageWaterMsg = "  文件夹 $($dir.Name) 中没有找到image_water子文件夹"
+        Write-Host $noImageWaterMsg
+        $noImageWaterMsg | Out-File -FilePath $logFile -Append
+        
         # 直接检查finalMarkdownModified文件夹
         $markdownPath = Join-Path -Path $dir.FullName -ChildPath "finalMarkdownModified"
         
         # 检查finalMarkdownModified文件夹是否存在
         if (-not (Test-Path $markdownPath)) {
-            Write-Host "  未找到finalMarkdownModified文件夹，将移动文件夹"
+            $noMDFolderMsg = "  未找到finalMarkdownModified文件夹，将移动文件夹"
+            Write-Host $noMDFolderMsg
+            $noMDFolderMsg | Out-File -FilePath $logFile -Append
             $shouldMove = $true
         } else {
             # 检查是否存在markdown文件
             $mdFiles = Get-ChildItem -Path $markdownPath -Filter "*.md"
             
             if ($mdFiles.Count -eq 0) {
-                Write-Host "  finalMarkdownModified文件夹中未找到markdown文件，将移动文件夹"
+                $noMDFileMsg = "  finalMarkdownModified文件夹中未找到markdown文件，将移动文件夹"
+                Write-Host $noMDFileMsg
+                $noMDFileMsg | Out-File -FilePath $logFile -Append
                 $shouldMove = $true
             } else {
                 # 检查markdown文件大小是否大于3KB
@@ -190,21 +182,25 @@ foreach ($dir in $subDirs) {
                 foreach ($mdFile in $mdFiles) {
                     if ($mdFile.Length -gt 3KB) {
                         $validMdFile = $true
-                        Write-Host "  找到大于3KB的markdown文件: $($mdFile.Name)"
+                        $validMDMsg = "  找到大于3KB的markdown文件: $($mdFile.Name)"
+                        Write-Host $validMDMsg
+                        $validMDMsg | Out-File -FilePath $logFile -Append
                         break
                     }
                 }
                 
                 if (-not $validMdFile) {
-                    Write-Host "  所有markdown文件都小于等于3KB，将移动文件夹"
+                    $smallMDMsg = "  所有markdown文件都小于等于3KB，将移动文件夹"
+                    Write-Host $smallMDMsg
+                    $smallMDMsg | Out-File -FilePath $logFile -Append
                     $shouldMove = $true
                 }
             }
         }
     }
     
-    # 如果需要移动文件夹，并且不是特殊文件夹（如Uploaded或AsToFix）
-    if ($shouldMove -and $dir.Name -notmatch "^(Uploaded|AsToFix)$") {
+    # 如果需要移动文件夹
+    if ($shouldMove) {
         $targetDir = Join-Path -Path $destinationPath -ChildPath $dir.Name
         
         # 确保目标位置没有同名文件夹
@@ -217,26 +213,28 @@ foreach ($dir in $subDirs) {
         }
         
         try {
-            Write-Host "  正在移动文件夹: $($dir.Name) 到 $($targetDir.Split('\')[-1])" -ForegroundColor Yellow
+            $moveMsg = "  正在移动文件夹: $($dir.Name) 到 $($targetDir.Split('\')[-1])"
+            Write-Host $moveMsg -ForegroundColor Yellow
+            $moveMsg | Out-File -FilePath $logFile -Append
             Move-Item -Path $dir.FullName -Destination $targetDir -ErrorAction Stop
         } catch {
-            Write-Host "  无法移动文件夹 $($dir.Name): $_" -ForegroundColor Red
+            $errorMsg = "  无法移动文件夹 $($dir.Name): $_"
+            Write-Host $errorMsg -ForegroundColor Red
+            $errorMsg | Out-File -FilePath $logFile -Append
         }
     } else {
-        if ($dir.Name -match "^(Uploaded|AsToFix)$") {
-            Write-Host "  特殊文件夹 $($dir.Name)，跳过移动" -ForegroundColor Cyan
-        } else {
-            Write-Host "  文件夹 $($dir.Name) 不需要移动" -ForegroundColor Green
-        }
+        $noMoveMsg = "  文件夹 $($dir.Name) 不需要移动"
+        Write-Host $noMoveMsg -ForegroundColor Green
+        $noMoveMsg | Out-File -FilePath $logFile -Append
     }
     
     Write-Host ""
-    
-    # 确保清理所有作业
-    Get-Job | Remove-Job -Force -ErrorAction SilentlyContinue
 }
 
 # 删除临时批处理文件
 Remove-Item -Path $batchFile -Force -ErrorAction SilentlyContinue
 
-Write-Host "处理完成！" -ForegroundColor Cyan 
+$completeMsg = "处理完成！"
+Write-Host $completeMsg -ForegroundColor Cyan
+$completeMsg | Out-File -FilePath $logFile -Append
+"完成时间: $(Get-Date)" | Out-File -FilePath $logFile -Append 
