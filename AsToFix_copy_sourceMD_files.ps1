@@ -50,6 +50,10 @@ foreach ($folder in $subFolders) {
             Write-Host "  已复制: $($file.Name) -> $($destFile)" -ForegroundColor Green
             $copiedFileCount++
         }
+        
+        # 复制完文件后删除文件夹
+        Remove-Item -Path $folder.FullName -Recurse -Force
+        Write-Host "  已删除处理完成的文件夹: $($folder.FullName)" -ForegroundColor Magenta
     } else {
         Write-Host "在 $($folder.Name) 中未找到 SourceMD 目录" -ForegroundColor Yellow
     }
