@@ -4,7 +4,7 @@
 param(
     [string]$InputDir = "./input",
     [string]$OutputDir = "./output",
-    [int]$Workers = 8,
+    [int]$Workers = 4,
     [string]$OutputFormat = "markdown",
     [switch]$SkipExisting = $false,
     [switch]$DryRun = $false
