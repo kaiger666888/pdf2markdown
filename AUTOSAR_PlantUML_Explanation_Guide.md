@@ -18,29 +18,69 @@
 ### 2.1 需要解释的元素
 
 - **类（Class）**：类的职责、功能和用途
-- **属性（Attribute）**：属性的含义、类型和取值范围
+- **属性（Attribute）**：属性的含义、类型、取值范围、默认值和约束条件
 - **关系（Relationship）**：类之间关系的业务含义
 - **包（Package）**：包所代表的模块或子系统
 
 ### 2.2 解释来源
 
 1. 在[源Markdown]中查找与类名完全匹配的标题或小标题
-2. 查找包含类名的列表项或段落
-3. 查找描述类关系的章节，通常包含"关系"、"依赖"或类似词汇
-4. 属性解释通常在类描述后的列表中
+2. [源Markdown]中查找包含类名的列表项或段落
+3. [源Markdown]中查找描述类关系的章节，通常包含"关系"、"依赖"或类似词汇
+4. 属性解释通常在[源Markdown]中类描述后的列表中
+5. 配置类属性的详细信息通常在[源Markdown]中"配置"、"参数"或"取值"相关章节
 
 ### 2.3 解释示例
+
+对于类图中的每个类，特别是AUTOSAR配置类，**必须**对每个属性提供详细信息，包括描述、数据类型、取值范围、默认值、约束条件和配置来源。所有解释**必须**基于[源Markdown]的内容。
 
 ```
 类 [类名]:
 - 功能: [从源文档相关章节提取]
-- 关键属性: [列出并解释主要属性]
+- 关键属性: 
+  - [属性1]: 
+    - 描述: [属性的功能和用途]
+    - 类型: [AUTOSAR标准类型]
+    - 取值范围: [有效值范围]
+    - 默认值: [默认值或初始值]
+    - 约束: [影响属性的特殊限制]
+    - 来源: [属性值的配置来源]
+  - [属性2]: 
+    - 描述: [属性的功能和用途]
+    - 类型: [AUTOSAR标准类型]
+    - 取值范围: [有效值范围]
+    - 默认值: [默认值或初始值]
+    - 约束: [影响属性的特殊限制]
+    - 来源: [属性值的配置来源]
 
 关系 [类A]--[类B]:
 - [从源文档中提取关系描述]
 ```
 
+示例：
+```
+类 Generic_ProfileConfigType:
+- 功能: 通用配置文件的配置结构，用于数据保护
+- 关键属性:
+  - ConfigID:
+    - 描述: 用于标识配置的唯一标识符
+    - 类型: uint16
+    - 取值范围: 0-65535
+    - 默认值: 无默认值，必须在配置时指定
+    - 约束: 在同一配置环境中必须唯一
+    - 来源: 由系统配置工具基于配置属性设置
+  - DataSize:
+    - 描述: 要处理的数据大小(字节)
+    - 类型: uint16
+    - 取值范围: 0-8
+    - 默认值: 无默认值，必须在配置时指定
+    - 约束: 必须与实际数据大小匹配
+    - 来源: 由系统配置工具基于信号属性设置
+```
+
 ### 2.4 代码示例
+
+类图代码示例必须提供完整的类型定义和初始化示例，符合AUTOSAR规范。对于配置类，应包括数据结构定义和初始化方法。代码示例应基于[源Markdown]中的结构和命名规则。
 
 ```c
 /* AUTOSAR配置类示例 */
@@ -57,6 +97,38 @@ typedef struct {
     uint16 specificParameter;        /* 特定参数 */
     uint8 operationMode;             /* 操作模式 */
 } SpecificModule_ConfigType;
+
+/* 通用配置文件配置类示例 */
+typedef struct {
+    uint16 ConfigID;           /* 配置标识符 (0-65535) */
+    uint16 DataSize;           /* 数据大小 (0-8字节) */
+    uint16 HeaderOffset;       /* 头部偏移量，必须字节对齐 */
+    uint16 FooterOffset;       /* 尾部偏移量，必须字节对齐 */
+    uint8 ConfigMode;          /* 配置模式 (0-多种模式) */
+    uint8 MaxInitValue;        /* 最大初始值 (0-255) */
+    uint8 MaxRepeatValue;      /* 允许的最大重复值 (0-255) */
+    uint8 InitValue;           /* 初始值 (0-255) */
+} Generic_ProfileConfigType;
+
+/* 配置初始化示例 */
+void InitializeModuleConfig(Generic_ProfileConfigType* config, uint16 configId, uint16 dataSize)
+{
+    if (config == NULL) {
+        return;
+    }
+    
+    /* 基本参数初始化 */
+    config->ConfigID = configId;
+    config->DataSize = dataSize;
+    config->HeaderOffset = 0;
+    config->FooterOffset = 8;
+    config->ConfigMode = CONFIG_MODE_STANDARD;
+    
+    /* 高级参数初始化 */
+    config->MaxInitValue = 3;
+    config->MaxRepeatValue = 3;
+    config->InitValue = 2;
+}
 ```
 
 ## 3. 组件图元素解释
@@ -71,11 +143,13 @@ typedef struct {
 ### 3.2 解释来源
 
 1. 在[源Markdown]中查找与组件名匹配的小标题或列表项
-2. 接口解释通常在"API"、"接口"相关章节
-3. 层次包的解释在架构或层次相关章节
-4. 依赖关系解释在"交互"、"调用"或"依赖"相关章节
+2. 接口解释通常在[源Markdown]中"API"、"接口"相关章节
+3. 层次包的解释在[源Markdown]中架构或层次相关章节
+4. 依赖关系解释在[源Markdown]中"交互"、"调用"或"依赖"相关章节
 
 ### 3.3 解释模板
+
+组件图元素的解释**必须**基于[源Markdown]中的内容。
 
 ```
 组件 [组件名]:
@@ -118,6 +192,7 @@ void Dependent_ModuleIndication(uint8 InstanceId, uint8 EventType);
 - **操作组（Group）**：操作组代表的业务场景
 - **条件分支（Alt）**：不同条件的业务含义
 - **循环（Loop）**：循环的条件和目的
+- **函数调用**：函数的完整名称、命名规则、目的、位置和重要性
 
 ### 4.2 解释来源
 
@@ -125,8 +200,11 @@ void Dependent_ModuleIndication(uint8 InstanceId, uint8 EventType);
 2. 消息解释在[源Markdown]的"接口"、"API"、"调用"等章节
 3. 操作组解释在[源Markdown]的"场景"、"用例"或"流程"相关章节
 4. 条件和循环解释通常在[源Markdown]相关部分附近有说明文字
+5. 函数调用解释**必须**从[源Markdown]中查找，特别是API规范或函数定义章节
 
 ### 4.3 解释模板
+
+序列图元素的解释**必须**基于[源Markdown]中的内容。
 
 ```
 参与者 [名称]:
@@ -137,13 +215,28 @@ void Dependent_ModuleIndication(uint8 InstanceId, uint8 EventType);
 - 场景: [场景描述]
 - 触发条件: [触发条件说明]
 
-消息 [发送方->接收方]:
+消息 [发送方]->[接收方]:
 - 目的: [消息目的]
 - 参数: [关键参数说明]
 - 返回: [返回值说明]
+
+函数 [函数名称]:
+- 描述: [从源Markdown中提取的函数的详细描述及其在序列中的位置和重要性]
+- 参数:
+  - [参数1] [输入/输出/输入输出]: [从源Markdown中提取的参数描述], 类型: [类型], 取值范围: [范围]
+  - [参数2] [输入/输出/输入输出]: [从源Markdown中提取的参数描述], 类型: [类型], 取值范围: [范围]
+- 返回值:
+  - [返回值1]: [从源Markdown中提取的返回值含义及对应的业务场景]
+  - [返回值2]: [从源Markdown中提取的返回值含义及对应的业务场景]
+- 相关函数:
+  - 上层: [从源Markdown中提取的调用该函数的函数]
+  - 下层: [从源Markdown中提取的该函数调用的函数]
+  - 并列: [从源Markdown中提取的功能相关的函数]
 ```
 
 ### 4.4 代码示例
+
+序列图中的代码示例必须提供完整的函数实现，包括错误处理逻辑和实际业务场景。每个重要的函数调用都应该提供详细的代码示例。
 
 ```c
 /* AUTOSAR模块初始化序列示例 */
@@ -186,6 +279,79 @@ Std_ReturnType Application_StartService(void)
     
     return E_OK;
 }
+
+/* 使用通用变换器处理数据的示例 */
+Std_ReturnType ProcessData(uint8* data, uint32 dataLength)
+{
+    uint8 buffer[MAX_BUFFER_SIZE];
+    uint32 bufferLength;
+    Std_ReturnType result;
+    
+    /* 调用数据处理模块处理数据 */
+    result = Module_ProcessData(buffer, &bufferLength, data, dataLength);
+    if (result != E_OK) {
+        /* 错误处理 */
+        DET_ReportError(MODULE_ID, 0, API_ID, ERROR_CODE);
+        return E_NOT_OK;
+    }
+    
+    /* 数据成功处理，继续后续操作 */
+    return SendData(buffer, bufferLength);
+}
+
+/* 数据检查和状态机处理示例 */
+Std_ReturnType Module_CheckAndProcessData(uint8* data, uint32 dataLength)
+{
+    Module_CheckStateType checkState;
+    Module_StateManagerType smState;
+    Generic_ProfileConfigType config;
+    Module_SMConfigType smConfig;
+    Module_CheckStatusType checkStatus;
+    Std_ReturnType result;
+    
+    /* 初始化配置 */
+    config.ConfigID = 0x1234;
+    config.DataSize = dataLength;
+    config.HeaderOffset = 0;
+    config.FooterOffset = 8;
+    config.ConfigMode = CONFIG_MODE_STANDARD;
+    
+    /* 状态机配置 */
+    smConfig.WindowSize = 1;
+    smConfig.MaxValue = 3;
+    smConfig.MaxRepeatValue = 3;
+    smConfig.InitValue = 2;
+    
+    /* 执行数据检查 */
+    checkStatus = Module_CheckData(&config, &checkState, data, dataLength);
+    
+    /* 将检查结果映射到状态机输入 */
+    checkStatus = Module_MapStatusToSM(checkStatus, smState.Status);
+    
+    /* 执行状态机检查 */
+    result = Module_UpdateStateMachine(&smConfig, &smState, checkStatus);
+    
+    /* 处理结果 */
+    switch (result) {
+        case E_OK:
+            /* 数据有效 */
+            ProcessValidData(data, dataLength);
+            break;
+            
+        case E_SAFETY_SOFT_RUNTIMEERROR:
+            /* 数据有问题但可用 */
+            HandleInvalidData(data, dataLength);
+            break;
+            
+        case E_SAFETY_HARD_RUNTIMEERROR:
+        default:
+            /* 严重错误 */
+            HandleCriticalError();
+            break;
+    }
+    
+    return result;
+}
 ```
 
 ## 5. 状态图元素解释
@@ -206,6 +372,8 @@ Std_ReturnType Application_StartService(void)
 
 ### 5.3 解释模板
 
+状态图元素的解释**必须**基于[源Markdown]中的内容。
+
 ```
 状态 [状态名]:
 - 含义: [状态含义]
@@ -213,7 +381,7 @@ Std_ReturnType Application_StartService(void)
 - 进入条件: [进入此状态的条件]
 - 退出条件: [退出此状态的条件]
 
-转换 [源状态->目标状态]:
+转换 [源状态]->[目标状态]:
 - 触发条件: [触发条件]
 - 业务场景: [场景说明]
 ```
@@ -292,6 +460,8 @@ void Module_MainFunction(void)
 4. 子流程通常在[源Markdown]中有独立的标题或小节
 
 ### 6.3 解释模板
+
+活动图元素的解释**必须**基于[源Markdown]中的内容。
 
 ```
 活动 [活动名]:
@@ -377,7 +547,7 @@ Std_ReturnType Protocol_ProcessRequest(Protocol_MsgContextType* pMsgContext)
    [组件名]: 源文档中未提供详细说明
    ```
 4. **重点解释关键元素**：优先解释架构中的核心元素和关键关系
-5. **参考命名推断**：从元素的命名可能推断其基本功能，但须标明这是推断
+5. **参考命名推断**：从元素的命名可能推断其基本功能，但须标明这是推断而非[源Markdown]中的内容
 
 ## 8. 最佳实践
 
@@ -388,7 +558,7 @@ Std_ReturnType Protocol_ProcessRequest(Protocol_MsgContextType* pMsgContext)
 5. **使用引用**：适当引用[源Markdown]中的原文，使用引号标明
 6. **注明缺失**：如果重要元素缺乏解释，应明确指出而非填充无根据的解释
 7. **保持客观**：解释应基于[源Markdown]内容，避免添加个人理解或推测
-8. **代码示例应符合AUTOSAR规范**：提供的C语言代码示例应遵循AUTOSAR命名规范和架构风格
+8. **代码示例应符合AUTOSAR规范**：提供的C语言代码示例应遵循AUTOSAR命名规范和架构风格，并与[源Markdown]中的描述保持一致
 
 ## 9. 通用解释示例
 
@@ -416,4 +586,4 @@ Std_ReturnType Protocol_ProcessRequest(Protocol_MsgContextType* pMsgContext)
 - 从命名推测可能负责[相关功能]，但源文档未提供详细说明
 ```
 
-通过本指南，可以为各类 PlantUML 图表中的元素提供一致且有意义的解释，帮助读者更好地理解系统架构，并通过AUTOSAR风格的C语言代码示例进一步明确元素的实现方式。 
+通过本指南，可以为各类 PlantUML 图表中的元素提供一致且有意义的解释，帮助读者更好地理解系统架构，并通过AUTOSAR风格的C语言代码示例进一步明确元素的实现方式。所有解释内容**必须**来自[源Markdown]文档，确保解释的准确性和客观性。 
