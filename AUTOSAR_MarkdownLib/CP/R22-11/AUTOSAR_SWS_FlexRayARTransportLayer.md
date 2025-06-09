@@ -1,0 +1,5875 @@
+AUTOSAR Transport Layer
+
+No content changes
+
+No content changes
+
+removed
+
+Chapter 8.
+
+No content changes
+
+Final to published
+
+Editorial changes
+
+established
+
+introduced
+
+added.
+
+Chapter 7.7 Error detection removed
+
+Chapter 7.8 Error notification
+
+SWS\_FrArTp\_00291 moved to
+
+Changed Document Status from
+
+ Chapters Runtime Errors, and Transient Faults have been
+
+Meta Data handling has been
+
+Requirements about handling
+
+ Development Error Tracer has been replaced by Default Error Tracer
+
+negative TxConfirmations has been
+
+ SWS\_FrArTp\_00292 removed as it is covered by BSW General
+
+1 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Document Change History**
+
+**Document Title** Specification of FlexRay
+
+**Date Release Changed by Change Description**
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+2022-11-24 R22-11 AUTOSAR
+
+**Document Owner** AUTOSAR **Document Responsibility** AUTOSAR
+
+**Document Status** published
+
+**Part of Standard Release** R22-11
+
+**Part of AUTOSAR Standard** Classic Platform
+
+**Document Identification No** 601
+
+2021-11-25 R21-11 AUTOSAR
+
+2020-11-30 R20-11 AUTOSAR
+
+2019-11-28 R19-11 AUTOSAR
+
+2017-10-31 4.4.0 AUTOSAR
+
+2017-12-08 4.3.1 AUTOSAR
+
+2016-11-30 4.3.0 AUTOSAR
+
+Changed attribute
+
+FrArTpSduTxId
+
+handling
+
+FC(OVFLW)
+
+correctness
+
+parameters
+
+Functions Editorial changes
+
+documentation
+
+for FrArTpSduRxId and
+
+ Removed obsolete ECU configuration elements
+
+Clarified meaning of FrArTpTc
+
+Revised routing path const
+
+returns E\_NOT\_OK
+
+Clarified requirements for sending
+
+Harmonization of API descriptions
+
+ Retry of FrIf\_Transmit mechanism has been removed in case this API
+
+ Removed FRARTP prefix for fields of FrTp frames and used camel case notation consistently for EcuC
+
+Removed NotifResultType from
+
+Std\_ReturnType in the APIs Removed the 'Timing' row from the API table(s) of chapter 'Scheduled
+
+Removed chapter(s) on change
+
+to connections at runtime Reserved Tx N-PDUs for high
+
+ TP API improvements and fixes Adapted to new BSW General
+
+priority connections
+
+ Organization of PDUs in PDU pools Dynamic assignment of Tx N-PDUs
+
+ComStackTypes and replaced by
+
+**Document Change History**
+
+**Date Release Changed by Change Description**
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Administration
+
+2015-07-31 4.2.2 AUTOSAR
+
+2014-10-31 4.2.1 AUTOSAR
+
+2014-03-31 4.1.3 AUTOSAR
+
+2013-10-31 4.1.2 AUTOSAR
+
+2013-03-15 4.1.1 AUTOSAR
+
+2 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+Ecuc.postBuildVariantValue to false
+
+Clarification regarding NULL pointer
+
+ Adapted to the 4.x TP API Removed private types
+
+FrTp\_PduInfoType
+
+FrArTp\_Init
+
+Reentrancy for
+
+3
+
+APIs
+
+cancelation
+
+API syntax
+
+Modified FRTP195
+
+FrTp\_ParameterValueType, FrTp\_ChangeResultType, FrTp\_CancelResultType,
+
+Added parameter configPtr to
+
+Com Stack API functions
+
+Adapted service IDs of standardized
+
+Added new TP layer status to Table
+
+ Corrected inconsistencies of the attributes Synchronicity and
+
+FrTp\_CancelTransmitRequest, FrTp\_CancelReceiveRequest and FrTp\_ChangeParameterRequest
+
+Added information about selection of
+
+FlexRay TP Protocol Engine Added support for TP receive
+
+Updated FrTp\_ChangeParameter
+
+Added FRTP222, FRTP223
+
+callback RxIndication Legal disclaimer revised
+
+Legal disclaimer revised
+
+Use parameter PduInfoType in
+
+**Document Change History**
+
+**Date Release Changed by Change Description**
+
+Administration
+
+Administration
+
+Administration
+
+Administration
+
+2011-12-22 4.0.3 AUTOSAR
+
+2011-04-15 4.0.2 AUTOSAR
+
+2010-09-30 3.1.5 AUTOSAR
+
+2008-08-13 3.1.1 AUTOSAR
+
+3 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+functions
+
+Router.
+
+extended
+
+Chapter 10
+
+decision
+
+Template.
+
+Initial Release
+
+mation() and
+
+Clarified the role and purpose of the
+
+PduR\_FrTpChangeParameterConfir
+
+PduR\_FrTpCancelTransmitConfirm ation() with respect to the PDU
+
+Document meta information
+
+ "Advice for users" revised "Revision Information" added
+
+Small layout adaptations made
+
+ Correction in Interaction Diagram Various descriptions adapted in
+
+Added BSW00435 due to WP112
+
+Adaptation of chapter 5.4.2 to new
+
+ Document structure adapted to common Release 2.0 SWS
+
+ Changing API FrTp\_Transmit Several wording corrections
+
+SRS Requirement Legal disclaimer revised
+
+**Document Change History**
+
+**Date Release Changed by Change Description**
+
+Administration
+
+Administration
+
+Administration
+
+Administration
+
+Administration
+
+2008-02-01 3.0.2 AUTOSAR
+
+2007-12-21 3.0.1 AUTOSAR
+
+2007-01-24 2.1.15 AUTOSAR
+
+2006-05-16 2.0 AUTOSAR
+
+2005-05-31 1.0 AUTOSAR
+
+4 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+This work (specification and/or software implementation) and the material contained in it, as released by AUTOSAR, is for the purpose of information only. AUTOSAR and the companies that have contributed to it shall not be liable for any use of the
+
+The material contained in this work is protected by copyright and other types of intellectual property rights. The commercial exploitation of the material contained in
+
+This work may be utilized or reproduced without any modification, in any form or by any means, for informational purposes only. For any other purpose, no part of the work may be utilized or reproduced, in any form or by any means, without permission
+
+The work has been developed for automotive applications only. It has neither been
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+
+this work requires a license to such intellectual property rights.
+
+developed, nor tested for non-automotive applications.
+
+**Disclaimer**
+
+in writing from the publisher.
+
+work.
+
+5 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+8.5.1 FrArTp\_MainFunction [..........................................................................64](#page-63-1) 8.6 Expected Interfaces [......................................................................................64](#page-63-2) 8.6.1 Mandatory Interfaces [...........................................................................64](#page-63-3) 8.6.2 [Optional Interfaces...............................................................................65](#page-64-0)
+
+9 Sequence diagrams [......................................................................................66](#page-65-0)
+
+10 [Configuration specification............................................................................79](#page-78-0)
+
+10.1 [How to read this chapter...............................................................................79](#page-78-1) 10.2 [Containers and configuration parameters](#page-78-2) ....................................................79 10.2.1 FrArTp [..................................................................................................82](#page-81-0) 10.2.2 FrArTpGeneral [.....................................................................................83](#page-82-0) 10.2.3 [FrArTpChannel.....................................................................................86](#page-85-0) 10.2.4 [FrArTpPdu............................................................................................97](#page-96-0) 10.2.5 [FrArTpConnection................................................................................99](#page-98-0) 10.2.6 [FrArTpTxSdu......................................................................................102](#page-101-0) 10.2.7 FrArTpRxSdu [.....................................................................................104](#page-103-0) 10.2.8 [FrArTpMultipleConfig.........................................................................105](#page-104-0) 10.3 Published Information [.................................................................................105](#page-104-1) 10.4 [Important Issues on Configuration..............................................................105](#page-104-2) 10.4.1 [Start and Stop of the Timing Parameters](#page-104-3) ..........................................105 10.4.2 [How to get an ISO 15765-2 compliant Channel / Connection](#page-105-0) ..........106 10.4.3 [Dependencies among the Parameters..............................................107](#page-106-0) 10.4.4 Timing Constraints [.............................................................................107](#page-106-1) 10.4.5 [Configuration Requirements on the FlexRay AUTOSAR Transport](#page-106-2) 
+
+9.1 N-SDU Transmission [....................................................................................66](#page-65-1) 9.1.1 [Unsegmented N-SDU Transmission](#page-65-2) ...................................................66 9.1.2 [Segmented N-SDU Transmission without Retry](#page-65-3) .................................66 9.1.3 [Segmented N-SDU Transmission with Retry](#page-66-0) ......................................67 9.1.3.1 [N-PDU Transmission during N-SDU Transmission](#page-68-0) .........................69 9.1.4 [N-PDU Data Copying during N-SDU Transmission](#page-69-0) ............................70 9.1.4.1 [Transmit Cancellation.......................................................................71](#page-70-0) 9.2 N-SDU Reception [.........................................................................................71](#page-70-1) 9.2.1 [Unsegmented N-SDU Reception.........................................................72](#page-71-0) 9.2.2 [N-PDU Data Copying during Unsegmented N-SDU Reception..........72](#page-71-1) 9.2.3 [Segmented N-SDU Reception.............................................................74](#page-73-0) 9.2.4 Wait for Buffer [during Segmented N-SDU Reception](#page-75-0) .........................76 9.2.5 [N-PDU Data Copying during Segmented N-SDU Reception..............77](#page-76-0) 9.2.6 [N-PDU Transmission during N-SDU Reception..................................77](#page-76-1) 9.2.7 Receive Cancellation [...........................................................................78](#page-77-0)
+
+8 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+[Layer..................................................................................................107](#page-106-2)
+
+10.4.6 [Configuration Requirements on the FlexRay Interface](#page-107-0) .....................108
+
+11 Not applicable requirements [.......................................................................109](#page-108-0)
+
+<span id="page-8-0"></span>**1 Introduction and functional overview**
+
+messages that do not fit in a single FlexRay L-SDU.
+
+determining whether a transport protocol has to be used or not.
+
+basic software module FlexRay AUTOSAR Transport Layer (FrArTp).
+
+This specification describes the functionality, API, and configuration of the AUTOSAR
+
+The FlexRay AUTOSAR Transport Layer module resides between the PDU Router [\[6\]](#page-11-3) and the FlexRay Interface [\[5\]](#page-11-4) (see [Figure 1,](#page-8-1) according to [\[2\]\)](#page-11-5). The main purpose of FlexRay AUTOSAR Transport Layer module is segmentation and reassembly of
+
+The PDU Router deploys I-PDUs of AUTOSAR COM or DCM to different communication protocols. The routing through a network system type (e.g. CAN, LIN and FlexRay) depends on the I-PDU identifier. The PDU-Router is also in charge of
+
+The FlexRay Interface (FrIf) provides mechanisms to access a FlexRay bus channel regardless of its location (µC internal/external). It abstracts from the location of FlexRay controllers (on chip / onboard), the ECU hardware layout and the number of FlexRay drivers. The FrIf is in charge to route received PDUs to the FlexRay AUTOSAR Transport Layer module, the PDU Router, the FlexRay NM and the XCP.
+
+<span id="page-8-1"></span>9 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Figure 1: AUTOSAR FlexRay Layered Architecture**
+
+Among others, the FlexRay AUTOSAR Transport Layer includes the following
+
+- Configurable to be compliant to ISO 15765-2 regarding frame layout and
+
+This specification supports only the AUTOSAR FlexRay transport protocol derived from ISO 15765-2, which was used as standard in AUTOSAR release 3.x and below. Since AUTOSAR release 4.0, the standard FlexRay transport layer [\[11\]](#page-11-6) is compatible to ISO 10681-2. For AUTOSAR release 3.2, a back port of the ISO 10681-2 compliant FlexRay transport layer has been created as a separate document named FlexRay ISO Transport Layer. Thus, both in AUTOSAR release 3.2 and 4.0, users must be cautious in choosing which specification to use for FlexRay Transport Layer.
+
+It is an AUTOSAR decision to base the specification of Basic Software modules on existing standards. The FlexRay AUTOSAR Transport Layer specification is based on the international standard ISO 15765-2 (Diagnostics on CAN), which is the most
+
+The basic idea is to have an ISO 15765-2 compliant Transport Layer, which allows by the means of static configuration to add one or more optional features (like acknowledgement) per channel independently of each other. Of course, by adding such a feature the compliance to ISO 15765-2 gets lost for this particular channel. Additionally, the features are deactivatable at compile time. Even if they are compiled
+
+The rationale behind some of the provided features is the usage of this transport
+
+Since addressing within ISO 15765-2 is specific for the CAN bus system (CAN identifier), it is obvious that another approach is taken within FlexRay AUTOSAR
+
+Although FlexRay transport protocol is at first set to vehicle diagnostic systems, it has been developed to also deal with requirements from other FlexRay based systems
+
+layer not only for diagnostic purposes but also for Inter-ECU communication.
+
+-1 Bytes payload
+
+- Segmentation of data in send direction - Collection of data in receive direction
+
+- Acknowledgement (and Retry)
+
+- 2 or 4 Bytes address information
+
+- 1:1 and 1:n connections
+
+- Control of data flow - Detection of errors
+
+- Transfer of up to 2<sup>32</sup>
+
+common in automotive area.
+
+Transport Layer.
+
+needing a transport layer protocol.
+
+in, they are still deactivatable by static configuration.
+
+sequences
+
+features:
+
+10 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+Following acronyms and abbreviations have a local scope only and therefore are not
+
+Channel A channel hosts a group of connections sharing the properties configurable by the
+
+Connection Communication path between two nodes (1:1) or one node and the network (1:n),
+
+I-PDU PDU of the AUTOSAR COM module; corresponds to an N-SDU of the FlexRay
+
+L-SDU This is the SDU of the FlexRay Interface. It represents the same entity as the N-
+
+N-PDU This is a PDU of the FlexRay AUTOSAR Transport Layer, which is given to the
+
+N-SDU This is the SDU of the FlexRay AUTOSAR Transport Layer. In the AUTOSAR architecture, it is a set of data exchanged with the PDU Router. N-SDU ID Unique identifier of an SDU; used by upper layers such as the PDU Router to
+
+PDU pool Set of FlexRay N-PDUs that share the same size and same addressing type.
+
+AUTOSAR Transport Layer module to interact with the FlexRay Interface.
+
+FlexRay Interface for Sending. It consists of address information, protocol control
+
+characterized by the parameters in section [10.2.](#page-78-2)
+
+PDU, but from the FlexRay Interface's point of view. L-SDU ID Unique identifier of an L-SDU; used by upper layers such as the FlexRay
+
+information and the payload (N-SDU).
+
+interact with the FlexRay Transport Layer.
+
+FrArTp FlexRay AUTOSAR Transport Layer (derived from ISO 15765-2)
+
+<span id="page-10-0"></span>**2 Acronyms and abbreviations**
+
+parameters in section [10.2.](#page-78-2)
+
+Frame Synonymous for N-PDU or L-SDU.
+
+Transport Layer.
+
+Message Synonymous for N-SDU or I-PDU.
+
+contained in the AUTOSAR glossary.
+
+*Acronym: Description:*
+
+*Abbreviation: Description:*
+
+FC Flow Control FF First Frame Fr FlexRay
+
+FrIf FlexRay Interface
+
+AF Acknowledgement Frame CF Consecutive Frame COM AUTOSAR COM module
+
+PCI Protocol Control Information
+
+FrTp FlexRay Transport Layer NM Network Management PDU Protocol Data Unit PduR PDU Router SDU Service Data Unit SF Single Frame
+
+XCP Universal Calibration Protocol
+
+FrIsoTp FlexRay ISO Transport Layer (ISO 10681-2)
+
+11 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+<span id="page-11-0"></span>**3 Related documentation**
+
+[1] List of Basic Software Modules
+
+[2] Layered Software Architecture
+
+[4] Requirements on FlexRay
+
+[6] Specification of PDU Router
+
+[8] Specification of Standard Types
+
+[9] Specification of Platform Types
+
+AUTOSAR\_TR\_BSWModuleList.pdf
+
+AUTOSAR\_SRS\_BSWGeneral.pdf
+
+<span id="page-11-4"></span>AUTOSAR\_SWS\_FlexRayInterface.pdf
+
+<span id="page-11-3"></span>AUTOSAR\_SWS\_PDURouter.pdf
+
+[7] Specification of Communication Stack Types
+
+AUTOSAR\_SWS\_StandardTypes.pdf
+
+AUTOSAR\_SWS\_PlatformTypes.pdf
+
+<span id="page-11-6"></span>[11] Specification of FlexRay ISO Transport Layer
+
+AUTOSAR\_SWS\_BSWGeneral.pdf
+
+<span id="page-11-2"></span>**3.2 Related standards and norms**
+
+Communication Layer Services
+
+<span id="page-11-7"></span>[12] General Specification of Basic Software Modules
+
+AUTOSAR\_SWS\_CommunicationStackTypes.pdf
+
+[10] AUTOSAR Basic Software Module Description Template, AUTOSAR\_TPS\_BSWModuleDescriptionTemplate.pdf
+
+AUTOSAR\_SWS\_FlexRayISOTransportLayer.pdf
+
+Networks (CAN) — Part2: Network layer services
+
+AUTOSAR\_SRS\_FlexRay.pdf
+
+[5] Specification of FlexRay Interface
+
+<span id="page-11-5"></span>AUTOSAR\_EXP\_LayeredSoftwareArchitecture.pdf
+
+[3] General Requirements of Basic Software Modules
+
+<span id="page-11-1"></span>**3.1 Input documents** 
+
+12 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+<span id="page-11-8"></span>[13] ISO 15765-2(2003-11-11), Road vehicles — Diagnostics on Controller Area
+
+[14] ISO 10681-2, Road vehicles — Communication on FlexRay — Part2:
+
+<span id="page-12-1"></span>[15] FlexRay Communications System Protocol Specification Version 2.1
+
+BSW General), which is also valid for FlexRay AUTOSAR Transport Layer.
+
+required specification for FlexRay AUTOSAR Transport Layer.
+
+AUTOSAR provides a General Specification on Basic Software modules [\[12\]](#page-11-7) (SWS
+
+Thus, the specification SWS BSW General shall be considered as additional and
+
+<span id="page-12-0"></span>**3.3 Related specification**
+
+13 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR architecture defines protocol specific transport layer (CanTp, LinTp, Fr[Ar]Tp, etc.). The FlexRay AUTOSAR Transport Layer covers only FlexRay
+
+The FlexRay AUTOSAR Transport Layer has an interface to a single underlying
+
+The FlexRay AUTOSAR Transport Layer can always be used for applications if the
+
+<span id="page-13-0"></span>**4 Constraints and assumptions**
+
+<span id="page-13-2"></span>**4.2 Applicability to car domains**
+
+FlexRay Interface Layer and a single upper PDU Router.
+
+<span id="page-13-1"></span>**4.1 Limitations**
+
+transport protocol specifics.
+
+FlexRay protocol was used.
+
+14 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+This section sets out relations between the FlexRay AUTOSAR Transport Layer module (FrArTp) and other AUTOSAR Basic Software modules. It contains brief descriptions of the services of the FrArTp that are called by other modules and of the services of other modules that are called by the FrArTp. The following picture gives a
+
+<span id="page-14-0"></span>**5 Dependencies to other modules**
+
+brief overview of the interactions.
+
+<span id="page-14-1"></span>**5.1 PDU Router**
+
+Transport Layer module:
+
+received.
+
+*PduR\_FrArTpStartOfReception*
+
+*PduR\_FrArTpCopyRxData*
+
+15 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Figure 2: FrArTp interactions**
+
+The following services of the PDU Router are called by the FlexRay AUTOSAR
+
+By this API service, the FlexRay AUTOSAR Transport Layer module informs the upper layer (e.g. DCM via PDU Router) that a new message is being
+
+By this API service, the FlexRay AUTOSAR Transport Layer module provides the data of one received segmented message part (N-PDU) to the upper layer.
+
+By this API service, the FlexRay AUTOSAR Transport Layer module indicates
+
+By this API service, the FlexRay AUTOSAR Transport Layer module asks the upper layer (e.g. DCM via PDU Router) of the message to provide data for the
+
+By this API service, the FlexRay AUTOSAR Transport Layer module confirms the (un)successful sending of the complete message (N-SDU) to the actual
+
+By this API service, the sending of a message (N-SDU) is cancelled. This
+
+By this API service, the receiving of a message (N-SDU) is cancelled. This
+
+By this API service, the STmin and BS values of a connection can be
+
+By this API service, the sending of a frame (N-PDU) is triggered. Depending on configuration on the FlexRay Interface, the N-PDU is sent immediately or
+
+By this API service, the FlexRay Interface indicates the reception of an FrArTp frame (N-PDU, please do not mistake this with a FlexRay frame) to the
+
+By this API service, the FlexRay Interface confirms the (un)successful sending
+
+The following services of the FlexRay Interface are called by the FlexRay AUTOSAR
+
+The following services of the FlexRay AUTOSAR Transport Layer module are called
+
+The following services of the FlexRay AUTOSAR Transport Layer module are called
+
+By this API service, the sending of a message (N-SDU) is triggered.
+
+the completed (un)successful reception of a message (N-SDU).
+
+*PduR\_FrArTpRxIndication*
+
+*PduR\_FrArTpCopyTxData*
+
+*PduR\_FrArTpTxConfirmation*
+
+sender (e.g. DCM).
+
+*FrArTp\_CancelTransmit*
+
+*FrArTp\_CancelReceive*
+
+*FrArTp\_ChangeParameter*
+
+changed.
+
+<span id="page-15-0"></span>**5.2 FlexRay Interface**
+
+Transport Layer module:
+
+*FrIf\_Transmit*
+
+by the FlexRay Interface:
+
+*FrArTp\_RxIndication*
+
+*FrArTp\_TxConfirmation*
+
+service is optional (per channel).
+
+service is optional (per channel).
+
+after the call of FrArTp\_TriggerTransmit*.*
+
+FrArTp. The FrArTp then processes this frame.
+
+by the PDU Router:
+
+*FrArTp\_Transmit*
+
+next segmented message part (N-PDU).
+
+16 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+of the frame containing the N-PDU over the FlexRay network.
+
+By this API service, the FlexRay Interface makes the FrArTp to copy the N-PDU into the buffer provided by the FlexRay Interface. The FlexRay interface
+
+By this API service, all global variables are initialized and each connection is
+
+By this API service, all pending transport connections are closed, resources
+
+then can start sending the FlexRay frame containing the N-PDU.
+
+The following services of the FrArTp are called by the ECU State Manager:
+
+For details, refer to the section 5.1.6 "Code file structure" in *SWS\_BSWGeneral.*
+
+**[SWS\_FrArTp\_00213]** ⌈The source code of the FrArTp shall not be processor and
+
+*FrArTp\_TriggerTransmit*
+
+<span id="page-16-0"></span>**5.3 ECU State Manager**
+
+set into the idle state.
+
+are freed and the module is stopped.
+
+compiler dependent.⌋(SRS\_BSW\_00006)
+
+*FrArTp\_Shutdown*
+
+*FrArTp\_Init*
+
+<span id="page-16-1"></span>**5.4 File structure**
+
+<span id="page-16-3"></span>**5.4.2 Design Rules**
+
+<span id="page-16-2"></span>**5.4.1 Code file structure**
+
+17 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Requirement Description Satisfied by**
+
+check of the versions of all imported include files
+
+C Abstraction Layer (MCAL) shall not be processor
+
+variables and hardware in a separate initialization
+
+SRS\_BSW\_00336 Basic SW module shall be able to shutdown SWS\_FrArTp\_00148 SRS\_BSW\_00337 Classification of development errors SWS\_FrArTp\_00179
+
+return specific development error codes via the API
+
+naming rule for enabling/disabling the existence of
+
+connection the ISO 10681-2 / ISO 15765-2 service
+
+be independent of the network configuration
+
+operational before initializing the module.
+
+SRS\_BSW\_00004 All Basic SW Modules shall perform a pre-processor
+
+SRS\_BSW\_00006 The source code of software modules above the \mu
+
+SRS\_BSW\_00101 The Basic Software Module shall be able to initialize
+
+SRS\_BSW\_00159 All modules of the AUTOSAR Basic Software shall support a tool based configuration
+
+SRS\_BSW\_00323 All AUTOSAR Basic Software Modules shall check passed API parameters for validity
+
+SRS\_BSW\_00369 All AUTOSAR Basic Software Modules shall not
+
+SRS\_BSW\_00411 All AUTOSAR Basic Software Modules shall apply a
+
+SRS\_Fr\_05075 The FlexRay Transport Layer implementation shall
+
+SRS\_Fr\_05089 The FlexRay Transport Layer services shall not be
+
+SRS\_Fr\_05090 The FlexRay Transport Layer shall support per
+
+SRS\_Fr\_05093 A cancellation service of transmission shal be provided at any time
+
+N\_ChangeParameter
+
+SRS\_Fr\_05088 FlexRay Transport Layer's variables shall be
+
+and compiler dependent.
+
+<span id="page-17-0"></span>**6 Requirements traceability**
+
+function
+
+the API
+
+initialized
+
+18 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+SWS\_FrArTp\_00201
+
+SWS\_FrArTp\_00213
+
+SWS\_FrArTp\_00147
+
+SWS\_FrArTp\_00180, SWS\_FrArTp\_00181
+
+SWS\_FrArTp\_00291
+
+SWS\_FrArTp\_00149, SWS\_FrArTp\_00154
+
+SWS\_FrArTp\_00215
+
+SWS\_FrArTp\_00149
+
+SWS\_FrArTp\_00147
+
+SWS\_FrArTp\_00179
+
+SWS\_FrArTp\_00104
+
+SWS\_FrArTp\_00099
+
+The FlexRay AUTOSAR Transport Layer module (FrArTp) offers services for segmentation, transmission with flow control, and reassembly of messages (N-SDUs). Its main purpose is to transfer messages that may or may not fit in a single
+
+**[SWS\_FrArTp\_00192]** ⌈The FlexRay AUTOSAR Transport Layer provides full
+
+**[SWS\_FrArTp\_00201]**⌈The FrArTp shall perform a preprocessor-check if its source
+
+**[SWS\_FrArTp\_00009]** ⌈Beside the features according to ISO 15765-2 (7 byte data per frame, 4 kByte message length, unsegmented 1:n connections, multiple logical channels concurrently, flow control, service request confirmation) it allows to configure independently of each other the following features for a specific channel at
+
+For the rest of this document, sections or features that are not compliant to ISO
+
+Connections are used to transfer data from one sender to one (1:1) or more (1:n) receivers. Connections with one sender and one receiver are bi-directional; data can be transferred in both directions. To transport parts of a possibly much larger message, connections use FlexRay PDUs that are grouped into PDU pools. Connections may specify a number of prioritized PDUs that must be reserved for
+
+<span id="page-18-0"></span>**7 Functional specification**
+
+duplex capabilities for PDU pools and connections.⌋()
+
+and header files belong to the same version.⌋(SRS\_BSW\_00004)
+
+Acknowledgement (with or without Retry) for 1:1 connections
+
+Segmented 1:n connections (without flow control)
+
+-1 Byte message length⌋()
+
+15765-2 will be marked as "**Not compliant to ISO 15765-2**".
+
+exclusive use as long as the connection is active.
+
+FlexRay frame.
+
+<span id="page-18-1"></span>**7.1 Overview**
+
+Up to 2<sup>32</sup>
+
+<span id="page-18-3"></span>**7.1.2 Connections**
+
+<span id="page-18-2"></span>**7.1.1 Extensions of ISO 15765-2**
+
+both pre- and post-compile time:
+
+Transmission cancellation
+
+19 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+A Channel is used to group several connections with similar properties and to manage access to the transport PDUs. Consequently, the channel itself carries all relevant properties, like addressing type, timing and handshake parameters, and acknowledgement and retry capability, and the transport PDUs of at most one
+
+A PDU pool is a conceptional element, which groups the transport PDUs of several channels. The PDUs in a PDU pool need to have identical PDU sizes and addressing type. For a specific ECU, a PDU pool is either received or transmitted. The PDUs in a PDU pool may be used by one or more channels. To ensure the pool semantics in a configuration, channels must reference either all PDUs of a Pool, or none. It must also be ensured that no two connections assigned to the same PDU pool have identical addresses. The PDUs of a PDU pool are evenly distributed to all open connections at runtime, but only after all PDU required by open connections with
+
+The maximum number of concurrently active connections is configurable separately for each channel via FrArTpConcurrentConnections. This number can range from one connection at a time to all connections of the channel. For each active connection, two separate state machines are required, because connections can be bi-directional. These state machines belong to the channel, and are therefore
+
+State machines are assigned to connections at runtime when a new datatransmission is requested, or when frames of an incoming connection are received. When the maximum number of state machines is reached, further transmission
+
+For each state machine, a RAM buffer will be needed to store the content of the next to-be-transmitted frame(s) until enough data is available, and until the frame has
+
+There are, as will be shown later on, different types of First Frames and Single Frames, but in the sequence diagrams, always FF or SF will be used, regardless of
+
+requests or new incoming connections must be rejected or ignored, respectively.
+
+<span id="page-19-0"></span>**7.1.3 Channels**
+
+<span id="page-19-1"></span>**7.1.4 PDU Pools**
+
+received and one transmitted PDU pool.
+
+prioritized PDUs have been assigned.
+
+associated with the PDU pool used by this channel.
+
+been transferred to FrIf via *FrArTp\_TriggerTransmit*.
+
+<span id="page-19-2"></span>**7.1.5 Active Connections**
+
+<span id="page-19-3"></span>**7.2 Protocol Processes**
+
+the concrete sub type.
+
+<span id="page-19-4"></span>**7.2.1 1:1 Connections**
+
+20 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+FlexRay AUTOSAR Transport Layer, the following subtypes are possible.
+
+This type of connections exists between two nodes and is bidirectional. Within the
+
+<span id="page-20-0"></span>**7.2.1.1 1:1 Connection in a channel without Acknowledgement**
+
+When a message does not exceed the possible amount of payload for a SF (which can be derived from the N-PDU length, FrArTpAdrType and FrArTpLm), there is no
+
+**Figure 3: Unsegmented 1:1 transfer without acknowledgement**
+
+<span id="page-20-1"></span>The sending Transport Layer packs the payload (N-SDU) into an N-PDU and sends it
+
+In case a message does not fit into an SF, it needs to be split up into several parts and flow control is applied to control the data flow taking into account the needs of
+
+to the receiving Transport Layer. This is done via a Single Frame (SF).
+
+In this case, the transfer takes place as shown in [Figure 4:](#page-21-0)
+
+**Unsegmented Transfer**
+
+**Segmented Transfer**
+
+the receiver.
+
+need to segment this message.
+
+The transfer takes place as illustrated in [Figure 3:](#page-20-1)
+
+21 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+22 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+There shall be a statically defined upper limit (FrArTpMaxWft) for the number of allowed WT's. If this number has been reached, the transmission shall be aborted and within *PduR\_FrArTpTxConfirmation*, the result E\_NOT\_OK shall be returned.
+
+**Figure 4: Segmented 1:1 transfer without acknowledgement**
+
+<span id="page-21-0"></span>The transfer starts with sending a First Frame (FF) from the sender to the receiver. This frame contains the length of the whole message (e.g. 1000 Byte) and even the
+
+The receiving peer reacts to the reception of a FF with sending of a Flow Control frame (FC) back to the sender. This FC frame contains the value of three
+
+The sender can continue transmitting the message
+
+enough buffer space for the whole message available.
+
+The sender shall abort the transfer, because the receiver has not
+
+The sender shall wait for another FC frame.
+
+first data bytes.
+
+parameters: FS,BS and STmin.
+
+WT: Wait
+
+OVFLW: Overflow
+
+CTS: Clear To Send
+
+FS states the flow status. The possible values are:
+
+BS specifies the block size. This is the number of Consecutive Frames (CF) the sender is allowed to send between two FC Frames. The possible range is from 0x00 to 0xFF, whereas 0x00 states that no more FC Frames will be transmitted by the
+
+STmin defines the minimum gap between two CFs in milliseconds or microseconds. The valid values range from 0x00 to 0x7F and from 0xF1 to 0xF9. The range from 0x00 to 0x7F specifies the minimum gap in milliseconds (0ms .. 127ms), the one from 0xF1 to 0xF9 defines the gap in microseconds (100 µs, 200 µs, .. 900 µs). The supported values of STmin are restricted by the placement of N-PDUs in FlexRay cycles, and are subject to the jitter created by the placement of N-PDUs in the slots
+
+The alternating transmission of CF blocks and a FC frame lasts, until the whole
+
+The STmin parameter can be changed during runtime by using the respective API
+
+This section is **Not compliant to ISO 15765-2** and describes how a simple
+
+This is mostly done like in section Unsegmented Transfer of section [7.2.1.1,](#page-20-0) except that there is an additional Acknowledge Frame (AF) which is sent from the receiver to
+
+<span id="page-22-0"></span>**7.2.1.2 1:1 Connection in a channel with Acknowledgement without Retry**
+
+receiver, i.e. the whole message shall be sent in one big block.
+
+of a cycle.
+
+call.
+
+message is sent.
+
+acknowledgement mechanism looks like.
+
+the sender. This is illustrated in [Figure 5:](#page-22-1)
+
+WT, another AF, up to FrArTpMaxRn, will arrive.
+
+**Unsegmented Transfer**
+
+23 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Figure 5: Unsegmented 1:1 transfer with Acknowledgement without Retry**
+
+<span id="page-22-1"></span>The AF contains among others the field ACK, which has two possible values, Positive Acknowledgement (POS\_ACK) or Negative Acknowledgement (NEG\_ACK). Thus, the sender is informed about the (un)successful reception of a message by the receiving peer. If the FS field of an AF frame (see section [7.3.6\)](#page-38-0) contains the value
+
+This is done very similar to section Segmented Transfer of section [7.2.1.1.](#page-20-0) There are
+
+The first difference is the transmission of an AF after the last block, because this one has to be acknowledged as well. This frame is similar to an ordinary Flow Control frame but contains additionally the ACK parameter (for positive or negative acknowledgement) and the sequence number of the first faulty frame of the
+
+The second difference is the transmission of an AF with a negative acknowledgement after a block in which an error occurred. This AF also contains the
+
+The third difference is, that the block size shall be in the range from 1 to 16 (due to
+
+sequence number of the first faulty or missing frame.
+
+the 4 bit sequence number, see section [7.3.4\)](#page-35-0)
+
+**Segmented Transfer**
+
+only three differences:
+
+transmitted block.
+
+24 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+The procedure can be seen in [Figure 6:](#page-24-1)
+
+current block size.
+
+**Unsegmented Transfer**
+
+layer (*PduR\_FrArTpTxConfirmation*).
+
+This section is **Not compliant to ISO 15765-2**
+
+This behavior is depicted in [Figure 7](#page-25-0) and [Figure 8:](#page-25-1)
+
+25 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+This section is quite similar to the corresponding one in section [7.2.1.2.](#page-22-0) The only difference is that in case of a negative acknowledgement the frame is retransmitted.
+
+**Figure 6: Segmented 1:1 transfer with Acknowledgement without Retry**
+
+<span id="page-24-1"></span>Obviously, the acknowledgement is done on a "per block" basis, depending on the
+
+In case of a negative acknowledgement after a block (in that case instead of an FC frame an AF with a negative acknowledgement is sent to the sender and the receiver aborts the reception and indicates an appropriate result to its upper layer (*PduR\_FrArTpRxIndication*) the sender aborts the transmission and informs its upper
+
+<span id="page-24-0"></span>**7.2.1.3 1:1 Connection in a channel with Acknowledgement with Retry**
+
+26 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+<span id="page-25-0"></span>**Figure 7: Unsegmented 1:1 transfer, Acknowledgement with Retry configured, Positive Acknowledgement**
+
+<span id="page-25-1"></span>**Figure 8: Unsegmented 1:1 transfer, Acknowledgement with Retry configured, Negative Acknowledgement**
+
+If in [Figure 8](#page-25-1) the second try of sending the message also failed, there would be a
+
+In order to prevent infinite retransmissions in the case of a permanent failure, an upper limit (FrArTpMaxRn) has to be defined. If the number of retries has reached this value, the transmission of the corresponding message shall be stopped and within *PduR\_FrArTpTxConfirmation* and *PduR\_FrArTpRxIndication*, an adequate
+
+Compared to the segmented transfer in section [7.2.1.2,](#page-22-0) the difference is the Retry
+
+In the case a negative acknowledge arrives at the sender, this also contains the sequence number of the first faulty frame in the currently transmitted block. Now the sender transmits, starting with the stated sequence number, all remaining frames of
+
+mechanism and, coming with it, the alternating block mechanism.
+
+third one and so on.
+
+**Segmented Transfer**
+
+result (see section 8.2.1) shall be returned.
+
+The Retry mechanism works as follows:
+
+the just transmitted block again.
+
+In order to prevent infinite retransmissions in case of a permanent failure, the
+
+The Retry mechanism is shown in [Figure 9](#page-26-0) for the case of a block size of 4:
+
+parameter FrArTpMaxRn limits the retry attempts.
+
+27 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Figure 9: Segmented 1:1 transfer with Acknowledgement with Retry**
+
+<span id="page-26-0"></span>If the retry starts with a lower sequence number than requested, this shall be tolerated, i.e. all frames until the requested shall be ignored and errors within the ignored frames shall be ignored, too. If it starts with a higher number than requested,
+
+When using the Retry mechanism, the FlexRay AUTOSAR Transport Layer module
+
+The first block is transferred using normal CF frames. The second block is transferred using CF2 frames, the third one with CF frames and so on. When a retry occurs, a CF block is again transferred with CF frames and, of course, a CF2 block is
+
+transfers blocks using the Alternating Block Mechanism. This works as follows:
+
+this shall lead to another negative acknowledgement after the block end.
+
+**Alternating Block Mechanism**
+
+retried with CF2 frames.
+
+This mechanism ensures correct behavior in case at the block end an FC frame is lost, especially if it is an FC with flow status CTS, by allowing the detection of the
+
+In the case of 1:n connections (1 sender, multiple receivers) there is no further distinction in subtypes (with or without acknowledgement). The reason for this is that the size of the receiving group is often not known a priori, so it is not possible to
+
+Therefore, the only distinction made is between unsegmented and segmented
+
+This is exactly the same like in the section Unsegmented Transfer of section [7.2.1.1.](#page-20-0) The only difference is the multiple receivers instead of one. Thus, the procedure
+
+**Figure 10: Unsegmented 1:n transfer**
+
+Since no flow control or acknowledgement is possible in this case, a segmented 1:n
+
+apply flow control or acknowledgement mechanisms to 1:n connections.
+
+unnecessary retries.
+
+transfer.
+
+<span id="page-27-0"></span>**7.2.2 1:n Connections**
+
+**Unsegmented Transfer**
+
+looks like the following:
+
+1:n connections are unidirectional by nature.
+
+One sender sends its message to a group of receivers.
+
+**Segmented Transfer Not compliant to ISO 15765-2**
+
+transfer only consists of a FF and the number of necessary CFs.
+
+28 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+29 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Figure 12: Structure of a FlexRay AUTOSAR transport protocol frame**
+
+<span id="page-28-2"></span>It is common to all frames that they are headed by address information. Depending on static configuration (per channel), in a way whether 1 Byte or 2 Byte addressing is used, this address information consists of 1 Byte for Target Address and 1 Byte for Source Address or 2 Bytes for Target address and 2 Bytes for Source Address. Since it depends on the interpretation of the address information, it is not further
+
+**Figure 11: Segmented 1:n transfer**
+
+When an error occurs, the reception will be terminated, and the appropriate result will
+
+The distance of consecutive CFs is defined by the configuration parameter
+
+As seen in section [7.2](#page-19-3) there are different types of frames. A detailed explanation of
+
+FrArTpStMinGrpSeg, similar to FrArTpStMin for segmented 1:1 connections.
+
+be given within *PduR\_FrArTpRxIndication()*.
+
+The general structure of a frame is shown in [Figure 12:](#page-28-2)
+
+<span id="page-28-0"></span>**7.3 Frame Layout**
+
+<span id="page-28-1"></span>**7.3.1 General**
+
+all the types follows below.
+
+specified whether this address information is utilized for the in automotive area so
+
+**[SWS\_FrArTp\_00255]** ⌈When the FrArTp frame does not require the whole length of its N-PDU (in a SingleFrame, a FirstFrame, or the last ConsecutiveFrame in a
+
+**Figure 13: Address header for 1 Byte addressing**
+
+For both target and source address 1 Byte is provided, so up to 256 receivers are
+
+**Figure 14: Address header for 2 Byte addressing**
+
+As seen in [Figure 12,](#page-28-2) frames generally consist of the address information, protocol control information and the data. The length and content of the protocol control
+
+Before explaining the details of each frame, a short overview is given by the following
+
+Looking at this scheme it is possible to address up to 65536 different receivers.
+
+transfer), the remaining space (bits) in the N-PDU shall be set to 0.⌋()
+
+called "Physical" or for "Functional" addressing.
+
+**1 Byte Addressing Not compliant to ISO 15765-2**
+
+**2 Byte Addressing Not compliant to ISO 15765-2**
+
+information (PCI) varies from frame type to frame type.
+
+table (the mentioned bytes and nibbles regard to the PCI):
+
+addressable.
+
+30 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+*4th Byte*
+
+/ SN (4 Bit) --
+
+*5th Byte*
+
+**[SWS\_FrArTp\_00021]** ⌈
+
+*1st Nibble* *2nd Nibble*
+
+NO CF2 0x6 SN data
+
+**Note:** Unused bytes in this table shall be set to 0x00.
+
+FrArTpLm = FRARTP\_L4G) only SF-E is allowed.⌋()
+
+<span id="page-30-1"></span>**7.3.2.1 ISO 15765-2 Single Frame (SF-I)**
+
+NO FC 0x3 FS BS STmin -- --
+
+NO AF 0x7 FS BS STmin ACK (4 Bit)
+
+shall be Most Significant Byte first, Least Significant Byte last.
+
+*2nd* 
+
+*Byte*
+
+YES SF-I 0x0 DL data ISO 15765-2 Single
+
+NO SF-E 0x4 Res (0x0) DL data Extended Single
+
+YES FF-I 0x1 DL data ISO 15765-2 First
+
+NO FF-E 0x5 Res (0x0) DL Extended First
+
+YES CF 0x2 SN data ISO 15765-2
+
+**Table 1: Overview of the different frames format**⌋()
+
+In case a protocol value transmitted over the bus consists of more than 1 Byte (e.g. Source Address and Target Address when using 2-Byte addressing), the endianness
+
+**[SWS\_FrArTp\_00022]** ⌈A SF is sent when a message does not exceed the available amount of payload of this frame type or if ISO 15765-2 compliance is required. To be compliant with ISO 15765-2 on the one hand and to allow using the possibilities of FlexRay on the other hand, there are two types of Single Frames. In ISO 15765-2 compliant channels only SF-I is allowed, in non ISO 15765-2 compliant channels (i.e.
+
+*3rd Byte*
+
+*ISO 15765-2*
+
+YES /
+
+**Endianness**
+
+depicted):
+
+<span id="page-30-0"></span>**7.3.2 Single Frames (SF-x)**
+
+ *Name*
+
+31 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00023]** ⌈A SF-I looks as follows (address information header is not
+
+AUTOSAR CP R22-11
+
+*Description*
+
+Frame
+
+Frame
+
+Frame
+
+Frame
+
+Consecutive Frame
+
+Consecutive Frame used in Retry Channels
+
+(ISO 15765-2) Flow Control Frame
+
+Acknowledgement Frame
+
+**Figure 15: Single Frame ISO 15765-2**⌋()
+
+In a SF-I the PCI consists of only one byte. This byte is divided in two parts, called
+
+The FT field is common to every frame type because it identifies the respective type.
+
+**[SWS\_FrArTp\_00024]** ⌈For ISO 15765-2 Single Frames the FT field shall be set to
+
+**[SWS\_FrArTp\_00025]** ⌈The DL field states the amount of the actual data bytes, according to ISO 15765-2 the values 0x1 – 0x7 (0x6 in FRARTP\_ISO6 mode) are valid, so in an ISO 15765-2 compliant connection the size of the associated N-PDU has to be, depending on the addressing mode, 10 (9) or 12 (11) Bytes long, since the
+
+Including address information, the length of an SF-I reaches from 4 Byte (1 Byte payload, 1 Byte addressing) to 12 Bytes. The actual frame length can be derived considering the addressing mode and looking in the length statement of the
+
+⌈Incoming SF-I frames with an invalid DL value of 0x0 or higher than 0x7 (0x6 in FRARTP\_ISO6 mode) shall be ignored. This shall also be done if a value arrives which is higher than the amount of payload that can be derived from the length statement of the corresponding PduInfoType struct in the configuration and the
+
+If acknowledgement is configured, additionally an AF with a negative
+
+acknowledgement shall be sent back to the sender in the cases above.
+
+254 Bytes for an unsegmented transfer. It looks as depicted in [Figure 16:](#page-32-0)
+
+FT (Frame Type) and DL (Data Length). Both parts are 4 Bit long.
+
+corresponding PduInfoType struct in the configuration.
+
+0x0.⌋()
+
+SF has this length.⌋()
+
+**Error Handling**
+
+addressing mode.⌋()
+
+**[SWS\_FrArTp\_00028] DL field**
+
+<span id="page-31-0"></span>**7.3.2.2 Extended Single Frame (SF-E)**
+
+This section is **Not compliant to ISO 15765-2**.
+
+32 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00029]** ⌈An SF-E allows using the whole possible FlexRay payload of
+
+33 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Figure 16: Single Frame Extended**⌋()
+
+<span id="page-32-0"></span>**[SWS\_FrArTp\_00030]** ⌈The PCI of an SF-E consists of two bytes. The FT field is 4 Bit long; for an SF-E, it shall be set to 0x4. The following nibble is reserved; it shall be
+
+**[SWS\_FrArTp\_00031]** ⌈The next byte is the DL field and states the amount of payload contained in the SF-E. Depending on the configuration of the addressing mode (1 Byte or 2 Byte) and the length of the associated N-PDU, all values except 0x00 and above 0xFA (1 Byte addressing) or above 0xF8 (2 Byte addressing) are
+
+The minimum length of such a frame is 5 Byte (1 Byte addressing, 1 Byte payload), the maximum is 254 Byte (FlexRay limit according to [\[15\]\)](#page-12-1). The actual frame length can be derived considering the addressing mode and looking in the length statement
+
+⌈If this field contains the value 0x00 or, depending on the addressing mode, a value
+
+If acknowledgement is configured, additionally an AF with a negative
+
+⌈If messages longer than allowed by ISO 15765-2 are not configured (FrArTpLm) for the corresponding channel, this frame shall be ignored. This shall also be done if a value arrives which is higher than the amount of payload that can be derived from the length statement of the corresponding PduInfoType struct and the addressing mode
+
+If acknowledgement is configured, additionally an AF with a negative
+
+acknowledgement shall be sent back to the sender in the cases above.⌋()
+
+higher than 0xFA or higher than 0xF8, the SF-E shall be ignored.
+
+acknowledgement shall be sent back to the sender.⌋()
+
+or if a value different from 0x0 arrives in the reserved nibble.
+
+set to 0x0.⌋()
+
+valid here.⌋()
+
+**Error Handling**
+
+of the corresponding PduInfoType struct.
+
+**[SWS\_FrArTp\_00286] DL field**
+
+**[SWS\_FrArTp\_00287] General**
+
+-1 Byte on the other hand, there are several
+
+-1 Bytes can be transferred. ⌋()
+
+<span id="page-33-0"></span>**7.3.3 First Frames (FF-x)**
+
+and to allow messages longer than 2<sup>12</sup>
+
+segmented message in a 1:n connection. ⌋()
+
+<span id="page-33-1"></span>**7.3.3.1 First Frame ISO 15765-2 (FF-I)**
+
+**[SWS\_FrArTp\_00036] Not compliant to ISO 15765-2**
+
+**[SWS\_FrArTp\_00237]** ⌈The figure below shows the layout of a FF-I:
+
+**[SWS\_FrArTp\_00037]** ⌈For a FF-I, the FT field shall be set to 0x1.⌋()
+
+to the 12 bit length of this field, messages up to 2<sup>12</sup>
+
+types of First Frames.⌋()
+
+is used.⌋()
+
+field 12 Bit.
+
+If a message does not fit into a SF, it has to be segmented.
+
+**[SWS\_FrArTp\_00034]** ⌈The FrArTp takes the decision whether a message has to be segmented based on the message length, the possibility (depending on per channel configuration) to use SF-E frames and the size of the assigned N-PDU (see also section [7.4.1\)](#page-42-2). Therefore, to start the transfer of such a long message, a First Frame
+
+**[SWS\_FrArTp\_00035]** ⌈To enable compliance with ISO 15765-2 on the one hand
+
+⌈It can be statically per channel configured, whether a First Frame can also start a
+
+**Figure 17: First Frame ISO 15765-2**⌋()
+
+In an FF-I the PCI consists of 2 Bytes. As in an SF, the FT field is 4 Bit long, the DL
+
+**[SWS\_FrArTp\_00299]** ⌈The DL field contains the length of the whole message. Due
+
+The overall length of a First Frame including address information lasts (depending on
+
+This maximum on its part depends on the use case (e.g. for communication with CAN for which full ISO 15765-2 compliance is necessary, it will be 10 or 12 (9 or 11 in FRARTP\_ISO6 mode)) as well as on the size of the associated N-PDU. The actual amount of payload of an FF-I can be derived by considering the addressing type (1 or
+
+the per channel configuration) from 4 Byte to a connection specific maximum.
+
+34 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+2 Byte) and e.g. looking in the length designation of the corresponding PduInfoType
+
+⌈Incoming FF-I frames with DL = 0x000 shall be ignored. Moreover, if the DL value is lower than the possible (from the PDU size, the addressing type and the channel specific Long Messages switch derivable) payload of a SF, the frame shall also be
+
+If acknowledgment is configured, in all the cases above additionally an AF with a
+
+**Figure 18: First Frame Extended**⌋()
+
+PCI (5 Byte Length depending on configuration
+
+**[SWS\_FrArTp\_00054]** ⌈The DL field is 4 Byte long, so it allows transporting up to
+
+In an FF-E, the PCI consists of 5 Bytes. The FT field is 4 Bit long, 4 Bits are
+
+FT (4 Bit) Res (4 Bit) DL (32 Bit) Data
+
+negative acknowledgement shall be sent back to the sender.⌋()
+
+**[SWS\_FrArTp\_00238]** ⌈The layout of FF-E is shown below:
+
+**[SWS\_FrArTp\_00055]** ⌈The FT field is set to 0x5.⌋()
+
+which depends on the size of the associated N-PDU.
+
+**[SWS\_FrArTp\_00056]** ⌈The Res field (reserved) is set to 0x0.⌋()
+
+struct.
+
+ignored.
+
+**Error Handling**
+
+**[SWS\_FrArTp\_00039] DL field**
+
+<span id="page-34-0"></span>**7.3.3.2 First Frame Extended (FF-E)**
+
+reserved, the DL field 32 Bit.
+
+-1 bytes.⌋()
+
+2 32
+
+This section is **Not compliant to ISO 15765-2**.
+
+35 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+The overall length of an FF-E reaches from 7 Byte to a connection specific maximum,
+
+⌈If the FR\_DL value is lower than the possible (from the PDU size and the
+
+If acknowledgement is configured for the corresponding channel, an AF with a
+
+**[SWS\_FrArTp\_00058]** ⌈If no error occurred, an FF-x is followed by Consecutive
+
+⌈If configured for the specific channel, a Consecutive Frame can also appear in a 1:n
+
+**[SWS\_FrArTp\_00239]** ⌈As shown below, Consecutive Frames consist of one byte
+
+**Figure 19: Consecutive Frame**⌋()
+
+The PCI of a Consecutive Frame consists of one byte, which is divided in two 4-bit
+
+**[SWS\_FrArTp\_00060]** ⌈The FT field again states the frame type, for a CF it shall be set to 0x2, for a CF2 it shall be 0x6 (CF2 frames are Not compliant to ISO 15765-
+
+**[SWS\_FrArTp\_00061]** ⌈The SN (Sequence Number) field gives the current sequence number of the Consecutive Frame. **Please note that the SN of the CF that immediately follows the FF-x is set to 1** and then incremented with each
+
+addressing type derivable) payload of an SF, the frame shall be ignored.
+
+negative acknowledgement shall be sent back to the sender.⌋()
+
+Frames until the whole message is transmitted.⌋()
+
+frame until it wraps around to 0 and so on.⌋()
+
+**[SWS\_FrArTp\_00059] Not compliant to ISO 15765-2**
+
+**Error Handling**
+
+connection.⌋()
+
+parts.
+
+2).⌋()
+
+PCI and the payload.
+
+**[SWS\_FrArTp\_00057] DL field**
+
+<span id="page-35-0"></span>**7.3.4 Consecutive Frames**
+
+36 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+The overall length of a Consecutive Frame including address information ranges (depending on the per connection configuration) from 4 Byte to a connection specific
+
+maximum. This maximum depends on the use case (e.g. for communication with CAN for which full ISO 15765-2 compliance is necessary it will be 10 or 12 (9 or 11 in
+
+The receiving peer can derive the actual data length by looking in the associated
+
+⌈If no acknowledgement is configured, then in case of a wrong SN, i.e. after SN x does not follow SN x+1, the transfer shall be aborted and within *PduR\_FrArTpRxIndication* the result E\_NOT\_OK shall be returned.If acknowledgment is configured, after the block end, a negative acknowledgement shall take place and then the transfer shall be aborted as described above.If Retry is configured too, then the transfer shall not be aborted but the Retry shall take place
+
+**[SWS\_FrArTp\_00064]** ⌈A Flow Control frame is used in segmented 1:1 connections (see section [7.2.1.1\)](#page-20-0). Thus, it cannot appear in a 1:n connection. It allows the receiver to send information to the sender. It is sent after reception of an FF-x and
+
+FRARTP\_ISO6 mode) as well as on the size of the associated PDU.
+
+PduInfoType struct und considering the addressing mode.
+
+**Error Handling**
+
+**[SWS\_FrArTp\_00063] SN field**
+
+(up to FrArTpMaxRn times).⌋()
+
+after the last CF of a block if no error occurred. ⌋()
+
+**[SWS\_FrArTp\_00240]** ⌈The layout of FC is shown below:
+
+<span id="page-36-0"></span>**7.3.5 Flow Control (FC)**
+
+Information.⌋()
+
+control frames, it shall be set to 0x3.⌋()
+
+37 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Figure 20: Flow Control frame**⌋()
+
+**[SWS\_FrArTp\_00065]**⌈A Flow Control frame only consists of Protocol Control
+
+**[SWS\_FrArTp\_00066]**⌈As usual, the FT field states the frame type, thus for Flow
+
+The sender can continue transmitting the message.
+
+The sender shall wait for another FC frame (and therefore restart its timer FrArTpTimeoutBs). If the number of consecutive Flow Control frames with
+
+The transfer shall be aborted, because the receiver
+
+available (according to the value of the DL field of
+
+has not enough buffer for the whole message
+
+FS = WT reaches a per channel defined maximum, the transfer shall be aborted.
+
+**[SWS\_FrArTp\_00067]**⌈The FS field may contains the following three flow status
+
+the FF-x)⌋()
+
+**[SWS\_FrArTp\_00068]** ⌈BS states the block size (the number of CFs between the Flow Control frames). If no acknowledgement is configured, all values from 0x00 to 0xFF are valid whereas 0x00 indicates that no more flow control shall take place and the rest of the pending message will be transmitted within one big block. Otherwise,
+
+**[SWS\_FrArTp\_00069]** ⌈The last byte contains STmin, which defines the minimum gap between two CFs. The valid values range from 0x00 to 0x7F and from 0xF1 to 0xF9. The range from 0x00 to 0x7F specifies the minimum gap in milliseconds (0ms .. 127ms), the one from 0xF1 to 0xF9 defines the gap in microseconds (100 µs, 200 µs, .. 900µs). The supported values of STmin are restricted by the placement of N-PDUs in FlexRay cycles, and are subject to the jitter created by the placement of N-
+
+Depending on addressing configuration, a Flow Control frame is 5 or 7 byte long.
+
+values (see also section 7.2.1.1):
+
+CTS (value 0x0): Clear To Send
+
+WT (value 0x1): Wait
+
+OVFLW (value 0x2): Overflow
+
+only the values 0x01 – 0x10 are valid.⌋()
+
+PDUs in the slots of a cycle.⌋()
+
+**[SWS\_FrArTp\_00285] FS field**
+
+**[SWS\_FrArTp\_00244] BS field**
+
+frame shall be ignored.⌋()
+
+**Error Handling**
+
+38 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+⌈All values are valid if no acknowledgement is configured. Otherwise, only the values from 0x1 to 0x10 are valid. If no Retry is configured in the latter case, the transfer
+
+⌈If acknowledgment with Retry is configured, instead of abortion of the transfer, the
+
+shall be aborted and *PduR\_FrArTpTxConfirmation* shall be called with E\_NOT\_OK,
+
+⌈The invalid values of this parameter range from 0x80 to 0xF0 and from 0xFA to
+
+**[SWS\_FrArTp\_00072]** ⌈If acknowledgement is configured, every block of CFs is in the case of a positive acknowledgement acknowledged by an FC frame (as it is in unacknowledged connections). Additionally an SF-x, the last block of CFs is acknowledged by an AF in 1:1 connections, and, in the case of a negative acknowledgement, also other blocks. This frame type cannot appear in a 1:n
+
+This type of frame looks similar to an FC frame (section [7.3.5\)](#page-36-0) but it has an additional
+
+**Figure 21: Acknowledgement Frame**⌋()
+
+**[SWS\_FrArTp\_00073]** ⌈This frame is identified by the value 0x7 of the FT field.⌋()
+
+**[SWS\_FrArTp\_00075]** ⌈BS field can only be set to the values 0x01 to 0x10 due to
+
+**[SWS\_FrArTp\_00074]** ⌈FS field is the same as in an FC frame.⌋()
+
+the 4 Bit Sequence Number counter in a CF (section [7.3.4\)](#page-35-0).⌋()
+
+**[SWS\_FrArTp\_00076]** ⌈STmin is the same as in FC frames.⌋()
+
+(0x0) or Negative (0x1). All other values are reserved.⌋()
+
+0xFF. If such a value is received, the value 0x7F shall be taken instead. ⌋()
+
+otherwise the frame shall be ignored. ⌋()
+
+<span id="page-38-0"></span>**7.3.6 Acknowledgement Frame (AF)**
+
+connection.
+
+byte.⌋()
+
+This section is **Not compliant to ISO 15765-2**.
+
+**[SWS\_FrArTp\_00241]** ⌈The layout of FC is shown below:
+
+**[SWS\_FrArTp\_00245] STmin field**
+
+39 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00077]** ACK field gives the type of the acknowledgement, Positive
+
+**[SWS\_FrArTp\_00078]** ⌈SN field contains the number of the first faulty CF within the
+
+The following only holds if an AF arrives when it is expected. Otherwise, see section
+
+⌈In a segmented transfer, all values higher than 0x2 shall lead to the abortion of the transfer and *PduR\_FrArTpTxConfirmation* shall be called with the result E\_NOT\_OK. If additionally Retry is configured, such values shall not lead to the abortion of the
+
+⌈In case an AF with negative acknowledgement and FS = OVFLW arrives in an unsegmented acknowledged transfer or at the end of an segmented acknowledged transfer at the sender, regardless of Retry being configured or not, the transfer shall be aborted and *PduR\_FrArTpTxConfirmation* shall be called with the result
+
+⌈The value 0x00 and all values higher than 0x10 shall cause the abortion of the transfer and *PduR\_FrArTpTxConfirmation* shall be called with the result E\_NOT\_OK. If additionally Retry is configured, such values shall not lead to the abortion of the
+
+⌈The invalid values of this parameter range from 0x80 to 0xF0 and from 0xFA to
+
+⌈Values higher than 0x1 are invalid and shall cause the abortion of the transfer and
+
+If additionally Retry is configured, such values shall not lead to the abortion of the
+
+⌈If a frame arrives that contains an SN of a CF that has not been transmitted within the block, e.g. block size is 10 and this field has value 12, the transfer shall be aborted and *PduR\_FrArTpTxConfirmation* shall be called with the result E\_NOT\_OK.
+
+0xFF. If such a value is received, the value 0x7F shall be taken instead.⌋()
+
+*PduR\_FrArTpTxConfirmation* shall be called with the result E\_NOT\_OK.
+
+Depending on addressing type, this frame is 6 or 8 Byte long.
+
+last block. All values are valid.⌋()
+
+**[SWS\_FrArTp\_00284] FS field**
+
+**[SWS\_FrArTp\_00246] BS field**
+
+**[SWS\_FrArTp\_00247] STmin field**
+
+**[SWS\_FrArTp\_00248] ACK field**
+
+**[SWS\_FrArTp\_00249] SN field**
+
+transfer. Instead, the frame shall be ignored.⌋()
+
+transfer. Instead, the frame shall be ignored.⌋()
+
+transfer. Instead, the frame shall be ignored.⌋()
+
+**[SWS\_FrArTp\_00251] FS field with Acknowledgement**
+
+**Error Handling**
+
+E\_NOT\_OK.⌋()
+
+[7.3.7.](#page-40-0)
+
+40 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**ACK = 0x1 Meaning /** 
+
+**Appearance**
+
+Negative Acknowledge after SF or after block end in Segmented Transfer
+
+Negative Acknowledge after SF (if currently no Receive buffer is available)
+
+Negative Acknowledge after SF (if no Receive buffer is available)
+
+**Leads to Retry (if configured)**
+
+YES
+
+NO
+
+NO
+
+If additionally Retry is configured, the transfer shall not be aborted. Instead, the frame
+
+⌈If for the channel no acknowledgement is configured, this frame type shall be
+
+In an unsegmented acknowledged transfer, the expected value for the fields BS,
+
+For a better understanding, the following table depicts the possible combinations
+
+**Leads to Retry (if configured**)
+
+NO X
+
+(and their meaning) of the FS and ACK field in an Acknowledgment Frame:
+
+**Appearance**
+
+Positive Acknowledge after SF or after end of Segmented Transfer
+
+shall be ignored.⌋()
+
+ignored.
+
+**Possible** 
+
+**Frames**
+
+ignored.⌋()
+
+**in** 
+
+**combinations of FS and ACK field** 
+
+**Acknowledgement** 
+
+**FS = CTS** X
+
+<span id="page-40-0"></span>**7.3.7 Error Handling of the FT Field**
+
+**[SWS\_FrArTp\_00250] General**
+
+STmin, and SN is 0x0. Other values shall be tolerated.⌋()
+
+**ACK = 0x0 Meaning /** 
+
+**FS = WT** -- -- NO X
+
+**FS = OVFLW** -- -- NO X
+
+channel/connection. Thus, a detailed description is given below.
+
+41 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Table 2: Possible combinations of FS and ACK field**
+
+Not every frame type is accepted at any point in time and in any configuration of a
+
+**[SWS\_FrArTp\_00082]** ⌈A value of the FR\_FT field higher than 0x7 shall always be
+
+If reception is in progress within the connection, see corresponding cell below. Otherwise, ignore it.
+
+If awaited then process, otherwise ignore
+
+**[SWS\_FrArTp\_00083]** ⌈If the corresponding channel and connection is set to be ISO
+
+*Status SF-I FF-I (1:1) CF (1:1) FC Other*
+
+If reception is in progress within the connection, see corresponding cell below. Otherwise, process the FF-I as start of a new reception.
+
+Terminate the current reception, report a *PduR\_FrArTpRxI ndication* with the result E\_NOT\_OK and process the FF-I as the start of a new reception.
+
+Process the FF-I as the start of a new reception
+
+**Table 3: FT Error Handling in ISO 15765-2 compliant channels/connections**
+
+Regarding CF and CF2 frames there is a special error handling in case Retry is
+
+If the sender starts a block with another frame than expected, i.e. CF instead of CF2 or CF2 instead of CF, then the sender is doing a Retry that has not been requested by the receiver (maybe because of losing the FC-CTS frame on the bus). Therefore, the receiver always has to remember the old block size and send another FC-CTS at the end of this retransmitted block. Errors in the unnecessarily retransmitted block
+
+15765-2 compliant, then the following table holds:⌋()
+
+If reception is in progress within the connection, see corresponding cell below. Otherwise, process the SF-I as start of a new reception.
+
+Terminate the current reception, report a *PduR\_FrArTpRxI ndication* with the result E\_NOT\_OK and process the SF-I as the start of a new reception.
+
+Process the SF-I as the start of a new reception
+
+Otherwise, the behavior is explained below:
+
+configured (otherwise CF2 frames are ignored):
+
+**[SWS\_FrArTp\_00283] SF-x, FF-x, CF/CF2 and FC frames**
+
+⌈The behavior shall be as depicted in [Table 3](#page-41-0) (also for 1:n connections).
+
+The ignoring of an FF-E shall be according to the value of FrArTpLm.
+
+receiver side or in idle state, these frames shall be ignored, too.⌋()
+
+*TP Layer* 
+
+*Segmented Transmit within this connection in progress*
+
+*Segmented Receive within this connection in progress*
+
+<span id="page-41-0"></span>*Idle*
+
+shall be ignored.⌋()
+
+**[SWS\_FrArTp\_00252] AF frame**
+
+42 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+⌈If no acknowledgement is activated, this frame shall be ignored. Otherwise, on the
+
+AUTOSAR CP R22-11
+
+If awaited then process, otherwise ignore it.
+
+If transmission is in progress within the connection, see corresponding cell above. Otherwise ignore it
+
+Ignore Ignore Ignore
+
+Ignore
+
+Ignore
+
+On the sender side, the behavior in case of an incoming AF shall be the following:
+
+arrives during a block, it shall be ignored.⌋()
+
+number the Retry shall take place.⌋()
+
+**[SWS\_FrArTp\_00086] FF-x and CF frames**
+
+**[SWS\_FrArTp\_00087] FC and AF frames**
+
+<span id="page-42-1"></span>**7.4 Further Principles of Working**
+
+<span id="page-42-2"></span>**7.4.1 Decision of Segmentation**
+
+channel, a FF-x or CF in a 1:n connection shall be ignored.⌋()
+
+The values of the following parameters play a role hereby:
+
+length of the to-be-transmitted message (N-SDU).
+
+ignored.⌋()
+
+<span id="page-42-0"></span>**7.3.8 Addressing Errors**
+
+ignored in that case. ⌋()
+
+(N-SDU) or not.
+
+**SF-x frame** No restrictions.
+
+**[SWS\_FrArTp\_00269]** ⌈If an AF arrives when it is expected, the action is as
+
+described in section [7.2.1.3](#page-24-0) and in section error handling of section [7.3.6.](#page-38-0)⌋()
+
+**[SWS\_FrArTp\_00270]** ⌈If a non-faulty AF with positive acknowledgement
+
+ **[SWS\_FrArTp\_00271]** ⌈If a non-faulty AF with negative acknowledgement arrives during a block, it shall be processed depending on the activation of the Retry mechanism. If no Retry is configured the transfer shall be aborted. Otherwise, the AF shall be processed, i.e. starting with the stated sequence
+
+**[SWS\_FrArTp\_00272]** ⌈If a faulty AF arrives during a block, it shall be
+
+⌈If not explicitly configured by the parameter FrArTpGrpSeg for the particular
+
+⌈These frame types are not allowed to appear in 1:n connections; thus, they shall be
+
+As mentioned earlier in this specification, there are several factors influencing the decision of the FlexRay AUTOSAR Transport Layer module to segment a message
+
+N-PDU length, FrArTpLm, FrArTpAdrType, FrArTpMultRec, FrArTpGrpSeg, and the
+
+43 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00091]** ⌈The amount of bytes of an N-PDU that is usable for payload, i.e. for the N-SDU, depends on the length of the PCI of the used frames, i.e. if two or
+
+four bytes (FrArTpAdrType) are needed to state to address information. The frames that are allowed to be utilized, and the payload they can carry depend on the value of FrArTpLm (e.g. SF-E is allowed or not, SF-I can carry 7 or 6 bytes etc.). In case the connection is a 1:n connection (FrArTpMultRec), the parameter FrArTpGrpSeg states
+
+With all this information and the length of the to-be-transmitted N-SDU, the FrArTp
+
+PDUs of a PDU pool must be assigned to all active connections in a way that no
+
+**[SWS\_FrArTp\_00256]** ⌈To achieve an even distribution of PDUs to all currently transmitting and/or receiving connections associated with a PDU pool, the PDUs of this pool shall be assigned to active connections using round robin scheduling. A connection that is currently receiving and transmitting may claim two PDUs in one
+
+**[SWS\_FrArTp\_00257]** ⌈The scheduling shall be executed in the context of the main function, and shall start with the connection where the scheduling stopped in the
+
+**[SWS\_FrArTp\_00258]** ⌈Each PDU assignment cycle shall start with the prioritized PDUs. In this phase, PDUs are only assigned to active connections with prioritized PDUs, until their needs are satisfied. Afterwards, PDU assignment continues for all
+
+**[SWS\_FrArTp\_00259]** ⌈It must be ensured that the last PDU of a PDU pool within a
+
+**[SWS\_FrArTp\_00260]** ⌈If not all PDUs of the pool are used, the positions of the
+
+When an SF-x or FF-x frame is received, the N-PDU-ID is used to identify the relevant pool. Because a PDU pool may only be used by channels with identical addressing type, the address information can be extracted from the N-PDU, by which the receiving connection can be identified, because no two connections using the
+
+connection freezes, while connections with prioritized PDUs are served first.
+
+round of the assignment: one for the FC, and one for an SF/FF/CF.⌋()
+
+whether segmentation is allowed or not.
+
+previous cycle.⌋()
+
+active connections.⌋()
+
+can decide whether it has to segment the N-SDU or not.⌋()
+
+<span id="page-43-0"></span>**7.4.2 Scheduling of PDUs during Transmission**
+
+FlexRay cycle is always used by the scheduling.⌋()
+
+<span id="page-43-1"></span>**7.4.3 Detection of Receiving Connection**
+
+same PDU pool have identical addresses.
+
+unused PDUs are not relevant; gaps are allowed in any place.⌋()
+
+44 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00261]** ⌈If the receiving connection is not active, and all state machines of the associated channel are in use, the incoming message shall be
+
+**[SWS\_FrArTp\_00262]** ⌈No state machine shall be used for the reception of an SF-x. When the corresponding connection is free, the single frame shall be forwarded immediately by calling *PduR\_FrArTpStartOfReception* and, upon successful return of
+
+The behavior in case of unsuccessful reception is described in
+
+**[SWS\_FrArTp\_00401]** ⌈During transmission, the FrArTp shall use addressing information provided by the upper layer via the meta data items SOURCE\_ADDRESS\_16 and TARGET\_ADDRESS\_16 as local address and remote address of the transmitted N-PDUs and to identify received flow control N-PDUs.⌋()
+
+**[SWS\_FrArTp\_00402]** ⌈During reception, the FrArTp shall forward addressing information received as remote address and local address in the N-PDU to the upper layer via the meta data items SOURCE\_ADDRESS\_16 and TARGET\_ADDRESS\_16, and shall use the same address information when
+
+**[SWS\_FrArTp\_00403]** ⌈If FrArTpLa and/or FrArTpRa are configured for a transmitted N-SDU, they are used even when the addressing information is provided by the upper layer. If not, the address information in the N-PDU shall be set
+
+**[SWS\_FrArTp\_00404]** ⌈If FrArTpLa and/or FrArTpRa are not configured for a received N-SDU, any received addressing information can be assigned to this N-SDU. N-SDUs with configured FrArTpLa and/or FrArTpRa shall be preferred during
+
+this function, *PduRFrArTpCopyRxData* and *PduR\_FrArTpRxIndication*.⌋()
+
+<span id="page-44-0"></span>**7.4.4 Single Frame Handling during Reception**
+
+**[\[SWS\\_FrArTp\\_00298\]](#page-50-1)** and **[\[SWS\\_FrArTp\\_00289\]](#page-50-2)**.
+
+<span id="page-44-1"></span>**7.4.5 Addressing with Meta Data**
+
+transmitting flow control N-PDUs.⌋()
+
+according to the provided address information.⌋()
+
+reception over those without these configuration parameters.⌋()
+
+ignored.⌋()
+
+45 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+<span id="page-45-0"></span>**7.4.6 Sending and Receiving within the same connection**
+
+frame = FrArTpRa, Target Address of TP frame = FrArTpLa).
+
+<span id="page-45-1"></span>**7.4.7 Behavior on Timeouts and Errors**
+
+<span id="page-45-2"></span>**7.4.7.1 Handling of negative TxConfirmations**
+
+<span id="page-45-3"></span>**7.4.7.2 No Acknowledgement configured for the Channel**
+
+In this case, the behavior shall be as described in [\[13\],](#page-11-8) i.e.:
+
+sending and receiving.⌋()
+
+corresponding channel.⌋()
+
+returns E\_NOT\_OK⌋()
+
+shall be returned.⌋()
+
+E\_NOT\_OK shall be returned.⌋()
+
+**[SWS\_FrArTp\_00094]** ⌈The FrArTp shall be implemented to support both sending and receiving within one connection. So the same connection can be utilized for
+
+To explain it more in detail, imagine a connection being in idle state. If now the call *FrArTp\_Transmit()* occurs, the local peer becomes the sender in this connection (Source Address of TP frame = FrArTpLa, Target Address of TP frame = FrArTpRa). Otherwise, if an *FrArTp\_RxIndication()* occurred for an N-PDU which is mapped on the N-SDU of this connection, it would become the receiver (Source Address of TP
+
+This feature is intended for connections in which sometimes one peer has to send
+
+**[SWS\_FrArTp\_00095]** ⌈The behavior in case a timeout occurs depends on the value of FrArTpAckType, i.e. what kind of acknowledgement is configured for the
+
+[**SWS\_FrArTp\_00302**] ⌈The FrArTp shall abort the connection when FrIf\_Transmit
+
+[**SWS\_FrArTp\_00410**] ⌈ If the API *FrArTp\_TxConfirmation* called with result E\_NOT\_OK for an ongoing reception process, the reception of the SDU shall be terminated immediately and within *PduR\_FrArTpRxIndication* the result E\_NOT\_OK
+
+[**SWS\_FrArTp\_00411**] ⌈ If the API *FrArTp\_TxConfirmation* called with result E\_NOT\_OK for an ongoing transmission process, the transmission of the SDU shall be terminated immediately and within *PduR\_FrArTpTxConfirmation* the result
+
+data and sometimes the other in order not to need two connections in this case.
+
+46 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+ **[SWS\_FrArTp\_00282]** ⌈If the AS timer (FrArTpTimeoutAs) expires, depending on the value of FrArTpMaxAs, sending shall be retried (because of
+
+still remaining attempts) or the transmission shall be aborted, and within
+
+*PduR\_FrArTpTxConfirmation* the result E\_NOT\_OK shall be returned.⌋()
+
+*PduR\_FrArTpRxIndication* the result E\_NOT\_OK shall be returned.⌋()
+
+result E\_NOT\_OK shall be returned.⌋()
+
+*PduR\_FrArTpRxIndication*.⌋()
+
+This section is **Not compliant to ISO 15765-2**.
+
+This section is **Not compliant to ISO 15765-2**.
+
+In this case, the behavior shall be the following:
+
+In this case, the behavior is the following:
+
+ **[SWS\_FrArTp\_00263]** ⌈If the AR timer (FrArTpTimeoutAr) expires, depending on the value of FrArTpMaxAr, sending shall be retried (because of still remaining attempts) or the transmission shall be aborted, and within
+
+ **[SWS\_FrArTp\_00264]** ⌈If the BS timer (FrArTpTimeoutBs) expires, the transmission shall be aborted, and within *PduR\_FrArTpTxConfirmation* the
+
+ **[SWS\_FrArTp\_00265]** ⌈If the CR timer (FrArTpTimeoutCr) expires, the transmission shall be aborted, and within *PduR\_FrArTpRxIndication,* the result E\_NOT\_OK shall be returned. If previously in the current block a sequence error occurred, this error shall be reported at the block end in
+
+**[SWS\_FrArTp\_00281]** ⌈In case of a timeout of timer AS, AR or BS, the
+
+ **[SWS\_FrArTp\_00266]** ⌈If the CR timer (FrArTpTimeoutCr) expires, an AF with negative acknowledgement shall be sent, the transmission shall be aborted, and within *PduR\_FrArTpRxIndication,* the result E\_NOT\_OK shall be returned. If previously in the current block a sequence error occurred, this
+
+error shall be reported at the block end in *PduR\_FrArTpRxIndication*.⌋()
+
+<span id="page-46-0"></span>**7.4.7.3 Acknowledgement without Retry configured for the Channel**
+
+behavior shall be as mentioned in section [7.4.7.2.](#page-45-3)⌋()
+
+<span id="page-46-1"></span>**7.4.7.4 Acknowledgement with Retry configured for the Channel**
+
+47 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00280]** ⌈In case of a timeout of timer AS or AR, the behavior
+
+ **[SWS\_FrArTp\_00267]** ⌈If the BS timer (FrArTpTimeoutBs) expires, the sender shall retransmit the whole block up to FrArTpMaxRn times. After that, the transmission shall be aborted, and within *PduR\_FrArTpTxConfirmation* the
+
+ **[SWS\_FrArTp\_00268]** ⌈If the CR timer (FrArTpTimeoutCr) expires, the receiver shall send an AF with negative acknowledgement and the sequence number of the missed CF. This shall be done up to FrArTpMaxRn times. After that, the transmission shall be aborted, and within *PduR\_FrArTpRxIndication,* the result E\_NOT\_OK shall be returned. If previously in the current block a sequence error occurred, this error shall be reported at the block end in
+
+**[SWS\_FrArTp\_00099]** ⌈This feature can be (de)activated by static configuration (parameter FrArTpTc). Transmit Cancellation is triggered by the call of
+
+**[SWS\_FrArTp\_00236]** ⌈When a transmission is still in progress, FrArTp\_CancelTransmit shall return E\_OK, and the transmission shall be stopped. When a connection is not active, or when the last N-PDU of a transmission without acknowledgement has already been forwarded to the FrIf, FrArTp\_CancelTransmit
+
+**[SWS\_FrArTp\_00279]** ⌈If no transmit request is pending for the
+
+ **[SWS\_FrArTp\_00273]** ⌈If a request is pending but the transmission has not been started, the FrArTp shall immediately call PduR\_FrArTpTxConfirmation
+
+ **[SWS\_FrArTp\_00274]** ⌈If the transmission already has been started, the FrArTp shall immediately call PduR\_FrArTpTxConfirmation, and remember that the N-PDUs that have already been allocated for this connection cannot be used again before they have been confirmed. When requested via TriggerTransmit, the pending N-PDUs shall either be transferred to the FrIf as
+
+The service works at the sender side of a connection as follows:
+
+corresponding connection, there is nothing to do.⌋()
+
+shall be as mentioned in section [7.4.7.2.](#page-45-3)⌋()
+
+result E\_NOT\_OK shall be returned.⌋()
+
+*PduR\_FrArTpRxIndication*.⌋()
+
+*FrArTp\_CancelTransmit*.⌋(SRS\_Fr\_05093)
+
+and free the connection.⌋()
+
+<span id="page-47-0"></span>**7.4.8 Transmit Cancellation**
+
+shall return E\_NOT\_OK.⌋()
+
+48 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+if they had not been canceled, or E\_NOT\_OK shall be returned.⌋()
+
+**[SWS\_FrArTp\_00103]** ⌈If a transfer was cancelled by the call of *FrArTp\_CancelTransmit*, *PduR\_FrArTpTxConfirmation* shall be called with
+
+**[SWS\_FrArTp\_00224]** ⌈If development error detection is enabled the function
+
+**[SWS\_FrArTp\_00226]** ⌈The FrArTp shall abort the reception of the current N-SDU if
+
+**[SWS\_FrArTp\_00227]** ⌈The FrArTp shall reject the request for receive cancellation
+
+b) the FrArTp has already received the last frame of an unacknowledged
+
+**[SWS\_FrArTp\_00228]** ⌈If the FrArTp\_CancelReceive service has been successfully
+
+**[SWS\_FrArTp\_00104]** ⌈The FrArTp also supports the optional service for changing the parameters FrArTpMaxBs and FrArTpStMin / FrArTpStMinGrpSeg mentioned in [\[13\]](#page-11-8) via the API call *FrArTp\_ChangeParameter*. A change is not possible during an ongoing reception and shall lead to the return value E\_NOT\_OK. ⌋(SRS\_Fr\_05090)
+
+executed, the FrArTp shall call the PduR\_FrArTpRxIndication with E\_NOT\_OK.⌋()
+
+c) the FrArTp has already provided the final AF of an acknowledged
+
+FrArTp\_CancelReceive shall check the validity of FrArTpRxSduId parameter.⌋()
+
+the service FrArTp\_CancelReceive provides a valid FrArTpRxSduId.⌋()
+
+a) the cancelled connection is not active, or when
+
+<span id="page-48-2"></span>**7.4.11 Data Handling, Block Size and WAIT-Frames**
+
+transmitted data chunk wise from/to the upper layer.
+
+E\_NOT\_OK.⌋()
+
+<span id="page-48-0"></span>**7.4.9 Receive Cancellation**
+
+by returning E\_NOT\_OK when
+
+connection.⌋()
+
+<span id="page-48-1"></span>**7.4.10 Parameter Changing**
+
+connection, or when
+
+49 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00221]** ⌈When a new reception is initiated by the reception of a FF or SF, the TP checks for the availability of the associated channel and then calls
+
+The FlexRay AUTOSAR Transport Layer does not provide message buffers, neither for sending nor for receiving. Instead, it provides received data and requests
+
+*PduR\_FrArTpStartOfReception* to inform the upper layer of the expected message size, and to retrieve information about the currently available buffer. With this call, the FrArTp provides the total size of the received data (SDU), and the data and size of the FF or SF to the upper layer. When this call succeeds, the connection is set to established, and *PduR\_FrArTpCopyRxData* is called to provide the payload of the
+
+**[SWS\_FrArTp\_00230]** ⌈When a new transmission is initiated by the call of *FrArTp\_Transmit*, the TP checks for the availability of the associated channel, and sets the connection to established. Then the TP calls *PduR\_FrArTpCopyTxData* to
+
+**[SWS\_FrArTp\_00105]** ⌈Depending on the message length and configuration of the
+
+**[SWS\_FrArTp\_00232]** ⌈The API function *PduR\_FrArTpCopyTxData* has a parameter named retry, which is a pointer to a structure of type RetryInfoType. When Retry is disabled, retry shall always be set to NULL. Otherwise, the different
+
+2. The FrArTp shall call *PduR\_FrArTpCopyTxData* in order to get all the data bytes of the SF-x. retry.TpDataState shall be set to TP\_CONFPENDING
+
+**[SWS\_FrArTp\_00107]** ⌈If *PduR\_FrArTpCopyTxData* for the SF-x returns BUFREQ\_E\_BUSY, the call shall be repeated until FrArTpTimeCs expires. When the return value is BUFREQ\_E\_NOT\_OK or after FrArTpTimeCs expired, the transfer shall
+
+**[SWS\_FrArTp\_00233]** ⌈If Retry is enabled, the SF-x shall be sent again after reception of a negative AF. The FrArTp shall finish the transfer after reception of a
+
+frame to the upper layer. ⌋()
+
+<span id="page-49-0"></span>**7.4.11.1 Unsegmented Transfer**
+
+when Retry is enabled.⌋()
+
+acquire the data for the SF or FF and following CFs.⌋()
+
+FrArTp, a segmented or an unsegmented transfer will take place.⌋()
+
+values of retry.TpDataState shall be used to handle retries.⌋()
+
+1. The PDU Router calls the service *FrArTp\_Transmit*.
+
+**[SWS\_FrArTp\_00106]** ⌈At the sender side, this principle works as follows:
+
+be aborted by calling *PduR\_FrArTpTxConfirmation* with E\_NOT\_OK.⌋()
+
+positive AF by the call to *PduR\_FrArTpTxConfirmation* with E\_OK.⌋()
+
+1. FrIf calls the service *FrArTp\_RxIndication*.
+
+**[SWS\_FrArTp\_00108]** ⌈At the receiver side, the principle works as follows:
+
+50 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+2. The FrArTp shall call *PduR\_FrArTpStartOfReception* to prepare reception.
+
+3. The FrArTp shall call *PduR\_FrArTpCopyRxData* to forward SF data.⌋()
+
+without calling *PduR\_FrArTpRxIndication*. ⌋()
+
+OVFLW is sent back to the sender.⌋()
+
+<span id="page-50-0"></span>**7.4.11.2 Segmented Transfer**
+
+of the FF and following CFs.⌋()
+
+<span id="page-50-1"></span>**[SWS\_FrArTp\_00298]** ⌈If *PduR\_FrArTpStartOfReception* for the SF-x returns BUFREQ\_E\_NOT\_OK or BUFREQ\_E\_OVFL, the transfer shall be aborted immediately
+
+<span id="page-50-2"></span>**[SWS\_FrArTp\_00289]** ⌈If the available buffer reported by *PduR\_FrArTpStartOfReception* is too small for the SF-x, or if *PduR\_FrArTpCopyRxData* for the SF-x returns BUFREQ\_E\_NOT\_OK, the FrArTp shall
+
+**[SWS\_FrArTp\_00253]** ⌈If acknowledgement is configured: In case of failing to copy the received data (either BUFREQ\_E\_NOT\_OK or BUFREQ\_E\_OVFL was returned, or the available buffer is too small), an AF with a negative acknowledgement and FS =
+
+2. The FrArTp shall call *PduR\_FrArTpCopyTxData* in order to get the data bytes
+
+**[SWS\_FrArTp\_00111]** ⌈When Retry is enabled, the TP sends the FF-x without data. After reception of an FC, the data for the first CF is acquired with retry.TpDataState set to TP\_DATACONF. For the following CFs,
+
+**[SWS\_FrArTp\_00234]** ⌈When Retry is enabled, after reception of a negative AF, the last block must be retransmitted. To achieve this, the data for the first CF of the block is acquired with retry.TpDataState set to TP\_DATARETRY while retry.TxTpDataCnt contains the size of the previously sent block in bytes. The buffer of the last block in the upper layer is only freed after reception of a positive AF
+
+abort the transfer and call *PduR\_FrArTpRxIndication* with E\_NOT\_OK. ⌋()
+
+**[SWS\_FrArTp\_00110]** ⌈At the sender side, this principle works as follows:
+
+1. The PDU Router calls the service *FrArTp\_Transmit*.
+
+retry.TpDataState shall be set to TP\_CONFPENDING.⌋()
+
+by the call to *PduR\_FrArTpTxConfirmation* with E\_OK .⌋()
+
+until FrArTpTimeCs expires.⌋()
+
+51 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00296]** ⌈If *PduR\_FrArTpCopyTxData* for the FF-x (Retry not configured) or any of the CFs returns BUFREQ\_E\_BUSY, the call shall be repeated
+
+**[SWS\_FrArTp\_00293]** ⌈If *PduR\_FrArTpCopyTxData* returns BUFREQ\_E\_NOT\_OK or when FrArTpTimeCs expired, the transfer shall be aborted by calling
+
+2. The FrArTp shall call *PduR\_FrArTpStartOfReception* to prepare reception.
+
+3. The FrArTp shall call *PduR\_FrArTpCopyRxData* to forward FF and CF data.⌋()
+
+**[SWS\_FrArTp\_00115]** ⌈The block size used during reception is constant. The value is configured via FrArTpMaxBs, and can be changed via the API
+
+**[SWS\_FrArTp\_00294]** ⌈If Retry is not enabled, and *PduR\_FrArTpStartOfReception* returns an available buffer size that is too small for the FF-x, FrArTp shall abort the
+
+**[SWS\_FrArTp\_00300]** ⌈If Retry is enabled, and *PduR\_FrArTpStartOfReception* returns an available buffer size that is too small for the first block, FrArTp shall call *PduR\_FrArTpCopyRxData* with info.SduLength equal to 0 until the available buffer is large enough for the first block. The calls shall be repeated until
+
+**[SWS\_FrArTp\_00297]** ⌈If *PduR\_FrArTpCopyRxData* for the FF-x (Retry not enabled) or for the last CF of a block (independent of Retry configuration) returns an available buffer size that is not large enough for the next block, *PduR\_FrArTpCopyRxData* shall be called repeatedly with info.SduLength equal to 0 until the available buffer is large enough. The calls shall be repeated until
+
+**[SWS\_FrArTp\_00301]** ⌈When FrArTpTimeBr expires during calls to *PduR\_FrArTpCopyRxData* with info.SduLength equal to 0, a WAIT frame (FC frame with FS = WT) shall be sent, and the retry phase shall start again, but at most
+
+**[SWS\_FrArTp\_00114]** ⌈At the receiver side, this principle works as follows:
+
+*PduR\_FrArTpTxConfirmation* with E\_NOT\_OK.⌋()
+
+1. FrIf calls the service *FrArTp\_RxIndication*.
+
+transfer and call *PduR\_FrArTpRxIndication* with E\_NOT\_OK.⌋()
+
+*FrArTp\_ChangeParameter*.⌋()
+
+FrArTpTimeBr expires.⌋()
+
+FrArTpTimeBr expires.⌋()
+
+FrArTpMaxWft times.⌋()
+
+52 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+*PduR\_FrArTpRxIndication* shall be called with E\_NOT\_OK.⌋()
+
+**[SWS\_FrArTp\_00295]** ⌈If *PduR\_FrArTpCopyRxData* returns BUFREQ\_E\_NOT\_OK, or when FrArTpMaxWft expired, the transfer shall be aborted and
+
+**[SWS\_FrArTp\_00117]** ⌈In case of failing to copy the received data, the remaining CFs of the current block shall be discarded. When the failure occured in the last block, and acknowledgement is enabled, an AF with a negative acknowledgement and FS = OVFLW shall be sent back to the sender. Otherwise, an FC with FS = OVFLW shall be sent back, but only if the initial call to PduR\_FrTpStartOfReception
+
+At the sender side, the originator of the transmission (e.g. DCM or COM) shall not change the buffer after a successful Transmit call until the connection is closed by a call to TxConfirmation. When a cyclic buffer is used, the data in this buffer must be kept until it is explicitly freed by *PduR\_FrArTpCopyTxData* with
+
+At the receiver side, the module that provides the receive buffer (e.g. DCM or COM) shall not change this buffer after a successful call to StartOfReception until the connection is closed by a call to *PduR\_FrArTpRxIndication*. When a cyclic buffer is used, it may assume that all data provided via *PduR\_FrArTpCopyRxData* is valid and
+
+⌈As stated in [7.4.11.2,](#page-50-0) if acknowledgement with Retry is configured for the corresponding channel, no payload is sent within an FF-x if a segmented transfer
+
+This is necessary to retain backwards compatibility to the AUTOSAR release 3 FrTp
+
+**[SWS\_FrArTp\_00121]** ⌈If acknowledgment without Retry (or no acknowledgement)
+
+**[SWS\_FrArTp\_00139]** ⌈Throughout this specification, many times the ignoring of frames is mentioned. Please note that an ignored frame does never affect a timer,
+
+returned BUFREQ\_E\_OVFL.⌋()
+
+<span id="page-52-0"></span>**7.4.11.3 Buffer Locking**
+
+may be discarded immediately.
+
+takes place.⌋()
+
+on bus level.
+
+<span id="page-52-2"></span>**7.4.12 Ignored Frames**
+
+retry.TpDataState set to TP\_DATACONF.
+
+<span id="page-52-1"></span>**7.4.11.4 Data Bytes in First Frames**
+
+**[SWS\_FrArTp\_00120] Not compliant to ISO 15765-2**
+
+is configured, there are data bytes within an FF-x.⌋()
+
+i.e. never causes the restarting of a timer.⌋()
+
+53 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00140]** ⌈The only exception is at the receiver side when retry is configured and due to an erroneous frame an AF with negative acknowledgement is
+
+sent and therefore it is waited for the retry frame(s). In this case, the timer CR will be
+
+**[SWS\_FrArTp\_00187]** ⌈The FrArTp shall be implemented being able to work both with N-PDUs configured (in the FlexRay Interface) for Immediate Buffer Access and for Decoupled Buffer Access, i.e. it shall reuse its channel specific temporary buffers, in case the local peer is the sender, not before the TxConfirmation for the respective
+
+In the receiving case, from FrArTp's point of view, there is no difference between an N-PDU being configured for Decoupled Buffer Access or Immediate Buffer Access.⌋()
+
+Section 7.x "Error Handling" of the document "General Specification of Basic Software Modules" describes the error handling of the Basic Software in detail. Above all, it constitutes a classification scheme consisting of five error types which
+
+Based on this foundation, the following section specifies particular errors arranged in
+
+*Type of error Related error code Error* 
+
+initialized FRARTP\_E\_UNINIT 0x1
+
+API service called with invalid pointer FRARTP\_E\_PARAM\_POINTER 0x2
+
+Invalid configuration set selection FRARTP\_E\_INIT\_FAILED 0x4
+
+API service called with invalid SDU or PDU ID FRARTP\_E\_INVALID\_PDU\_SDU\_
+
+<span id="page-53-0"></span>**7.5 Buffer Access Modes in the FlexRay Interface**
+
+reset by the erroneous frame.⌋()
+
+PDU pool has arrived.
+
+<span id="page-53-1"></span>**7.6 Error classification**
+
+may occur in BSW modules.
+
+<span id="page-53-2"></span>**7.6.1 Development Errors**
+
+**[SWS\_FrArTp\_00179]**⌈
+
+<span id="page-53-3"></span>**7.6.2 Runtime Errors**
+
+<span id="page-53-4"></span>**7.6.3 Transient Faults**
+
+There are no runtime errors.
+
+the respective subsections below.
+
+API service called while module is not
+
+⌋(SRS\_BSW\_00337, SRS\_Fr\_05089)
+
+54 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+*value*
+
+ID 0x3
+
+There are no transient faults.
+
+There are no production errors.
+
+<span id="page-54-1"></span>**7.6.5 Extended Production Errors**
+
+There are no extended production errors.
+
+<span id="page-54-0"></span>**7.6.4 Production Errors**
+
+55 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00291]** ⌈If development error detection is enabled, all APIs with a parameter containing an SDU or a PDU identifier shall check the identifier and raise the development error FRARTP\_E\_INVALID\_PDU\_SDU\_ID when the identifier has
+
+ComStack\_Types.h BufReq\_ReturnType
+
+ComStack\_Types.h PduIdType
+
+ComStack\_Types.h PduInfoType
+
+ComStack\_Types.h PduLengthType
+
+ComStack\_Types.h RetryInfoType
+
+ComStack\_Types.h TPParameterType
+
+ComStack\_Types.h TpDataStateType
+
+Std\_Types.h Std\_ReturnType
+
+Std\_Types.h Std\_VersionInfoType
+
+The following types are defined within AUTOSAR and used for the FrArTp:
+
+*Module Header File Imported Type*
+
+<span id="page-55-0"></span>**8 API specification**
+
+<span id="page-55-1"></span>**8.1 Imported types** 
+
+**[SWS\_FrArTp\_00141]**⌈
+
+ComStack\_Types
+
+<span id="page-55-2"></span>**8.2 Type definitions**
+
+**[SWS\_FrArTp\_00288]**⌈
+
+*Kind* Structure
+
+*via* FrArTp.h
+
+*Elements*
+
+*Description*
+
+*Available* 
+
+*Name* FrArTp\_ConfigType
+
+implementation specific
+
+Ray Transport Protocol.
+
+Std
+
+⌋()
+
+not been configured.⌋(SRS\_BSW\_00323)
+
+56 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+*Type* --
+
+*Comment* --
+
+This is the base type for the configuration of the FlexRay Transport Protocol. A pointer to an instance of this structure will be used in the initialization of the Flex
+
+The outline of the structure is defined in chapter 10 Configuration Specification.
+
+⌋()
+
+<span id="page-56-0"></span>**8.3 Function definitions**
+
+<span id="page-56-1"></span>**8.3.1 Standard functions**
+
+**[SWS\_FrArTp\_00215]**⌈
+
+*Service ID [hex]* 0x27
+
+*Parameters (in)* None
+
+*Parameters (inout)* None
+
+*Return value* None
+
+*Available via* FrArTp.h
+
+<span id="page-56-3"></span>**8.3.2 Initialization and Shutdown**
+
+⌋(SRS\_BSW\_00411)
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
+
+*Syntax*
+
+<span id="page-56-2"></span>**8.3.1.1 FrArTp\_GetVersionInfo**
+
+*Service Name* FrArTp\_GetVersionInfo
+
+)
+
+*Description* Returns the version information.
+
+This is a list of functions provided for upper layer modules.
+
+void FrArTp\_GetVersionInfo (
+
+Std\_VersionInfoType\* versioninfo
+
+57 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+*Parameters (out)* versioninfo Pointer to where to store the version information of this module.
+
+<span id="page-57-0"></span>**8.3.2.1 FrArTp\_Init**
+
+*Syntax*
+
+*Parameters* 
+
+*Parameters* 
+
+processing.
+
+*Syntax*
+
+*Service ID* 
+
+*Parameters* 
+
+**[SWS\_FrArTp\_00147]**⌈
+
+*Service ID [hex]* 0x00
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* None
+
+*Available via* FrArTp.h
+
+<span id="page-57-1"></span>**8.3.2.2 FrArTp\_Shutdown**
+
+*Service Name* FrArTp\_Shutdown
+
+)
+
+void
+
+**[SWS\_FrArTp\_00148]**⌈
+
+*[hex]* 0x01
+
+*Parameters (in)* None
+
+*(inout)* None
+
+*Parameters* None
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+⌋(SRS\_BSW\_00101, SRS\_Fr\_05088)
+
+*Service Name* FrArTp\_Init
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+)
+
+void FrArTp\_Init (
+
+const FrArTp\_ConfigType\* configPtr
+
+*Parameters (in)* configPtr Pointer to FlexRay Transport Protocol configuration.
+
+Layer and sets all states to idle.
+
+void FrArTp\_Shutdown (
+
+*Description* This service initializes all global variables of the FlexRay AUTOSAR Transport
+
+Please note: The call of this service is mandatory before using the FrArTp for further
+
+58 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+*Description* This service closes all pending transport protocol connections by simply stopping operation, frees all resources and stops the FrArTp Module
+
+Std\_ReturnType FrArTp\_Transmit (
+
+const PduInfoType\* PduInfoPtr
+
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+Data.
+
+TxPduId Identifier of the PDU to be transmitted
+
+PduInfoPtr Length of and pointer to the PDU data and pointer to Meta
+
+E\_OK: Transmit request has been accepted.
+
+E\_NOT\_OK: Transmit request has not been accepted.
+
+PduIdType TxPduId,
+
+*(out)*
+
+*Return value* None
+
+*Available via* FrArTp.h
+
+<span id="page-58-0"></span>**8.3.3 Normal Operation**
+
+<span id="page-58-1"></span>**8.3.3.1 FrArTp\_Transmit**
+
+*Service Name* FrArTp\_Transmit
+
+)
+
+**[SWS\_FrArTp\_00149]**⌈
+
+*Service ID [hex]* 0x49
+
+*(inout)* None
+
+*Parameters (out)* None
+
+*Return value* Std\_Return-
+
+*Available via* FrArTp.h
+
+*(SRS\_BSW\_00369, SRS\_Fr\_05075)*
+
+<span id="page-58-2"></span>**8.3.3.2 FrArTp\_CancelTransmit**
+
+*Service Name* FrArTp\_CancelTransmit
+
+**[SWS\_FrArTp\_00150]**⌈
+
+Type
+
+*Description* Requests transmission of a PDU.
+
+*Parameters (in)*
+
+*Parameters* 
+
+⌋
+
+*Sync/Async* Synchronous
+
+*Syntax*
+
+⌋(SRS\_BSW\_00336)
+
+59 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+E\_OK: Cancellation was executed successfully by the
+
+E\_NOT\_OK: Cancellation was rejected by the destination
+
+Std\_ReturnType FrArTp\_CancelTransmit (
+
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+module.
+
+communication module.
+
+PduR\_FrArTpTxConfirmation will be called with E\_NOT\_OK.
+
+PduIdType RxPduId
+
+*Parameters (in)* RxPduId Identification of the PDU to be cancelled.
+
+destination module.
+
+*Description* Requests cancellation of an ongoing transmission of a PDU in a lower layer
+
+Please note: When a transfer is successfully cancelled, the function
+
+Std\_ReturnType FrArTp\_CancelReceive (
+
+*Parameters (in)* TxPduId Identification of the PDU to be cancelled.
+
+PduIdType TxPduId
+
+)
+
+*Service ID [hex]* 0x4a
+
+*(inout)* None
+
+*Parameters (out)* None
+
+*Return value* Std\_Return-
+
+*Available via* FrArTp.h
+
+<span id="page-59-0"></span>**8.3.3.3 FrArTp\_CancelReceive**
+
+*Service Name* FrArTp\_CancelReceive
+
+)
+
+**[SWS\_FrArTp\_00229]**⌈
+
+*Service ID [hex]* 0x4c
+
+*(inout)* None
+
+*Parameters (out)* None
+
+*Return value* Std\_Return-
+
+Type
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+Type
+
+*Sync/Async* Synchronous
+
+*Syntax*
+
+*Parameters* 
+
+⌋()
+
+*Syntax*
+
+*Parameters* 
+
+60 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+destination module.
+
+module.
+
+E\_OK: Cancellation was executed successfully by the
+
+E\_NOT\_OK: Cancellation was rejected by the destination
+
+*Description* Requests cancellation of an ongoing reception of a PDU in a lower layer
+
+Std\_ReturnType FrArTp\_ChangeParameter (
+
+id Identification of the PDU which the parameter change shall
+
+E\_OK: The parameter was changed successfully. E\_NOT\_OK: The parameter change was rejected.
+
+TPParameterType parameter,
+
+affect.
+
+parameter ID of the parameter that shall be changed.
+
+value The new value of the parameter.
+
+*Description* Request to change a specific transport protocol parameter (e.g. block size).
+
+Caveats: According to ISO 15765-2, it is not possible to change a parameter value
+
+transport protocol module.
+
+PduIdType id,
+
+uint16 value
+
+*Available via* FrArTp.h
+
+**[SWS\_FrArTp\_00151]**⌈
+
+*Service ID [hex]* 0x4b
+
+*(inout)* None
+
+*Parameters (out)* None
+
+*Return value* Std\_Return-
+
+*Available via* FrArTp.h
+
+during an ongoing reception.
+
+<span id="page-60-1"></span>**8.4 Call-back notifications**
+
+<span id="page-60-2"></span>**8.4.1 FrArTp\_TriggerTransmit**
+
+*Service* FrArTp\_TriggerTransmit
+
+**[SWS\_FrArTp\_00154]**⌈
+
+Type
+
+*Parameters (in)*
+
+*Parameters* 
+
+⌋()
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+<span id="page-60-0"></span>**8.3.3.4 FrArTp\_ChangeParameter**
+
+*Service Name* FrArTp\_ChangeParameter
+
+)
+
+⌋()
+
+*Syntax*
+
+61 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+Contains a pointer to a buffer (SduDataPtr) to where the SDU data shall be copied, and the available buffer size in SduLengh. On return, the service will indicate the length of the copied SDU data in SduLength.
+
+E\_OK: SDU has been copied and SduLength indicates the number of
+
+E\_NOT\_OK: No SDU data has been copied. PduInfoPtr must not be used since it may contain a NULL pointer or point to invalid data.
+
+Within this API, the upper layer module (called module) shall check whether the available data fits into the buffer size reported by PduInfoPtr->SduLength. If it fits, it shall copy its data into the buffer provided by PduInfoPtr->SduDataPtr and update the length of the actual copied data in PduInfoPtr->SduLength. If not, it returns E\_
+
+Std\_ReturnType FrArTp\_TriggerTransmit (
+
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+*(in)* TxPduId ID of the SDU that is requested to be transmitted.
+
+copied bytes.
+
+NOT\_OK without changing PduInfoPtr.
+
+Please note: This function might be called in interrupt context
+
+void FrArTp\_RxIndication ( PduIdType RxPduId,
+
+const PduInfoType\* PduInfoPtr
+
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+PduIdType TxPduId, PduInfoType\* PduInfoPtr
+
+*Name*
+
+*Syntax*
+
+*Service ID* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Return value*
+
+*Description*
+
+*Available via* FrArTp.h
+
+⌋(SRS\_BSW\_00369)
+
+<span id="page-61-0"></span>**8.4.2 FrArTp\_RxIndication**
+
+*Service Name* FrArTp\_RxIndication
+
+)
+
+**[SWS\_FrArTp\_00152]**⌈
+
+*Syntax*
+
+*Service ID* 
+
+*[hex]* 0x42
+
+*Sync/Async* Synchronous
+
+*[hex]* 0x41
+
+)
+
+*Sync/Async* Synchronous
+
+*(inout)* PduInfoPtr
+
+Std\_- Return-Type
+
+*(out)* None
+
+62 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+Contains the length (SduLength) of the received PDU, a pointer to a buffer (SduDataPtr) containing the PDU, and the MetaData related to this
+
+*Description* Indication of a received PDU from a lower layer communication interface module.
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* None
+
+*Available via* FrArTp.h
+
+**[SWS\_FrArTp\_00153]**⌈
+
+*Service ID [hex]* 0x40
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* None
+
+*Available via* FrArTp.h
+
+*Parameters (in)*
+
+*Parameters* 
+
+*Parameters* 
+
+⌋()
+
+*Sync/Async* Synchronous
+
+<span id="page-62-0"></span>**8.4.3 FrArTp\_TxConfirmation**
+
+*Service Name* FrArTp\_TxConfirmation
+
+)
+
+RxPdu
+
+Pdu InfoPtr
+
+Id ID of the received PDU.
+
+void FrArTp\_TxConfirmation (
+
+*Reentrancy* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+PDU failed.
+
+PDU, or the failure to transmit a PDU.
+
+TxPduId ID of the PDU that has been transmitted.
+
+result E\_OK: The PDU was transmitted. E\_NOT\_OK: Transmission of the
+
+PduIdType TxPduId, Std\_ReturnType result
+
+PDU.
+
+*(in)*
+
+⌋()
+
+*Syntax*
+
+63 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+*Description* The lower layer communication interface module confirms the transmission of a
+
+<span id="page-63-0"></span>**8.5 Scheduled functions**
+
+<span id="page-63-1"></span>**8.5.1 FrArTp\_MainFunction**
+
+*Service Name* FrArTp\_MainFunction
+
+)
+
+void
+
+void FrArTp\_MainFunction (
+
+Please note: This function is called directly by the Basic Software Scheduler (SchM).
+
+This section defines all interfaces that are required to fulfill the core functionality of
+
+position indicated by bufferSizePtr.
+
+This function is called to provide the received data of an I-PDU segment (N-PDU) to the upper layer. Each call to this function provides the next part of the I-PDU data. The size of the remaining buffer is written to the
+
+This function is called to acquire the transmit data of an I-PDU segment (N-PDU). Each call to this function provides the next part of the I-PDU data unless retry->TpDataState is TP\_DATARETRY. In this case the function restarts to copy the data beginning at the offset from the current position indicated by retry->TxTpDataCnt. The size of the remaining data is written to the position indicated by availableDataPtr.
+
+Called after an I-PDU has been received via the TP API, the result
+
+This function is called at the start of receiving an N-SDU. The N-SDU might be fragmented into multiple N-PDUs (FF with one or more
+
+indicates whether the transmission was successful or not.
+
+*Description* Schedules the FlexRay TP. (Entry point for scheduling)
+
+This section lists all interfaces required from other modules.
+
+*File Description*
+
+PduR\_Fr ArTp.h
+
+PduR\_Fr ArTp.h
+
+PduR\_Fr ArTp.h
+
+PduR\_Fr ArTp.h
+
+FrIf\_Transmit FrIf.h Requests transmission of a PDU.
+
+**[SWS\_FrArTp\_00162]**⌈
+
+*Service ID [hex]* 0x10
+
+*Available via* SchM\_FrArTp.h
+
+<span id="page-63-2"></span>**8.6 Expected Interfaces**
+
+<span id="page-63-3"></span>**8.6.1 Mandatory Interfaces**
+
+**[SWS\_FrArTp\_00219]**⌈
+
+*API Function Header* 
+
+the module.
+
+PduR\_FrArTp-CopyRxData
+
+PduR\_FrArTp-CopyTxData
+
+PduR\_FrArTp-RxIndication
+
+PduR\_FrArTp-StartOf-
+
+*Syntax*
+
+⌋()
+
+64 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+shall provide the currently available maximum buffer size when invoked
+
+This function is called after the I-PDU has been transmitted on its network, the result indicates whether the transmission was successful
+
+Reception following CFs) or might consist of a single N-PDU (SF). The service
+
+This section defines all interfaces that are required to fulfill an optional functionality of
+
+with TpSduLength equal to 0.
+
+Det\_ReportError Det.h Service to report development errors.
+
+PduR\_FrArTp-TxConfirmation
+
+the module.
+
+⌋()
+
+⌋()
+
+PduR\_Fr ArTp.h
+
+<span id="page-64-0"></span>**8.6.2 Optional Interfaces**
+
+**[SWS\_FrArTp\_00220]**⌈
+
+or not.
+
+*API Function Header File Description*
+
+65 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+Although the following sequence diagrams are quite detailed, they do not depict
+
+«module» FrArTp
+
+Frame Transmit Sender
+
+return: E\_OK
+
+FrArTp\_RxIndication()
+
+Transmit SF again: Mark 1
+
+Mark 2
+
+Wait for another AF: Mark 2
+
+PduR\_FrArTpTxConfirmation()
+
+<span id="page-65-3"></span>**9.1.2 Segmented N-SDU Transmission without Retry**
+
+PduR\_FrArTpTxConfirmation()
+
+every detail. Thus, they should be seen as an addendum to this specification.
+
+<span id="page-65-0"></span>**9 Sequence diagrams**
+
+<span id="page-65-1"></span>**9.1 N-SDU Transmission**
+
+«module» PduR
+
+opt Acknowledgement enabled
+
+alt Value of FS and ACK fields
+
+Mark 1
+
+opt Retry enabled
+
+[YES]
+
+[YES]
+
+[NACK]
+
+[WT]
+
+[OVFLW]
+
+<span id="page-65-2"></span>**9.1.1 Unsegmented N-SDU Transmission**
+
+ref
+
+FrArTp\_Transmit()
+
+66 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+Result: E\_OK
+
+Result: E\_NOT\_OK
+
+AUTOSAR CP R22-11
+
+«module» FrIf
+
+AF
+
+SF
+
+«module» FrArTp
+
+Frame Transmit Sender
+
+return: E\_OK
+
+Frame Transmit Sender CF
+
+FrArTp\_RxIndication()
+
+Result: E\_OK
+
+Result: E\_NOT\_OK
+
+FrArTp\_RxIndication()
+
+«module» PduR
+
+alt Value of FS field
+
+loop until All blocks of the message are sent
+
+opt Acknowledgement enabled
+
+loop for each CF of block
+
+[YES]
+
+ref
+
+PduR\_FrArTpTxConfirmation()
+
+PduR\_FrArTpTxConfirmation()
+
+<span id="page-66-0"></span>**9.1.3 Segmented N-SDU Transmission with Retry**
+
+Wait for another CF: Mark 1
+
+Mark 1
+
+ref
+
+FrArTp\_Transmit()
+
+[FC(WT)]
+
+[FC(OVFLW)]
+
+67 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+FC
+
+AF(ACK)
+
+«module» FrIf
+
+FF
+
+«module» FrArTp
+
+Frame Transmit Sender
+
+return: E\_OK
+
+FrIf\_Transmit Sender CF(2)
+
+FrArTp\_RxIndication()
+
+Result: E\_OK
+
+Result: E\_NOT\_OK
+
+FrArTp\_RxIndication()
+
+«module» PduR
+
+alt Value of FS and ACK fields
+
+loop until All blocks of the message are sent
+
+ref
+
+PduR\_FrArTpTxConfirmation()
+
+PduR\_FrArTpTxConfirmation()
+
+ref
+
+FrArTp\_Transmit()
+
+Mark 2
+
+Wait for another CF or AF: Mark 1
+
+Retransmit previous block, skip buffer request: Mark 2
+
+Mark 1
+
+[FC(WT)]
+
+[FC(OVFLW)]
+
+[AF(NACK)]
+
+[YES]
+
+opt Acknowledgement enabled
+
+loop for each CF of block
+
+68 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+FC or AF
+
+AF(ACK)
+
+«module» FrIf
+
+FF
+
+<span id="page-68-0"></span>**9.1.3.1 N-PDU Transmission during N-SDU Transmission**
+
+**ref**
+
+PduR\_FrArTpTxConfirmation()
+
+«module» FrArTp
+
+*(from FrArTp)*
+
+**Data Copy Sender**
+
+Result: E\_NOT\_OK
+
+FrArTp\_TxConfirmation()
+
+FrArTp\_TriggerTransmit()
+
+FrIf\_Transmit()
+
+**sd FrArTp Frame Transmit Sender**
+
+«module» PduR
+
+*(from PduR)*
+
+**opt First Frame with Retry**
+
+**opt FrIf\_Transmit returned E\_NOT\_OK**
+
+**opt FrIf configured for Direct Transmit**
+
+Result E\_OK
+
+[YES]
+
+[NO]
+
+[NO]
+
+69 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+«module» FrIf
+
+*(from FrIf)*
+
+Result: E\_NOT\_OK
+
+FrArTp\_MainFunction()
+
+Result: E\_NOT\_OK
+
+«module» FrArTp
+
+<span id="page-69-0"></span>**9.1.4 N-PDU Data Copying during N-SDU Transmission**
+
+PduR\_FrArTpTxConfirmation()
+
+PduR\_FrArTpTxConfirmation()
+
+PduR\_FrArTpCopyTxData()
+
+«module» PduR
+
+[BUFREQ\_E\_NOT\_OK]
+
+opt Data copied
+
+[NO]
+
+loop until ((Data copied) or (FRTP\_TIME\_CS elapsed))
+
+alt Return value of PduR\_FrArTpCopyTxData
+
+[BUFREQ\_OK or BUFREQ\_E\_BUSY]
+
+70 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+return: E\_OK
+
+Result: E\_OK
+
+return: E\_NOT\_OK
+
+return: E\_OK
+
+Result: E\_NOT\_OK
+
+«module» FrArTp
+
+<span id="page-70-0"></span>**9.1.4.1 Transmit Cancellation**
+
+«module» PduR
+
+alt Last N-PDU transmitted
+
+<span id="page-70-1"></span>**9.2 N-SDU Reception**
+
+FrArTp\_CancelTransmit()
+
+PduR\_FrArTpTxConfirmation()
+
+FrArTp\_CancelTransmit()
+
+PduR\_FrArTpTxConfirmation()
+
+FrArTp\_CancelTransmit()
+
+FrArTp\_Transmit()
+
+[YES]
+
+[NO]
+
+71 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+FrArTp\_RxIndication()
+
+«module» FrArTp
+
+Frame Transmit Receiver
+
+Data Copy Receiver Unsegmented SF
+
+Frame Transmit Receiver AF(ACK)
+
+Result: E\_OK
+
+<span id="page-71-0"></span>**9.2.1 Unsegmented N-SDU Reception**
+
+alt Return value of PduR\_FrArTpStartOfReception [BUFREQ\_E\_OVFL or BUFREQ\_E\_NOT\_OK]
+
+ref
+
+ref
+
+PduR\_FrArTpStartOfReception()
+
+ref
+
+PduR\_FrArTpRxIndication()
+
+<span id="page-71-1"></span>**9.2.2 N-PDU Data Copying during Unsegmented N-SDU Reception**
+
+«module» PduR
+
+opt Acknowledgement enabled
+
+opt Acknowledgement enabled
+
+[YES]
+
+[BUFREQ\_OK]
+
+[YES]
+
+72 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+«module» FrIf
+
+Transmit AF(OVFLW) SF
+
+«module» FrIf
+
+Transmit AF(OVFLW)
+
+Transmit AF(OVFLW)
+
+Transmit AF(WT)
+
+Transmit AF(OVFLW)
+
+«module» FrArTp
+
+Frame Transmit Receiver
+
+Frame Transmit Receiver
+
+Frame Transmit Receiver
+
+Result: E\_NOT\_OK
+
+Decrease FRTP\_MAX\_RN()
+
+SduSize: 0
+
+FrArTp\_MainFunction()
+
+Result: E\_NOT\_OK
+
+Result: E\_NOT\_OK
+
+SF
+
+Frame Transmit Receiver
+
+«module» PduR
+
+loop while Reported buffer size too small
+
+opt Acknowledgement enabled
+
+opt FRTP\_TIME\_BR elapsed
+
+alt Acknowledgement enabled
+
+alt FRTP\_MAX\_RN exhausted
+
+opt Return value of PduR\_FrArTpCopyRxData
+
+opt Acknowledgement enabled
+
+[YES]
+
+[BUFREQ\_E\_OVFL or BUFREQ\_E\_NOT\_OK or BUFREQ\_E\_BUSY]
+
+ref
+
+PduR\_FrArTpRxIndication()
+
+PduR\_FrArTpCopyRxData()
+
+PduR\_FrArTpRxIndication()
+
+alt Return value of PduR\_FrArTpCopyRxData
+
+[BUFREQ\_E\_OVFL or BUFREQ\_E\_NOT\_OK or BUFREQ\_E\_BUSY]
+
+PduR\_FrArTpCopyRxData()
+
+ref
+
+PduR\_FrArTpRxIndication()
+
+ref
+
+PduR\_FrArTpRxIndication()
+
+ref
+
+[YES]
+
+[BUFREQ\_OK]
+
+[YES]
+
+[YES]
+
+[YES]
+
+[NO]
+
+[NO]
+
+73 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+Result: E\_NOT\_OK
+
+<span id="page-73-0"></span>**9.2.3 Segmented N-SDU Reception**
+
+74 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+«module» FrArTp
+
+«module» FrIf
+
+AF(OVFLW)
+
+FF
+
+CF(2)
+
+«module» PduR
+
+opt Acknowledgement enabled [YES] ref
+
+alt Return value of PduR\_FrArTpStartOfReception [BUFREQ\_E\_OVFL or BUFREQ\_E\_NOT\_OK]
+
+PduR\_FrArTpStartOfReception()
+
+loop until All blocks received
+
+[NO] ref
+
+opt Retry enabled
+
+[BUFREQ\_OK]
+
+Mark 1
+
+loop for each CF of block
+
+[YES]
+
+opt (Sequence Error) or (FRTP\_TIMEOUT\_CR elapsed)
+
+ref
+
+ref
+
+ref
+
+PduR\_FrArTpRxIndication()
+
+PduR\_FrArTpRxIndication()
+
+opt Acknowledgement enabled [YES] ref
+
+opt Retry enabled
+
+alt Acknowledgement enabled
+
+[YES]
+
+[YES]
+
+75 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+Frame Transmit Receiver
+
+Result: E\_OK
+
+Result: E\_NOT\_OK
+
+AF(Ack)
+
+Repeat reception of block: Mark 1
+
+Frame Transmit Receiver AF(NACK)
+
+DataCopy Receiver Segmented CF(2)
+
+FrArTp\_RxIndication()
+
+DataCopy Receiver Segmented FF
+
+Wait For Buffer Receiver Segmented
+
+Frame Transmit Receiver Transmit
+
+FrArTp\_RxIndication()
+
+<span id="page-75-0"></span>**9.2.4 Wait for Buffer during Segmented N-SDU Reception**
+
+loop until ((Buffer for one block available) or (FRTP\_MAX\_WFT exhausted))
+
+PduR\_FrArTpCopyRxData()
+
+PduR\_FrArTpRxIndication()
+
+[BUFREQ\_E\_OVFL or BUFREQ\_E\_NOT\_OK or BUFREQ\_E\_BUSY]
+
+ref
+
+ref
+
+ref
+
+ref
+
+PduR\_FrArTpRxIndication()
+
+«module» FrArTp
+
+Frame Transmit Receiver
+
+Frame Transmit Receiver
+
+Frame Transmit Receiver
+
+Frame Transmit Receiver
+
+«module» PduR
+
+alt Return value of PduR\_FrArTpCopyRxData
+
+[BUFREQ\_OK]
+
+[YES]
+
+[YES]
+
+[NO]
+
+opt FRTP\_TIME\_BR elapsed
+
+alt Buffer for one block available
+
+76 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+«module» FrIf
+
+Transmit FC(OVFLW)
+
+Transmit FC(WT)
+
+Transmit FC(CTS)
+
+Transmit FC(OVFLW)
+
+Result: E\_NOT\_OK
+
+Decrease FRTP\_MAX\_WFT ()
+
+SduSize: 0
+
+FrArTp\_MainFunction()
+
+Result: E\_NOT\_OK
+
+Result: E\_NOT\_OK
+
+Result: E\_NOT\_OK
+
+FrArTp\_TxConfirmation()
+
+FrArTp\_TriggerTransmit()
+
+FrIf\_Transmit()
+
+FrArTp\_MainFunction()
+
+<span id="page-76-0"></span>**9.2.5 N-PDU Data Copying during Segmented N-SDU Reception**
+
+«module» FrArTp
+
+Frame Transmit Receiver
+
+«module» FrArTp
+
+*(from FrArTp)*
+
+«module» PduR
+
+alt Return value of PduR\_FrArTpCopyRxData
+
+[BUFREQ\_OK]
+
+[YES]
+
+[NO]
+
+**sd FrArTp Frame Transmit Receiv er**
+
+«module» PduR
+
+*(from PduR)*
+
+**opt FrIf\_Transmit returned E\_NOT\_OK**
+
+**opt FrIf configured for Direct Transmit**
+
+Result E\_OK
+
+[BUFREQ\_E\_OVFL or BUFREQ\_E\_NOT\_OK or BUFREQ\_E\_BUSY]
+
+ref
+
+PduR\_FrArTpRxIndication()
+
+<span id="page-76-1"></span>**9.2.6 N-PDU Transmission during N-SDU Reception**
+
+PduR\_FrArTpRxIndication()
+
+PduR\_FrArTpCopyRxData()
+
+77 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+«module» FrIf
+
+Transmit FC(OVFLW)
+
+> «module» FrIf
+
+*(from FrIf)*
+
+return: E\_NOT\_OK
+
+Result: E\_OK
+
+return: E\_OK
+
+Result: E\_NOT\_OK
+
+return: BUFREQ\_OK
+
+«module» FrArTp
+
+FrArTp\_CancelReceive()
+
+PduR\_FrArTpRxIndication()
+
+FrArTp\_CancelReceive()
+
+PduR\_FrArTpRxIndication()
+
+FrArTp\_CancelReceive()
+
+PduR\_FrArTpStartOfReception()
+
+<span id="page-77-0"></span>**9.2.7 Receive Cancellation**
+
+«module» PduR
+
+alt Last N-PDU received
+
+[YES]
+
+[NO]
+
+78 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+In general, this chapter defines configuration parameters and their clustering into
+
+Sections [10.1](#page-78-1) and [10.3](#page-104-1) refer to the corresponding sections in the SWS BSW
+
+Section [10.2](#page-78-2) specifies the structure (containers) and the parameters of the FlexRay
+
+Section [10.4](#page-104-2) specifies restrictions on some of the parameters of the FlexRay
+
+For details, refer to the section 10.1 "Introduction to configuration specification" in
+
+The following sections summarize all configuration parameters. The detailed
+
+<span id="page-78-0"></span>**10 Configuration specification**
+
+AUTOSAR Transport Layer module.
+
+AUTOSAR Transport Layer module.
+
+<span id="page-78-1"></span>**10.1 How to read this chapter**
+
+<span id="page-78-2"></span>**10.2 Containers and configuration parameters**
+
+meaning of these parameters is described in chapters [7](#page-18-0) and [8.](#page-55-0)
+
+The following pictures give an overview of the configuration:
+
+*SWS\_BSWGeneral*.
+
+containers.
+
+General.
+
+79 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
++parameter
+
++parameter
+
++parameter
+
++subContainer
+
++parameter
+
++parameter
+
++parameter
+
++parameter
+
+FrArTpGeneral: EcucParamConfContainerDef
+
++container
+
++container
+
+FrArTpMultipleConfig: EcucParamConfContainerDef
+
+**Figure 22: FrArTp main configuration**
+
+FrArTp: EcucModuleDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+80 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+FrArTpDevErrorDetect: EcucBooleanParamDef defaultValue = false
+
+FrArTpHaveAckRt: EcucBooleanParamDef
+
+FrArTpHaveGrpSeg: EcucBooleanParamDef
+
+FrArTpHaveTc: EcucBooleanParamDef
+
+FrArTpHaveLm: EcucBooleanParamDef
+
+FrArTpVersionInfoApi: EcucBooleanParamDef defaultValue = false
+
+FrArTpMainFuncCycle: EcucFloatParamDef min = 0 max = INF
+
+FrArTpChannel: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
+
++parameter
+
++parameter
+
+FrArTpTimeoutAs: EcucFloatParamDef min = 0 max = 65.535
+
+FrArTpTimeoutBs: EcucFloatParamDef min = 0 max = 65.535
+
+FrArTpGrpSeg: EcucBooleanParamDef
+
+FrArTpAckType:
+
+FrArTpConcurrentConnections: EcucIntegerParamDef min = 0 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1 defaultValue = 0
+
++parameter
+
++subContainer
+
++parameter
+
+FrArTpPdu: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
+
+EcucEnumerationParamDef FRARTP\_NO:
+
++subContainer
+
++parameter
+
++literal
+
++literal
+
++literal
+
++parameter
+
++parameter
+
++parameter
+
+FrArTpChannel: EcucParamConfContainerDef
+
+lowerMultiplicity = 1 upperMultiplicity = \*
+
++parameter +parameter
+
+FrArTpStMin: EcucFloatParamDef min = 0
+
+FrArTpMaxWft: EcucIntegerParamDef min = 0 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1
+
++parameter
+
++parameter
+
++parameter
+
+FrArTpMaxAs: EcucIntegerParamDef min = 0 max = 255
+
+FrArTpLm: EcucEnumerationParamDef
+
+FrArTpAdrType: EcucEnumerationParamDef
+
++parameter
+
++parameter
+
++parameter
+
+FrArTpTimeBr: EcucFloatParamDef min = 0 max = 65.535
+
+FrArTpMaxRn: max = 0.127
+
++parameter
+
++parameter
+
++literal
+
++literal
+
++literal
+
++literal
+
++literal
+
++parameter
+
+FrArTpMaxBs: EcucIntegerParamDef min = 0 max = 255
+
+EcucIntegerParamDef min = 0 max = 255
+
+FrArTpTimeCs: EcucFloatParamDef min = 0 max = 65.535
+
+FrArTpMaxAr: EcucIntegerParamDef min = 0 max = 255
+
+FRARTP\_ISO: EcucEnumerationLiteralDef FRARTP\_ISO6: EcucEnumerationLiteralDef FRARTP\_L4G: EcucEnumerationLiteralDef
+
+FRARTP\_OB: EcucEnumerationLiteralDef FRARTP\_TB: EcucEnumerationLiteralDef
+
+81 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Figure 23: FrArTpChannel configuration**
+
+AUTOSAR CP R22-11
+
+FrArTpTimeoutAr: EcucFloatParamDef min = 0 max = 65.535
+
+FrArTpTimeoutCr: EcucFloatParamDef min = 0 max = 65.535
+
+FrArTpTc: EcucBooleanParamDef defaultValue = false
+
+EcucEnumerationLiteralDef FRARTP\_ACK\_WITHOUT\_RT: EcucEnumerationLiteralDef FRARTP\_ACK\_WITH\_RT: EcucEnumerationLiteralDef
+
+FrArTpConnection: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
+
+FrArTpStMinGrpSeg: EcucFloatParamDef min = 0 max = 0.127 lowerMultiplicity = 0 upperMultiplicity = 1
+
+FrArTpSduTxId: EcucIntegerParamDef
+
+FrArTpTxSduRef: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1
+
+FrArTpRxSduRef: EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1
+
+FrArTpSduRxId: EcucIntegerParamDef
+
+min = 0 max = 65535 symbolicNameValue = true
+
+min = 0 max = 65535 symbolicNameValue = true
+
++reference
+
++reference
+
++parameter
+
+**Figure 24: FrArTpConnection configuration**
+
+**Description** Configuration of the FrArTp (FlexRay Transport Protocol) module.
+
+**Supported Config Variants** VARIANT-POST-BUILD, VARIANT-PRE-COMPILE
+
+the FlexRay TP.
+
++parameter
+
+FrArTpConnection: EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
+
+FrArTpTxSdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+FrArTpRxSdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+> FrArTpLa: EcucIntegerParamDef
+
+FrArTpConPrioPdus: EcucIntegerParamDef
+
+min = 0 max = 65535 lowerMultiplicity = 0 upperMultiplicity = 1 FrArTpRa: EcucIntegerParamDef
+
+min = 0 max = 65535 lowerMultiplicity = 0 upperMultiplicity = 1 FrArTpMultRec: EcucBooleanParamDef
+
++parameter
+
++parameter
+
++parameter
+
++parameter
+
+**SWS Item** [ECUC\_FrArTp\_00001]
+
+**Name Multiplicity Scope / Dependency**
+
+**Module Name** FrArTp
+
+**Post-Build Variant Support** true
+
+<span id="page-81-0"></span>**10.2.1 FrArTp**
+
+**Included Containers**
+
+FrArTpGeneral 1
+
+FrArTpMultiple-Config <sup>1</sup>
+
+**Container** 
+
++subContainer
+
++subContainer
+
+min = 0 max = 255 lowerMultiplicity = 0 upperMultiplicity = 1 defaultValue = 0
+
+82 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+containers of the AUTOSAR FrArTp module.
+
+This container contains the general configuration (parameters) of
+
+This container contains the configuration parameters and sub
+
+AUTOSAR CP R22-11
+
+Pdu: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
++destination
+
++destination
+
+Switches the development error detection and notification on or off.
+
+true: detection and notification is enabled.
+
+false: detection and notification is disabled.
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+<span id="page-82-0"></span>**10.2.2 FrArTpGeneral**
+
+**Container Name** FrArTpGeneral
+
+**Container** FrArTp
+
+**Configuration Parameters**
+
+**Multiplicity** 1
+
+**Default value** false
+
+**Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00014]
+
+**Type** EcucBooleanParamDef
+
+**Parameter Name** FrArTpHaveAckRt
+
+**Parent Container** FrArTpGeneral
+
+**Value Configuration Class**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Parent** 
+
+**Description**
+
+**SWS Item** [ECUC\_FrArTp\_00012]
+
+TP.
+
+**SWS Item** [ECUC\_FrArTp\_00011]
+
+**Parameter Name** FrArTpDevErrorDetect
+
+**Type** EcucBooleanParamDef
+
+**Parent Container** FrArTpGeneral
+
+83 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Description** Preprocessor switch for enabling the Acknowledgement and retry
+
+mechanisms.
+
+**Description** This container contains the general configuration (parameters) of the FlexRay
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+**Description** Preprocessor switch for enabling the mechanism for message longer
+
+than allowed by.
+
+**Link time** --
+
+**Post-build time** --
+
+**Description** Preprocessor switch for enabling segmentation of 1:n messages.
+
+**Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00015]
+
+**Type** EcucBooleanParamDef
+
+**Parameter Name** FrArTpHaveGrpSeg
+
+**Parent Container** FrArTpGeneral
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value Configuration Class**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value** false
+
+**Scope / Dependency** scope: local
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+**Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**Parameter Name** FrArTpHaveLm
+
+**Parent Container** FrArTpGeneral
+
+**SWS Item** [ECUC\_FrArTp\_00016]
+
+**Type** EcucBooleanParamDef
+
+**Value Configuration** 
+
+**Class**
+
+84 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Link time** --
+
+**Post-build time** --
+
+**Pre-compile time** X All Variants
+
+**SWS Item** [ECUC\_FrArTp\_00017]
+
+**Type** EcucBooleanParamDef
+
+Cancellation.
+
+**Description** Preprocessor switch for enabling Transmit Cancellation and Receive
+
+**Link time** --
+
+**Post-build time** --
+
+**Description** This parameter contains the calling period of the TPs Main Function. The
+
+parameter is specified in seconds.
+
+**Link time** --
+
+**Pre-compile time** X All Variants
+
+**Parameter Name** FrArTpHaveTc
+
+**Parent Container** FrArTpGeneral
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value** false
+
+**Scope / Dependency** scope: local
+
+**Parent Container** FrArTpGeneral
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value** true
+
+**Scope / Dependency** scope: ECU
+
+**SWS Item** [ECUC\_FrArTp\_00054]
+
+**Parameter Name** FrArTpVersionInfoApi
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+**Range** ]0 .. INF[
+
+**SWS Item** [ECUC\_FrArTp\_00020]
+
+**Parameter Name** FrArTpMainFuncCycle
+
+**Type** EcucFloatParamDef
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+85 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X All Variants
+
+**Link time** --
+
+**Post-build time** --
+
+All parameters within section 10.2.3 are global and, of course, only present once for
+
+**Description** This container contains the configuration (parameters) of one Flex
+
+**Link time** --
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+Ray TP channel.
+
+**Parent Container** FrArTpGeneral
+
+**Type** EcucBooleanParamDef
+
+**Multiplicity** 1
+
+**Default value** false
+
+**Post-Build Variant Value** false
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00005]
+
+**Parent Container** FrArTpMultipleConfig
+
+**SWS Item** [ECUC\_FrArTp\_00002]
+
+specific channel.
+
+**Parameter Name** FrArTpAckType
+
+**Parent Container** FrArTpChannel
+
+**Container Name** FrArTpChannel
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+<span id="page-85-0"></span>**10.2.3 FrArTpChannel**
+
+**Multiplicity** true
+
+**Multiplicity Configuration** 
+
+**Configuration Parameters**
+
+the whole module.
+
+**Post-Build Variant** 
+
+**Class**
+
+**Description** Preprocessor switch for enabling the Version info API.
+
+86 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Description** This parameter defines the type of acknowledgement which is used for the
+
+FRARTP\_ACK\_WITHOUT\_RT Acknowledgement without retry
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+FRARTP\_ACK\_WITH\_RT Acknowledgement with retry
+
+FRARTP\_NO No acknowledgement
+
+**Link time** --
+
+**Description** This parameter states the addressing type this connection has. The meanings of the values are one byte and two byte.
+
+FRARTP\_OB One Byte
+
+FRARTP\_TB Two Bytes
+
+**Link time** --
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter defines the number of connections that can be active at the same time. If set to 0, all configured connections can be active at the same
+
+**Multiplicity** 1
+
+**Range**
+
+**Class**
+
+**Range**
+
+**Class**
+
+**Description**
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Value** true
+
+**Scope / Dependency** scope: local
+
+**Parameter Name** FrArTpAdrType
+
+**Parent Container** FrArTpChannel
+
+**Multiplicity** 1
+
+**Post-Build Variant Value** true
+
+**Value Configuration** 
+
+**Scope / Dependency** scope: local
+
+**Parent Container** FrArTpChannel
+
+**SWS Item** [ECUC\_FrArTp\_00057]
+
+**Parameter Name** FrArTpConcurrentConnections
+
+time.
+
+**SWS Item** [ECUC\_FrArTp\_00008]
+
+**Type** EcucEnumerationParamDef
+
+**Type** EcucEnumerationParamDef
+
+87 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Description** Here can be specified, whether segmentation within a 1:n connection is
+
+**Link time** --
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Link time** --
+
+**Link time** --
+
+**Multiplicity** 0..1
+
+**Range** 0 .. 255
+
+**Default value** 0
+
+**Multiplicity** true
+
+**Value** true
+
+**Post-Build Variant** 
+
+**Post-Build Variant** 
+
+**Configuration Class**
+
+**Value Configuration** 
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00013]
+
+**Type** EcucBooleanParamDef
+
+allowed or not.
+
+**Parameter Name** FrArTpGrpSeg
+
+**Parent Container** FrArTpChannel
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value** true
+
+**Scope / Dependency** scope: local
+
+**Parameter Name** FrArTpLm
+
+**Parent Container** FrArTpChannel
+
+**SWS Item** [ECUC\_FrArTp\_00019]
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+**Multiplicity** 
+
+**Class**
+
+**Type** EcucIntegerParamDef
+
+88 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+FRARTP\_ISO Up to (2\*\*12)-1 Byte message length (No FF-Ex or SF-E or AF
+
+As ISO, but the maximum payload length is limited to 6 byte (SF-I, FF-I, CF). This is necessary to route TP on CAN when using Extended Addressing or Mixed Addressing on CAN.
+
+SF-E allowed (SF of arbitrary length depending on FrArTpPdu Length), up to (2\*\*32)-1 byte message length (all FF-x
+
+shall be used and recognized)
+
+**Description** This specifies the maximum message length for the particular channel.
+
+allowed).
+
+**time** <sup>X</sup> VARIANT-PRE-COMPILE
+
+**time** <sup>X</sup> VARIANT-POST-BUILD
+
+**Description** This parameter defines the maximum number of trying to send a frame
+
+when a TIMEOUT AR occurs.
+
+**Link time** --
+
+**Multiplicity** 1
+
+**Range**
+
+**Post-Build** 
+
+**Configuration** 
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Variant Value** true
+
+**Dependency** scope: local
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value** true
+
+**Scope / Dependency** scope: local
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+**Range** 0 .. 255
+
+**Type** EcucEnumerationParamDef
+
+FRARTP\_ ISO6
+
+FRARTP\_L4G
+
+**Pre-compile** 
+
+**Post-build** 
+
+**SWS Item** [ECUC\_FrArTp\_00021]
+
+**Type** EcucIntegerParamDef
+
+**Parameter Name** FrArTpMaxAr
+
+**Parent Container** FrArTpChannel
+
+**Link time** --
+
+89 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**SWS Item** [ECUC\_FrArTp\_00022]
+
+**Type** EcucIntegerParamDef
+
+**Description** This parameter defines the maximum number of trying to send a frame
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter defines the number of consecutive CFs between two FCs (block size). Valid values are 1 .. 16 when retry is activated, and 0 .. 255
+
+when a TIMEOUT AS occurs.
+
+**Link time** --
+
+**Parameter Name** FrArTpMaxAs
+
+**Parent Container** FrArTpChannel
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value** true
+
+**Scope / Dependency** scope: local
+
+**Parameter Name** FrArTpMaxBs
+
+**Parent Container** FrArTpChannel
+
+**SWS Item** [ECUC\_FrArTp\_00023]
+
+**Type** EcucIntegerParamDef
+
+otherwise.
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+**Description**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Post-Build Variant Value** true
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Configuration** 
+
+**Range** 0 .. 255
+
+**Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00026]
+
+**Range** 0 .. 255
+
+90 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Link time** --
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Parameter Name** FrArTpMaxRn
+
+**Parent Container** FrArTpChannel
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value** true
+
+**Scope / Dependency** scope: local
+
+**Multiplicity** 0..1
+
+**Range** 0 .. 255
+
+**Default value** --
+
+**Multiplicity** true
+
+**Post-Build Variant Value** true
+
+**Multiplicity Configuration** 
+
+**Value Configuration** 
+
+**Post-Build Variant** 
+
+**Class**
+
+**Class**
+
+**SWS Item** [ECUC\_FrArTp\_00059]
+
+**Type** EcucIntegerParamDef
+
+**Parameter Name** FrArTpMaxWft
+
+**Parent Container** FrArTpChannel
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+**Range** 0 .. 255
+
+**Description** This parameter defines the maximum number of retries (if retry is configured for the particular channel).
+
+**Link time** --
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Description** This parameter defines the maximal number of wait frames to be sent
+
+for a pending connection.
+
+**Link time** --
+
+**Link time** --
+
+91 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter defines the minimum amount of time between two succeeding CFs of a 1:1 segmented transmission in seconds. Valid values are 0, 100µs, 200µs .. 900µs, 1ms, 2ms .. 127ms. The value can be changed at runtime using
+
+FrArTpStMin must be an integer multiple of the cycle length multiplied with the multiplexing factor, i.e. FrArTpStMin = n \* FrIfGdCycle \* m, where n is an integer >= 0 and m is the cycle multiplexor of those cycles where PDUs of the PDU pool
+
+Please note: Due to the scheduling strategies of FrArTp, FrArTpStMin can only be kept to a degree defined by the maximum temporal distance of the PDUs of a
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter defines the minimum amount of time between two succeeding CFs of a 1:n segmented transmission in seconds. Valid values are 0, 100µs, 200µs ... 900µs, 1ms, 2ms .. 127ms. The value can be changed at runtime
+
+FrArTpStMinGrpSeg must be an integer multiple of the cycle length multiplied with the multiplexing factor, i.e. FrArTpStMinGrpSeg = n \* FrIfGdCycle \* m, where n is an integer >= 0 and m is the cycle multiplexor of those cycles where
+
+Please note: Due to the scheduling strategies of FrArTp, FrArTpStMinGrpSeg can only be kept to a degree defined by the maximum temporal distance of the
+
+the FrArTp\_ChangeParameter interface.
+
+PDU pool within one FlexRay cycle.
+
+**Link time** --
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00042]
+
+are scheduled.
+
+**Name** FrArTpStMin
+
+**Container** FrArTpChannel
+
+**Parameter** 
+
+**Description**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Variant Value** true
+
+**Post-Build** 
+
+**Configuration** 
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Description**
+
+**Type** EcucFloatParamDef
+
+**Range** [0 .. 0.127]
+
+**Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00060]
+
+**Parameter Name** FrArTpStMinGrpSeg
+
+**Parent Container** FrArTpChannel
+
+**Parent** 
+
+92 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+using the FrArTp\_ChangeParameter interface.
+
+PDUs of the PDU pool are scheduled.
+
+PDUs of a PDU pool within one FlexRay cycle.
+
+**Link time** --
+
+**Link time** --
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Description** With this switch Transmit Cancellation and Receive Cancellation can be
+
+turned on or off for this channel.
+
+**Link time** --
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Multiplicity** 0..1
+
+**Default value** --
+
+**Variant Value** true
+
+**Post-Build Variant Multiplicity**
+
+**Post-Build** 
+
+**Multiplicity Configuration** 
+
+**Class**
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Configuration** 
+
+**Dependency** scope: local
+
+**Parameter Name** FrArTpTc
+
+**Multiplicity** 1
+
+**Default value** false
+
+**Value** true
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00044]
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+**Parent Container** FrArTpChannel
+
+**SWS Item** [ECUC\_FrArTp\_00043]
+
+**Type** EcucBooleanParamDef
+
+**Range** [0 .. 0.127]
+
+**Type** EcucFloatParamDef
+
+true
+
+93 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter defines the time in seconds between receiving the last CF of a
+
+It is obvious that FRARTP\_TIME\_BR + (FRARTP\_TIMEOUT\_AR \* FRARTP\_ MAX\_AR) < FRARTP\_TIMEOUT\_BS must hold (because the transmission
+
+This parameter is defined in ISO 15765-2. It is contained in the configuration as
+
+block or an FF-x (or SF-x) and sending out an FC or AF.
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter defines the time in seconds between the sending of two consecutive CFs or between reception of an FC or AF and sending of the next
+
+It is obvious that FRARTP\_TIME\_CS + (FRARTP\_TIMEOUT\_AS \* FRARTP\_ MAX\_AS) < FRARTP\_TIMEOUT\_CR must hold (because the transmission
+
+This parameter is defined in ISO 15765-2. It is contained in the configuration as
+
+duration on the bus has also to be considered).
+
+a performance requirement.
+
+**Link time** --
+
+**Parameter Name** FrArTpTimeBr
+
+**Parent Container** FrArTpChannel
+
+**Type** EcucFloatParamDef
+
+**Range** [0 .. 65.535]
+
+**Dependency** scope: local
+
+**Parameter Name** FrArTpTimeCs
+
+**Parent Container** FrArTpChannel
+
+**SWS Item** [ECUC\_FrArTp\_00046]
+
+CF .
+
+**Type** EcucFloatParamDef
+
+**Range** [0 .. 65.535]
+
+**Description**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Variant Value** true
+
+**Post-Build** 
+
+**Configuration** 
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Description**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Variant Value** true
+
+**Post-Build** 
+
+94 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Value Pre-compile time** X VARIANT-PRE-COMPILE
+
+duration on the bus has also to be considered).
+
+a performance requirement.
+
+**Configuration** 
+
+**Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00048]
+
+**Parameter Name** FrArTpTimeoutAr
+
+**Type** EcucFloatParamDef
+
+**Range** [0 .. 65.535]
+
+**Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00049]
+
+**Name** FrArTpTimeoutAs
+
+**Container** FrArTpChannel
+
+**Type** EcucFloatParamDef
+
+**Range** [0 .. 65.535]
+
+**Parent Container** FrArTpChannel
+
+**Link time** --
+
+**Link time** --
+
+the sender side (SF-x, FF-x, CF).
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter states the timeout in seconds between the PDU transmit request
+
+of the Transport Layer to the FlexRay Interface and the corresponding confirmation of the FlexRay Interface on the receiver side (for FC or AF).
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter states the timeout in seconds between the PDU transmit request for the first PDU of the group used in the current connection of the Transport Layer to the FlexRay Interface and the corresponding confirmation of the FlexRay Interface (when having sent the last PDU of the group used in this connection) on
+
+**Class**
+
+**Scope /** 
+
+**Description**
+
+**Post-Build** 
+
+**Configuration** 
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Parameter** 
+
+**Description**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Parent** 
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Variant Value** true
+
+95 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Description** This parameter defines the timeout in seconds for waiting for an FC or AF
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter defines the timeout value in seconds for waiting for a CF or FFx (in case of retry) after receiving the last CF or after sending an FC or AF on
+
+on the sender side in a 1:1 connection.
+
+**Link time** --
+
+**Link time** --
+
+**Post-Build** 
+
+**Configuration** 
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Variant Value** true
+
+**Dependency** scope: local
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value** true
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+**Description**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Post-Build Variant** true
+
+**SWS Item** [ECUC\_FrArTp\_00050]
+
+**Parameter Name** FrArTpTimeoutBs
+
+**Type** EcucFloatParamDef
+
+**Range** [0 .. 65.535]
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00051]
+
+the receiver side.
+
+**Parameter Name** FrArTpTimeoutCr
+
+**Type** EcucFloatParamDef
+
+**Range** [0 .. 65.535]
+
+**Parent Container** FrArTpChannel
+
+**Parent Container** FrArTpChannel
+
+96 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+This container contains the configuration (parameters) of one Flex
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+A connection can only belong to one channel.
+
+ImplementationType: PduInfoType
+
+All parameters within this section are present for each channel and read-only. They shall be placed outside the source code of the module in order to be modifiable by a
+
+**configuration parameters**, they are contained in [\[13\]](#page-11-8) as performance requirements.
+
+ImplementationType: PduInfoType
+
+**Link time** --
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Link time** --
+
+Ray TP connection.
+
+The two parameters, FrArTpTimeBr and FrArTpTimeCs, are **not software**
+
+FrArTpPdu 1..\* Container to hold the PDU parameters.
+
+**Value**
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Container** 
+
+FrArTp-
+
+**Configuration** 
+
+**Included Containers**
+
+Connection 1..\*
+
+They are just for information.
+
+<span id="page-96-0"></span>**10.2.4 FrArTpPdu**
+
+**Dependency** scope: local
+
+**Name Multiplicity Scope / Dependency**
+
+flashing process without re-flashing the code itself.
+
+**SWS Item** [ECUC\_FrArTp\_00029]
+
+**Description** Container to hold the PDU parameters.
+
+**Container Name** FrArTpPdu
+
+**Post-Build Variant Multiplicity** true
+
+**Multiplicity Configuration Class**
+
+**Configuration Parameters**
+
+**Parent Container** FrArTpChannel
+
+**SWS Item** [ECUC\_FrArTp\_00030]
+
+**Performance Requirements according to [\[13\]](#page-11-8)**
+
+97 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Parameter Name** FrArTpPduDirection
+
+**Type** EcucEnumerationParamDef
+
+**Description** This parameter defines the direction of the PDU.
+
+FRARTP\_RX Received PDU
+
+This is the identifier of the FlexRay Interface PDUs (Fr N-PDU, Fr L-SDU) in which the Transport Layer Frames of this channel should be transmitted. For FrAr TpPduDirection == FRARTP\_RX, this parameter specifies the ID that is used by
+
+FRARTP\_TX this ID is used by FrIf when calling FrArTp\_TxConfirmation or FrAr
+
+FrIf when calling FrArTp\_RxIndication, while for FrArTpPduDirection ==
+
+**Link time** --
+
+FRARTP\_TX Transmitted PDU
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Parent Container** FrArTpPdu
+
+**Multiplicity** 1
+
+**Post-Build Variant Value** true
+
+**Scope / Dependency** scope: local
+
+Tp\_TriggerTransmit.
+
+ImplementationType: PduIdType
+
+**Type** EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+**Link time** --
+
+**Post-build time** --
+
+**SWS Item** [ECUC\_FrArTp\_00035]
+
+**Name** FrArTpPduId
+
+**Container** FrArTpPdu
+
+**Value Configuration Class**
+
+**Range**
+
+**Parameter** 
+
+**Description**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Variant Value** false
+
+**Post-Build** 
+
+**Configuration** 
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Range** 0 .. 65535
+
+**Dependency** scope: ECU
+
+**Parent** 
+
+98 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Pre-compile time** X All Variants
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This container contains the configuration (parameters) of one FlexRay
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+prioritized access. It must be ensured that the number of prioritized PDUs of all
+
+**Link time** --
+
+A connection can only belong to one channel.
+
+**SWS Item** [ECUC\_FrArTp\_00036]
+
+**Parameter Name** FrArTpPduRef
+
+**Type** Reference to Pdu
+
+**Scope / Dependency** scope: local
+
+**SWS Item** [ECUC\_FrArTp\_00010]
+
+TP connection.
+
+**Link time** --
+
+**Container Name** FrArTpConnection
+
+**Parent Container** FrArTpChannel
+
+**SWS Item** [ECUC\_FrArTp\_00058]
+
+**Parameter Name** FrArTpConPrioPdus
+
+**Parent Container** FrArTpConnection
+
+**Parent Container** FrArTpPdu
+
+**Description** --
+
+**Multiplicity** 1
+
+**Post-Build Variant Value** true
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+**Description**
+
+**Class**
+
+**Post-Build Variant** 
+
+**Multiplicity** true
+
+**Multiplicity Configuration** 
+
+**Configuration Parameters**
+
+<span id="page-98-0"></span>**10.2.5 FrArTpConnection**
+
+99 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Description** This parameter defines the number of TxNPdus to which this connection has
+
+connections is smaller than the total number of TxNPdus in the associated
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter defines the Local Address for the respective connection. When the local instance is the sender, this is the Source Address within the TP frame. When the local instance is the receiver, this is the Target Address within the TP frame. Note that in case of 1 byte addressing only the values from 0x0000 -
+
+If this parameter is not configured, all related Rx N-SDUs must be configured to use the meta data item TARGET\_ADDRESS\_16, and all related Tx-N-SDUs must
+
+be configured to use the meta data item SOURCE\_ADDRESS\_16.
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Link time** --
+
+**Link time** --
+
+PDU pool.
+
+**Type** EcucIntegerParamDef
+
+**Multiplicity** 0..1
+
+**Range** 0 .. 255
+
+**Default value** 0
+
+**Post-Build Variant Multiplicity** true
+
+**Post-Build Variant Value** true
+
+**Multiplicity Configuration** 
+
+**Class**
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Parameter** 
+
+**Description**
+
+**Multiplicity** 0..1
+
+**Default value** --
+
+**Variant Value** true
+
+**Post-Build** 
+
+**Range** 0 .. 65535
+
+**Parent** 
+
+**Configuration** 
+
+**Dependency** scope: local
+
+**Name** FrArTpLa
+
+**SWS Item** [ECUC\_FrArTp\_00018]
+
+**Container** FrArTpConnection
+
+**Type** EcucIntegerParamDef
+
+0x00FF are valid.
+
+100 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter defines, whether this connection is an 1:1 ('false') or an 1:n ('true') connection. Of course, if the channel to which the connection is configured has retry or acknowledgement enabled, no retry or acknowledgement will occur
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This parameter defines the Remote Address for the respective connection. When the local instance is the sender, this is the Target Address within the TP frame. When the local instance is the receiver, this is the Source Address within the TP frame. Note that in case of 1 byte addressing only the values from 0x0000 -
+
+If this parameter is not configured, all related Rx N-SDUs must be configured to use the meta data item SOURCE\_ADDRESS\_16, and all related Tx-N-SDUs must be configured to use the meta data item TARGET\_ADDRESS\_16.
+
+**Link time** --
+
+in case the connection is an 1:n connection.
+
+**Link time** --
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Parameter** 
+
+**Description**
+
+**Post-Build** 
+
+**Configuration** 
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Parameter** 
+
+**Description**
+
+**Multiplicity** 0..1
+
+**Parent** 
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Variant Value** true
+
+**Dependency** scope: local
+
+**Name** FrArTpRa
+
+**SWS Item** [ECUC\_FrArTp\_00037]
+
+**Container** FrArTpConnection
+
+0x00FF are valid.
+
+**Parent** 
+
+**Configuration** 
+
+**Dependency** scope: local
+
+**Name** FrArTpMultRec
+
+**Container** FrArTpConnection
+
+**Type** EcucBooleanParamDef
+
+**SWS Item** [ECUC\_FrArTp\_00027]
+
+101 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+Sdu 0..1 Describes the Rx N-SDU. This N-SDU can produce meta data items of
+
+FrArTpTxSdu 0..1 Describes the Tx N-SDU. This N-SDU can consume meta data items of
+
+All parameters within this section are present for each connection and read-only. They shall be placed outside the source code of the module in order to be modifiable
+
+**Description** Describes the Tx N-SDU. This N-SDU can consume meta data items of
+
+**Link time** --
+
+type SOURCE\_ADDRESS\_16 and TARGET\_ADDRESS\_16.
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+type SOURCE\_ADDRESS\_16 and TARGET\_ADDRESS\_16.
+
+type SOURCE\_ADDRESS\_16 and TARGET\_ADDRESS\_16.
+
+**Link time** --
+
+**Type** EcucIntegerParamDef
+
+**Range** 0 .. 65535
+
+**Dependency** scope: local
+
+<span id="page-101-0"></span>**10.2.6 FrArTpTxSdu**
+
+**Post-Build Variant** 
+
+**Configuration Class**
+
+**Configuration Parameters**
+
+**Multiplicity** 
+
+**Multiplicity** true
+
+**Container Name** FrArTpTxSdu
+
+**Parent Container** FrArTpConnection
+
+**SWS Item** [ECUC\_FrArTp\_00041]
+
+**SWS Item** [ECUC\_FrArTp\_00055]
+
+**Name Multiplicity Scope / Dependency**
+
+by a flashing process without re-flashing the code itself.
+
+**Included Containers**
+
+**Default value** --
+
+**Variant Value** true
+
+**Post-Build** 
+
+**Configuration** 
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Container** 
+
+FrArTpRx-
+
+102 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+This is a unique identifier for a received or a to be transmitted message. With this (and by means of e.g. a lookup table) the PDU Router can route the message appropriately without dealing with the particularities of the Transport Layer. This
+
+parameter can also be seen as the identifier of a connection.
+
+**Pre-compile time** X All Variants
+
+**Type** EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+**Link time** --
+
+**Post-build time** --
+
+**Description** Reference to a PDU in the global PDU structure.
+
+**SWS Item** [ECUC\_FrArTp\_00052]
+
+**Parameter Name** FrArTpTxSduRef
+
+**Type** Reference to Pdu
+
+**Scope / Dependency** scope: local
+
+**Parent Container** FrArTpTxSdu
+
+**Multiplicity** 1
+
+**Post-Build Variant Value** true
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+ImplementationType: PduIdType
+
+**Parameter** 
+
+**Description**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Variant Value** false
+
+**Post-Build** 
+
+**Configuration** 
+
+**Value** 
+
+**Class**
+
+**Scope /** 
+
+**Range** 0 .. 65535
+
+**Dependency** scope: ECU
+
+**Parent** 
+
+**Name** FrArTpSduTxId
+
+**Container** FrArTpTxSdu
+
+103 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Link time** --
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+<span id="page-103-0"></span>**10.2.7 FrArTpRxSdu**
+
+**Post-Build Variant** 
+
+**Configuration Class**
+
+**Configuration Parameters**
+
+**Multiplicity** 1
+
+**Default value** --
+
+**Value** false
+
+**Post-Build Variant** 
+
+**Value Configuration** 
+
+**Class**
+
+**Range** 0 .. 65535
+
+**Scope / Dependency** scope: ECU
+
+**SWS Item** [ECUC\_FrArTp\_00039]
+
+**Parameter Name** FrArTpRxSduRef
+
+**Parent Container** FrArTpRxSdu
+
+**Multiplicity** 
+
+**Description**
+
+**Multiplicity** true
+
+**Container Name** FrArTpRxSdu
+
+**Parent Container** FrArTpConnection
+
+**SWS Item** [ECUC\_FrArTp\_00040]
+
+**Parameter Name** FrArTpSduRxId
+
+**Parent Container** FrArTpRxSdu
+
+**SWS Item** [ECUC\_FrArTp\_00038]
+
+**Description** Describes the Rx N-SDU. This N-SDU can produce meta data items of
+
+CancelReceive and ChangeParameter API call.
+
+**Type** EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+**Link time** --
+
+**Post-build time** --
+
+**Description** Reference to a PDU in the global PDU structure.
+
+ImplementationType: PduIdType
+
+**Link time** --
+
+type SOURCE\_ADDRESS\_16 and TARGET\_ADDRESS\_16.
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+This is a unique identifier for a received message. This Id is used in the
+
+**Pre-compile time** X All Variants
+
+104 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**Pre-compile time** X VARIANT-PRE-COMPILE
+
+**Post-build time** X VARIANT-POST-BUILD
+
+**Link time** --
+
+**Description** This container contains the configuration parameters and sub containers of the
+
+FrArTpChannel 1..\* This container contains the configuration (parameters) of one Flex
+
+Ray TP channel.
+
+**Multiplicity** 1
+
+**Post-Build Variant Value** true
+
+**Value Configuration Class**
+
+**No Included Containers**
+
+**Container** FrArTp
+
+**Configuration Parameters**
+
+**Included Containers**
+
+**Container** 
+
+**Container** 
+
+**Parent** 
+
+**Type** Reference to Pdu
+
+**Scope / Dependency** scope: local
+
+<span id="page-104-0"></span>**10.2.8 FrArTpMultipleConfig SWS Item** [ECUC\_FrArTp\_00028]
+
+**Name** FrArTpMultipleConfig
+
+AUTOSAR FrArTp module.
+
+**Name Multiplicity Scope / Dependency**
+
+<span id="page-104-2"></span>**10.4 Important Issues on Configuration**
+
+<span id="page-104-3"></span>**10.4.1 Start and Stop of the Timing Parameters**
+
+<span id="page-104-1"></span>**10.3 Published Information**
+
+105 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+For details, refer to the section 10.3 "Published Information" in *SWS\_BSWGeneral.*
+
+**[SWS\_FrArTp\_00169]** ⌈[Table 4](#page-105-1) gives an overview when the time of each of these parameters start to run and when it is stopped. Note that if SF-x is mentioned it is
+
+**[SWS\_FrArTp\_00170]** ⌈For 1:n connections only the parameters FrArTpTimeoutAs, FrArTpTimeCs (only CF) and FrArTpTimeoutCr (only CF) hold, since no flow control
+
+> group used by the current connection)
+
+FrArTpTimeoutAr *FrIf\_Transmit* (FC or AF) *FrArTp\_TxConfirmation* 
+
+FF-x or last CF of a block), *FrArTp\_RxIndication* (FC or AF, both in case of FR\_FS = WAIT)
+
+CF of a block or SF-x), *FrArTp\_TxConfirmation (FC or AF, both in case of FR\_FS = WAIT)*
+
+*FrArTp\_TxConfirmation* (FC or AF)
+
+*FrArTp\_RxIndication* (FC or AF (not after the last one))
+
+**Table 4: Start and Stop of the different timeouts and times**
+
+**[SWS\_FrArTp\_00171]** ⌈To achieve ISO 15765-2 compliance within a channel/connection, there are restrictions for some parameters. Those marked with a
+
+*Parameter Allowed values*
+
+FrArTpLm == FRARTP\_ISO6], 10 [FrArTpAdrType == FRARTP\_OB,
+
+FrArTpLm == FRARTP\_ISO],
+
+11 [FrArTpAdrType == FRARTP\_TB, FrArTpLm == FRARTP\_ISO6],
+
+<span id="page-105-0"></span>**10.4.2 How to get an ISO 15765-2 compliant Channel / Connection**
+
+"\*" are only relevant, if the features are compiled in (see section [10.2\)](#page-78-2).⌋()
+
+FrArTpLm (\*) 'FRARTP\_ISO', 'FRARTP\_ISO6' N-PDU length 9 [FrArTpAdrType == FRARTP\_OB,
+
+These and those are explained in the table below:
+
+FrArTpGrpSeg (\*) false FrArTpTc (\*) false
+
+FrArTpAckType (\*) 'FRARTP\_NO'
+
+*Timing Parameter Start Stop*
+
+meant in the case acknowledgement is configured (the same for AF).⌋()
+
+or acknowledgement is allowed in that case.⌋()
+
+FrArTpTimeoutAs *FrIf\_Transmit* (first PDU of the
+
+FrArTpTimeoutBs *FrArTp\_TxConfirmation* (SF-x,
+
+FrArTpTimeBr *FrArTp\_RxIndication* (FF-x, last
+
+FrArTpTimeoutCr *FrArTp\_RxIndication* (CF),
+
+<span id="page-105-1"></span>FrArTpTimeCs *FrArTp\_TxConfirmation* (CF),
+
+106 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+AUTOSAR CP R22-11
+
+*FrArTp\_TxConfirmation* (for the last PDU of the group used by the current connection)
+
+(FC or AF)
+
+*FrArTp\_RxIndication* (FC or AF)
+
+*FrIf\_Transmit* (FC or AF)
+
+*FrArTp\_RxIndication* (CF or SFx, FF-x (the latter two in case of retry))
+
+*FrIf\_Transmit* (CF)
+
+12 [FrArTpAdrType == FRARTP\_TB,
+
+FrArTpLm == FRARTP\_ISO]
+
+**Table 5: Parameter Setting for ISO 15765-2 compliance**
+
+**[SWS\_FrArTp\_00172]** ⌈There are several dependencies among the connection
+
+ If FrArTpMultRec sets the connection to be a 1:1 connection, then the value of FrArTpGrpSeg does not play a role for this connection since it is only relevant
+
+ If FrArTpMultRec sets the connection to be a 1:n connection, then the values of FrArTpAckType, FrArTpMaxBs, and FrArTpMaxRn do not play a role for
+
+ If FrArTpMultRec sets the connection to be a 1:n connection or FrArTpAckType does not activate retry (FRARTP\_NO, FRARTP\_ACK\_WITHOUT\_RT) then the value of FrArTpMaxBs does not play a role for this connections since it is only relevant in 1:1 connections within
+
+**[SWS\_FrArTp\_00242]** ⌈V<sup>E</sup> + FrArTpTimeBr + (FrArTpTimeoutAr \*
+
+**[SWS\_FrArTp\_00243]** ⌈V<sup>s</sup> + FrArTpTimeCs + (FrArTpTimeoutAs \*
+
+Where V<sup>E</sup> is the time from starting the BS timer until recognition of the frame in the receiver TP and V<sup>S</sup> is the time from starting the CR timer until recognition of the
+
+<span id="page-106-2"></span>**10.4.5 Configuration Requirements on the FlexRay AUTOSAR Transport Layer**
+
+**[SWS\_FrArTp\_00180]** ⌈It has to be assured, that FrArTpStMin < FrArTpTimeoutCr since
+
+there will always be a timeout of the latter one otherwise.⌋(SRS\_BSW\_00159)
+
+this connection, since they are only relevant for 1:1 connections.
+
+All not mentioned parameters can have arbitrary values.
+
+specific and channel specific configuration parameters:⌋()
+
+<span id="page-106-0"></span>**10.4.3 Dependencies among the Parameters**
+
+channels with retry being activated.
+
+FrArTpMaxAr) + V<sup>S</sup> < FrArTpTimeoutBs⌋()
+
+FrArTpMaxAs)+ V<sup>E</sup> < FrArTpTimeoutCr⌋()
+
+The following Constraints shall hold for the Timing parameters:
+
+for 1:n connections.
+
+<span id="page-106-1"></span>**10.4.4 Timing Constraints**
+
+frame in the sender TP.
+
+107 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00181]** ⌈The configuration of a connection and a channel shall be, of course, the same at the sender and the receiver side. Only the values of FrArTpLa and
+
+**[SWS\_FrArTp\_00275]** ⌈ If a channel references one PDU of a certain direction (received or transmitted) that is also referenced by another channel, both channels must reference exactly the same set of PDUs for this direction. This restriction
+
+**[SWS\_FrArTp\_00276]** ⌈All PDUs of a PDU pool must have the same size, and all
+
+**[SWS\_FrArTp\_00277]** ⌈In the set of connections that are associated with a PDU pool, no two connections have the same address information, not even with reversed
+
+**[SWS\_FrArTp\_00278]** ⌈ The number of prioritized PDUs of all connections associated with a PDU pool must be less than the number of PDUs in the pool; otherwise, a set of active prioritized connections can lead to timeout in other
+
+**[SWS\_FrArTp\_00174]** ⌈If more than one N-PDU is used for one N-SDU within a connection, the FrIf shall guarantee, that the N-PDUs (L-SDUs) are scheduled (sent over the bus) in the same order the FlexRay AUTOSAR Transport Layer uses them, i.e. in ascending order regarding the N-PDU IDs used in the FlexRay AUTOSAR Transport Layer. To simplify configuration, all PDUs of a pool shall be arranged such that they are always received in the same order in which they have been transmitted,
+
+channels that reference these PDUs must have the same addressing type.⌋()
+
+<span id="page-107-0"></span>**10.4.6 Configuration Requirements on the FlexRay Interface**
+
+independent of the current cycle in the FlexRay communication round.⌋()
+
+of the FrIf shall be activated unless this is the only PDU in a frame.⌋()
+
+TxConfirmation shall be configured.⌋()
+
+This is necessary to avoid CFs coming out of order in a segmented transfer.
+
+FrArTpRa are swapped.⌋(SRS\_BSW\_00159)
+
+addresses.⌋()
+
+connections.⌋()
+
+ensures the pool semantics of referenced PDUs.⌋()
+
+108 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
+
+**[SWS\_FrArTp\_00175]** ⌈For every FrArTp L-SDU the PDU-Update/Valid Information
+
+This is necessary to avoid Rx-Indication at the FrArTp for in the current transfer not
+
+**[SWS\_FrArTp\_00182]** ⌈For the last PDU (in temporal order) of each PDU pool, a
+
+used N-PDUs or if e.g. in every 2nd FlexRay bus cycle an N-PDU is scheduled.
+
+**[SWS\_FrArTp\_00999]** ⌈These requirements are not applicable to this specification.⌋
+
+BSW00431, SRS\_BSW\_00433, BSW00434, SRS\_BSW\_00005, SRS\_BSW\_00010,
+
+SRS\_BSW\_00164, SRS\_BSW\_00168, and SRS\_BSW\_00170)
+
+(BSW00161, BSW00162, BSW00172, SRS\_BSW\_00301, SRS\_BSW\_00302, SRS\_BSW\_00307, SRS\_BSW\_00321, SRS\_BSW\_00325, SRS\_BSW\_00326, SRS\_BSW\_00334, SRS\_BSW\_00335, SRS\_BSW\_00339, SRS\_BSW\_00341, SRS\_BSW\_00342, SRS\_BSW\_00344, SRS\_BSW\_00347, SRS\_BSW\_00348, SRS\_BSW\_00375, SRS\_BSW\_00395, SRS\_BSW\_00400, SRS\_BSW\_00405, SRS\_BSW\_00409, SRS\_BSW\_00412, SRS\_BSW\_00415, SRS\_BSW\_00416, SRS\_BSW\_00417, SRS\_BSW\_00419, SRS\_BSW\_00422, SRS\_BSW\_00425, SRS\_BSW\_00426, SRS\_BSW\_00427, SRS\_BSW\_00428, SRS\_BSW\_00429,
+
+<span id="page-108-0"></span>**11 Not applicable requirements**
+
+109 of 109 Document ID 601: AUTOSAR\_SWS\_FlexRayARTransportLayer
