@@ -1,0 +1,1267 @@
+of AUTOSAR RunTimeInterface
+
+**Document Title** Explanatory Document for usage
+
+**Document change history Change History**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+• Initial release
+
+**Document Owner** AUTOSAR
+
+**Document Responsibility** AUTOSAR
+
+**Document Status** published
+
+**Part of Standard Release** R19-11
+
+2019-11-28 R19-11
+
+1 of 27
+
+**Part of AUTOSAR Standard** Classic Platform
+
+**Date Release Changed by Description**
+
+AUTOSAR Release Management
+
+**Document Identification No** 896
+
+This work (specification and/or software implementation) and the material contained in it, as released by AUTOSAR, is for the purpose of information only. AUTOSAR and the
+
+The material contained in this work is protected by copyright and other types of intellectual property rights. The commercial exploitation of the material contained in this
+
+This work may be utilized or reproduced without any modification, in any form or by any means, for informational purposes only. For any other purpose, no part of the work may be utilized or reproduced, in any form or by any means, without permission in
+
+The work has been developed for automotive applications only. It has neither been
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+
+companies that have contributed to it shall not be liable for any use of the work.
+
+work requires a license to such intellectual property rights.
+
+developed, nor tested for non-automotive applications.
+
+**Disclaimer**
+
+2 of 27
+
+writing from the publisher.
+
+[1 Introduction](#page-3-0) 4
+
+[2 Run-Time Interface](#page-5-0) 6
+
+[3 OS](#page-10-0) 11
+
+[4 RTE](#page-15-0) 16
+
+[5 Examples](#page-16-0) 17
+
+[6 Outlook](#page-25-0) 26
+
+[7 Document Information](#page-26-0) 27
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+[7.1 Related documentation](#page-26-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . 27 [7.1.1 Input documents & related standards and norms](#page-26-2) . . . . . . . 27 [7.1.2 Related specification](#page-26-3) . . . . . . . . . . . . . . . . . . . . . . 27
+
+[5.1 Static Debugging](#page-16-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17 [5.2 OS Task Tracing](#page-19-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+[3.1 State Model](#page-10-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11 [3.2 Hooks](#page-11-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12 [3.3 ECUC](#page-12-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+[2.1 Trace Techniques](#page-5-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 [2.1.1 Hardware Tracing](#page-5-2) . . . . . . . . . . . . . . . . . . . . . . . . 6 [2.1.2 Software Tracing](#page-6-0) . . . . . . . . . . . . . . . . . . . . . . . . . 7 [2.2 Static Debugging](#page-6-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 [2.3 OS Awareness](#page-6-2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 [2.4 ARTI at a glance](#page-7-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+[1.1 Who should read this document?](#page-3-1) . . . . . . . . . . . . . . . . . . . . . 4 [1.2 Objectives](#page-3-2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 [1.3 Summary of use-cases](#page-4-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+**Table of Contents**
+
+3 of 27
+
+<span id="page-3-0"></span>**1 Introduction**
+
+<span id="page-3-2"></span>**1.2 Objectives**
+
+purely automotive systems.
+
+debugger is available.
+
+4 of 27
+
+promote competition and innovation.
+
+system, such as the inter-task messages and their values.
+
+tion.
+
+**tracing**.
+
+<span id="page-3-1"></span>**1.1 Who should read this document?**
+
+This EXPlanatory document is intended to describe the steps which are necessary for OS Vendors, RTE Vendors, Debugger Vendors and Timing Tool Vendors to implement the necessary parts to support the AUTOSAR Run-Time Interface Software Specifica-
+
+ARTI is a set of standards for debugging and tracing the run-time behavior of embedded systems. Its origin is in the automotive sector, specifically as a concept document developed for the AUTOSAR development partnership, but its scope is not limited to
+
+ARTI aims to make it possible for tools from multiple different vendors to collect and exchange runtime data from embedded systems in a standardized way, and hence
+
+ARTI describes interfaces needed to support (a) **static debugging** and (b) **dynamic**
+
+**Static debugging** typically involves having an in-circuit debugger connected to the embedded system. Whenever the debugger halts the execution of the system, you can inspect the system's state (registers, stack and data). Decoding the meaning of the state is not necessarily straightforward in any medium or large scale system. ARTI allows the software be described in terms of its architectural concepts and components, so that the debugger can display a much more meaningful representation of the system state. One example is that the debugger could show a list of the tasks in the system along with their state, priority and execution time. It could also show other parts of the
+
+**Dynamic tracing** on the other hand operates with the embedded system running at normal speed and without interruption. The system records the points in time at which specific events occur and passes this information on to some analysis tool or viewer. As before, ARTI allows these system events to be described so that the analysis tool - viewer can interpret them in terms of architectural concepts and components. Views can be constructed showing the execution pattern of tasks, and statistics based on response times and execution times can be calculated. Dynamic tracing can be achieved with minimal or zero instrumentation of the code where an ARTI compatible in-circuit
+
+The name ARTI was chosen as a nod to a previous automotive standard called ORTI. Whereas ORTI was specified focusing just on debugging embedded operating system, ARTI is intended to be capable of bringing debugging and tracing to all layers of the
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+software stack. This document first describes the motivation and reasoning for the ARTI specifications without going into the technical details. These are added in later
+
+The following two use-cases should provide an idea of what is expected by the
+
+**Static debugging** A typical use-case is the debugging and stepping through the code execution during integration phase of an ECU. For the analysis of a failure in application software code it is always helpful to understand the OS context, meaning in which task
+
+**Dynamic tracing** Continuous testing ECUs on timing of the real time software is not always the standard during software development. Most of the time resource consumption is only measured statically (e.g. memory consumption). But typically some tests, especially affected by stimulating the software with the car environment sporadically fail without no obvious reason. If shifts in the scheduling and misses in timing deadlines are not considered, this source of failure can not be determined. Tracing the dynamic run-time behavior of the software architecture is therefore an important use-case for
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+AUTOSAR Run-Time Interface to enable AUTOSAR aware debugging.
+
+sections.
+
+5 of 27
+
+<span id="page-4-0"></span>**1.3 Summary of use-cases**
+
+the AUTOSAR AutosarRunTimeInterface.
+
+has the error occurred.
+
+Capturing the software architecture's dynamic run-time behavior in the field is not easy. The effort to be spend to evaluate simple performance characteristics like CPU load or timing metrics can be tremendously high, depending on the project. There are usually many parts in the tool chain involved which need to work togehter very well in order to
+
+In order to explain how the AUTOSAR Run-Time Interface is trying to overcome those generally described problems it is necessary to have a look at the techniques which
+
+For tools to capture the software's behavior at run-time, there are many ways to do so. Each one of them has its advantages and disadvantages. But basically to capture for a longer period the software's dynamic aspects, resources are necessary. Either ECU resources such as processing time or silicon resources such as trace interface and processor pins or even bus resources. The following sub chapters should provide a brief insight into the different trace techniques and therefore an understanding, why
+
+In hardware tracing the main challenge is to lift the information from hardware to system level. Meaning to interpret assembly and low level instructions as execution of an OS Task or any other configuration and software architecture relevant artifacts. There are generally speaking two ways of tracing techniques with some minor silicon vendor and implementation specific differences. Program Flow Tracing (Instruction Trace) and Data
+
+Program Flow Tracing: with this approach assembly instructions such as jump, branch or other (vendor dependent) set of instructions create an trace event which is multiplexed and stored on the on-chip buffer or directly streamed off the target. This technique provides a fine granular insight in the code executed on the target. This comes of course at the cost of high bandwidth interfaces or limited measurement time in the on chip case. Important for the ARTI approach is to know: with instruction trace the OS internal state variables can not be seen to the trace unit and therefore the states of
+
+Data Tracing: with the data trace approach data read and write access to most of the memory areas can create a trace event message and export the operation without run-time overhead to the on chip trace buffer or output stream. If the OS internal variables are known, with this approach Task and ISR states can be exported. In a modern AUTOSAR systems there is no state variable or other tracking mechanisms for
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+<span id="page-5-0"></span>**2 Run-Time Interface**
+
+provide meaningful and correct results.
+
+<span id="page-5-1"></span>**2.1 Trace Techniques**
+
+<span id="page-5-2"></span>**2.1.1 Hardware Tracing**
+
+Tasks and ISRs can not be derived.
+
+Tracing.
+
+6 of 27
+
+need to be used to get to the intended result.
+
+ARTI is approached in the way it is introduced later on.
+
+Runnables. Therefore, observing Runnables by means of data tracing write accesses to global data object is not natively supported by the RTE. Adding manually a variable to be used in the VFB Hooks for example, only for means of data tracing is often referred to as instrumentation. With this approach trace events are created only by scheduling
+
+Hardware tracing requires that the microcontroller is equipped with an on-chip trace unit/logic. With software based tracing the events can be captured and stored on target in the on-chip memory. Usually in CPU idle, the data can be send off the ECU via the connected bus interfaces, like CAN or Ethernet. The approach is therefore quite similar to data tracing with instrumentation with the difference, that the interface to send the
+
+One very important use-case for ECU development and integration is the debugging of the embedded software. For users to debug the software, information about the current running Task or ISR can be pretty helpful. Therefore, the ARTI file provides information
+
+One already successful attempt to standardize the access for tracing tools to the OS internals for the OSEK platform is represented by the ORTI (OSEK Run-Time Interface) standard. Information about the Task Stack, Current Running Task, Current Running ISR and the knowledge to decode the Task State from the OS internals was stored in an .ORTI file. For AUTOSAR and especially multi-core projects the standard is not fitting anymore. With the merge from single-core OS to multi-core OS the tracking of Task and ISR states became more complex. Expressions, Pointer handling and so on are difficult to trace during the code execution. Additionally the ORTI standard is not aware about RTE features. But most importantly: Software based tracing is not
+
+The objective of ARTI is to extend this OS awarenss and make the debug, trace and other run-time tools aware of additional AUTOSAR modules such as RTE and SchM.
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+information off the chip is most probably a bus instead of a debug interface.
+
+to the debugger about the relevant OS internal state variables.
+
+behavior at run-time.
+
+<span id="page-6-0"></span>**2.1.2 Software Tracing**
+
+<span id="page-6-1"></span>**2.2 Static Debugging**
+
+<span id="page-6-2"></span>**2.3 OS Awareness**
+
+standardized within ORTI.
+
+7 of 27
+
+The general idea of ARTI is more than to achieve easy "OS Awareness" for debuggers. Starting from a common understanding about scheduling state machines, with a common exchange format for debug and trace configuration. Additionally, exchanging runtime measurements up to their interpretation affects the range of the AUTOSAR/ASAM Run-Time Interface. One of the ARTI goals is to achieve a standard to configure, gather and process as well as to evaluate vendor independent AUTOSAR projects run-time behavior. To achieve this workflow and standardization aims, also a trace exchange format has to be standardized as well as common timing parameters. The Timing
+
+The following list describes the necessary steps to be taken for an ARTI workflow and
+
+*ASAM-ARTI*
+
+ARTI EcuC Containers ARTI EcuC Containers
+
+Parameters and the trace format is covered by the ARTI ASAM standard.
+
+**ARTI Dataflow with ASAM**
+
+ARTI Description ARTI Description
+
+**1.**
+
+*AUTOSAR-ARTI*
+
+Arti.c/h Arti.c/h
+
+*AUTOSAR ASAM*
+
+<span id="page-7-1"></span>**Figure 2.1: ARTI Dataflow**
+
+— AUTOSAR CONFIDENTIAL —
+
+provides
+
+Hook-Generator (by tool provider) (pre-compile)
+
+Build process ELF ELF creates
+
+creates
+
+macros/ callouts
+
+ARTI OS Description ARTI OS Description
+
+**1. 2.**
+
+<span id="page-7-0"></span>**2.4 ARTI at a glance**
+
+their artifact files.
+
+creates
+
+OS.c OS.c
+
+8 of 27
+
+AUTOSAR OS Generator
+
+configures
+
+OS ARXML OS ARXML
+
+RunTimeInterface AUTOSAR CP R19-11
+
+MDF Trace + Profiling Data MDF Trace + Profiling Data
+
+**3. + 4**
+
+exports
+
+Trace/Timing Analysis Tool
+
+ECU
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+Debugging/Tracing Tool accesses
+
+The ARTI ECU Configuration Parameters containers fulfill rather two purposes. For once they store the Trace/Debug Configuration of the AUTOSAR project. Aside of that, the gathering of all ARTI containers replaces the informa-
+
+Currently there are four ARTI ECU Configuration Parameter Containers available: Arti, ArtiGeneric, ArtiHardware and ArtiOs. Depending on the use-case a
+
+**Arti** The ARTI ECUC Container takes care about storing all actual trace and debug information. It is necessary for all ARTI use-cases. It collects the names of all ARTI relevant variables, f.e. the layout of the OS Hooks with a TypeMap to map Task and ISR Ids to the names, or the task state expressions for static
+
+**ArtiOs** The ARTI OS container stores basically the OS configuration with a view for tracing and debug tools. It describes mainly all available Tasks and ISRs. Additionally it defines which debug or trace feature is enabled for the referenced OS configuration, while the ARTI container sums up which ARTI
+
+**ArtiHardware** The ARTI Hardware container stores all references for the currently running Task and ISR OS variables for each core, while the actual variable is stored in the ARTI component. This container is only necessary for static debugging and establishes the connection between CurrentRun-
+
+**ArtiGeneric** The ARTI Generic container provides the possibility for ARTI OS and RTE vendors to add additional information to the ARTI files, which is not standardized. It can be used to store the start address of an Task for example. The ArtiGeneric container is not mandatory to be used in any
+
+After configuration of the AUTOSAR project, the tracing tool vendor specific hook implementations needs to be generated. Intentionally the trace tool reads therefore the used ARTI ECUC files (split ECUC or merged) and generates out of them the C-code implementation of the ARTI hooks. After adding them to the build process the project is able to be compiled. Background of that workflow is mainly, that the hook macros can be expanded to void and therefore
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+hooks, variables and so on are available in the project in total.
+
+different set of Parameter Container needs to be configured.
+
+debugging, which are referenced from ArtiHardware.
+
+ningTask, CurrentRunningIsr and the ECU core.
+
+1. **ECU Configuration (ARXML) - AUTOSAR**
+
+tion provided by an ORTI file.
+
+use-case.
+
+9 of 27
+
+2. **Hook Generator - AUTOSAR**
+
+be switched on and off after configuration.
+
+After compilation of the whole project the AUTOSAR Run-Time Interface part of standardization basically ends. The customer is now able to debug or trace the project with a view on OS run-time parameters. During the recording of the Task and ISR transitions signalized by the OS hooks, the tracing vendor stores the timestamp and scheduling event which has taken place. The set of scheduling transitions is defined by the OS hooks and signalize a state transition
+
+The trace exchange format basically stores the scheduling events with a timestamp and additionally stores the information which scheduling entity is affected and which state diagram is to be used to calculate the possible timing parameters. As exchange format itself the well known ASAM MDF (Measurement Data Format) is used for many reasons: First of all, it can store huge data amounts efficiently, it is well known in the industry as well as it stores data and
+
+After the tracing data is available, the information of interest can be derived. The ASAM Run-Time Interface is therefore focusing on the topic of how interpret the data a set of metrics. With such an workflow the standardization approach should help to cover finding run-time issues in AUTOSAR projects. The timing parameters are intended to be storable in the MDF file, along with the
+
+The artifact files and the dataflow for one ARTI aware project with both standardization
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+in one of the state diagrams for the affected scheduling entity (Task, ISR).
+
+3. **Trace Format (MDF) - ASAM**
+
+the description of the data at the same time.
+
+4. **Timing Parameters (MDF) - ASAM**
+
+approaches can be seen in figure [2.1.](#page-7-1)
+
+trace data.
+
+10 of 27
+
+To achieve a vendor independent interpretation of the run-time behavior of an AUTOSAR ECU, ARTI defines state machines. The transitions between those states signalize the OS scheduling at run-time. In other words the state transitions can be understood as the implementation of the OS Hooks. Each time an OS Task is preempted by an ISR for example, the ARTI Hook macro signalizes the change in the OS Task's state transition. This has two advantages: Software based tracing can be used as well
+
+The OS State Model, described in the SWS OS is supported by ARTI. But for a proper view with a timing tool, additional state information is necessary. Since there is no distinction between a preempted, released and activated task state an enhanced state machine is introduced. Depending on the features provided by the OS vendor, either the standard OS model can be used or the enhanced one for detailed analysis. To distinguish both state diagrams, the hook macro and therefore the available state transitions shall go by a different state machine description (Class Name). The ARTI Class name **AR\_CP\_OS\_TASK** is to be used for the standard OS Task states and
+
+> **Figure 3.1: Enhanced Task State Diagram AR\_CP\_OSARTI\_TASK**
+
+> > — AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+<span id="page-10-0"></span>**3 OS**
+
+as data tracing and the result is the same.
+
+**AR\_CP\_OSARTI\_TASK** for the enhanced state machine.
+
+<span id="page-10-1"></span>**3.1 State Model**
+
+11 of 27
+
+**Figure 3.2: Standard Task State Diagram AR\_CP\_OS\_TASK**
+
+The ARTI hook macros are intended to signalize the state transitions of an schedulable entity. By intention they are designed to be macros, rather than functions to be able to minimize the overhead added in computing. The usage of the ARTI Hook can be switched off in the affected BSW Module. For example all OS ARTI macros are switched on with the define **OS\_USE\_ARTI**. With AUTOSAR release 4.4 the ARTI OS
+
+**Listing 3.1: Enable or disable ARTI with one define**
+
+<sup>4</sup> #define ARTI\_TRACE(\_contextName, \_className, \_instanceName, \_eventName,
+
+The layout of the ARTI Macro is quite generic. The main idea therefore is that users can also define their own macros. However, this approach is currently not fully standardized. For all standardized scheduling state machines, the **\_className** maps the macro to the state machine, while **\_eventName** describes the state transistion. The **\_contextName** should describe whether Interrupts are disabled or not, during the reading of the macro data while execution. Three different modes are possible, **\_USER** which indicates that the hook implementer can not disable interrupts and needs to provide correcting postprocessing in case of an interruption. **\_NOSUSP** indicates that the macro will be executed in an context where interrupts are locked. **\_SPRVSR** indicates that the hook makro can disable the interrupts itself. The **\_instanceName** should give
+
+**Listing 3.2: Preprocessor conversion example for ARTI macros** <sup>1</sup> #define ARTI\_TRACE(\_contextName, \_className, \_instanceName, \_eventName,
+
+<sup>2</sup> ARTI\_TRACE\_\_ ## \_contextName ## \_\_ ## \_className ## \_\_ ## \_instanceName ## \_\_ ## \_eventName((instanceParameter),(eventParameter))
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+switch is not implemented yet, but will follow with 19-11.
+
+information to which OS (name) the Task belongs to.
+
+instanceParameter, eventParameter) \
+
+instanceParameter, eventParameter) ((void)0)
+
+<span id="page-11-0"></span>**3.2 Hooks**
+
+<sup>1</sup> #ifdef OS\_USE\_ARTI <sup>2</sup> #include "arti.h"
+
+<sup>3</sup> #else
+
+<sup>5</sup> #endif
+
+12 of 27
+
+The **instanceParameter** and **eventParameter** are not literals such as all other macro parts **(\_....Name)**. The **instanceParameter** is used to handle the CoreId
+
+**Listing 3.3: ARTI trace macro for OS Task Wait** <sup>1</sup> ARTI\_TRACE(NOSUSP, AR\_CP\_OSARTI\_TASK, OS, OsTask\_Wait, CoreId, TaskId);
+
+At compile time, the preprocessor will replace the generic macro with all specific ARTI macros, if they have been implemented with an tracing vendor specific instrumentation.
+
+**Listing 3.4: ARTI trace macro implementation for OS Task Wait** <sup>1</sup> #define ARTI\_TRACE\_\_NOSUSP\_\_AR\_CP\_OSARTI\_TASK\_\_OS\_\_OsTask\_Wait(CoreId,
+
+The following section focuses on the ECUC representation of ARTI for OS tracing use-case. To configure and store the ARTI configuration for the hook based tracing the following ECUC containers are necessary: ARTI and ArtiOs. The ARTI container stores the Id mapping for Tasks and Cores as well as all available OS hook macros (figure [3.3\)](#page-12-1). The ArtiOs container stores all configured OS Tasks and references in the ArtiOsInstance EcucParamConfContainer all enabled hook macros, see therefore
+
+> ArtiConstant: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \* ArtiExpression: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \* ArtiHook: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \* ArtiObjectClassParameter: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \* ArtiObjectInstanceParameter: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \* ArtiParameterTypeMap: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+ArtiStates: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+**Figure 3.3: Arti EcucParamConfContainer Class Diagram**
+
+— AUTOSAR CONFIDENTIAL —
+
++container
+
+<span id="page-12-1"></span>+container
+
++container
+
++container
+
++container
+
++container
+
++container
+
+ArtiExpressionString: EcucStringParamDef
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+ArtiConstantString: EcucStringParamDef
+
++parameter
+
++parameter
+
+parameter, while the TaskId can be accessed via the **eventParameter**.
+
+The double underscore should help to parse the macros easier.
+
+Arti: EcucModuleDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+TaskId) {;}
+
+<span id="page-12-0"></span>**3.3 ECUC**
+
+figure [3.4.](#page-13-0)
+
+13 of 27
+
+ArtiOsClass: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
++container
+
++container
+
++container
+
+<span id="page-13-0"></span>**Figure 3.4: ArtiOs EcucParamConfContainer Class Diagram**
+
+Examples for this use-case are available for the Arti EcucParamConfContainer in listing
+
+**class Arti**
+
+**ArtiParameterTypeMap** TypeMap for translating Task Ids to Task Names for example
+
+**Arti Class ECUC Container Values**
+
+**class ArtiOs**
+
+**ArtiOs Class ECUC Container Values**
+
+— AUTOSAR CONFIDENTIAL —
+
+**ArtiOsInstance** OS Expressions, such as Task State **ArtiOsTaskClass** Model representation of the ARTI Hook macros **ArtiOsTaskInstance** Instantiates a Task, with reference to the OS
+
+[5.4,](#page-19-1) as well as for the ArtiOs EcucParamConfContainer in listing [5.5.](#page-23-0)
+
+**ArtiExpression** Contains the OS expression string,
+
+**ArtiObjectInstanceParameter** Instantiates an ArtiObject,
+
+**ECUC Container Value Use-Case**
+
+**ArtiHook** Model representation of the ARTI Hook macros **ArtiObjectClassParameter** Describes the properties of an ArtiObject,
+
+**ECUC Container Value Note**
+
+**ArtiConstant**
+
+14 of 27
+
+**ArtiOsClass**
+
++container
+
++container
+
+ArtiOsTaskClass: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+ArtiOsInstance: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+ArtiOsTaskInstance: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+ArtiOsIsrClass: EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+such as Task State expression
+
+such as the CurrentRunningTask needs to references the TypeMap to evaluate the Id or Expression
+
+like CurrentRunningTask variable for Core 0
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+ArtiOs: EcucModuleDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+The ECUC Container description will change with AUTOSAR Release 19-11. With the class diagrams here AUTOSAR version 4.4 is described. In this version there are still some shortcomings which are not modeled. There is currently no ARTI representation
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+**Current Limitations**
+
+of an ISR.
+
+15 of 27
+
+An ARTI compliant RTE specification is currently in development. Most probably ARTI will use the VFB Tracing Hooks as an own trace client. The release of such an approach
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+<span id="page-15-0"></span>**4 RTE**
+
+16 of 27
+
+is planned for AUTOSAR release 20-11.
+
+The following two examples are intended to provide an example ARTI ECUC configu-
+
+The ARTI ECU Configuration Parameter Container are intended to be configurable in such way that not all container parameters are necessary to be configured. The follwing listings show a minimal example how the three containers can be configured.
+
+The Arti container stores the available Os variables or expressions to track the task
+
+**Listing 5.1: ARTI ECUC Container ARXML Listing for Arti**
+
+**<DEFINITION-REF DEST=**"ECUC-MODULE-DEF"**>**/AUTOSAR/EcucDefs/Arti**</**
+
+**<SHORT-NAME>**ArtiExpression\_Core0\_CurrentTask**</SHORT-NAME> <DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR/ EcucDefs/Arti/ArtiExpression/ArtiExpressionString**</**
+
+**<VALUE>**OsCfg\_Trace\_OsCore\_Core0\_Dyn.CurrentTask**</VALUE>**
+
+**<SHORT-NAME>**ArtiObjectClassParameter\_ArtiHwCore\_CurrentTask**</**
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+— AUTOSAR CONFIDENTIAL —
+
+**<IMPLEMENTATION-CONFIG-VARIANT>**PRECONFIGURED-CONFIGURATION**</**
+
+/EcucDefs/Arti/ArtiExpression**</DEFINITION-REF>**
+
+**<AUTOSAR xmlns=**"http://autosar.org/schema/r4.0" **xmlns:xsi=**"http://www.w3. org/2001/XMLSchema-instance" **xsi:schemaLocation=**"http://autosar.org/
+
+**<SHORT-NAME>**StaticDebugging\_ARTI\_ECUC**</SHORT-NAME>**
+
+**<ECUC-MODULE-CONFIGURATION-VALUES> <SHORT-NAME>**Arti**</SHORT-NAME>**
+
+**IMPLEMENTATION-CONFIG-VARIANT>**
+
+**<ECUC-TEXTUAL-PARAM-VALUE>**
+
+**DEFINITION-REF>**
+
+**</ECUC-TEXTUAL-PARAM-VALUE>**
+
+<span id="page-16-0"></span>**5 Examples**
+
+states.
+
+17 of 27
+
+**<AR-PACKAGES> <AR-PACKAGE>**
+
+**<ELEMENTS>**
+
+ration for two use-cases.
+
+<span id="page-16-1"></span>**5.1 Static Debugging**
+
+**ARTI ECUConfiguration Parameters Container Arti**
+
+**<?xml version=**"1.0" **encoding=**"UTF-8"**?>**
+
+schema/r4.0 AUTOSAR\_00046.xsd"**>**
+
+**DEFINITION-REF>**
+
+**<ECUC-CONTAINER-VALUE>**
+
+**<PARAMETER-VALUES>**
+
+**</PARAMETER-VALUES> </ECUC-CONTAINER-VALUE> <ECUC-CONTAINER-VALUE>**
+
+**SHORT-NAME>**
+
+**<DESC>**
+
+**<CONTAINERS>**
+
+**<L-2 L=**"EN"**>**Current Running AUTOSAR Task.**</L-2>**
+
+**<VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ StaticDebugging\_ARTI\_ECUC/Arti/
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR /EcucDefs/Arti/ArtiObjectClassParameter**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/ EcucDefs/Arti/ArtiObjectClassParameter/ ArtiParameterTypeMapRef**</DEFINITION-REF>**
+
+ArtiParameterTypeMap\_TaskExpr**</VALUE-REF>**
+
+**<SHORT-NAME>**ArtiObjectInstanceParameter\_Core0\_CurrentTask**</**
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/ EcucDefs/Arti/ArtiObjectInstanceParameter/
+
+ArtiExpression\_Core0\_CurrentTask**</VALUE-REF>**
+
+ArtiExpressionRef**</DEFINITION-REF> <VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ StaticDebugging\_ARTI\_ECUC/Arti/
+
+The ArtiHardware container is necessary to describe all availabe cores for debugging. Additionally each core can reference the core dependend CurrentRunningTask
+
+**Listing 5.2: ARTI ECUC Container ARXML Listing for ArtiHardware**
+
+**<DEFINITION-REF DEST=**"ECUC-MODULE-DEF"**>**/AUTOSAR/EcucDefs/
+
+**<SHORT-NAME>**VectorArtiHwCoreClass**</SHORT-NAME>**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+**<IMPLEMENTATION-CONFIG-VARIANT>**PRECONFIGURED-CONFIGURATION**</**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR /EcucDefs/Arti/ArtiObjectInstanceParameter**</DEFINITION-REF**
+
+**</DESC>**
+
+**<REFERENCE-VALUES>**
+
+**</REFERENCE-VALUES> </ECUC-CONTAINER-VALUE> <ECUC-CONTAINER-VALUE>**
+
+**SHORT-NAME>**
+
+**<REFERENCE-VALUES>**
+
+**</REFERENCE-VALUES> </ECUC-CONTAINER-VALUE>**
+
+**</ECUC-MODULE-CONFIGURATION-VALUES>**
+
+**<ECUC-MODULE-CONFIGURATION-VALUES>**
+
+**<ECUC-CONTAINER-VALUE>**
+
+**<SHORT-NAME>**ArtiHardware**</SHORT-NAME>**
+
+ArtiHardware**</DEFINITION-REF>**
+
+**IMPLEMENTATION-CONFIG-VARIANT>**
+
+**<ECUC-REFERENCE-VALUE>**
+
+**</ECUC-REFERENCE-VALUE>**
+
+**ARTI ECUConfiguration Parameters Container ArtiHardware**
+
+**>**
+
+**</CONTAINERS>**
+
+**<CONTAINERS>**
+
+variable.
+
+18 of 27
+
+**<ECUC-REFERENCE-VALUE>**
+
+**</ECUC-REFERENCE-VALUE>**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR /EcucDefs/ArtiHardware/ArtiHwCoreClass**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR /EcucDefs/ArtiHardware/ArtiHwCoreInstance**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/ EcucDefs/ArtiHardware/ArtiHwCoreInstance/ ArtiCurrentTaskInstanceRef**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/ EcucDefs/ArtiHardware/ArtiHwCoreInstance/
+
+**<VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ActiveEcuC/EcuC/ EcucHardware/EcucCoreDefinition\_C0**</VALUE-REF>**
+
+ArtiObjectInstanceParameter\_Core0\_CurrentTask**</VALUE-**
+
+ArtiObjectClassParameter\_ArtiHwCore\_CurrentTask**</VALUE**
+
+EcucDefs/ArtiHardware/ArtiHwCoreClass/ ArtiCurrentTaskClassRef**</DEFINITION-REF>**
+
+**<VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ StaticDebugging\_ARTI\_ECUC/Arti/
+
+**<SHORT-NAME>**VectorArtiHwCore\_0**</SHORT-NAME>**
+
+**<VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ StaticDebugging\_ARTI\_ECUC/Arti/
+
+ArtiEcucCoreRef**</DEFINITION-REF>**
+
+The ArtiOs container in this simple example is just necessary to describe which task should be tracked for Os debugging in this example and references the task in the Os container. This is basically a duplication of information, but used to substitute the
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+**<DESC>**
+
+**</DESC>**
+
+**<L-2>**Description**</L-2>**
+
+**<ECUC-REFERENCE-VALUE>**
+
+**</ECUC-REFERENCE-VALUE>**
+
+**<ECUC-REFERENCE-VALUE>**
+
+**</ECUC-REFERENCE-VALUE> <ECUC-REFERENCE-VALUE>**
+
+**</ECUC-REFERENCE-VALUE>**
+
+**<REFERENCE-VALUES>**
+
+**-REF>**
+
+**</REFERENCE-VALUES> </ECUC-CONTAINER-VALUE> <ECUC-CONTAINER-VALUE>**
+
+**<REFERENCE-VALUES>**
+
+**REF>**
+
+**</REFERENCE-VALUES> </ECUC-CONTAINER-VALUE>**
+
+**</ECUC-MODULE-CONFIGURATION-VALUES>**
+
+**ARTI ECUConfiguration Parameters Container ArtiOs**
+
+**</CONTAINERS>**
+
+ORTI file.
+
+19 of 27
+
+**Listing 5.3: ARTI ECUC Container ARXML Listing for ArtiOs**
+
+**<DEFINITION-REF DEST=**"ECUC-MODULE-DEF"**>**/AUTOSAR/EcucDefs/ArtiOs**</**
+
+**<L-2 L=**"EN"**>**ARTI representation of EcuC Task "
+
+**<SHORT-NAME>**VendorArtiOsTaskInstance\_IdleTask\_C0**</SHORT-NAME>**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR /EcucDefs/ArtiOs/ArtiOsTaskInstance**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/
+
+**<VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ActiveEcuC/Os/
+
+EcucDefs/ArtiOs/ArtiOsTaskInstance/ArtiOsTaskEcucRef**</**
+
+**<ECUC-MODULE-CONFIGURATION-VALUES> <SHORT-NAME>**ArtiOs**</SHORT-NAME>**
+
+**DEFINITION-REF>**
+
+**<ECUC-CONTAINER-VALUE>**
+
+**<REFERENCE-VALUES>**
+
+**</REFERENCE-VALUES> </ECUC-CONTAINER-VALUE>**
+
+**</ECUC-MODULE-CONFIGURATION-VALUES>**
+
+**ARTI ECUConfiguration Parameters Container Arti**
+
+<span id="page-19-1"></span>**<?xml version=**"1.0" **encoding=**"UTF-8"**?>**
+
+schema/r4.0 AUTOSAR\_00046.xsd"**>**
+
+**<ECUC-REFERENCE-VALUE>**
+
+**DEFINITION-REF>**
+
+**</ECUC-REFERENCE-VALUE>**
+
+IdleTask\_C0**</VALUE-REF>**
+
+The Arti container stores the TypeMaps for TaskId and CoreId, as well as the available
+
+**Listing 5.4: ARTI ECUC Container ARXML Listing for Arti**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+**<AUTOSAR xmlns=**"http://autosar.org/schema/r4.0" **xmlns:xsi=**"http://www.w3. org/2001/XMLSchema-instance" **xsi:schemaLocation=**"http://autosar.org/
+
+**<SHORT-NAME>**OsTaskTracing\_ARTI\_ECUC**</SHORT-NAME>**
+
+**<ECUC-MODULE-CONFIGURATION-VALUES> <SHORT-NAME>**Arti**</SHORT-NAME>**
+
+IdleTask\_C0".**</L-2>**
+
+**<CONTAINERS>**
+
+**<DESC>**
+
+**</DESC>**
+
+**</CONTAINERS>**
+
+**</ELEMENTS> </AR-PACKAGE> </AR-PACKAGES>**
+
+<span id="page-19-0"></span>**5.2 OS Task Tracing**
+
+OS Hooks and their layout.
+
+**<AR-PACKAGES> <AR-PACKAGE>**
+
+20 of 27
+
+**<ELEMENTS>**
+
+**</AUTOSAR>**
+
+**<DEFINITION-REF DEST=**"ECUC-MODULE-DEF"**>**/AUTOSAR/EcucDefs/Arti**</**
+
+**<IMPLEMENTATION-CONFIG-VARIANT>**PRECONFIGURED-CONFIGURATION**</**
+
+**<SHORT-NAME>**ArtiHook\_ArtiOs\_TaskRelease**</SHORT-NAME>**
+
+/EcucDefs/Arti/ArtiHook**</DEFINITION-REF>**
+
+**<VALUE>**AR\_CP\_OS\_TASKSCHEDULER**</VALUE>**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR/
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR/
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR/
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR/ EcucDefs/Arti/ArtiHook/ArtiHookInstance**</DEFINITION-**
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/
+
+ArtiHookInstanceParameterTypeRef**</DEFINITION-REF>**
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+**<VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ OsTaskTracing\_ARTI\_ECUC/Arti/
+
+**<VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ OsTaskTracing\_ARTI\_ECUC/Arti/
+
+ArtiParameterTypeMap\_TaskId**</VALUE-REF>**
+
+ArtiParameterTypeMap\_CoreId**</VALUE-REF>**
+
+**<SHORT-NAME>**ArtiParameterTypeMap\_CoreId**</SHORT-NAME>**
+
+— AUTOSAR CONFIDENTIAL —
+
+EcucDefs/Arti/ArtiHook/ArtiHookEventParameterTypeRef**</**
+
+EcucDefs/Arti/ArtiHook/ArtiHookContext**</DEFINITION-REF**
+
+EcucDefs/Arti/ArtiHook/ArtiHookClass**</DEFINITION-REF>**
+
+EcucDefs/Arti/ArtiHook/ArtiHookEventName**</DEFINITION-**
+
+**DEFINITION-REF>**
+
+**<ECUC-CONTAINER-VALUE>**
+
+**<PARAMETER-VALUES>**
+
+**>**
+
+**REF>**
+
+**REF>**
+
+**</PARAMETER-VALUES> <REFERENCE-VALUES>**
+
+**<ECUC-REFERENCE-VALUE>**
+
+**DEFINITION-REF>**
+
+**</ECUC-REFERENCE-VALUE> <ECUC-REFERENCE-VALUE>**
+
+**</ECUC-REFERENCE-VALUE>**
+
+**</REFERENCE-VALUES> </ECUC-CONTAINER-VALUE> <ECUC-CONTAINER-VALUE>**
+
+21 of 27
+
+EcucDefs/Arti/ArtiHook/
+
+**<CONTAINERS>**
+
+**IMPLEMENTATION-CONFIG-VARIANT>**
+
+**<ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<VALUE>**NOSUSP**</VALUE> </ECUC-TEXTUAL-PARAM-VALUE> <ECUC-TEXTUAL-PARAM-VALUE>**
+
+**</ECUC-TEXTUAL-PARAM-VALUE> <ECUC-TEXTUAL-PARAM-VALUE>**
+
+**</ECUC-TEXTUAL-PARAM-VALUE> <ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<VALUE>**VectorOsOs**</VALUE> </ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<VALUE>**OsTask\_Release**</VALUE>**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR /EcucDefs/Arti/ArtiParameterTypeMap**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/ AUTOSAR/EcucDefs/Arti/ArtiParameterTypeMap/ ArtiParameterTypeMapPair**</DEFINITION-REF>**
+
+/EcucDefs/Arti/ArtiParameterTypeMap/
+
+/EcucDefs/Arti/ArtiParameterTypeMap/
+
+ArtiParameterTypeMapPair/
+
+ArtiParameterTypeMapPair/
+
+**<SHORT-NAME>**ArtiParameterTypeMap\_TaskId**</SHORT-NAME>**
+
+**<SHORT-NAME>**INVALID\_TASK**</SHORT-NAME>**
+
+ArtiParameterTypeMapPair/
+
+ArtiParameterTypeMapPair/
+
+**<VALUE>**INVALID\_TASK**</VALUE> </ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<SHORT-NAME>**IdleTask\_C0**</SHORT-NAME>**
+
+— AUTOSAR CONFIDENTIAL —
+
+**<ECUC-TEXTUAL-PARAM-VALUE>**
+
+**</ECUC-TEXTUAL-PARAM-VALUE> <ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<VALUE>**22**</VALUE>**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR /EcucDefs/Arti/ArtiParameterTypeMap**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/ AUTOSAR/EcucDefs/Arti/ArtiParameterTypeMap/ ArtiParameterTypeMapPair**</DEFINITION-REF>**
+
+/EcucDefs/Arti/ArtiParameterTypeMap/
+
+/EcucDefs/Arti/ArtiParameterTypeMap/
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR
+
+ArtiParameterTypeMapPairInput**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR
+
+ArtiParameterTypeMapPairOutput**</DEFINITION-REF>**
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+**<VALUE>**OsCore\_Core0**</VALUE> </ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR
+
+ArtiParameterTypeMapPairInput**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR
+
+ArtiParameterTypeMapPairOutput**</DEFINITION-REF>**
+
+**<SUB-CONTAINERS>**
+
+**<ECUC-CONTAINER-VALUE>**
+
+**<PARAMETER-VALUES>**
+
+**<SHORT-NAME>**Core0**</SHORT-NAME>**
+
+**<ECUC-TEXTUAL-PARAM-VALUE>**
+
+**</ECUC-TEXTUAL-PARAM-VALUE> <ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<VALUE>**0**</VALUE>**
+
+**</PARAMETER-VALUES> </ECUC-CONTAINER-VALUE>**
+
+**<ECUC-CONTAINER-VALUE>**
+
+**<PARAMETER-VALUES>**
+
+**</PARAMETER-VALUES> </ECUC-CONTAINER-VALUE> <ECUC-CONTAINER-VALUE>**
+
+22 of 27
+
+**</SUB-CONTAINERS> </ECUC-CONTAINER-VALUE> <ECUC-CONTAINER-VALUE>**
+
+**<SUB-CONTAINERS>**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/ AUTOSAR/EcucDefs/Arti/ArtiParameterTypeMap/ ArtiParameterTypeMapPair**</DEFINITION-REF>**
+
+/EcucDefs/Arti/ArtiParameterTypeMap/
+
+/EcucDefs/Arti/ArtiParameterTypeMap/
+
+EcucDefs/ArtiOs/ArtiOsTaskInstance/ ArtiOsTaskEcucRef**</DEFINITION-REF> <VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ OsTaskTracing\_ARTI\_ECUC/ArtiOs/
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/ AUTOSAR/EcucDefs/Arti/ArtiParameterTypeMap/ ArtiParameterTypeMapPair**</DEFINITION-REF>**
+
+/EcucDefs/Arti/ArtiParameterTypeMap/
+
+/EcucDefs/Arti/ArtiParameterTypeMap/
+
+ArtiParameterTypeMapPair/
+
+ArtiParameterTypeMapPair/
+
+— AUTOSAR CONFIDENTIAL —
+
+ArtiParameterTypeMapPair/
+
+ArtiParameterTypeMapPair/
+
+**<VALUE>**IdleTask\_C0**</VALUE> </ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR
+
+ArtiParameterTypeMapPairInput**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR
+
+ArtiParameterTypeMapPairOutput**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/
+
+VendorArtiOsTaskInstance\_IdleTask\_C0**</VALUE-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR
+
+ArtiParameterTypeMapPairInput**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-STRING-PARAM-DEF"**>**/AUTOSAR
+
+ArtiParameterTypeMapPairOutput**</DEFINITION-REF>**
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+**<PARAMETER-VALUES>**
+
+**</PARAMETER-VALUES> <REFERENCE-VALUES>**
+
+**</REFERENCE-VALUES> </ECUC-CONTAINER-VALUE> <ECUC-CONTAINER-VALUE>**
+
+**<PARAMETER-VALUES>**
+
+**<ECUC-REFERENCE-VALUE>**
+
+**</ECUC-REFERENCE-VALUE>**
+
+**<SHORT-NAME>**notask**</SHORT-NAME>**
+
+**<ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<VALUE>**0xff**</VALUE> </ECUC-TEXTUAL-PARAM-VALUE> <ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<VALUE>**NO\_TASK**</VALUE> </ECUC-TEXTUAL-PARAM-VALUE>**
+
+**</PARAMETER-VALUES> </ECUC-CONTAINER-VALUE>**
+
+**</ECUC-MODULE-CONFIGURATION-VALUES>**
+
+**</SUB-CONTAINERS> </ECUC-CONTAINER-VALUE>**
+
+**</CONTAINERS>**
+
+23 of 27
+
+**<ECUC-TEXTUAL-PARAM-VALUE>**
+
+**</ECUC-TEXTUAL-PARAM-VALUE> <ECUC-TEXTUAL-PARAM-VALUE>**
+
+**<VALUE>**10**</VALUE>**
+
+**ARTI ECUConfiguration Parameters Container ArtiOs**
+
+<span id="page-23-0"></span>**<ECUC-MODULE-CONFIGURATION-VALUES> <SHORT-NAME>**ArtiOs**</SHORT-NAME>**
+
+**DEFINITION-REF>**
+
+**<ECUC-CONTAINER-VALUE>**
+
+**<REFERENCE-VALUES>**
+
+**<ECUC-REFERENCE-VALUE>**
+
+**DEFINITION-REF>**
+
+OsOS**</VALUE-REF> </ECUC-REFERENCE-VALUE> <ECUC-REFERENCE-VALUE>**
+
+**DEFINITION-REF>**
+
+**</ECUC-REFERENCE-VALUE>**
+
+IdleTask\_C0".**</L-2>**
+
+**</REFERENCE-VALUES> </ECUC-CONTAINER-VALUE> <ECUC-CONTAINER-VALUE>**
+
+**<REFERENCE-VALUES>**
+
+**</REFERENCE-VALUES>**
+
+**<ECUC-REFERENCE-VALUE>**
+
+**DEFINITION-REF>**
+
+**</ECUC-REFERENCE-VALUE>**
+
+IdleTask\_C0**</VALUE-REF>**
+
+— AUTOSAR CONFIDENTIAL —
+
+**<DESC>**
+
+**</DESC>**
+
+24 of 27
+
+**<CONTAINERS>**
+
+**<DESC>**
+
+**</DESC>**
+
+The ArtiOs container in this simple example is just necessary to describe which task should be tracked for OS tracing in this example and references the task in the OS container. This is basically a duplication of information, but used to substitute the ORTI file.
+
+**Listing 5.5: ARTI ECUC Container ARXML Listing for ArtiOs**
+
+**<SHORT-NAME>**VendorArtiOsInstance**</SHORT-NAME>**
+
+**<L-2 L=**"EN"**>**Actual values of the Vector OS**</L-2>**
+
+/EcucDefs/ArtiOs/ArtiOsInstance**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-MODULE-DEF"**>**/AUTOSAR/EcucDefs/ArtiOs**</**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/ EcucDefs/ArtiOs/ArtiOsInstance/ArtiOsEcucRef**</**
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/
+
+**<SHORT-NAME>**VendorArtiOsTaskInstance\_IdleTask\_C0**</SHORT-NAME>**
+
+**<DEFINITION-REF DEST=**"ECUC-PARAM-CONF-CONTAINER-DEF"**>**/AUTOSAR /EcucDefs/ArtiOs/ArtiOsTaskInstance**</DEFINITION-REF>**
+
+**<DEFINITION-REF DEST=**"ECUC-REFERENCE-DEF"**>**/AUTOSAR/
+
+**<VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ActiveEcuC/Os/
+
+EcucDefs/ArtiOs/ArtiOsTaskInstance/ArtiOsTaskEcucRef**</**
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+**<VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ OsTaskTracing\_ARTI\_ECUC/Arti/
+
+ArtiHook\_ArtiOs\_TaskRelease**</VALUE-REF>**
+
+**<L-2 L=**"EN"**>**ARTI representation of EcuC Task "
+
+EcucDefs/ArtiOs/ArtiOsInstance/ArtiOsTaskHookRef**</**
+
+**<VALUE-REF DEST=**"ECUC-CONTAINER-VALUE"**>**/ActiveEcuC/Os/
+
+**</ECUC-CONTAINER-VALUE>**
+
+**</ECUC-MODULE-CONFIGURATION-VALUES>**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+**</CONTAINERS>**
+
+**</ELEMENTS> </AR-PACKAGE> </AR-PACKAGES>**
+
+**</AUTOSAR>**
+
+25 of 27
+
+With ongoing development, ARTI shall provide more and more features for users to understand their AUTOSAR project's run-time behavior. Besides OS and RTE, ARTI is aiming to support in future OS protection Hooks and other fault recognition interfaces.
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+Apart from that, Adaptive Platform will also be addressed.
+
+<span id="page-25-0"></span>**6 Outlook**
+
+26 of 27
+
+<span id="page-26-0"></span>**7 Document Information**
+
+<span id="page-26-1"></span>**7.1 Related documentation**
+
+<span id="page-26-5"></span>[2] Specification of Operating System
+
+AUTOSAR\_SWS\_OS
+
+<span id="page-26-3"></span>**7.1.2 Related specification**
+
+27 of 27
+
+<span id="page-26-6"></span>[3] Specification of RTE Software AUTOSAR\_SWS\_RTE
+
+fects [\[2,](#page-26-5) SWS OS] and [\[3,](#page-26-6) SWS RTE].
+
+• Initial Version, no known limitations yet.
+
+<span id="page-26-4"></span><span id="page-26-2"></span>**7.1.1 Input documents & related standards and norms**
+
+This document should explain the standard addressed in [\[1,](#page-26-4) SWS ClassicPlatformARTI]. ARTI focuses heavily on scheduling and run-time analysis and therefore af-
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 896: AUTOSAR\_EXP\_ClassicPlatformARTI
+
+[1] Specification of AUTOSAR Run-Time Interface AUTOSAR\_SWS\_ClassicPlatformARTI
+
+**Known Limitations**

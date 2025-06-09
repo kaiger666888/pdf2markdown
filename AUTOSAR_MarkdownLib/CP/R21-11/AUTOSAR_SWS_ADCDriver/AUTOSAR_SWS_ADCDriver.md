@@ -1,0 +1,7511 @@
+SWS\_ADC\_00338 modified
+
+Error classification tables updated
+
+API changed to asynchronous API:
+
+Adc\_EnableHardwareTrigger, Adc\_DisableHardwareTrigger, Adc\_EnableGroupNotification, Adc\_DisableGroupNotification Changed Document Status from
+
+Adc\_SetupResultBuffer,
+
+Final to published
+
+parameter passing
+
+Editorial changes
+
+updated
+
+Header file structure removed
+
+Sequence chart and state diagram
+
+Minor modification in API for input
+
+model
+
+1 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Document Change History**
+
+**Document Title** Specification of ADC Driver
+
+2021-10-08 R21-11 Chapter 9 picture includes from
+
+2021-10-01 R21-11 SWS\_ADC\_00338 modified
+
+**Date Release Changed by Change Description**
+
+Release Management
+
+Release Management
+
+Release
+
+Release Management
+
+Management
+
+2021-11-25 R21-11 AUTOSAR
+
+**Document Owner** AUTOSAR **Document Responsibility** AUTOSAR
+
+**Document Status** published
+
+**Part of Standard Release** R21-11
+
+**Part of AUTOSAR Standard** Classic Platform
+
+**Document Identification No** 10
+
+2020-11-30 R20-11 AUTOSAR
+
+2019-11-28 R19-11 AUTOSAR
+
+2018-10-31 4.4.0 AUTOSAR
+
+ Runtime error introduced; part of development errors changed into
+
+Exclude delta sigma ADC hardware
+
+from scope of ADC driver Minor modifications in API
+
+Header file structure update
+
+Adc\_SetupResultBuffer and
+
+Variant-Post-Build requirements
+
+ Variant specific requirements for initialization API removed Error classification table update
+
+ DET changed from 'Development Error Tracer' to 'Default Error
+
+AdcGroupId is changed to pre-
+
+compile time value in all variants.
+
+"Common" Published Information
+
+Removed chapter(s) on change
+
+API and configuration parameter
+
+Common Published Information
+
+added to support ECU degradation
+
+ Requirement of ADC group status to be available for debugging removed
+
+runtime errors
+
+Adc\_ReadGroup
+
+Editorial changes
+
+Editorial changes
+
+removed
+
+Tracer'.
+
+corrected
+
+concept
+
+removed
+
+BSW General rework
+
+ARXML adaptations
+
+Editorial changes
+
+documentation
+
+2 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Document Change History**
+
+**Date Release Changed by Change Description**
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Administration
+
+Administration
+
+2017-12-08 4.3.1 AUTOSAR
+
+2016-11-30 4.3.0 AUTOSAR
+
+2015-07-31 4.2.2 AUTOSAR
+
+2014-10-31 4.2.1 AUTOSAR
+
+2014-03-31 4.1.3 AUTOSAR
+
+2013-10-31 4.1.2 AUTOSAR
+
+2013-03-15 4.1.1 AUTOSAR
+
+2011-12-22 4.0.3 AUTOSAR
+
+3 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Document Change History**
+
+ADC444 add
+
+check correction
+
+and AdcChannelId InstanceId removed ADC324 removed,
+
+for Adc\_GetVersionInfo
+
+AdcEnableLimitCheck, AdcChannelLimitCheck, AdcChannelLowLimit, AdcChannelHighLimit and AdcChannelRangeSelect
+
+ADC debug support added.
+
+alignment added.
+
+Legal disclaimer revised
+
+Legal disclaimer revised
+
+Correction of: Table of Content
+
+ADC configurable ADC data buffer
+
+ Min/max values for AdcGroupId, AdcStreamingNumSamples, AdcMaxChannelResolution and AdcChannelResolution added.
+
+introduced.
+
+Adc\_ResultAlignmentType SWS\_Adc\_00124 version number
+
+SWS\_Adc\_00337 reformulation
+
+Limitation of ranges for AdcPrescale
+
+SWS\_Adc\_00458 introduced , DET
+
+ Limit checking support included; new config parameters added
+
+**Date Release Changed by Change Description**
+
+Administration
+
+Administration
+
+Administration
+
+Administration
+
+2009-12-18 4.0.1 AUTOSAR
+
+2010-02-02 3.1.4 AUTOSAR
+
+2008-08-13 3.1.1 AUTOSAR
+
+2008-02-01 3.0.2 AUTOSAR
+
+New API Adc\_ReadGroup
+
+Adc\_ValueReadGroup
+
+ \*AdcGroupReplacement \*AdcPriorityImplementation \*AdcResultBufferPointer \*AdcEnableQueuing \*AdcReadGroupApi
+
+Adc\_GetStreamLastPointer
+
+New configuration parameter added
+
+ Configuration parameter removed \*ADC\_GRP\_PRIORITY\_IMP\_LEVE
+
+\*ADC\_STREAMING\_BUFFER\_POI
+
+ Priority mechanism improved Type definitions modified and
+
+New state transitions defined
+
+ADC\_STREAM\_COMPLETED
+
+ State based requirements added Sequence charts modified and
+
+ADC buffer access mode example
+
+ADC\_E\_ALREADY\_INITIALIZED
+
+ADC\_E\_PARAM\_CONFIG
+
+ADC\_E\_BUFFER\_UNINIT
+
+introduced Removed API
+
+Modified API
+
+L
+
+NTER
+
+extended
+
+New state
+
+added
+
+extended
+
+New DET's defined
+
+added
+
+\*new DET
+
+\*new DET
+
+\*new DET
+
+State diagrams added
+
+4 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Document Change History**
+
+**Date Release Changed by Change Description**
+
+Administration
+
+2007-12-21 3.0.1 AUTOSAR
+
+Part of existing requirments
+
+Added new requirement ID's
+
+Document meta information
+
+ "Advice for users" revised "Revision Information" added
+
+available anymore.
+
+not available anymore.
+
+Removed the "On Demand"
+
+functionality. Related services not
+
+conversion mode. Related services
+
+Removed the "Gated Continuous"
+
+ Removed the distinction between internal and external hardware
+
+ Introduced a priority mechanism for channel groups for allowing channel
+
+interrupt ongoing conversions (can
+
+groups with higher priority to
+
+cover also the "On demand"
+
+ Reworked the "Streaming Access Mode". A dedicated data structure
+
+conversion is now clearly defined.
+
+for the returned values of a
+
+ Conversion values access now allowed only through channel groups (no single channel value available. Related service not
+
+ Document structure adapted to common Release 2.0 SWS
+
+available anymore).
+
+Template.
+
+Initial Release.
+
+Small layout adaptations made
+
+SWS\_Adc\_00321-SWS\_Adc\_00432
+
+reformulated
+
+extended
+
+trigger.
+
+functionality).
+
+5 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+Administration
+
+Administration
+
+**Document Change History**
+
+**Date Release Changed by Change Description**
+
+Administration
+
+Administration
+
+2007-01-24 2.1.15 AUTOSAR
+
+2006-11-28 2.1.14 AUTOSAR
+
+2006-05-16 2.0 AUTOSAR
+
+2005-05-31 1.0 AUTOSAR
+
+6 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+This work (specification and/or software implementation) and the material contained in it, as released by AUTOSAR, is for the purpose of information only. AUTOSAR and the companies that have contributed to it shall not be liable for any use of the
+
+The material contained in this work is protected by copyright and other types of intellectual property rights. The commercial exploitation of the material contained in
+
+This work may be utilized or reproduced without any modification, in any form or by any means, for informational purposes only. For any other purpose, no part of the work may be utilized or reproduced, in any form or by any means, without permission
+
+The work has been developed for automotive applications only. It has neither been
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+
+this work requires a license to such intellectual property rights.
+
+developed, nor tested for non-automotive applications.
+
+**Disclaimer**
+
+in writing from the publisher.
+
+work.
+
+7 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+1 [Introduction and functional overview.................................................................](#page-9-0) 10 2 Acronyms and abbreviations [.............................................................................](#page-10-0) 11 3 [Related documentation......................................................................................](#page-11-0) 12
+
+3.1 Input documents [...........................................................................................](#page-11-1) 12 3.2 [Related specification.....................................................................................](#page-11-2) 12
+
+4 Constraints and assumptions [............................................................................](#page-13-0) 14
+
+5 [Dependencies to other modules........................................................................](#page-14-0) 15 6 Requirements traceability [..................................................................................](#page-15-0) 16 7 Functional specification [.....................................................................................](#page-22-0) 23
+
+7.1 General behavior [..........................................................................................](#page-22-1) 23 7.1.1 Background & Rationale [..........................................................................](#page-22-2) 23 7.1.2 Requirements [...........................................................................................](#page-22-3) 23 7.1.3 ADC Buffer Access Mode Example [.........................................................](#page-30-0) 31 7.2 [Conversion processing and interaction](#page-32-0) ........................................................ 33 7.2.1 Background & Rationale [..........................................................................](#page-33-0) 34 7.2.2 Requirements [...........................................................................................](#page-34-0) 35 7.3 State Diagrams [.............................................................................................](#page-35-0) 36
+
+7.3.1 [ADC State Diagram for One-Shot/Continuous Group Conversion](#page-35-1) 
+
+7.3.2 [ADC State Diagram for HW/SW Trigger in One-Shot Group](#page-36-0) 
+
+7.3.4 [ADC State Diagram for One-Shot Conversion Mode, Software](#page-38-0) 
+
+7.3.5 [ADC State Diagram for One-Shot Conversion, Hardware Trigger](#page-39-0) 
+
+7.3.6 [ADC State Diagram for One-Shot Conversion Mode, Hardware](#page-40-0) 
+
+7.3.7 [ADC State Diagram for Continuous Conversion Mode, Software](#page-41-0) 
+
+7.3.8 [ADC State Diagram for Continuous Conversion Mode, Software](#page-42-0) 
+
+7.4 [Support and management of HW low power states.....................................](#page-43-0) 44 7.4.1 Background [..............................................................................................](#page-43-1) 44 7.4.2 Requirements [...........................................................................................](#page-43-2) 44 7.5 Error classification [........................................................................................](#page-45-0) 46 7.5.1 Development Errors [.................................................................................](#page-45-1) 46 7.5.2 Runtime Errors [.........................................................................................](#page-46-0) 47 7.5.3 [Transient Faults........................................................................................](#page-46-1) 47 7.5.4 Production Errors [.....................................................................................](#page-46-2) 47
+
+[Mode.........................................................................................................](#page-35-1) 36
+
+Conversion Mode [.....................................................................................](#page-36-0) 37
+
+[Trigger Source, Single Access Mode.......................................................](#page-38-0) 39
+
+Source, Single Access Mode [...................................................................](#page-39-0) 40
+
+[Trigger Source, Linear and Circular Streaming Access Mode](#page-40-0) ................ 41
+
+[Trigger Source, Single Access Mode.......................................................](#page-41-0) 42
+
+[Trigger Source, Linear and Circular Streaming Access Mode](#page-42-0) ................ 43
+
+7.3.3 [ADC State Diagram for SW Trigger in Continuous Conversion Mode](#page-37-0) .... 38
+
+4.1 [Limitations.....................................................................................................](#page-13-1) 14 4.2 Applicability to car domains [..........................................................................](#page-13-2) 14
+
+**Table of Contents**
+
+9 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+8.6 [Expected Interfaces......................................................................................](#page-89-0) 90 8.6.1 [Mandatory Interfaces................................................................................](#page-89-1) 90 8.6.2 Optional Interfaces [...................................................................................](#page-89-2) 90 8.6.3 Configurable interfaces [............................................................................](#page-89-3) 90
+
+9 [Sequence diagrams...........................................................................................](#page-92-0) 93
+
+10 Configuration specification [..............................................................................](#page-104-0) 105
+
+11 [Not applicable requirements............................................................................](#page-126-0) 127
+
+10.1 [How to read this chapter.............................................................................](#page-104-1) 105 10.2 [Configuration and configuration parameters](#page-104-2) .............................................. 105 10.2.1 [Adc..........................................................................................................](#page-104-3) 105 10.2.2 [AdcGeneral.............................................................................................](#page-105-0) 106 10.2.3 AdcPowerStateConfig [............................................................................](#page-110-0) 111 10.2.4 AdcConfigSet [.........................................................................................](#page-111-0) 112 10.2.5 [AdcChannel............................................................................................](#page-111-1) 112 10.2.6 AdcGroup [...............................................................................................](#page-116-0) 117 10.2.7 [AdcHwUnit..............................................................................................](#page-122-0) 123 10.3 Published information [.................................................................................](#page-123-0) 124 10.3.1 AdcPublishedInformation [.......................................................................](#page-124-0) 125 10.4 Configuration of symbolic names [...............................................................](#page-124-1) 125
+
+9.1 [Initialization of the ADC Driver......................................................................](#page-92-1) 93 9.2 [De-Initialization of the ADC Driver................................................................](#page-92-2) 93 9.3 [Software triggered One-Shot conversion without notification......................](#page-92-3) 93 9.4 [Software triggered continuous conversion with notification](#page-94-0) ......................... 95 9.5 [Hardware triggered One-Shot conversion with notification..........................](#page-95-0) 96 9.6 HW Trigger- One-Shot conversion - [Linear Streaming...............................](#page-96-0) 97 9.7 No Priority Mechanism – [No Queuing..........................................................](#page-97-0) 98 9.8 No Priority Mechanism – [SW Queuing.........................................................](#page-98-0) 99 9.9 [HW\\_SW Priority Mechanism –](#page-99-0) SW Queuing ............................................. 100 9.10 HW Priority Mechanism – HW Queuing [.....................................................](#page-100-0) 101 9.11 [HW\\_SW Priority Mechanism –](#page-101-0) HW/SW Queuing ...................................... 102
+
+10 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-9-0"></span>**1 Introduction and functional overview**
+
+are out of scope of this specification.
+
+query the status and result of a conversion.
+
+This specification describes the functionality, API and the configuration of the AUTOSAR Basic Software module ADC Driver. The ADC driver is targeting
+
+Successive Approximation ADC Hardware. Delta Sigma ADC conversion use cases
+
+The ADC module works on so called ADC Channel Groups, which are build from so called ADC Channels.An ADC Channel Group combines an analogue input pin (ADC Channel), the needed ADC circuitry itself and conversion result register into an entity
+
+that can be individually controlled and accessed via the ADC module.
+
+The ADC module initializes and controls the internal Analogue Digital Converter Unit(s) of the microcontroller. It provides services to start and stop a conversion respectively to enable and disable the trigger source for a conversion. Furthermore it provides services to enable and disable a notification mechanism and routines to
+
+*Description:*
+
+ADC HW Unit Represents a microcontroller input electronic device that includes all parts necessary to perform an "analogue to digital conversion". ADC Module ADC Basic Software module ADC Driver, abbreviated also with ADC Driver
+
+Software Trigger Software API call that starts the conversion of one ADC channel group or a continuous series of ADC channel group conversions.
+
+> the results are written to the assigned result buffer. A trigger can be a software API call or a hardware event.
+
+Conversion Time Time during which the sampled analogue value is converted into digital
+
+Hardware Trigger ADC internal trigger signal that starts one conversion of an ADC channel group.
+
+channel group conversion after the hardware trigger is detected.
+
+be mapped to the same port pin.
+
+is held in the buffer.
+
+*conversion can be started.* 
+
+Continuous:
+
+representation. Acquisition Time Sample Time + Conversion Time.
+
+(stop).
+
+Sample&Hold and one A/D converter).
+
+ADC Channel Represents a logical ADC entity bound to one port pin. Multiple ADC entities can
+
+A group of ADC channels linked to the same ADC hardware unit (e.g. one
+
+The user of the ADC Driver has to provide a buffer for every group. This buffer can hold multiple samples of the same group channel if streaming access mode is selected. If single access mode is selected one sample of each group channel
+
+ADC hardware trigger are generated internally in the ADC hardware, e.g. based on an ADC timer or a trigger edge signal. The trigger hardware is tightly coupled or integrated in the ADC hardware. No software is required to start the ADC
+
+*Note: If the ADC hardware does not support hardware trigger, a similar behavior can be realized with software trigger in combination with the GPT/ICU driver. E.g. in a GPT timer notification function a software triggered ADC channel group* 
+
+The conversion of an ADC channel group is performed once after a trigger and
+
+The conversions of an ADC channel group are performed continuously after a software API call (start) and the results are written to the assigned result buffer. The conversions themselves are running automatically (hardware/interrupt controlled). The Continuous conversions can be stopped by a software API call
+
+Time during which the analogue value is sampled (e.g. loading the capacitor, …)
+
+The conversion of the whole group is triggered by one trigger source.
+
+11 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Table 1: Acronyms and abbreviations used in this document**
+
+<span id="page-10-0"></span>**2 Acronyms and abbreviations**
+
+API Application Programming Interface
+
+DEM Diagnostic Event Manager DET Default Error Tracer ADC Analogue Digital Converter
+
+MCU Microcontroller Unit
+
+HW Hardware SW Software
+
+*Abbreviation / Acronym:*
+
+ADC Channel
+
+ADC Result Buffer (ADC Streaming Buffer, ADC Stream Buffer)
+
+Conversion Mode One-Shot:
+
+Sampling Time, Sample Time
+
+Group
+
+12 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+AUTOSAR provides a General Specification on Basic Software modules [\[13\]](#page-11-3) (SWS
+
+<span id="page-11-0"></span>**3 Related documentation**
+
+AUTOSAR\_SRS\_BSWGeneral.pdf
+
+AUTOSAR\_SRS\_SPALGeneral.pdf
+
+AUTOSAR\_SWS\_StandardTypes.pdf
+
+AUTOSAR\_TR\_BSWModuleList.pdf
+
+[6] Specification of Default Error Tracer,
+
+AUTOSAR\_SRS\_ADCDriver.pdf
+
+[8] Specification of ECU Configuration,
+
+[9] Layered Software Architecture,
+
+[7] Requirements on ADC Driver,
+
+[5] Specification of Diagnostic Event Manager,
+
+AUTOSAR\_SWS\_DefaultErrorTracer.pdf
+
+AUTOSAR\_TPS\_ECUConfiguration.pdf
+
+[10] Specification of ECU State Manager, AUTOSAR\_SWS\_ECUStateManager.pdf
+
+AUTOSAR\_SWS\_BSWGeneral.pdf
+
+<span id="page-11-2"></span>**3.2 Related specification**
+
+[11] Specification of I/O Hardware Abstraction, AUTOSAR\_SWS\_IOHardwareAbstraction.pdf
+
+[12] Basic Software Module Description Template,
+
+<span id="page-11-3"></span>[13] General Specification of Basic Software Modules
+
+BSW General), which is also valid for ADC Driver.
+
+AUTOSAR\_TPS\_BSWModuleDescriptionTemplate.pdf
+
+AUTOSAR\_EXP\_LayeredSoftwareArchitecture.pdf
+
+AUTOSAR\_SWS\_DiagnosticEventManager.pdf
+
+[2] General Requirements on SPAL,
+
+[3] Specification of Standard Types,
+
+[4] List of Basic Software Modules,
+
+[1] General Requirements on Basic Software Modules,
+
+<span id="page-11-1"></span>**3.1 Input documents**
+
+13 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+Thus, the specification SWS BSW General shall be considered as additional and
+
+required specification for ADC Driver.
+
+14 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-13-0"></span>**4 Constraints and assumptions**
+
+<span id="page-13-2"></span>**4.2 Applicability to car domains**
+
+Power State Control APIs are implementable only if the MCAL driver owns the complete underlying HW peripheral i.e. the HW peripheral is not accessed by
+
+<span id="page-13-1"></span>**4.1 Limitations**
+
+other MCAL modules.
+
+No restrictions.
+
+15 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-14-0"></span>**5 Dependencies to other modules**
+
+The Microcontroller Unit Driver (MCU Driver) is primarily responsible for initializing and controlling the chip's internal clock sources and clock prescalers. The clock
+
+The PORT module shall configure the port pins used by the ADC module. Both
+
+analogue input pins and external trigger pins have to be considered.
+
+**Module MCU Driver**
+
+frequency may affect:
+
+**Module PORT driver** 
+
+ Trigger frequency Conversion time Sampling time
+
+SWS\_Adc\_00140, SWS\_Adc\_00382,
+
+SWS\_Adc\_00219, SWS\_Adc\_00220, SWS\_Adc\_00221, SWS\_Adc\_00222, SWS\_Adc\_00224, SWS\_Adc\_00226, SWS\_Adc\_00325, SWS\_Adc\_00326, SWS\_Adc\_00327, SWS\_Adc\_00328, SWS\_Adc\_00329, SWS\_Adc\_00330,
+
+SWS\_Adc\_00113, SWS\_Adc\_00214
+
+SWS\_Adc\_00104, SWS\_Adc\_00155, SWS\_Adc\_00156, SWS\_Adc\_00157
+
+SWS\_Adc\_00057, SWS\_Adc\_00058, SWS\_Adc\_00077, SWS\_Adc\_00156,
+
+SWS\_Adc\_00060, SWS\_Adc\_00061, SWS\_Adc\_00145, SWS\_Adc\_00146, SWS\_Adc\_00157, SWS\_Adc\_00356, SWS\_Adc\_00357, SWS\_Adc\_00385,
+
+SWS\_Adc\_00090, SWS\_Adc\_00091, SWS\_Adc\_00098, SWS\_Adc\_00099, SWS\_Adc\_00100, SWS\_Adc\_00101, SWS\_Adc\_00104, SWS\_Adc\_00277,
+
+SWS\_Adc\_00214, SWS\_Adc\_00216,
+
+SWS\_Adc\_00146, SWS\_Adc\_00279, SWS\_Adc\_00283, SWS\_Adc\_00356,
+
+SWS\_Adc\_00383
+
+SWS\_Adc\_00122
+
+SWS\_Adc\_00331
+
+SWS\_Adc\_00099
+
+SWS\_Adc\_00157
+
+SWS\_Adc\_00386
+
+SWS\_Adc\_00280
+
+SWS\_Adc\_00219
+
+16 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-15-0"></span>**6 Requirements traceability**
+
+SRS\_Adc\_12280 The ADC Driver shall allow a
+
+SRS\_Adc\_12283 The ADC driver shall mask
+
+SRS\_Adc\_12291 The ADC Driver shall provide
+
+Group
+
+SRS\_Adc\_12292 If the ADC provides signed
+
+SRS\_Adc\_12307 The ADC Driver shall support
+
+SRS\_Adc\_12317 The ADC Driver shall provide
+
+Group
+
+SRS\_Adc\_12318 The ADC driver shall provide
+
+SRS\_Adc\_12364 The ADC driver shall provide
+
+SRS\_Adc\_12447 The ADC Driver shall allow to
+
+SRS\_Adc\_12802 The ADC driver shall provide
+
+channel group
+
+SRS\_Adc\_12817 The ADC Driver shall allow for
+
+unit
+
+**Requirement Description Satisfied by**
+
+specific result access modes for each ADC Channel Group
+
+out information bits from the conversion result not belonging to the ADC value
+
+a service for querying the status of an ADC Channel
+
+values, the ADC driver shall put the sign bit into the MSB
+
+notification functions to inform the caller about the end of a conversion for a Channel
+
+of the return value
+
+a specific basic static configurations per channel
+
+a service to enable and disable each notification function separately
+
+services to start and stop the conversion of an ADC Channel Group for all conversion modes
+
+group ADC channels that belong to the same ADC HW
+
+(for streaming access mode) a service to identify most recent sample and number of available samples of a
+
+each ADC channel group the
+
+17 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+static configuration of exactly
+
+assigning one ADC channel to more than one ADC Channel
+
+a synchronous service for reading the last valid conversion results of the selected channel group
+
+configuration of a priority level
+
+services to enable and disable HW triggers for each channel
+
+configurable between rightalignment and left-alignment
+
+of a channel group configured in streaming access mode shall be returned into a buffer with a fixed number of
+
+Abstraction Layer (MCAL) may not have hard coded horizontal interfaces
+
+modules above the µC Abstraction Layer (MCAL) shall not be processor and compiler dependent.
+
+in C language shall conform to the MISRA C 2012
+
+be documented according to a
+
+all Basic SW Modules shall be documented for a defined configuration for all supported
+
+for each channel group
+
+results of a channel group conversion shall be generated with a uniform dimension
+
+SWS\_Adc\_00357
+
+SWS\_Adc\_00092
+
+SWS\_Adc\_00318
+
+SWS\_Adc\_00341
+
+SWS\_Adc\_00320
+
+SWS\_Adc\_00113
+
+SWS\_Adc\_00319
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00113, SWS\_Adc\_00122,
+
+SWS\_Adc\_00288, SWS\_Adc\_00289, SWS\_Adc\_00310, SWS\_Adc\_00340,
+
+SWS\_Adc\_00114, SWS\_Adc\_00116, SWS\_Adc\_00144, SWS\_Adc\_00273, SWS\_Adc\_00281, SWS\_Adc\_00282
+
+one trigger source
+
+SRS\_Adc\_12818 The ADC Driver shall allow
+
+Group
+
+SRS\_Adc\_12819 The ADC Driver shall provide
+
+SRS\_Adc\_12820 The ADC driver shall allow the
+
+SRS\_Adc\_12822 The structure containing the
+
+SRS\_Adc\_12823 The ADC driver shall provide
+
+SRS\_Adc\_12824 The result alignment shall be
+
+SRS\_Adc\_12825 The results of the conversion
+
+elements
+
+SRS\_BSW\_00006 The source code of software
+
+SRS\_BSW\_00007 All Basic SW Modules written
+
+Standard.
+
+common standard.
+
+SRS\_BSW\_00009 All Basic SW Modules shall
+
+SRS\_BSW\_00010 The memory consumption of
+
+platforms.
+
+SRS\_BSW\_00005 Modules of the µC
+
+group
+
+SWS\_Adc\_00054
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00266
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00120, SWS\_Adc\_00121, SWS\_Adc\_00228, SWS\_Adc\_00259, SWS\_Adc\_00260, SWS\_Adc\_00265,
+
+18 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+SRS\_BSW\_00101 The Basic Software Module
+
+beings
+
+SRS\_BSW\_00160 Configuration files of
+
+SRS\_BSW\_00161 The AUTOSAR Basic
+
+SRS\_BSW\_00162 The AUTOSAR Basic
+
+SRS\_BSW\_00164 The Implementation of
+
+modules
+
+SRS\_BSW\_00167 All AUTOSAR Basic Software
+
+SRS\_BSW\_00168 SW components shall be
+
+SW
+
+demands
+
+compile-time
+
+SRS\_BSW\_00301 All AUTOSAR Basic Software
+
+SRS\_BSW\_00302 All AUTOSAR Basic Software
+
+modules
+
+SRS\_BSW\_00306 AUTOSAR Basic Software
+
+SRS\_BSW\_00171 Optional functionality of a
+
+SRS\_BSW\_00170 The AUTOSAR SW
+
+shall be able to initialize variables and hardware in a separate initialization function
+
+Software shall provide a microcontroller abstraction layer which provides a standardized interface to higher software layers
+
+Software shall provide a hardware abstraction layer
+
+Modules shall provide configuration rules and constraints to enable plausibility checks
+
+interrupt service routines shall be done by the Operating System, complex drivers or
+
+tested by a function defined in a common API in the Basis-
+
+Components shall provide information about their dependency from faults, signal qualities, driver
+
+Basic-SW component that is not required in the ECU shall be configurable at pre-
+
+Modules shall only import the
+
+necessary information
+
+Modules shall only export information needed by other
+
+Modules shall be compiler and platform independent
+
+SRS\_BSW\_00307 Global variables naming SWS\_Adc\_00460
+
+AUTOSAR Basic SW module shall be readable for human
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00224
+
+SWS\_Adc\_00111
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00125, SWS\_Adc\_00126, SWS\_Adc\_00128, SWS\_Adc\_00129, SWS\_Adc\_00131, SWS\_Adc\_00152, SWS\_Adc\_00225, SWS\_Adc\_00241
+
+SWS\_Adc\_00221, SWS\_Adc\_00222,
+
+19 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+convention SRS\_BSW\_00308 AUTOSAR Basic Software
+
+SRS\_BSW\_00312 Shared code shall be
+
+SRS\_BSW\_00325 The runtime of interrupt
+
+reentrant
+
+SRS\_BSW\_00323 All AUTOSAR Basic Software
+
+SRS\_BSW\_00328 All AUTOSAR Basic Software
+
+SRS\_BSW\_00330 It shall be allowed to use
+
+SRS\_BSW\_00334 All Basic Software Modules
+
+convention
+
+able to shutdown
+
+contains all needed
+
+an AUTOSAR ECU out of modules provided as source code and modules provided as object code, even mixed
+
+specification and configuration of Basic SW modules shall be preferably in physical time unit
+
+link-time configuration
+
+different instances of BSW drivers shall be in place
+
+call a standard return type
+
+SRS\_BSW\_00359 All AUTOSAR Basic Software SWS\_Adc\_00082
+
+SRS\_BSW\_00336 Basic SW module shall be
+
+SRS\_BSW\_00341 Module documentation shall
+
+SRS\_BSW\_00342 It shall be possible to create
+
+SRS\_BSW\_00344 BSW Modules shall support
+
+SRS\_BSW\_00357 For success/failure of an API
+
+shall be defined
+
+SRS\_BSW\_00347 A Naming seperation of
+
+SRS\_BSW\_00343 The unit of time for
+
+informations
+
+SRS\_BSW\_00335 Status values naming
+
+Modules shall not define global data in their header files, but in the C file
+
+Modules shall check passed API parameters for validity
+
+service routines and functions that are running in interrupt context shall be kept short
+
+Modules shall avoid the duplication of code
+
+macros instead of functions where source code is used and runtime is critical
+
+shall provide an XML file that contains the meta data
+
+20 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+Modules callback functions shall avoid return types other
+
+Modules callback functions
+
+of each AUTOSAR Basic Software Module shall be named according the defined
+
+report wake-up reasons
+
+configuration for detecting an
+
+achieved on object code basis in the stage after compiling
+
+multiple configuration sets
+
+the instances of BSW modules shall be done
+
+pointer to a configuration structure as single parameter
+
+the SW-C shall report error events only after the DEM is
+
+AUTOSAR interfaces shall be describable with the means of
+
+SRS\_BSW\_00424 BSW module main processing SWS\_Adc\_00460
+
+be initialized shall be
+
+denoting if a BSW module is initialized shall be initialized with value 0 before any APIs of the BSW module is called
+
+SWS\_Adc\_00082
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00241
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00054
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00054
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00107, SWS\_Adc\_00125, SWS\_Adc\_00126, SWS\_Adc\_00128, SWS\_Adc\_00129, SWS\_Adc\_00131, SWS\_Adc\_00133, SWS\_Adc\_00136, SWS\_Adc\_00137, SWS\_Adc\_00152, SWS\_Adc\_00154, SWS\_Adc\_00164, SWS\_Adc\_00165, SWS\_Adc\_00166, SWS\_Adc\_00218, SWS\_Adc\_00225,
+
+SWS\_Adc\_00107, SWS\_Adc\_00154, SWS\_Adc\_00294, SWS\_Adc\_00295, SWS\_Adc\_00297, SWS\_Adc\_00298, SWS\_Adc\_00299, SWS\_Adc\_00300, SWS\_Adc\_00301, SWS\_Adc\_00302
+
+than void if possible
+
+are allowed to have
+
+SRS\_BSW\_00360 AUTOSAR Basic Software
+
+parameters
+
+SRS\_BSW\_00373 The main processing function
+
+convention
+
+SRS\_BSW\_00375 Basic Software Modules shall
+
+SRS\_BSW\_00386 The BSW shall specify the
+
+error
+
+SRS\_BSW\_00398 The link-time configuration is
+
+SRS\_BSW\_00405 BSW Modules shall support
+
+SRS\_BSW\_00413 An index-based accessing of
+
+SRS\_BSW\_00414 Init functions shall have a
+
+SRS\_BSW\_00416 The sequence of modules to
+
+SRS\_BSW\_00417 Software which is not part of
+
+SRS\_BSW\_00423 BSW modules with
+
+configurable
+
+fully operational.
+
+the SW-C Template
+
+SRS\_BSW\_00406 A static status variable
+
+and before linking
+
+21 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+functions shall not be allowed
+
+template shall provide means to model the defined trigger conditions of schedulable
+
+data consistency of data which is shared between
+
+and documented in the BSW module description template
+
+function(s) has to be executed
+
+SRS\_BSW\_00429 Access to OS is restricted SWS\_Adc\_00460
+
+separate main processing functions for read/receive and write/transmit data path
+
+only allowed to be called from task bodies provided by the
+
+AUTOSAR Basic Software shall implement notification mechanisms of drivers and
+
+the static configuration of notification mechanism
+
+implement an interface for
+
+support raw value mode
+
+an error if the change of the operation mode leads to degradation of running
+
+their wake-up conditions depending on the selected
+
+SRS\_SPAL\_12068 The modules of the MCAL SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00104
+
+SWS\_Adc\_00085
+
+SWS\_Adc\_00054
+
+SWS\_Adc\_00113
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00057, SWS\_Adc\_00058, SWS\_Adc\_00082, SWS\_Adc\_00083,
+
+SWS\_Adc\_00080, SWS\_Adc\_00084,
+
+to enter a wait state
+
+SRS\_BSW\_00425 The BSW module description
+
+objects
+
+SRS\_BSW\_00426 BSW Modules shall ensure
+
+BSW modules
+
+its main processing
+
+in a specific order or
+
+SRS\_BSW\_00427 ISR functions shall be defined
+
+SRS\_BSW\_00428 A BSW module shall state if
+
+sequence
+
+SRS\_BSW\_00433 Main processing functions are
+
+SRS\_SPAL\_00157 All drivers and handlers of the
+
+handlers
+
+SRS\_SPAL\_12056 All driver modules shall allow
+
+initialization
+
+SRS\_SPAL\_12063 All driver modules shall only
+
+SRS\_SPAL\_12064 All driver modules shall raise
+
+operations
+
+operation mode
+
+SRS\_SPAL\_12067 All driver modules shall set
+
+SRS\_SPAL\_12057 All driver modules shall
+
+BSW Scheduler
+
+SRS\_BSW\_00432 Modules should have
+
+22 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+shall be initialized in a defined
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00056
+
+SWS\_Adc\_00078
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00460
+
+SWS\_Adc\_00110, SWS\_Adc\_00111
+
+SWS\_Adc\_00107, SWS\_Adc\_00125, SWS\_Adc\_00126, SWS\_Adc\_00128, SWS\_Adc\_00129, SWS\_Adc\_00131, SWS\_Adc\_00133, SWS\_Adc\_00136, SWS\_Adc\_00137, SWS\_Adc\_00152, SWS\_Adc\_00154, SWS\_Adc\_00164, SWS\_Adc\_00165, SWS\_Adc\_00166, SWS\_Adc\_00225, SWS\_Adc\_00241
+
+SWS\_Adc\_00054, SWS\_Adc\_00246, SWS\_Adc\_00247, SWS\_Adc\_00248, SWS\_Adc\_00249, SWS\_Adc\_00250
+
+wake up from a wake-up interrupt shall report the
+
+blocking implementation
+
+a way that is most efficient in terms of memory and runtime
+
+accessed by its handler or
+
+initialize the configured
+
+for resetting the interrupt flags and calling the according notification function
+
+implement an interface for de-
+
+different operation modes shall provide a service for
+
+initialized by MCAL drivers and/or the MCU driver
+
+a specific behavior after a development error detection
+
+initialization of controller registers shall apply to all driver implementations
+
+settings shall be combined
+
+sequence SRS\_SPAL\_12069 All drivers of the SPAL that
+
+SRS\_SPAL\_12077 All drivers shall provide a non
+
+SRS\_SPAL\_12078 The drivers shall be coded in
+
+resources
+
+manager
+
+SRS\_SPAL\_12125 All driver modules shall only
+
+resources
+
+SRS\_SPAL\_12129 The ISRs shall be responsible
+
+initialization
+
+SRS\_SPAL\_12169 All driver modules that provide
+
+SRS\_SPAL\_12265 Configuration data shall be kept constant
+
+SRS\_SPAL\_12267 Wakeup sources shall be
+
+SRS\_SPAL\_12448 All driver modules shall have
+
+SRS\_SPAL\_12461 Specific rules regarding
+
+SRS\_SPAL\_12463 The register initialization
+
+and forwarded
+
+mode selection
+
+SRS\_SPAL\_12163 All driver modules shall
+
+SRS\_SPAL\_12092 The driver's API shall be
+
+wake-up reason
+
+*Derivate Wording*
+
+Fixed channel, single conversion, software
+
+Fixed channel, single conversion, hardware
+
+Fixed channel,continuous
+
+trigger.
+
+trigger.
+
+trigger.
+
+trigger.
+
+conversion.
+
+conversion.
+
+Auto scan, single conversion, software
+
+Auto scan, single conversion, hardware
+
+Auto scan, continuous
+
+23 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+The table below shows a list of possible desired functionalities of an ADC user and in which way they are provided by the ADC module. Furthermore the table also depicts a possible realization and the mapping of these functionalities to the capabilities of a
+
+*Desired Functionality ADC Driver Function Example: C16x* 
+
+exactly one channel.
+
+exactly one channel.
+
+more than one channel.
+
+more than one channel.
+
+channel.
+
+one channel.
+
+channels into so called ADC Channel groups.⌋ (SRS\_Adc\_12447)
+
+Channel group contains at least one ADC Channel.⌋ (SRS\_Adc\_12447)
+
+Software triggered one-shot conversion where the converted group consists of
+
+Hardware triggered one-shot conversion where the converted group consists of
+
+Software triggered one-shot conversion where the converted group consists of
+
+Hardware triggered one-shot conversion where the converted group consists of
+
+Continuous conversion where the converted group consists of exactly one
+
+Continuous conversion where the converted group consists of more than
+
+**[SWS\_Adc\_00090]**⌈The ADC module shall allow grouping of one or more ADC
+
+**[SWS\_Adc\_00091]**⌈The ADC module's configuration shall be such that an ADC
+
+**[SWS\_Adc\_00451]**⌈The ADC module's configuration shall be such that an ADC Channel group contains exactly one ADC Channel if the global limit checking feature is enabled and the channel specific limit checking is enabled for the ADC Channel.⌋
+
+**Table 2: Different possibilities of One-shot and Continuous conversions**
+
+<span id="page-22-0"></span>**7 Functional specification**
+
+<span id="page-22-1"></span>**7.1 General behavior**
+
+<span id="page-22-2"></span>**7.1.1 Background & Rationale**
+
+commercial microcontroller (C16x).
+
+Just one conversion result of
+
+Cyclic conversion of a single
+
+Repeated conversion of a
+
+Just one conversion result of each channel within a group.
+
+Cyclic conversion of each channel within a group.
+
+Repeated conversion of each channel within a group.
+
+<span id="page-22-3"></span>**7.1.2 Requirements**
+
+()
+
+a single channel.
+
+single channel.
+
+channel.
+
+24 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+ **[SWS\_Adc\_00382]**⌈The ADC module shall support result access using the API function Adc\_GetStreamLastPointer. Calling Adc\_GetStreamLastPointer informs the user about the position of the group conversion results of the latest
+
+**[SWS\_Adc\_00092]**⌈The ADC module shall allow the assignment of an ADC channel
+
+**[SWS\_Adc\_00277]**⌈The ADC module's configuration shall be such that all channels
+
+ **[SWS\_Adc\_00380]** ⌈The ADC module shall support the conversion mode "One-shot Conversion" for all ADC Channel groups. One-shot conversion means that exactly one conversion is executed for each channel configured
+
+**[SWS\_Adc\_00381]** ⌈The ADC module shall support the conversion mode
+
+whole group don't need any additional trigger events to be executed.
+
+or in parallel depending on hardware and/or software capabilities.⌋ ()
+
+**[SWS\_Adc\_00356]** ⌈The ADC module shall support the start condition
+
+**[SWS\_Adc\_00357]** ⌈The ADC module shall support the start condition
+
+edge detected on an input line.⌋ (SRS\_Adc\_12817, SRS\_Adc\_12364)
+
+**[SWS\_Adc\_00279]** ⌈The ADC module shall allow configuring exactly one trigger
+
+API Call" means that the conversion of an ADC Channel group is
+
+The ADC module supports the following start conditions or trigger sources:
+
+started/stopped with a service provided by the ADC module.⌋
+
+software."Continuous Conversion" means that after the conversion has been completed, the conversion of the whole group is repeated. The conversions of the individual ADC channels within the group as well as the repetition of the
+
+Converting the individual channels within the group can be done sequentially
+
+"Software API Call" for all conversion modes. The trigger source "Software
+
+"Hardware Event" for groups configured in One-Shot conversion mode. The trigger source "Hardware Event" means that the conversion of an ADC
+
+Channel group can be started by a hardware event, e.g. an expired timer or an
+
+" for all ADC Channel groups with trigger source
+
+contained in one ADC Channel group shall belong to the same ADC HW Unit.⌋
+
+to more than one group.⌋ (SRS\_Adc\_12818)
+
+for the group being converted.⌋ ()
+
+(SRS\_Adc\_12817, SRS\_Adc\_12364)
+
+source for each ADC Channel group.⌋ (SRS\_Adc\_12817)
+
+<sup>1</sup>On some microcontroller also called "auto-scan mode".
+
+The ADC module supports the following result access modes:
+
+"Continuous Conversion<sup>1</sup>
+
+The ADC module supports the following conversion modes:
+
+(SRS\_Adc\_12447)
+
+conversion round in the result buffer and about the number of valid conversion results in the result buffer. The result buffer is an external buffer provided from
+
+*Note: The function is used for both types of groups, configured in Streaming Access Mode and in Single Access Mode (Single Access Mode is handled* 
+
+*equal to Streaming Access Mode with Streaming Counter equal to 1).*
+
+specified as API parameter of Adc\_ReadGroup.⌋ (SRS\_Adc\_12280)
+
+**[SWS\_Adc\_00140]**⌈The ADC module shall guarantee the consistency of the
+
+*The consistency of the group channel results can be obtained with the following* 
+
+*In any case, new result data must be read out from the result buffer (e.g. via* 
+
+*responsible to access the results in the result buffer, before the ADC driver* 
+
+*Adc\_ReadGroup) before they are overwritten. If the function Adc\_GetGroupStatus reports state ADC\_STREAM\_COMPLETED and conversions for the same group are still ongoing (continuous conversion or hardware triggered conversion), the user is* 
+
+**[SWS\_Adc\_00384]** ⌈The ADC module's environment shall ensure that a conversion
+
+has been completed for the requested group before requesting the conversion
+
+*Note: If no conversion has been completed for the requested channel group (e.g. because the conversion of the ADC Channel group has been stopped by the user) the value returned by the ADC module will be arbitrary (Adc\_GetStreamLastPointer* 
+
+*will return 0 and read NULL\_PTR; Adc\_ReadGroup will return E\_NOT\_OK).*
+
+*Note: This implies a prioritization mechanism, implemented in SW, or where available, supported by the HW. Groups with trigger source HW are prioritized* 
+
+returned result value for each completed conversion.⌋ (SRS\_Adc\_12280)
+
+**[SWS\_Adc\_00383]**⌈The ADC module shall support result access using the
+
+API function Adc\_ReadGroup, if the generation of this API function is statically configured. Calling Adc\_ReadGroup copies the group conversion results of the latest conversion round to an application buffer which start address is
+
+*Note: The function is used for both types of groups, configured in Streaming* 
+
+the application.⌋ (SRS\_Adc\_12280)
+
+*Access Mode and in Single Access Mode*.
+
+*Note:* 
+
+result.⌋ ()
+
+*methods on the application side:*
+
+*overwrites the group result buffer.* 
+
+for each channel group.⌋ (SRS\_Adc\_12820)
+
+*always with the HW prioritization mechanism.*
+
+*Using group notification mechanism*
+
+*Polling via API function Adc\_GetGroupStatus*
+
+25 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00288]** ⌈The ADC module shall allow the configuration of a priority level
+
+26 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00341]** ⌈If the priority mechanism is supported by the hardware: The ADC module shall support the static configuration option ADC\_PRIORITY\_HW to
+
+**[SWS\_Adc\_00310]** ⌈The ADC module's priority mechanism shall allow aborting and
+
+**[SWS\_Adc\_00345]** ⌈The ADC module's priority mechanism shall allow suspending
+
+**[SWS\_Adc\_00430]**⌈The ADC module shall allow a group specific configuration whether the abort/restart or suspend/resume mechanism is used for interrupted
+
+*Note: In contrast to the software controlled abort/restart or suspend/resume* 
+
+*mechanism on channel group level, the ADC hardware can support abort/restart and suspend/resume mechanism on ADC channel level. It is up to the implementation* 
+
+**[SWS\_Adc\_00311]** ⌈The ADC module's priority mechanism shall allow the queuing
+
+*Note: Higher priority groups can abort or suspend lower priority groups. In this case the priority handler should put the interrupted channel group conversion in the queue and this channel group conversion will be restarted or resumed later, transparently to* 
+
+**[SWS\_Adc\_00312]** ⌈In the ADC module's priority mechanism the lowest priority is
+
+**[SWS\_Adc\_00315]** ⌈The ADC module shall support the static configuration option to
+
+**[SWS\_Adc\_00340]** ⌈The ADC module shall support the static configuration option to enable the priority mechanism ADC\_PRIORITY\_HW\_SW, using both hardware and software prioritization mechanism. If the hardware does not provide the hardware
+
+**[SWS\_Adc\_00289]**⌈The ADC module's priority mechanism shall allow the
+
+prioritization mechanism a pure software prioritization mechanism shall be
+
+enable the priority mechanism using only the hardware priority mechanism.⌋
+
+configuration of 256 priority levels (0...255).⌋ (SRS\_Adc\_12820)
+
+restarting of channel group conversions.⌋ (SRS\_Adc\_12820)
+
+*which of both mechanisms is implemented on channel level.*
+
+and resuming of channel group conversions.⌋ ()
+
+channel groups.⌋ ()
+
+*the user.*
+
+0.⌋ ()
+
+of requests for different groups.⌋ ()
+
+disable the priority mechanism.⌋ ()
+
+implemented.⌋ (SRS\_Adc\_12820)
+
+(SRS\_Adc\_12820)
+
+27 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00337]** ⌈The hardware prioritization mechanism shall be used in case of
+
+*Note: If hardware priority mechanism is selected, also groups with software trigger* 
+
+**[SWS\_Adc\_00339]**⌈If hardware priority mechanism is supported and selected: The ADC module shall allow the mapping of the configured priority levels (0-255) to the
+
+*Note: The specific implementation of the ADC module describes restrictions concerning the available hardware priority levels and the possible mapping of the* 
+
+**[SWS\_Adc\_00332]** ⌈If the priority mechanism is active, the ADC module shall
+
+**[SWS\_Adc\_00417]** ⌈If the priority mechanism is active, the ADC module shall
+
+**[SWS\_Adc\_00333]**⌈If the priority mechanism is not active and if the static
+
+configuration parameter AdcEnableQueuing is set to ON, the ADC module shall support a queuing of conversion requests and shall service the software groups in a
+
+*Note: Software conversion requests storage shall be supported in a software* 
+
+request per channel group at most one time in the software queue.⌋ ()
+
+Adc\_EnableHardwareTrigger, shall not be stored in any queue.⌋ ()
+
+**[SWS\_Adc\_00335]** ⌈If the queuing mechanism is active (priority mechanism active or queuing explicitly activated), the ADC module shall store each software conversion
+
+*Note: The ADC module shall only store one conversion request per channel group, not multiple requests, which may occur if a high priority long-term conversion blocks* 
+
+**[SWS\_Adc\_00336]** ⌈'Enable hardware trigger requests', generated with API function
+
+handle channel group conversion requests for groups with the same priority level, in
+
+support a queuing of conversion requests. The conversion requsts shall be queued when, if channel group with higher priority is requested for conversion while lower priority channel group conversion is ongoing (here lower priority group shall be queued) OR channel group conversion requests can not immediately be handled,
+
+*available hardware priorities to the priorities of the ADC channel groups.* 
+
+because a higher priority channel group conversion is ongoing.⌋ ()
+
+*source are prioritized from the hardware prioritization mechanism*.
+
+available hardware priority levels.⌋ ()
+
+a 'first come first served' order.⌋ ()
+
+'first come first served' order.⌋ ()
+
+*the hardware.*
+
+*implemented queue or by the hardware.*
+
+hardware triggered conversion requests.⌋ ()
+
+28 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00338]** ⌈When the group status is equal to ADC\_IDLE or group status is
+
+equal to ADC\_STREAM\_COMPLETED and if an ADC group can be implicitly stopped, then ADC module shall allow storing an additional software conversion
+
+request for the same group. ⌋ ()
+
+29 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00060]**⌈The ADC module shall call the group notification function,
+
+notification is configured and enabled.⌋ (SRS\_Adc\_12364)
+
+Adc\_GetTargetPowerState, Adc\_GetCurrentPowerState and
+
+*there is no simultaneous usage of the same group.*
+
+mechanisms (e.g. disabling/enabling interrupts.⌋ ()
+
+updating the user specified ADC result buffer.⌋ ()
+
+triggering state transitions of the ADC group status.⌋ ()
+
+runtime in different tasks or ISR's.⌋ ()
+
+different tasks or ISRs.⌋ ()
+
+conversion is reiterated.⌋ ()
+
+Channels.⌋ ()
+
+Adc\_PreparePowerState.⌋ ()
+
+whenever a conversion of all channels of the requested group is completed and if the
+
+**[SWS\_Adc\_00413]** ⌈The ADC module functions shall be reentrant, if the functions are called for different channel groups. This requirement shall be applicable for all API functions, except Adc\_Init, Adc\_DeInit,Adc\_GetVersionInfo, Adc\_SetPowerState,
+
+*Note: The reentrancy of the API functions applies only if the caller takes care that* 
+
+**[SWS\_Adc\_00503]** ⌈Simple read calls,as implemented in Adc\_ReadGroup and Adc\_GetGroupStatus,shall always be reentrant even if the functions are called for same channel groups. It is up to the implementation to use adequate protection
+
+**[SWS\_Adc\_00414]** ⌈The ADC module's environment shall check the integrity (see Note SWS\_Adc\_00413) if several calls for the same ADC group are used during
+
+SWS\_Adc\_00413) if several calls for the same ADC group are used during runtime in
+
+**[SWS\_Adc\_00445]**⌈The ADC module shall allow configuring limit checking for ADC
+
+**[SWS\_Adc\_00415]**⌈The ADC module shall not check the integrity (see Note
+
+**[SWS\_Adc\_00446]**⌈If limit checking is active for an ADC Channel, only ADC conversion results, which are in the configured range, are taken into account for
+
+**[SWS\_Adc\_00447]**⌈If limit checking is active for an ADC Channel, only ADC conversion results, which are in the configured range, are taken into account for
+
+**[SWS\_Adc\_00448]**⌈If continuous conversion mode with SW trigger source is selected: if limit checking is active for an ADC Channel, ADC conversion results, which are not in the configured range, are neglected from the ADC driver, and the
+
+*Note: Calling Adc\_ReadGroup can implicitely change the group status.*
+
+30 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00449]**⌈If one-shot conversion mode with SW trigger source is selected: if limit checking is active for an ADC Channel, an ADC conversion result, which is not in the configured range, is neglected from the ADC driver, and the ADC group,
+
+*Note: Before a new SW triggered one-shot conversion can be reissued, it is required* 
+
+**[SWS\_Adc\_00450]**⌈If one-shot conversion mode with HW trigger source is selected: if limit checking is active for an ADC Channel, ADC conversion results, which are not in the configured range, are neglected from the ADC driver, and the conversion is
+
+containing the ADC channel, will stay in state ADC\_BUSY.⌋ ()
+
+*to set the ADC group status to ADC\_IDLE, using the API* 
+
+reissued, triggered by the next HW trigger.⌋ ()
+
+*Adc\_StopGroupConversion().*
+
+31 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 1: Example for Group and Result Buffer configuration – Result pointer initialization and calling Adc\_GetStreamLastPointer for accessing results of latest conversion round in the Result Buffer**
+
+<span id="page-30-0"></span>**7.1.3 ADC Buffer Access Mode Example**
+
+32 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 2: Example for calling Adc\_ReadGroup which copies results from Result Buffer to optional Read Buffer**
+
+The example configuration consists of three ADC groups. Group 1 consists of 2 channels, group 2 and group 3 consist of one channel each. For group 1 and 2 the group access mode ADC\_ACCESS\_MODE\_STREAMING is configured. The group access mode of group 3 is ADC\_ACCESS\_MODE\_SINGLE. The ADC driver will store the conversion results of group 1-3 in three application buffers, accessed with
+
+The user has to provide application result buffers for the ADC group results. One buffer is required for each group. The buffer size depends on the number of group channels, the group access mode and from the number of streaming samples, if streaming access mode is selected. Before starting a group conversion, the user has to initialize the group result pointer using API function Adc\_SetupResultBuffer which initializes the group result pointer to point to the specified application result buffer.
+
+**7.1.3.1 Example: Configuration**
+
+**7.1.3.2 Example: Initialization**
+
+three configured ADC\_RESULT\_POINTER : G1\_ResultPtr, G2\_ResultPtr and G3\_ResultPtr.
+
+**7.1.3.3 Example: Adc\_GetStreamLastPointer Usage**
+
+33 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+The ADC driver stores the conversion results of group G1, G2 and G3 in the
+
+which will point to the ADC application result buffer after calling
+
+not supported from the ADC driver.
+
+always to G3\_CH3.
+
+aligned to NULL).
+
+**7.1.3.4 Example: Adc\_ReadGroup Usage**
+
+<span id="page-32-0"></span>**7.2 Conversion processing and interaction**
+
+according result buffer G1\_ResultBuffer[], G2\_ResultBuffer[] and G3\_ResultBuffer[]. A direct access from the ADC API functions to the ADC hardware result register is
+
+The user provides three pointers G1\_SamplePtr, G2\_SamplePtr and G3\_SamplePtr
+
+conversion round (G1\_CH0 is the first channel in G1 group definition).The application result buffer layout is shown in Figure 2. The application result buffer of group 1 holds three times the streaming results of G1\_CH0 and then three times the streaming results of G1\_CH1. Knowing the application result buffer layout, the user is able to access all group channel results of the latest conversion round. G2\_SamplePtr and G3\_SamplePtr are also aligned, after calling Adc\_GetStreamLastPointer, to point to the latest result of the first group channel of the according group. Both groups have only one channel. G2\_SamplePtr points to one of the G2\_CH2 results (the latest result). Because group 3 is configured in single access mode, G3\_SamplePtr points
+
+Adc\_GetStreamLastPointer returns the number of valid samples per channel, stored in the application result buffer (number of complete group conversion rounds). If the return value is equal to the configured parameter 'number of streaming samples', all
+
+conversion results in the streaming buffer are valid. If the return value is 0, no conversion results are available in the streaming buffer (the sample pointer will be
+
+defined to pass a pointer to the result pointer instead the result pointer itself.
+
+If the optional API function Adc\_ReadGroup is enabled, the user has to provide additional buffers for the selected groups, which can hold the results of one group conversion round. Calling Adc\_ReadGroup copies the latest results from the application result buffer to the application read group buffer. In the example, one
+
+application read buffer (G2\_G3\_ReadBuffer) is used for group G2 and G3.
+
+To enable Adc\_GetStreamLastPointer to align the sample pointer (G1\_SamplePtr, G2\_SamplePtr and G3\_SamplePtr) to point to the latest channel result, the API is
+
+Adc\_GetStreamLastPointer.Precisely pointer G1\_SamplePtr points, after calling Adc\_GetStreamLastPointer, to the latest G1\_CH0 result of the latest completed
+
+34 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 3: Conversion Mode behavior examples**
+
+Notification (if enabled)
+
+CH2
+
+Channels or groups continue to be converted
+
+The following examples specify the order of channel conversion depending on group
+
+ **Example 1**: Channel group containing channels [CH0, CH1, CH2, CH3, and CH4] is configured in Continuous conversion mode. After finishing each scan, the notification (if enabled) is called. Then a new scan is started automatically. **Example 2**: Channel group containing channels [CH0, CH1, CH2, CH3, and CH4] is configured in One-Shot conversion mode. After finishing the scan the
+
+Continuous conversion mode. After finishing each scan the notification (if
+
+Shot conversion mode. After finishing the scan the notification (if enabled) is
+
+CH0 CH1 CH2 CH3 CH4 CH0 CH1 CH2 CH3 CH4 CH0 CH1 CH2
+
+**Example 4**: Channel group containing channel [CH4] is configured in One-
+
+**Example 3**: Channel group containing channel [CH3] is configured in
+
+enabled) is called. Then a new scan is started automatically.
+
+**Type Process**
+
+CH0 CH1 CH2 CH3 CH4
+
+CH3 CH3 CH3 CH3 CH3 CH3
+
+<span id="page-33-0"></span>**7.2.1 Background & Rationale**
+
+notification (if enabled) is called.
+
+and conversion type:
+
+called.
+
+Multi-channel Group
+
+Multi-channel Group
+
+Single Channel Group
+
+Single Channel Group
+
+**Channel Type Conversion**
+
+Continuous
+
+One-Shot
+
+Continuous
+
+One-Shot
+
+ADC Channel being converted CH4 CH4
+
+Start of conversions (hardware or sofware trigger)
+
+35 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00280]** ⌈The ADC module shall convert only one ADC Channel group per ADC HW Unit at a time. The ADC module shall not support the concurrent
+
+conversion of different (even exclusive) ADC Channel groups on the same ADC HW
+
+*Note: Concurrent conversion of ADC Channel groups on different ADC HW Units may be possible, depending on the capabilities of the hardware. Also concurrent conversion of individual channels within one channel group may be possible if* 
+
+*Note: If a channel shall be used in different conversion modes (e.g. continuous conversion mode during normal operation and one-shot conversion mode for a special conversion at a dedicated point in time), this channel shall be assigned to* 
+
+*Note: In order to request the conversion of a channel shared between two groups, the ADC user has to stop the conversion of the first group containing the specified channel and then start the conversion of the second group containing the specified* 
+
+*different groups configured with the respective conversion modes.*
+
+<span id="page-34-0"></span>**7.2.2 Requirements**
+
+Unit.⌋ (SRS\_Adc\_12447)
+
+*supported by the hardware.*
+
+*channel.*
+
+36 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 4: ADC State Diagram for One-Shot/Continuous Group Conversion Mode**
+
+The 'concurrent states' ONE-SHOT and CONTINUOUS are configuration options for
+
+ADC groups. One ADC group can be only in one of the two states.
+
+The ADC module has a state machine that is shown in the following figures. The states are group specific and not module specific. The diagrams show all possible configuration options for ADC groups. The state transitions depend on the ADC
+
+<span id="page-35-1"></span>**7.3.1 ADC State Diagram for One-Shot/Continuous Group Conversion Mode**
+
+[ONE\_SHOT]
+
+[CONTINUOUS]
+
+Adc\_Init Adc\_DeInit ADC\_INIT
+
+ONE-SHOT
+
+CONTINUOUS
+
+<span id="page-35-0"></span>**7.3 State Diagrams**
+
+group configuration.
+
+ADC\_UNINIT
+
+Reset
+
+37 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 5: State Diagram HW/SW Trigger in One-Shot Group Conversion Mode**
+
+<span id="page-36-0"></span>**7.3.2 ADC State Diagram for HW/SW Trigger in One-Shot Group Conversion** 
+
+ONE-SHOT
+
+SW-TRIGGER
+
+SINGLE-ACCESS
+
+HW-TRIGGER
+
+SINGLE-ACCESS
+
+STREAMING-ACCESS
+
+**Mode**
+
+[SW-TRIGGER]
+
+[HW-TRIGGER]
+
+[SINGLE-ACCESS]
+
+[STREAMING-ACCESS]
+
+Initial
+
+The 'concurrent states' SW-TRIGGER and HW-TRIGGER are configuration options for
+
+The 'concurrent states' SINGLE-ACCESS and STREAMING-ACCESS are configuration options for
+
+ADC groups. One ADC group can be only in one of the two states.
+
+ADC groups. One ADC group can be only in one of the two states.
+
+38 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 6: State Diagram SW Trigger in Continuous Conversion Mode**
+
+<span id="page-37-0"></span>**7.3.3 ADC State Diagram for SW Trigger in Continuous Conversion Mode**
+
+[SINGLE-ACCESS]
+
+[STREAMING-ACCESS]
+
+The 'concurrent states' SINGLE-ACCESS and STREAMING-ACCESS are configuration options for
+
+ADC groups. One ADC group can be only in one of the two states.
+
+CONTINUOUS
+
+SW-TRIGGER
+
+SINGLE-ACCESS
+
+STREAMING-ACCESS
+
+ADC\_STREAM\_COMPLETED
+
+conversion of all group channels completed
+
+Adc\_StartGroupConversion
+
+Adc\_StopGroupConversion
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+39 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 7: State Diagram On-Shot, SW Trigger, Single Access**
+
+Adc\_StopGroupConversion
+
+<span id="page-38-0"></span>**7.3.4 ADC State Diagram for One-Shot Conversion Mode, Software Trigger** 
+
+**Source, Single Access Mode**
+
+ADC group configuration: - one-shot conversion - software trigger source - single access
+
+Adc\_StartGroupConversion
+
+ADC\_IDLE
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+ADC\_BUSY
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+ADC\_STREAM\_COMPLETED
+
+conversion of all group channels completed
+
+40 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 8: State Diagram One-Shot, HW Trigger, Single Access**
+
+<span id="page-39-0"></span>**7.3.5 ADC State Diagram for One-Shot Conversion, Hardware Trigger Source,** 
+
+Adc\_DisableHardwareTrigger
+
+Adc\_DisableHardwareTrigger Adc\_GetStreamLastPointer,
+
+Adc\_ReadGroup
+
+**Single Access Mode**
+
+ADC group configuration: - one-shot conversion - hardware trigger source - single access
+
+Adc\_EnableHardwareTrigger
+
+ADC\_IDLE
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+ADC\_BUSY
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+ADC\_STREAM\_COMPLETED
+
+streaming buffer filled completely
+
+41 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 9: State Diagram One-Shot, HW Trigger, Streaming Access**
+
+Adc\_EnableHardwareTrigger [linear streaming buffer]
+
+> streaming buffer filled completely
+
+Adc\_DisableHardwareTrigger
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer [linear streaming buffer]
+
+> Adc\_ReadGroup, Adc\_GetStreamLastPointer [circular streaming buffer]
+
+ADC\_BUSY ADC\_COMPLETED
+
+Adc\_DisableHardwareTrigger
+
+conversion of all group channels completed [remaining nr of streaming samples >= 1]
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+<span id="page-40-0"></span>**7.3.6 ADC State Diagram for One-Shot Conversion Mode, Hardware Trigger** 
+
+**Source, Linear and Circular Streaming Access Mode**
+
+ADC\_IDLE
+
+Adr\_ReadGroup, Adc\_GetStreamLastPointer
+
+Adc\_DisableHardwareTrigger
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+ADC group configuration: - one-shot conversion - hardware trigger source - streaming access linear and circular
+
+Adc\_EnableHardwareTrigger
+
+ADC\_STREAM\_COMPLETED
+
+conversion of all group channels
+
+completed
+
+42 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 10: State Diagram Continuous, SW Trigger, Single Access**
+
+Adc\_GetStreamLastPointer, Adc\_ReadGroup
+
+Adc\_StopGroupConversion
+
+<span id="page-41-0"></span>**7.3.7 ADC State Diagram for Continuous Conversion Mode, Software Trigger** 
+
+**Source, Single Access Mode**
+
+ADC group configuration: - continuous conversion - software trigger source - single access
+
+Adc\_StartGroupConversion
+
+ADC\_IDLE
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+Adc\_StopGroupConversion
+
+ADC\_BUSY
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+ADC\_STREAM\_COMPLETED
+
+ADC\_COMPLETED
+
+streaming buffer filled completely
+
+Adc\_StopGroupConversion
+
+43 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 11: State Diagram Conversion, SW Trigger, Streaming Access**
+
+streaming buffer filled completely
+
+Adc\_StartGroupConversion [linear streaming buffer]
+
+conversion of all group channels completed [remaining nr of streaming samples >= 1]
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+<span id="page-42-0"></span>**7.3.8 ADC State Diagram for Continuous Conversion Mode, Software Trigger** 
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer [circular streaming buffer]
+
+Adc\_StopGroupConversion
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer [linear streaming buffer]
+
+**Source, Linear and Circular Streaming Access Mode**
+
+ADC\_IDLE
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+ADC group configuration: - continuous conversion - software trigger source - streaming access linear and circular
+
+Adc\_StartGroupConversion
+
+ADC\_BUSY
+
+Adc\_StopGroupConversion
+
+Adc\_ReadGroup, Adc\_GetStreamLastPointer
+
+44 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-43-0"></span>**7.4 Support and management of HW low power states**
+
+present and set per default at startup.
+
+of control is limited to the ADC HW peripheral.
+
+<span id="page-43-1"></span>**7.4.1 Background**
+
+requested.
+
+some longer operations).
+
+supported by the suppliers.
+
+<span id="page-43-2"></span>**7.4.2 Requirements**
+
+set to TRUE.
+
+transitions.
+
+power state transition.
+
+Some ADC HW Module allow to be set in some operation modes which reduce the
+
+performance or eventually complete unavailability. Each ADC module could support one or more low power operation modes, considering the Full Power Mode as always
+
+The ADC Driver offers power state control APIs and a background elaboration mechanism to handle asynchronous power state change processes (i.e. power state changes which are not immediately complete as the they are requested, but need
+
+It is assumed that all constraints deriving from ECU and SW architecture are already satisfied by the upper layers (Application, Mode Management in the service layer, IoHwAbstraction components dealing with peripheral control), thus the scope
+
+A check on the operation sequence is executed by the ADC Driver in order to
+
+avoid requesting a different power state before the previous request is still being processed or activating a power state when no preparation for the same has been
+
+The ADC module shall support power control capabilities as an optional function. This module neither mandates to use only power control enabled MCUs nor to configure the same. Rather it proposes a way to handle power states if this is
+
+**SWS\_Adc\_00462** The ADCDriver shall support power state changes and its APIs when the corresponding configuration parameter AdcLowPowerStatesSupport is
+
+**SWS\_Adc\_00463** If the parameter AdcLowPowerStatesSupport is enabled then
+
+Adc\_GetCurrentPowerState shall be respectively used to gather information on
+
+**SWS\_Adc\_00465** The API Adc\_PreparePowerState shall be used to start a
+
+Adc\_GetCurrentPowerState, Adc\_GetTargetPowerState shall be generated and shall be used to manage and get informations on power state
+
+the APIs Adc\_PreparePowerState, Adc\_SetPowerState,
+
+**SWS\_Adc\_00464** The APIs Adc\_GetTargetPowerState and
+
+the requested and the target ADC power states.
+
+power consumption, eventually at the cost of a slower reaction time, a lower
+
+45 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**SWS\_Adc\_00466** After preparation for a power state is achieved by API
+
+**SWS\_Adc\_00467** ADC Driver shall keep track of the call order of the APIs
+
+achieve the requested power state of the ADC module.
+
+stored and the action shall not be executed.
+
+AdcPowerStateAsynchTransitionMode.
+
+notified by means of the configured callback.
+
+return.
+
+**SWS\_Adc\_00472** In case the configuration parameter
+
+**SWS\_Adc\_00473** In case the configuration parameter
+
+In order to avoid incoherent power state conditions, some APIs
+
+interrupted. The ADC Driver keeps track of the call sequence.
+
+Adc\_PreparePowertState then the API Adc\_SetPowerState shall be used to
+
+(Adc\_SetPowerState, Adc\_PreparePowerState) have to be called in a given sequence, otherwise an error (if DET tracing is enabled) is stored and the action is
+
+Adc\_SetPowerState and Adc\_PreparePowerState. In case the first one is called before the second one is called, a DET entry shall be
+
+**SWS\_Adc\_00469** The Adc Module shall keep track of the current and of the target
+
+powerstate if the parameter AdcLowPowerStatesSupport is set to TRUE.
+
+**SWS\_Adc\_00470** After the Initiliazation the power state of the module shall be always FULL POWER if the AdcLowPowerStatesSupport is set to TRUE.
+
+**SWS\_Adc\_00471** The ADC Driver shall support synchronuous and asynchronous power state transitions, depending on the value of the configuration parameter
+
+AdcPowerStateAsynchTransitionMode is set to FALSE, the preparation process and the setting process shall be considered concluded as soon as the respective APIs
+
+AdcPowerStateAsynchTransitionMode is set to TRUE, the preparation process shall continue in background after the relative API returns and its completion shall be
+
+*value*
+
+46 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-45-0"></span>**7.5 Error classification**
+
+may occur in BSW modules.
+
+<span id="page-45-1"></span>**7.5.1 Development Errors**
+
+**[SWS\_Adc\_91005]**⌈
+
+the respective subsections below.:
+
+API called for a group configured for continuous
+
+API called and notification function pointer is
+
+API called while result buffer pointer is not
+
+ADC not prepared for requested target power
+
+state.
+
+⌋()
+
+API call not allowed according group
+
+Section 7.x "Error Handling" of the document "General Specification of Basic Software Modules" describes the error handling of the Basic Software in detail. Above all, it constitutes a classification scheme consisting of five error types which
+
+Based on this foundation, the following section specifies particular errors arranged in
+
+*Type of error Related error code Error* 
+
+API is called prior to initialization. ADC\_E\_UNINIT 0x0A
+
+API called while ADC is already initialized. ADC\_E\_ALREADY\_INITIALIZED 0x0D
+
+API called with incorrect buffer pointer. ADC\_E\_PARAM\_POINTER 0x14
+
+API called with non existing group. ADC\_E\_PARAM\_GROUP 0x15
+
+conversion mode. ADC\_E\_WRONG\_CONV\_MODE 0x16
+
+configuration. ADC\_E\_WRONG\_TRIGG\_SRC 0x17
+
+NULL. ADC\_E\_NOTIF\_CAPABILITY 0x18
+
+initialized. ADE\_E\_BUFFER\_UNINIT 0x19
+
+SUPPORTED 0x1B
+
+PREPARED 0x1D
+
+ADC\_E\_PERIPHERAL\_NOT\_
+
+API call with unsupported power state request. ADE\_E\_POWER\_STATE\_NOT\_
+
+ADC\_E\_BUSY 0x0B
+
+ADC\_E\_IDLE 0x0C
+
+DISENGAGED 0x1A
+
+NOT\_POSSIBLE 0x1C
+
+ADC\_E\_NOT\_
+
+*value*
+
+47 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Type of error Related error code Error* 
+
+Requested power state can not be reached. ADC\_E\_TRANSITION\_
+
+<span id="page-46-0"></span>**7.5.2 Runtime Errors**
+
+<span id="page-46-1"></span>**7.5.3 Transient Faults**
+
+<span id="page-46-2"></span>There are no transient faults.
+
+**7.5.4 Production Errors**
+
+<span id="page-46-3"></span>There are no production errors.
+
+**7.5.5 Extended Production Errors**
+
+There are no extended production errors.
+
+API is called while another conversion is already running, a HW trigger is already enabled, a request is already stored in
+
+API is called while group is in state ADC\_IDLE or non enabled
+
+API called while one or more ADC groups are not in IDLE
+
+**[SWS\_Adc\_91006]**⌈
+
+the queue.
+
+group.
+
+state.
+
+48 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Range* -- -- The range of this type is µC specific and has to be described by the supplier.
+
+<span id="page-47-0"></span>**8 API specification**
+
+In this chapter all types included from the following modules are listed:
+
+Std\_Types.h Std\_ReturnType
+
+Std\_Types.h Std\_VersionInfoType
+
+*Comment* Implementation specific configuration data structure.
+
+*Description* Data structure containing the set of configuration parameters required for initializing
+
+*Module Header File Imported Type*
+
+<span id="page-47-1"></span>**8.1 Imported types**
+
+**[SWS\_Adc\_00364]**⌈
+
+<span id="page-47-2"></span>**8.2 Type definitions**
+
+*Name* Adc\_ConfigType
+
+--
+
+*Type* --
+
+the ADC Driver and ADC HW Unit(s).
+
+<span id="page-47-3"></span>**8.2.1 Adc\_ConfigType**
+
+**[SWS\_Adc\_00505]**⌈
+
+*Kind* Structure
+
+*Elements*
+
+*Available* 
+
+⌋()
+
+*via* Adc.h
+
+<span id="page-47-4"></span>**8.2.2 Adc\_ChannelType**
+
+*Name* Adc\_ChannelType
+
+*Description* Numeric ID of an ADC channel.
+
+**[SWS\_Adc\_00506]**⌈
+
+*Kind* Type
+
+*Derived from* uint
+
+*Available via* Adc.h
+
+Std
+
+49 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+number of samples acquired per channel. In this way the first m elements belong to the first channel in the group, the second m elements to the second channel and
+
+*Range* -- -- The range of this type is µC specific and has to be described by the supplier.
+
+*Description* Type for reading the converted values of a channel group (raw, without further
+
+The result values shall be stored in an integer buffer, i.e. an array of integers.
+
+ **[SWS\_Adc\_00318]** ⌈In single value access mode the result buffer shall have as many elements as channels belonging to the group. In this way each buffer element corresponds to a channel, in the order the channels are defined in the
+
+ **[SWS\_Adc\_00319]** ⌈In streaming access mode the result buffer shall have m\*n elements, where n is the number of channels belonging to the group, m the
+
+scaling, alignment according precompile switch ADC\_RESULT\_ALIGNMENT).
+
+⌋()
+
+⌋()
+
+<span id="page-48-0"></span>**8.2.3 Adc\_GroupType**
+
+*Name* Adc\_GroupType
+
+<span id="page-48-1"></span>**8.2.4 Adc\_ValueGroupType**
+
+*Name* Adc\_ValueGroupType
+
+group.⌋ (SRS\_Adc\_12819)
+
+so on.⌋ (SRS\_Adc\_12825)
+
+*Description* Numeric ID of an ADC channel group.
+
+*Range* -- -- Implementation specific.
+
+The following rules shall apply to the driver implementation:
+
+**[SWS\_Adc\_00507]**⌈
+
+*Kind* Type
+
+*Derived from* uint
+
+*Available via* Adc.h
+
+**[SWS\_Adc\_00508]**⌈
+
+*Kind* Type
+
+*from* int
+
+*Derived* 
+
+*Available* 
+
+⌋()
+
+*via* Adc.h
+
+50 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* Type of conversion time, i.e. the time during which the sampled analogue value is converted into digital representation. (This is not an API type).
+
+The range of this type is µC specific and has to be described by the
+
+ **[SWS\_Adc\_00320]** ⌈The dimension (in number of bits) of each buffer element (of type integer) shall be uniform, tailored on the largest (in number of bits) channel
+
+*Note: The information about number of channels belonging to the group and number of samples acquired per channel can be derived from the group configuration data.*
+
+*Range* -- -- The range of this type is µC specific and has to be described by the supplier.
+
+*Note: Only if all ADC channels of all ADC groups have 8 bit resolution,* 
+
+*Adc\_ValueGroupType can be configured as 8 bit data type.*
+
+*Description* Type of clock prescaler factor. (This is not an API type).
+
+belonging to any group.⌋ (SRS\_Adc\_12822)
+
+<span id="page-49-0"></span>**8.2.5 Adc\_PrescaleType**
+
+*Name* Adc\_PrescaleType
+
+<span id="page-49-1"></span>**8.2.6 Adc\_ConversionTimeType**
+
+*Name* Adc\_ConversionTimeType
+
+supplier.
+
+**[SWS\_Adc\_00509]**⌈
+
+*Kind* Type
+
+*Derived from* uint
+
+*Available via* Adc.h
+
+**[SWS\_Adc\_00510]**⌈
+
+*Kind* Type
+
+*from* uint
+
+*Range* -- --
+
+*via* Adc.h
+
+**[SWS\_Adc\_00511]**⌈
+
+<span id="page-49-2"></span>**8.2.7 Adc\_SamplingTimeType**
+
+*Derived* 
+
+*Available* 
+
+⌋()
+
+The range of this type is µC specific and has to be described by the
+
+*Description* Type of sampling time, i.e. the time during which the value is sampled, (in clock-
+
+*Range* -- -- The range of this type is µC specific and has to be described by the supplier.
+
+*Description* Type of channel resolution in number of bits. (This is not an API type).
+
+51 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+The conversion of the specified group has not
+
+ The conversion of the specified group has been started and is still going on.
+
+ A conversion round (which is not the final one) of the specified group has been finished. A result is available for all channels of the
+
+So far no result is available.
+
+been started. No result is available.
+
+*Name* Adc\_SamplingTimeType
+
+supplier.
+
+cycles). (This is not an API type).
+
+*Kind* Type
+
+*from* uint
+
+*Range* -- --
+
+*via* Adc.h
+
+**[SWS\_Adc\_00512]**⌈
+
+*Kind* Type
+
+*Derived from* uint8
+
+*Available via* Adc.h
+
+<span id="page-50-1"></span>**8.2.9 Adc\_StatusType**
+
+*Name* Adc\_StatusType
+
+ADC\_IDLE 0x00
+
+ADC\_BUSY 0x01
+
+ADC\_COMPLETED 0x02
+
+*Kind* Enumeration
+
+**[SWS\_Adc\_00513]**⌈
+
+<span id="page-50-0"></span>**8.2.8 Adc\_ResolutionType**
+
+*Name* Adc\_ResolutionType
+
+*Derived* 
+
+*Available* 
+
+⌋()
+
+⌋()
+
+*Range*
+
+group.
+
+ADC\_TRIGG\_SRC\_SW 0x00 Group is triggered by a software API call.
+
+ADC\_TRIGG\_SRC\_HW 0x01 Group is triggered by a hardware event.
+
+Exactly one conversion of each channel in an ADC channel group is performed after the configured trigger event. In case of 'group trigger source software', a started One-Shot conversion can be stopped by a software API call. In case of 'group trigger source hardware', a started One-Shot conversion can be stopped by disabling the
+
+Repeated conversions of each ADC channel in an ADC channel group are performed. 'Continuous conversion mode' is only available for 'group trigger source software'. A started 'Continuous conversion' can be stopped by a
+
+trigger event (if supported by hardware).
+
+The result buffer is completely filled
+
+ For each channel of the selected group the number of samples to be acquired is available
+
+ADC\_STREAM\_
+
+<span id="page-51-0"></span>**8.2.10 Adc\_TriggerSourceType**
+
+*Name* Adc\_TriggerSourceType
+
+<span id="page-51-1"></span>**8.2.11 Adc\_GroupConvModeType**
+
+*Name* Adc\_GroupConvModeType
+
+ADC\_CONV\_ MODE\_ ONESHOT
+
+ADC\_CONV\_ MODE\_ CONTINUOUS
+
+*Available* 
+
+⌋()
+
+*Range*
+
+⌋()
+
+*Range*
+
+*via* Adc.h
+
+**[SWS\_Adc\_00514]**⌈
+
+*Available via* Adc.h
+
+**[SWS\_Adc\_00515]**⌈
+
+*Kind* Enumeration
+
+*Kind* Enumeration
+
+COMPLETED 0x03
+
+*Description* Current status of the conversion of the requested ADC Channel group.
+
+*Description* Type for configuring the trigger source for an ADC Channel group.
+
+0x00
+
+0x01
+
+*Description* Type for configuring the conversion mode of an ADC Channel group.
+
+52 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+software API call.
+
+53 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* Type for configuring the number of group conversions in streaming access mode (in
+
+The range of this type is µC specific and has to be described by the
+
+*Available* 
+
+⌋()
+
+⌋()
+
+⌋()
+
+*via* Adc.h
+
+**[SWS\_Adc\_00516]**⌈
+
+*Kind* Type
+
+*Derived from* uint8
+
+*Available via* Adc.h
+
+<span id="page-52-1"></span>**8.2.13 Adc\_GroupDefType**
+
+*Name* Adc\_GroupDefType
+
+*Derived from* implementation\_specific
+
+<span id="page-52-2"></span>**8.2.14 Adc\_StreamNumSampleType**
+
+*Name* Adc\_StreamNumSampleType
+
+supplier.
+
+single access mode, parameter is 1).
+
+**[SWS\_Adc\_00517]**⌈
+
+*Kind* Type
+
+*Available via* Adc.h
+
+**[SWS\_Adc\_00518]**⌈
+
+*Kind* Type
+
+*from* uint
+
+*Range* -- --
+
+*Available* Adc.h
+
+*Derived* 
+
+<span id="page-52-0"></span>**8.2.12 Adc\_GroupPriorityType**
+
+*Name* Adc\_GroupPriorityType
+
+*Range* 0..255 -- --
+
+*Description* Type for assignment of channels to a channel group (this is not an API type).
+
+*Description* Priority level of the channel. Lowest priority is 0.
+
+54 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+RISING\_EDGE 0x00 React on the rising edge of the hardware trigger
+
+ADC\_HW\_TRIG\_ 0x01 React on the falling edge of the hardware trigger
+
+signal (only if supported by the ADC hardware).
+
+BUFFER\_LINEAR 0x00 The ADC Driver stops the conversion as soon as the
+
+ADC\_ACCESS\_MODE\_SINGLE 0x00 Single value access mode.
+
+ADC\_ACCESS\_MODE\_STREAMING 0x01 Streaming access mode.
+
+stream buffer is full (number of samples reached).
+
+wrapping around the stream buffer itself.
+
+The ADC Driver continues the conversion even if the stream buffer is full (number of samples reached) by
+
+*via*
+
+⌋()
+
+*Range*
+
+*Available* 
+
+⌋()
+
+*Range*
+
+⌋()
+
+*Range*
+
+*via* Adc.h
+
+**[SWS\_Adc\_00528]**⌈
+
+*Available via* Adc.h
+
+**[SWS\_Adc\_00520]**⌈
+
+*Kind* Enumeration
+
+*Kind* Enumeration
+
+<span id="page-53-0"></span>**8.2.15 Adc\_StreamBufferModeType**
+
+*Name* Adc\_StreamBufferModeType
+
+ADC\_STREAM\_
+
+ADC\_STREAM\_ BUFFER\_ CIRCULAR
+
+<span id="page-53-1"></span>**8.2.16 Adc\_GroupAccessModeType**
+
+*Name* Adc\_GroupAccessModeType
+
+<span id="page-53-2"></span>**8.2.17 Adc\_HwTriggerSignalType**
+
+*Name* Adc\_HwTriggerSignalType
+
+ADC\_HW\_TRIG\_
+
+0x01
+
+*Description* Type for configuring the access mode to group conversion results.
+
+*Description* Type for configuring the streaming access mode buffer type.
+
+**[SWS\_Adc\_00519]**⌈
+
+*Kind* Enumeration
+
+FALLING\_EDGE signal (only if supported by the ADC hardware).
+
+*Description* Type for configuring on which edge of the hardware trigger signal the driver should react, i.e. start the conversion (only if supported by the ADC hardware).
+
+*Range* -- -- The range of this type is µC specific and has to be described by the supplier.
+
+*Description* Type for the reload value of the ADC module embedded timer (only if supported by
+
+BOTH\_EDGES 0x02 React on both edges of the hardware trigger signal
+
+(only if supported by the ADC hardware).
+
+ADC\_HW\_TRIG\_
+
+<span id="page-54-0"></span>**8.2.18 Adc\_HwTriggerTimerType**
+
+*Name* Adc\_HwTriggerTimerType
+
+the ADC hardware).
+
+<span id="page-54-1"></span>**8.2.19 Adc\_PriorityImplementationType**
+
+*Name* Adc\_PriorityImplementationType
+
+ADC\_PRIORITY\_HW\_
+
+*Description* Type for configuring the prioritization mechanism.
+
+*Available* 
+
+⌋()
+
+*via* Adc.h
+
+**[SWS\_Adc\_00521]**⌈
+
+*Kind* Type
+
+*from* uint
+
+*via* Adc.h
+
+**[SWS\_Adc\_00522]**⌈
+
+*Kind* Enumeration
+
+*Derived* 
+
+*Available* 
+
+⌋()
+
+*Range*
+
+*Available* 
+
+⌋()
+
+*via* Adc.h
+
+55 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+ADC\_PRIORITY\_NONE 0x00 priority mechanism is not available
+
+ADC\_PRIORITY\_HW 0x01 Hardware priority mechanism is available only
+
+SW 0x02 Hardware and software priority mechanism is available
+
+Abort/Restart mechanism is used on group level, if a group is interrupted by a higher priority group. The complete conversion round of the interrupted group (all group channels)is restarted after the higher priority group conversion is finished. If the group is configured in
+
+streaming access mode, only the results of the interrupted conversion round are discarded. Results of previous conversion rounds which are already written to the result
+
+Suspend/Resume mechanism is used on group level, if a group is interrupted by a higher priority group. The
+
+conversion round of the interrupted group is completed after the higher priority group conversion is finished. Results of previous conversion rounds which are already written to the
+
+56 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+HIGH 0x02 Range above high limit
+
+UNDER\_LOW 0x04 Range above low limit
+
+<span id="page-55-0"></span>**8.2.20 Adc\_GroupReplacementType**
+
+*Name* Adc\_GroupReplacementType
+
+ADC\_GROUP\_ REPL\_ABORT\_ RESTART
+
+ADC\_GROUP\_
+
+<span id="page-55-1"></span>**8.2.21 Adc\_ChannelRangeSelectType**
+
+*Name* Adc\_ChannelRangeSelectType
+
+ADC\_RANGE\_UNDER\_
+
+ADC\_RANGE\_OVER\_
+
+ADC\_RANGE\_NOT\_
+
+ADC\_RANGE\_NOT\_
+
+REPL\_ SUSPEND\_ RESUME
+
+0x00
+
+0x01
+
+interrupted by a group which has a higher priority.
+
+buffer are not affected.
+
+result buffer are not affected.
+
+LOW 0x00 Range below low limit - low limit value
+
+included
+
+limit value included
+
+ADC\_RANGE\_BETWEEN 0x01 Range between low limit and high limit - high
+
+ADC\_RANGE\_ALWAYS 0x03 Complete range - independent from channel limit settings
+
+BETWEEN 0x05 Range above high limit or below low limit - low
+
+limit value included
+
+*Description* Replacement mechanism, which is used on ADC group level, if a group conversion is
+
+**[SWS\_Adc\_00523]**⌈
+
+*Range*
+
+*Available* 
+
+⌋()
+
+*Range*
+
+*via* Adc.h
+
+**[SWS\_Adc\_00524]**⌈
+
+*Kind* Enumeration
+
+*Kind* Enumeration
+
+57 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+ADC\_RANGE\_NOT\_
+
+HighLimit.
+
+<span id="page-56-0"></span>**8.2.22 Adc\_ResultAlignmentType**
+
+*Name* Adc\_ResultAlignmentType
+
+*Description*
+
+*Available* 
+
+⌋()
+
+*Range*
+
+⌋()
+
+*Range*
+
+⌋()
+
+*via* Adc.h
+
+**[SWS\_Adc\_00525]**⌈
+
+*Available via* Adc.h
+
+**[SWS\_Adc\_00526]**⌈
+
+*Available via* Adc.h
+
+**[SWS\_Adc\_00527]**⌈
+
+*Kind* Enumeration
+
+*Kind* Enumeration
+
+<span id="page-56-1"></span>**8.2.23 Adc\_PowerStateType**
+
+*Name* Adc\_PowerStateType
+
+*Kind* Enumeration
+
+OVER\_HIGH 0x06 Range below high limit - high limit value included
+
+In case of active limit checking: defines which conversion values are taken into account related to the boardes defineed with AdcChannelLowLimit and AdcChannel
+
+ADC\_ALIGN\_LEFT 0x00 left alignment
+
+ADC\_ALIGN\_RIGHT 0x01 right alignment
+
+1..255 -- power modes with decreasing power consumptions.
+
+*Description* Type for alignment of ADC raw results in ADC result buffer (left/right alignment).
+
+ADC\_FULL\_POWER 0 Full Power
+
+*Description* Power state currently active or set as target power state.
+
+<span id="page-56-2"></span>**8.2.24 Adc\_PowerStateRequestResultType**
+
+*Name* Adc\_PowerStateRequestResultType
+
+The HW module has a failure which prevents it to enter
+
+ADC Module does not support the requested power
+
+ADC Module cannot transition directly from the current power state to the requested power state or the HW
+
+58 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+Pointer to configuration set in Variant PB (Variant PC requires a
+
+*Range*
+
+*Available* 
+
+⌋()
+
+*via* Adc.h
+
+<span id="page-57-1"></span>**8.3.1 Adc\_Init**
+
+*Syntax*
+
+*Parameters* 
+
+**[SWS\_Adc\_00365]**⌈
+
+*Service Name* Adc\_Init
+
+*Service ID [hex]* 0x00
+
+*Parameters (in)* Config
+
+*(inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+*Available via* Adc.h
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+)
+
+Ptr
+
+<span id="page-57-0"></span>**8.3 Function definitions**
+
+ADC\_SERVICE\_
+
+ADC\_SEQUENCE\_
+
+ADC\_POWER\_
+
+ADC\_HW\_FAILURE 3
+
+STATE\_NOT\_SUPP <sup>4</sup>
+
+*Description* Result of the requests related to power state transitions.
+
+void Adc\_Init (
+
+const Adc\_ConfigType\* ConfigPtr
+
+NULL\_PTR).
+
+*Description* Initializes the ADC hardware units and driver.
+
+ADC\_TRANS\_NOT\_ POSSIBLE <sup>5</sup>
+
+ACCEPTED <sup>0</sup> Power state change executed.
+
+ADC\_NOT\_INIT 1 ADC Module not initialized.
+
+ERROR <sup>2</sup> Wrong API call sequence.
+
+state.
+
+the required power state.
+
+peripheral is still busy.
+
+59 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00054]** ⌈In case of Variant PB: The function Adc\_Init shall initialize the ADC hardware units and driver according to the configuration set referenced by
+
+ConfigPtr.⌋ (SRS\_BSW\_00405, SRS\_BSW\_00101, SRS\_BSW\_00414,
+
+**[SWS\_Adc\_00056]**⌈The function Adc\_Init shall only initialize the configured resources. Resources that are not contained in the configuration file shall not be
+
+The following rules regarding initialization of controller registers apply to this driver
+
+ **[SWS\_Adc\_00246]** ⌈If the hardware allows for only one usage of the register, the driver module implementing that functionality is responsible for initializing the
+
+**[SWS\_Adc\_00247]** ⌈If the register can affect several hardware modules and if it
+
+**[SWS\_Adc\_00248]** ⌈If the register can affect several hardware modules and if it
+
+**[SWS\_Adc\_00249]** ⌈One-time writable registers that require initialization directly
+
+**[SWS\_Adc\_00250]** ⌈All other registers shall be initialized by the startup code.⌋
+
+after reset shall be initialized by the startup code.⌋ (SRS\_SPAL\_12461)
+
+**[SWS\_Adc\_00077]** ⌈The function Adc\_Init shall disable the notifications and
+
+called when the ADC driver and hardware are already initialized, the function
+
+hardware trigger capability (if statically configured as active).⌋ (SRS\_Adc\_12318)
+
+**[SWS\_Adc\_00307]** ⌈The function Adc\_Init shall set all groups to ADC\_IDLE state.⌋ ()
+
+**[SWS\_Adc\_00107]**⌈If development error detection for the ADC module is enabled:if
+
+Adc\_Init shall raise development error ADC\_E\_ALREADY\_INITIALIZED and return without any action.⌋ (SRS\_BSW\_00406, SRS\_BSW\_00386, SRS\_SPAL\_12448)
+
+is not an I/O register, it shall be initialized by the MCU driver.⌋
+
+is an I/O register, it shall be initialized by the PORT driver.⌋ (SRS\_SPAL\_12461)
+
+SRS\_SPAL\_12057, SRS\_SPAL\_12461)
+
+touched.⌋ (SRS\_SPAL\_12125)
+
+register.⌋ (SRS\_SPAL\_12461)
+
+(SRS\_SPAL\_12461)
+
+(SRS\_SPAL\_12461)
+
+implementation:
+
+60 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+application buffer, which address is passed as parameter in Adc\_SetupResultBuffer, has the according size to hold all group channel conversion results and if streaming
+
+**[SWS\_Adc\_00420]** ⌈The function Adc\_SetupResultBuffer shall initialize the result buffer pointer of the selected group with the address value passed as parameter.⌋ ()
+
+**[SWS\_Adc\_00421]** ⌈The ADC module's environment shall ensure that no group conversions are started without prior initialization of the according result buffer
+
+**[SWS\_Adc\_00422]** ⌈The ADC module's environment shall ensure that the
+
+<span id="page-59-0"></span>**8.3.2 Adc\_SetupResultBuffer**
+
+*Name* Adc\_SetupResultBuffer
+
+)
+
+*Sync/Async* Asynchronous
+
+*Reentrancy* Reentrant
+
+Std\_ReturnType Adc\_SetupResultBuffer (
+
+DataBufferPtr pointer to result data buffer
+
+*Return value* Std\_ReturnType E\_OK: result buffer pointer initialized correctly
+
+before a group conversion can be started.
+
+Group Numeric ID of requested ADC channel group.
+
+Initializes ADC driver with the group specific result buffer start address where the conversion results will be stored. The application has to ensure that the application buffer, where DataBufferPtr points to, can hold all the conversion results of the specified group. The initialization with Adc\_SetupResultBuffer is required after reset,
+
+E\_NOT\_OK: operation failed or development error occured
+
+Adc\_ValueGroupType\* DataBufferPtr
+
+Adc\_GroupType Group,
+
+**[SWS\_Adc\_91000]**⌈
+
+*Service* 
+
+*Syntax*
+
+*Service ID* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Description*
+
+⌋()
+
+*(inout)* None
+
+*(out)* None
+
+*Available via* Adc.h
+
+pointer to point to a valid result buffer.⌋ ()
+
+*(in)*
+
+*[hex]* 0x0c
+
+61 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* Returns all ADC HW Units to a state comparable to their power on reset state.
+
+access is selected, hold these results multiple times as specified with streaming
+
+development error ADC\_E\_PARAM\_GROUP and return without any action.⌋ ()
+
+**[SWS\_Adc\_00433]** ⌈If called while group is not in state ADC\_IDLE, function
+
+Adc\_SetupResultBuffer shall report a runtime error ADC\_E\_BUSY.⌋ ()
+
+shall raise development error ADC\_E\_PARAM\_POINTER.⌋ ()
+
+void Adc\_DeInit (
+
+ void )
+
+**[SWS\_Adc\_00423]**⌈If development error detection for the ADC module is enabled: if the channel group ID is non-existing, the function Adc\_SetupResultBuffer shall raise
+
+**[SWS\_Adc\_00434]** ⌈If development error detection for the ADC module is enabled: when called prior to initializing the driver, the function Adc\_SetupResultBuffer shall
+
+**[SWS\_Adc\_00457]**⌈If development error detection for the ADC module is enabled: when called with a NULL\_PTR as DataBufferPtr, the function Adc\_SetupResultBuffer
+
+sample parameter (see ADC292).⌋ ()
+
+raise development error ADC\_E\_UNINIT.⌋ ()
+
+<span id="page-60-0"></span>**8.3.3 Adc\_DeInit**
+
+*Syntax*
+
+**[SWS\_Adc\_00366]**⌈
+
+*Service ID [hex]* 0x01
+
+*Parameters (in)* None
+
+*Parameters (inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+*Available via* Adc.h
+
+*Service Name* Adc\_DeInit
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+62 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00110]** ⌈The function Adc\_DeInit shall return all ADC HW Units to a state comparable to their power on reset state. Values of registers which are not writeable are excluded. It's the responsibility of the hardware design that this state
+
+**[SWS\_Adc\_00111]** ⌈The function Adc\_DeInit shall disable all used interrupts and
+
+**[SWS\_Adc\_00358]** ⌈The ADC module's environment shall not call the function
+
+On/Off by the configuration parameter: AdcDeInitApi.⌋ (SRS\_BSW\_00171)
+
+development error ADC\_E\_UNINIT and return without any action.⌋
+
+void Adc\_StartGroupConversion (
+
+Adc\_GroupType Group
+
+*Parameters (in)* Group Numeric ID of requested ADC Channel group.
+
+(SRS\_BSW\_00406, SRS\_BSW\_00386, SRS\_SPAL\_12448)
+
+<span id="page-61-0"></span>**8.3.4 Adc\_StartGroupConversion**
+
+*Service Name* Adc\_StartGroupConversion
+
+)
+
+**[SWS\_Adc\_00367]**⌈
+
+*Service ID [hex]* 0x02
+
+*Parameters (inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+*Sync/Async* Asynchronous
+
+*Reentrancy* Reentrant
+
+*Syntax*
+
+**[SWS\_Adc\_00228]** ⌈The function Adc\_DeInit shall be pre compile time configurable
+
+**[SWS\_Adc\_00112]** ⌈If calledwhile not all groups are either in state ADC\_IDLE or state ADC\_STREAM\_COMPLETED, while no conversion is ongoing (ADC groups which are implicitly stopped), the function Adc\_DeInit shall report a runtime error.⌋
+
+**[SWS\_Adc\_00154]** ⌈If development error detection for the ADC module is enabled: if called before the module has been initialized, the function Adc\_DeInit shall raise
+
+does not lead to undefined activities in the µC.⌋ (SRS\_SPAL\_12163)
+
+notifications.⌋ (SRS\_BSW\_00336, SRS\_SPAL\_12163)
+
+Adc\_DeInit while any group is not in state ADC\_IDLE.⌋ ()
+
+63 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* Starts the conversion of all channels of the requested ADC Channel group.
+
+conversion of all channels of the requested ADC Channel group. Depending on the
+
+**[SWS\_Adc\_00431]**⌈The function Adc\_StartGroupConversion shall reset the internal
+
+Adc\_StartGroupConversion, at the result buffer base address which was configured
+
+automatically enable the notification mechanism for that group (this has to be done
+
+Adc\_StartGroupConversion for groups configured with software trigger source.⌋
+
+**[SWS\_Adc\_00259]**⌈The function Adc\_StartGroupConversion shall be pre-compile
+
+Adc\_StartGroupConversion shall raise development error ADC\_E\_PARAM\_GROUP
+
+[SWS\_Adc\_00133] ⌈If development error detection for the ADC module is enabled:
+
+ADC\_E\_WRONG\_TRIGG\_SRC and return without any action.⌋ (SRS\_BSW\_00386,
+
+when called on a group with trigger source configured as hardware, function
+
+[SWS\_Adc\_00125] ⌈If development error detection for the ADC module is
+
+enabled:when called with a non-existing channel group ID, function
+
+and return without any action.⌋ (SRS\_BSW\_00323, SRS\_BSW\_00386,
+
+**[SWS\_Adc\_00061**] ⌈The function Adc\_StartGroupConversion shall start the
+
+result buffer pointer, that conversion result storage always starts, after calling
+
+**[SWS\_Adc\_00156]** ⌈The function Adc\_StartGroupConversion shall NOT
+
+by a separate API call).⌋ (SRS\_Adc\_12317, SRS\_Adc\_12318)
+
+time configurable On/Off by the configuration parameter
+
+Adc\_StartGroupConversion shall raise development error
+
+AdcEnableStartStopGroupApi.⌋ (SRS\_BSW\_00171)
+
+**[SWS\_Adc\_00146]** ⌈The ADC module's environment shall only call
+
+group configuration, one-shot or continuous conversion is started.⌋
+
+*Available via* Adc.h
+
+with Adc\_SetupResultBuffer.⌋ ()
+
+(SRS\_Adc\_12817, SRS\_Adc\_12364)
+
+(SRS\_Adc\_12364)
+
+SRS\_SPAL\_12448)
+
+SRS\_SPAL\_12448)
+
+64 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00346]** ⌈If the priority mechanism is disabled and the queuing is
+
+not in state ADC\_IDLE, the function Adc\_StartGroupConversion shall report a
+
+**[SWS\_Adc\_00426]** ⌈If the priority mechanism is disabled and the queuing is
+
+*Software triggered groups configured in one-shot, single-access mode*
+
+*Software triggered groups configured in continuous, linear streaming access* 
+
+*Hardware triggered groups configured in one-shot, linear streaming access* 
+
+**[SWS\_Adc\_00348]** ⌈If the priority mechanism is enabled: when called while agroup,
+
+*Note: The condition that the group is not in state ADC\_IDLE means in this context:*
+
+*A conversion request for the same group is already stored one time in the* 
+
+**[SWS\_Adc\_00427]** ⌈If the priority mechanism is enabled: when called while a group,
+
+ADC\_STREAM\_COMPLETED, the function Adc\_StartGroupConversion shall report
+
+which can be implicitly stopped, is not in state ADC\_IDLE and not in state
+
+**[SWS\_Adc\_00351]** ⌈If the priority mechanism is disabled and the queuing is enabled: when called while a group, which can not be implicitly stopped, is not in state ADC\_IDLE, the function Adc\_StartGroupConversion shall report a runtime error
+
+Adc\_StartGroupConversion shall report a runtime error ADC\_E\_BUSY.⌋ ()
+
+which can not be implicitly stopped, is not in state ADC\_IDLE, the function Adc\_StartGroupConversion shall report a runtime error ADC\_E\_BUSY.⌋ ()
+
+*The conversion of the same group is currently ongoing*
+
+disabled: when called while any of the groups, which can be implicitly stopped, is not in state ADC\_IDLE and not in state ADC\_STREAM\_COMPLETED, the function
+
+runtime error ADC\_E\_BUSY.⌋ ()
+
+*or*
+
+*mode*
+
+*mode* 
+
+*or*
+
+*queue*
+
+ADC\_E\_BUSY.⌋ ()
+
+a runtime error ADC\_E\_BUSY.⌋ ()
+
+*Any conversion is ongoing*
+
+*Any HW trigger is enabled*
+
+*Note: Groups which can be implicitly stopped are:*
+
+disabled : when called while any of the groups, which can not be implicitly stopped, is
+
+*Note: The condition that any group is not in state ADC\_IDLE means in this context:*
+
+65 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00428]** ⌈If the priority mechanism is disabled and the queuing is
+
+ADC\_IDLE and not in state ADC\_STREAM\_COMPLETED, the function Adc\_StartGroupConversion shall report a runtime error ADC\_E\_BUSY.⌋ ()
+
+**[SWS\_Adc\_00294]** ⌈If development error detection for the ADC module is
+
+Adc\_StartGroupConversion shall raise development error ADC\_E\_UNINIT.⌋
+
+Adc\_SetupResultBuffer, the function Adc\_StartGroupConversion shall raise
+
+void Adc\_StopGroupConversion (
+
+Adc\_GroupType Group
+
+*Parameters (in)* Group Numeric ID of requested ADC Channel group.
+
+*Description* Stops the conversion of the requested ADC Channel group.
+
+**[SWS\_Adc\_00424]** ⌈If development error detection for the ADC module is enabled:
+
+enabled:when called prior to initializing the driver, the function
+
+when called prior to initializing the result buffer pointer with function
+
+development error ADC\_E\_BUFFER\_UNINIT.⌋ ()
+
+*Service Name* Adc\_StopGroupConversion
+
+)
+
+<span id="page-64-0"></span>**8.3.5 Adc\_StopGroupConversion**
+
+(SRS\_BSW\_00406)
+
+**[SWS\_Adc\_00368]**⌈
+
+*Service ID [hex]* 0x03
+
+*Parameters (inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+*Available via* Adc.h
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
+
+*Syntax*
+
+enabled: when called while a group, which can be implicitly stopped, is not in state
+
+66 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00385]** ⌈When the ADC Channel Group is in one-shot and softwaretrigger mode, the function Adc\_StopGroupConversion shall stop an ongoing
+
+**[SWS\_Adc\_00437]** ⌈When the ADC Channel Group is in one-shot and softwaretrigger mode, the function Adc\_StopGroupConversion shall remove a start/restart request of the group from the queue, if queuing is enabled and a start/restart request
+
+**[SWS\_Adc\_00386]** ⌈When the ADC Channel Group is in continuous-conversion and software-trigger mode, the function Adc\_StopGroupConversion shall stop an ongoing
+
+**[SWS\_Adc\_00438]** ⌈When the ADC Channel Group is in continuous-conversion and
+
+software-trigger mode, the function Adc\_StopGroupConversion shall remove a start/restart request of the group from the queue, if queuing is enabled and a
+
+**[SWS\_Adc\_00155]**⌈The function Adc\_StopGroupConversion shall automatically
+
+*Groups which are implicitly stopped shall not disable the group notification until* 
+
+**[SWS\_Adc\_00360]** ⌈The function Adc\_StopGroupConversion shall set the group
+
+**[SWS\_Adc\_00283]**⌈The ADC module's environment shall only call the function Adc\_StopGroupConversion for groups configured with trigger source software.⌋
+
+**[SWS\_Adc\_00260]**⌈The function Adc\_StopGroupConversion shall be pre compile
+
+time configurable On/Off by the configuration parameter
+
+AdcEnableStartStopGroupApi.⌋ (SRS\_BSW\_00171)
+
+disable group notification for the requested group.⌋ (SRS\_Adc\_12317)
+
+conversion of the group.⌋ (SRS\_Adc\_12364)
+
+conversion of the group.⌋ (SRS\_Adc\_12364)
+
+start/restart request is stored in the queue.⌋ ()
+
+*Adc\_StopGroupConversion is called.*
+
+status to state ADC\_IDLE.⌋ ()
+
+(SRS\_Adc\_12817)
+
+is stored in the queue.⌋ ()
+
+⌋()
+
+*Note:*
+
+67 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00126]** ⌈If development error detection for the ADC module is enabled:if the group ID is non-existing, the function Adc\_StopGroupConversion shall raise
+
+**[SWS\_Adc\_00164]**⌈If development error detection for the ADC module is enabled:if
+
+ADC\_E\_WRONG\_TRIGG\_SRC and return without any action.⌋ (SRS\_BSW\_00386,
+
+**[SWS\_Adc\_00241]** ⌈When called while the group is in state ADC\_IDLE, the function
+
+*Note: For groups which are implicitly stopped (groups with conversion mode one-shot or groups with linear streaming buffer mode), state is ADC\_STREAM\_COMPLETED until results are accessed with Adc\_ReadGroup or Adc\_GetStreamLastPointer API functions or until group is explicitly stopped by Adc\_StopGroupConversion API.*
+
+**[SWS\_Adc\_00295]**⌈If development error detection for the ADC module is enabled: if called prior to initializing the module, function Adc\_StopGroupConversion shall raise
+
+*All groups which are started with Adc\_StartGroupConversion should also be stopped with Adc\_StopGroupConversion, before they are started again to reset the group status to ADC\_IDLE. Exceptions to this rule are groups which are implicitly stopped because of the selected conversion mode (linear buffer with streaming access mode or one-shot conversion mode with single access).These groups can also be restarted* 
+
+ADC\_E\_IDLE.⌋(SRS\_BSW\_00323, SRS\_BSW\_00386, SRS\_SPAL\_12448)
+
+development error ADC\_E\_UNINIT and return without any action.⌋
+
+*while the group is in state ADC\_STREAM\_COMPLETED.*
+
+Std\_ReturnType Adc\_ReadGroup (
+
+Adc\_ValueGroupType\* DataBufferPtr
+
+Adc\_GroupType Group,
+
+development error ADC\_E\_PARAM\_GROUP and return without any action.⌋
+
+(SRS\_BSW\_00323, SRS\_BSW\_00386, SRS\_SPAL\_12448)
+
+Adc\_StopGroupConversion shall raise development error
+
+Adc\_StopGroupConversion shall report a runtime error
+
+SRS\_SPAL\_12448)
+
+(SRS\_BSW\_00406)
+
+<span id="page-66-0"></span>**8.3.6 Adc\_ReadGroup**
+
+**[SWS\_Adc\_00369]**⌈
+
+*Service ID* 0x04
+
+*Name* Adc\_ReadGroup
+
+)
+
+*Service* 
+
+*Syntax*
+
+*Note:*
+
+the group has a trigger source configured as hardware, function
+
+68 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*[hex]*
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Description*
+
+⌋()
+
+*Available via* Adc.h
+
+*(inout)* None
+
+*Return value* Std\_Return-
+
+Type
+
+conversion results of the requested group.⌋ ()
+
+access mode.⌋ (SRS\_Adc\_12291)
+
+streaming access mode.⌋ (SRS\_Adc\_12291)
+
+*Sync/Async* Synchronous
+
+*(in)* Group Numeric ID of requested ADC channel group.
+
+*(out)* DataBufferPtr ADC results of all channels of the selected group are stored in the data buffer addressed with the pointer.
+
+**[SWS\_Adc\_00075]**⌈The function Adc\_ReadGroup shall read the latest available
+
+**[SWS\_Adc\_00113]**⌈The function Adc\_ReadGroup shall read the raw converted values without further scaling. The read values shall be aligned according the
+
+**[SWS\_Adc\_00122]**⌈If applicable, the function Adc\_ReadGroup shall mask out all information or diagnostic bits provided by the conversion but not belonging to the
+
+(SRS\_SPAL\_12063, SRS\_Adc\_12819, SRS\_Adc\_12292, SRS\_Adc\_12824)
+
+**[SWS\_Adc\_00329]** ⌈Calling function Adc\_ReadGroup while group status is ADC\_STREAM\_COMPLETED shall trigger a state transition to ADC\_BUSY for continuous conversion modes (single access mode or circular streaming buffer mode) and hardware triggered groups in single access mode or circular streaming
+
+**[SWS\_Adc\_00330]** ⌈Calling function Adc\_ReadGroup while group status is ADC\_STREAM\_COMPLETED shall trigger a state transition to ADC\_IDLE for software triggered conversion modes which automatically stop the conversion (streaming buffer with linear access mode or one-shot conversion mode with single access) and for the hardware triggered conversion mode in combination with linear
+
+configuration parameter setting of ADC\_RESULT\_ALIGNMENT.⌋
+
+conversion results themselves.⌋ (SRS\_Adc\_12283, SRS\_Adc\_12819)
+
+E\_OK: results are available and written to the data buffer
+
+Reads the group conversion result of the last completed conversion round of the requested group and stores the channel values starting at the DataBufferPtr address.
+
+The group channel values are stored in ascending channel number order ( in contrast to the storage layout of the result buffer if streaming access is configured).
+
+E\_NOT\_OK: no results are available or development error occured
+
+*Reentrancy* Reentrant
+
+69 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* Enables the hardware trigger for the requested ADC Channel group.
+
+**[SWS\_Adc\_00331]** ⌈Calling function Adc\_ReadGroup while group status is
+
+**[SWS\_Adc\_00359]** ⌈The function Adc\_ReadGroup shall be pre-compile configurable
+
+**[SWS\_Adc\_00388]**⌈When called while the group status is ADC\_IDLE and the group conversion was not started (no results are available from previous conversions), the
+
+**[SWS\_Adc\_00152]**⌈If development error detection for the ADC module is enabled: if the group ID is non-existing, the function Adc\_ReadGroup shall raise development
+
+**[SWS\_Adc\_00296]**⌈If development error detection for the ADC module is enabled: when called prior to initializing the driver, the function Adc\_ReadGroup shall raise
+
+error ADC\_E\_PARAM\_GROUP and return E\_NOT\_OK.⌋ (SRS\_BSW\_00323,
+
+void Adc\_EnableHardwareTrigger (
+
+Adc\_GroupType Group
+
+*Parameters (in)* Group Numeric ID of requested ADC Channel group.
+
+ADC\_COMPLETED shall trigger a state transition to ADC\_BUSY.⌋
+
+function Adc\_ReadGroup shall report a runtime error ADC\_E\_IDLE.⌋ ()
+
+On/Off by the configuration parameter AdcReadGroupApi.⌋ ()
+
+development error ADC\_E\_UNINIT and return E\_NOT\_OK.⌋ ()
+
+SRS\_BSW\_00386, SRS\_SPAL\_12448)
+
+<span id="page-68-0"></span>**8.3.7 Adc\_EnableHardwareTrigger**
+
+*Service Name* Adc\_EnableHardwareTrigger
+
+)
+
+**[SWS\_Adc\_91001]**⌈
+
+*Service ID [hex]* 0x05
+
+*Sync/Async* Asynchronous
+
+*Reentrancy* Reentrant
+
+*Parameters (inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+*Available via* Adc.h
+
+*Syntax*
+
+(SRS\_Adc\_12291)
+
+70 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00114]**⌈The function Adc\_EnableHardwareTrigger shall enable the
+
+*Note: Adc\_EnableHardwareTrigger can only be used for ADC internal trigger sources* 
+
+hardware trigger for the requested ADC Channel group.⌋ (SRS\_Adc\_12823)
+
+**[SWS\_Adc\_00144]** ⌈A group with trigger source hardware, whose trigger was enabled with Adc\_EnableHardwareTrigger, shall execute the group channel
+
+**[SWS\_Adc\_00432]** ⌈The function Adc\_EnableHardwareTrigger shall reset the
+
+**[SWS\_Adc\_00273]** ⌈The ADC module's environment shall guarantee that no concurrent conversions take place on the same HW Unit (happening of different
+
+internal group result buffer pointer, that conversion result storage always starts, after calling Adc\_EnableHardwareTrigger, at the result buffer base address which was
+
+*Note: The reason for SWS\_Adc\_00273 is that the ADC module can only handle one group conversion request per HW Unit at the same time. In case of concurrent HW conversion requests, the HW prioritization mechanism controls the conversion order.* 
+
+**[SWS\_Adc\_00120]** ⌈The ADC module's environment shall only call the function Adc\_EnableHardwareTrigger for groups configured in hardware trigger mode (see
+
+**[SWS\_Adc\_00265]** ⌈The function Adc\_EnableHardwareTrigger shall be pre-compile
+
+**[SWS\_Adc\_00321]** ⌈If the priority mechanism is disabled and queuing disabled: when called while any group with trigger source SW is not in state ADC\_IDLE, the function Adc\_EnableHardwareTrigger shall report a runtime error ADC\_E\_BUSY.⌋ ()
+
+**[SWS\_Adc\_00349]** ⌈If the HW trigger for the group is already enabled, the function
+
+time configurable On/Off by the configuration parameter AdcHwTriggerApi.⌋
+
+Adc\_EnableHardwareTrigger shall report a runtime error ADC\_E\_BUSY.⌋ ()
+
+conversions, whenever a trigger event occurs.⌋ (SRS\_Adc\_12823)
+
+⌋()
+
+*controlled from the ADC hardware.*
+
+configured with Adc\_SetupResultBuffer.⌋ ()
+
+AdcGroupTriggSrc).⌋ (SRS\_BSW\_00171)
+
+(SRS\_BSW\_00171)
+
+hardware triggers at the same time).⌋ (SRS\_Adc\_12823)
+
+71 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+void Adc\_DisableHardwareTrigger (
+
+**[SWS\_Adc\_00353]** ⌈If the maximum number of available hardware triggers is
+
+**[SWS\_Adc\_00128]** ⌈If development error detection for the ADC module is enabled: if the channel group ID is invalid, the function Adc\_EnableHardwareTrigger shall raise
+
+**[SWS\_Adc\_00136]** ⌈If development error detection for the ADC module is enabled: if
+
+ADC\_E\_WRONG\_TRIGG\_SRC and return without any action.⌋ (SRS\_BSW\_00386,
+
+**[SWS\_Adc\_00281]** ⌈If development error detection for the ADC module is enabled: if a HW group is erroneously configured for continuous conversion mode, the function
+
+ADC\_E\_WRONG\_CONV\_MODE and return without any action.⌋ (SRS\_Adc\_12823)
+
+*Note: SW groups configured in continuous conversion mode shall raise development* 
+
+**[SWS\_Adc\_00297]** ⌈If development error detection for the ADC module is enabled: if called prior to initializing the driver, the function Adc\_EnableHardwareTrigger shall
+
+**[SWS\_Adc\_00425]** ⌈If development error detection for the ADC module is enabled:
+
+Adc\_SetupResultBuffer, the function Adc\_EnableHardwareTrigger shall raise
+
+raise development error ADC\_E\_UNINIT and return without any action.⌋
+
+when called prior to initializing the result buffer pointer with function
+
+Adc\_GroupType Group
+
+Adc\_EnableHardwareTrigger shall report a runtime error ADC\_E\_BUSY.⌋ ()
+
+development error ADC\_E\_PARAM\_GROUP and return without any action.⌋
+
+already enabled (device and implementation specific), the function
+
+(SRS\_BSW\_00323, SRS\_BSW\_00386, SRS\_SPAL\_12448)
+
+Adc\_EnableHardwareTrigger shall raise development error
+
+Adc\_EnableHardwareTrigger shall raise development error
+
+*error ADC\_E\_WRONG\_TRIGG\_SRC instead.*
+
+development error ADC\_E\_BUFFER\_UNINIT.⌋ ()
+
+*Service Name* Adc\_DisableHardwareTrigger
+
+)
+
+<span id="page-70-0"></span>**8.3.8 Adc\_DisableHardwareTrigger**
+
+SRS\_SPAL\_12448)
+
+(SRS\_BSW\_00406)
+
+**[SWS\_Adc\_91002]**⌈
+
+*Service ID [hex]* 0x06
+
+*Sync/Async* Asynchronous
+
+*Syntax*
+
+the group is configured for software API trigger mode, the function
+
+72 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Reentrancy* Reentrant
+
+*Parameters (inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+*Available via* Adc.h
+
+SRS\_Adc\_12318, SRS\_Adc\_12364)
+
+AdcGroupTriggSrc).⌋ (SRS\_BSW\_00171)
+
+status to state ADC\_IDLE.⌋ ()
+
+(SRS\_BSW\_00171)
+
+⌋()
+
+enabled.⌋ ()
+
+*Parameters (in)* Group Numeric ID of requested ADC Channel group.
+
+*Description* Disables the hardware trigger for the requested ADC Channel group.
+
+**[SWS\_Adc\_00116]** ⌈The function Adc\_DisableHardwareTrigger shall disable the
+
+**[SWS\_Adc\_00429]** ⌈The function Adc\_DisableHardwareTrigger shall remove any queued start/restart request for the requested ADC Channel group if queuing is
+
+**[SWS\_Adc\_00145]** ⌈The function Adc\_DisableHardwareTrigger shall abort an
+
+**[SWS\_Adc\_00157]** ⌈If enabled, the function Adc\_DisableHardwareTrigger shall disable the notification mechanism for the requested group.⌋ (SRS\_Adc\_12317,
+
+ongoing conversion, if applicable (supported by the hardware).⌋ (SRS\_Adc\_12364)
+
+**[SWS\_Adc\_00361]** ⌈The function Adc\_DisableHardwareTrigger shall set the group
+
+**[SWS\_Adc\_00121]** ⌈The ADC module's environment shall only call the function Adc\_DisableHardwareTrigger for groups configured in hardware trigger mode (see
+
+**[SWS\_Adc\_00266]**⌈The function Adc\_DisableHardwareTrigger shall be pre-compile
+
+**[SWS\_Adc\_00129]** ⌈If development error detection for the ADC module is enabled: if the channel group ID is non-existing, the function Adc\_DisableHardwareTrigger shall raise development error ADC\_E\_PARAM\_GROUP and return without any action.⌋
+
+time configurable On/Off by the configuration parameter AdcHwTriggerApi.⌋
+
+(SRS\_BSW\_00323, SRS\_BSW\_00386, SRS\_SPAL\_12448)
+
+hardware trigger for the requested ADC Channel group.⌋ (SRS\_Adc\_12823)
+
+73 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00137]** ⌈If development error detection for the ADC module is enabled: if
+
+ADC\_E\_WRONG\_TRIGG\_SRC and return without any action.⌋ (SRS\_BSW\_00386,
+
+**[SWS\_Adc\_00282]** ⌈If development error detection for the ADC module is enabled:if a HW group is erroneously configured for continuous conversion mode, the function
+
+ADC\_E\_WRONG\_CONV\_MODE and return without any action.⌋ (SRS\_Adc\_12823)
+
+*Note: SW groups configured in continuous conversion mode shall raise development* 
+
+Adc\_EnableHardwareTrigger), the function Adc\_DisableHardwareTrigger shall report
+
+**[SWS\_Adc\_00298]** ⌈If development error detection for the ADC module is enabled: if called prior to initializing the ADC module, Adc\_DisableHardwareTrigger shall raise
+
+*All groups which are enabled with Adc\_EnableHardwareTrigger should also be disabled with Adc\_DisableHardwareTrigger, before they are enabled again, even if they are implicitly stopped because of the selected conversion mode (streaming* 
+
+void Adc\_EnableGroupNotification (
+
+Adc\_GroupType Group
+
+*Parameters (in)* Group Numeric ID of requested ADC Channel group.
+
+**[SWS\_Adc\_00304]** ⌈If the group is not enabled (with a previous call of
+
+development error ADC\_E\_UNINIT and return without any action.⌋
+
+the group is configured for software API trigger mode, the function
+
+Adc\_DisableHardwareTrigger shall raise development error
+
+Adc\_DisableHardwareTrigger shall raise development error
+
+*error ADC\_E\_WRONG\_TRIGG\_SRC instead.*
+
+a runtime error ADC\_E\_IDLE.⌋ ()
+
+*buffer with linear access mode).*
+
+<span id="page-72-0"></span>**8.3.9 Adc\_EnableGroupNotification**
+
+*Service Name* Adc\_EnableGroupNotification
+
+)
+
+(SRS\_BSW\_00406)
+
+**[SWS\_Adc\_91003]**⌈
+
+*Service ID [hex]* 0x07
+
+*Parameters (inout)* None
+
+*Sync/Async* Asynchronous
+
+*Reentrancy* Reentrant
+
+*Note:*
+
+*Syntax*
+
+SRS\_SPAL\_12448)
+
+74 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+void Adc\_DisableGroupNotification (
+
+*Description* Enables the notification mechanism for the requested ADC Channel group.
+
+**[SWS\_Adc\_00057]** ⌈The function Adc\_EnableGroupNotification shall enable the
+
+notification mechanism for the requested ADC Channel group.⌋ (SRS\_SPAL\_00157,
+
+**[SWS\_Adc\_00100]** ⌈The function Adc\_EnableGroupNotification shall be pre-compile
+
+**[SWS\_Adc\_00130]** ⌈If development error detection for the ADC module is enabled: if the channel group ID is non-existing, the function Adc\_EnableGroupNotification shall raise development error ADC\_E\_PARAM\_GROUP and return without any action.⌋
+
+**[SWS\_Adc\_00165]** ⌈If development error detection for the ADC module is enabled: if
+
+**[SWS\_Adc\_00299]** ⌈If development error detection for the ADC module is enabled: if called prior to initializing the ADC module, Adc\_EnableGroupNotification shall raise
+
+ADC\_E\_NOTIF\_CAPABILITY and return without any action.⌋ (SRS\_BSW\_00386,
+
+time configurable On/Off by the configuration parameter AdcGrpNotifCapability.⌋
+
+(SRS\_BSW\_00323, SRS\_BSW\_00386, SRS\_SPAL\_12448, )
+
+the group notification function pointer is NULL, the function Adc\_EnableGroupNotification shall raise development error
+
+development error ADC\_E\_UNINIT and return without any action.⌋
+
+Adc\_GroupType Group
+
+*Parameters (out)* None
+
+*Return value* None
+
+*Available via* Adc.h
+
+SRS\_Adc\_12318)
+
+(SRS\_Adc\_12447)
+
+SRS\_SPAL\_12448)
+
+(SRS\_BSW\_00406)
+
+**[SWS\_Adc\_91004]**⌈
+
+*Service ID [hex]* 0x08
+
+*Syntax*
+
+<span id="page-73-0"></span>**8.3.10 Adc\_DisableGroupNotification**
+
+*Service Name* Adc\_DisableGroupNotification
+
+)
+
+75 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Sync/Async* Asynchronous
+
+*Parameters (in)* Group Numeric ID of requested ADC Channel group.
+
+*Description* Disables the notification mechanism for the requested ADC Channel group.
+
+**[SWS\_Adc\_00058]** ⌈The function Adc\_DisableGroupNotification shall disable the
+
+**[SWS\_Adc\_00101]** ⌈The function Adc\_DisableGroupNotification shall be pre-
+
+compile time configurable On/Off by the configuration parameter
+
+(SRS\_BSW\_00323, SRS\_BSW\_00386,SRS\_SPAL\_12448)
+
+the group notification function pointer is NULL, the function Adc\_DisableGroupNotification shall raise development error
+
+development error ADC\_E\_UNINIT and return without any action.⌋
+
+AdcGrpNotifCapability⌋(SRS\_Adc\_12447)
+
+notification mechanism for the requested ADC Channel group.⌋ (SRS\_SPAL\_00157,
+
+**[SWS\_Adc\_00131]** ⌈If development error detection for the ADC module is enabled: if the channel group ID is non-existing, the function Adc\_DisableGroupNotification shall
+
+**[SWS\_Adc\_00166]** ⌈If development error detection for the ADC module is enabled: if
+
+**[SWS\_Adc\_00300]** ⌈If development error detection for the ADC module is enabled: if called prior to initializing the ADC module, Adc\_DisableGroupNotification shall raise
+
+raise development error ADC\_E\_PARAM\_GROUP and return without any action.⌋
+
+ADC\_E\_NOTIF\_CAPABILITY and return without any action.⌋ (SRS\_BSW\_00386,
+
+*Reentrancy* Reentrant
+
+*Parameters (inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+*Available via* Adc.h
+
+SRS\_Adc\_12318)
+
+SRS\_SPAL\_12448)
+
+(SRS\_BSW\_00406)
+
+**[SWS\_Adc\_00374]**⌈
+
+<span id="page-74-0"></span>**8.3.11 Adc\_GetGroupStatus**
+
+*Service Name* Adc\_GetGroupStatus
+
+76 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+Adc\_GetGroupStatus is called after calling Adc\_ReadGroup (group was in state
+
+Adc\_StatusType Adc\_GetGroupStatus (
+
+*Parameters (in)* Group Numeric ID of requested ADC Channel group.
+
+*Return value* Adc\_StatusType Conversion status for the requested group.
+
+*Description* Returns the conversion status of the requested ADC Channel group.
+
+[**SWS\_Adc\_00220]**⌈The function Adc\_GetGroupStatus shall return the conversion
+
+**[SWS\_Adc\_00221]** ⌈The function Adc\_GetGroupStatus shall return ADC\_IDLE: If Adc\_GetGroupStatus is called before the conversion of the requested group
+
+In continuous group conversion mode with linear streaming access mode: If
+
+In continuous group conversion mode with linear streaming access mode: If
+
+In one-shot SW conversion mode: If Adc\_GetGroupStatus is called after calling
+
+In one-shot SW conversion mode: If Adc\_GetGroupStatus is called after calling
+
+For groups with trigger source hardware: If Adc\_GetGroupStatus is called after
+
+ For groups with trigger source hardware and linear streaming access mode: If Adc\_GetGroupStatus is called after calling Adc\_GetStreamLastPointer (group
+
+For groups with trigger source hardware and linear streaming access mode: If
+
+For groups with trigger source software: If Adc\_GetGroupStatus is called after the
+
+Adc\_GetGroupStatus is called after calling Adc\_GetStreamLastPointer (group
+
+Adc\_GetGroupStatus is called after calling Adc\_ReadGroup (group was in state
+
+status of the requested ADC Channel group.⌋ (SRS\_Adc\_12291)
+
+conversion was stopped with Adc\_StopGroupConversion
+
+was in state ADC\_STREAM\_COMPLETED while calling
+
+was in state ADC\_STREAM\_COMPLETED while calling
+
+ADC\_STREAM\_COMPLETED while calling Adc\_ReadGroup).
+
+Adc\_GroupType Group
+
+)
+
+*Service ID [hex]* 0x09
+
+*Parameters (inout)* None
+
+*Parameters (out)* None
+
+*Available via* Adc.h
+
+has been started
+
+Adc\_GetStreamLastPointer).
+
+Adc\_GetStreamLastPointer.
+
+Adc\_GetStreamLastPointer).
+
+calling Adc\_DisableHardwareTrigger
+
+Adc\_ReadGroup.
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
+
+*Syntax*
+
+77 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+ADC\_STREAM\_COMPLETED while calling Adc\_ReadGroup). ⌋
+
+(SRS\_BSW\_00335, SRS\_Adc\_12291)
+
+78 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+If it is called after a conversion round (not the final one) of the requested group
+
+ If it is called in single access mode after one conversion round is completed. If it is called in streaming access mode after the number of conversion rounds of the requested group have been finished, to fill the streaming buffer completely.
+
+**[SWS\_Adc\_00222]**⌈The function Adc\_GetGroupStatus shall return ADC\_BUSY: If it is called while the first conversion round of the requested group is still ongoing
+
+Once Adc\_StartGroupConversion is called for group with SW trigger source.
+
+ In continuous group conversion mode with circular streaming access mode: If Adc\_GetGroupStatus is called after calling Adc\_GetStreamLastPointer In continuous group conversion mode with circular streaming access mode If
+
+In continuous group conversion mode with linear streaming access mode: If
+
+Adc\_GetGroupStatus is called after calling Adc\_GetStreamLastPointer.
+
+If Adc\_GetGroupStatus is called after calling Adc\_GetStreamLastPointer.
+
+If Adc\_GetGroupStatus is called after calling Adc\_GetStreamLastPointer
+
+In one-shot HW conversion mode and circular streaming access mode:
+
+In one-shot HW conversion mode and circular streaming access mode:
+
+In one-shot HW conversion mode and linear streaming access mode:
+
+In one-shot HW conversion mode and linear streaming access mode:
+
+ If Adc\_GetGroupStatus is called after calling Adc\_ReadGroup (group was in state ADC\_COMPLETED while calling Adc\_ReadGroup).⌋
+
+**[SWS\_Adc\_00224]** ⌈The function Adc\_GetGroupStatus shall return
+
+has been finished.⌋ (SRS\_BSW\_00335, SRS\_Adc\_12291)
+
+**[SWS\_Adc\_00325]** ⌈The function Adc\_GetGroupStatus shall return
+
+Adc\_GetGroupStatus is called after calling Adc\_GetStreamLastPointer (group was in state ADC\_COMPLETED while calling Adc\_GetStreamLastPointer). In continuous group conversion mode with linear streaming access mode: If
+
+Adc\_GetGroupStatus is called after calling Adc\_ReadGroup (group was in state
+
+Adc\_GetGroupStatus is called after calling Adc\_GetStreamLastPointer
+
+Once trigger is enabled for group with HW trigger source.
+
+In continuous group conversion mode with single access mode: If
+
+ In continuous group conversion mode with single access mode: If Adc\_GetGroupStatus is called after calling Adc\_ReadGroup.
+
+Adc\_GetGroupStatus is called after calling Adc\_ReadGroup.
+
+ADC\_COMPLETED while calling Adc\_ReadGroup).
+
+In one-shot HW conversion mode and single access mode: If
+
+ In one-shot HW conversion mode and single access mode: If Adc\_GetGroupStatus is called after calling Adc\_ReadGroup.
+
+If Adc\_GetGroupStatus is called after calling Adc\_ReadGroup.
+
+(group was in state ADC\_COMPLETED while calling
+
+Adc\_GetStreamLastPointer).
+
+ADC\_COMPLETED:
+
+ADC\_STREAM\_COMPLETED:
+
+(SRS\_BSW\_00335, SRS\_Adc\_12291)
+
+(continuous conversion mode).
+
+79 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*(in)* Group Numeric ID of requested ADC Channel group.
+
+**[SWS\_Adc\_00226]** ⌈The function Adc\_GetGroupStatus shall provide atomic access
+
+**[SWS\_Adc\_00305]** ⌈To guarantee consistent returned values, it is assumed that
+
+**[SWS\_Adc\_00225]** ⌈If development error detection for the ADC module is enabled: if the channel group ID is non-existing, the function Adc\_GetGroupStatus shall raise development error ADC\_E\_PARAM\_GROUP and return ADC\_IDLE without any
+
+**[SWS\_Adc\_00301]** ⌈If development error detection for the ADC module is enabled: if
+
+**[SWS\_Adc\_00436]** ⌈In case of an aborted/suspended group, the state of the queued
+
+Adc\_StreamNumSampleType Adc\_GetStreamLastPointer (
+
+Adc\_ValueGroupType\*\* PtrToSamplePtr
+
+*(out)* PtrToSamplePtr Pointer to result buffer pointer.
+
+group remains the same as it was before the group was aborted/suspended.⌋ ()
+
+to the status data by the use of atomic instructions.⌋ (SRS\_Adc\_12291)
+
+ADC group conversion is always started (or enabled in case of HW group)
+
+action.⌋ (SRS\_BSW\_00323, SRS\_BSW\_00386, SRS\_SPAL\_12448)
+
+called prior to initializing the ADC module, Adc\_GetGroupStatus shall raise development error ADC\_E\_UNINIT and return ADC\_IDLE without any action.⌋
+
+successfully by SW before status polling begins.⌋ ()
+
+⌋ (SRS\_Adc\_12291)
+
+(SRS\_BSW\_00406)
+
+**[SWS\_Adc\_00375]**⌈
+
+*Service* 
+
+*Syntax*
+
+*Service ID* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*(inout)* None
+
+*[hex]* 0x0b
+
+<span id="page-78-0"></span>**8.3.12 Adc\_GetStreamLastPointer**
+
+*Name* Adc\_GetStreamLastPointer
+
+)
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
+
+Adc\_GroupType Group,
+
+.
+
+80 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00326]** ⌈Calling function Adc\_GetStreamLastPointer while group status is ADC\_STREAM\_COMPLETED shall trigger a state transition to ADC\_BUSY for continuous conversion modes (single access mode or circular streaming buffer mode) and hardware triggered groups in single access mode or circular streaming
+
+*Return value* Adc\_StreamNumSampleType Number of valid samples per channel.
+
+Returns the number of valid samples per channel, stored in the result buffer. Reads a pointer, pointing to a position in the group result buffer. With the pointer position, the
+
+results of all group channels of the last completed conversion round can be accessed. With the pointer and the return value, all valid group conversion results can be accessed (the user has to take the layout of the result buffer into account).
+
+**[SWS\_Adc\_00214]** ⌈The function Adc\_GetStreamLastPointer shall set the pointer, passed as parameter (PtrToSamplePtr) to point in the ADC result buffer to the latest
+
+**[SWS\_Adc\_00418]**⌈All values which the ADC driver stores in the ADC result buffer,
+
+**[SWS\_Adc\_00387]**⌈The function Adc\_GetStreamLastPointer shall return the number
+
+*Note: The return value is 1 for groups with single access mode configuration, if valid* 
+
+conversion of the group is in progress), the function Adc\_GetStreamLastPointer shall
+
+are left without further scaling and shall be aligned according the configuration
+
+*Note: Valid samples are in the ADC result buffer when the group is in state ADC\_COMPLETED or ADC\_STREAM\_COMPLETED. In state ADC\_BUSY or* 
+
+**[SWS\_Adc\_00216]** ⌈When called while the group status is ADC\_BUSY (a
+
+**[SWS\_Adc\_00219]** ⌈The ADC module's environment shall guarantee the consistency of the data that has been read by checking the return value of
+
+Adc\_GetGroupStatus.⌋ (SRS\_Adc\_12291, SRS\_Adc\_12802)
+
+set the pointer, passed as parameter (PtrToSamplePtr), to NULL and return 0.⌋
+
+result of the first group channel of the last completed conversion round.⌋
+
+*Description*
+
+⌋()
+
+*Available via* Adc.h
+
+(SRS\_Adc\_12292, SRS\_Adc\_12802)
+
+*ADC\_IDLE the value 0 is returned.* 
+
+*Note: See also SWS\_Adc\_00140.*
+
+access mode.⌋ (SRS\_Adc\_12291)
+
+(SRS\_Adc\_12802)
+
+*samples are stored in the ADC result buffer.* 
+
+parameter setting of ADC\_RESULT\_ALIGNMENT.⌋ ()
+
+of valid samples per channel, stored in the ADC result buffer.⌋ ()
+
+81 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Parameters (out)* versioninfo Pointer to where to store the version information of this module.
+
+**[SWS\_Adc\_00327]** ⌈Calling function Adc\_GetStreamLastPointer while group status is ADC\_STREAM\_COMPLETED shall trigger a state transition to ADC\_IDLE for software conversion modes which automatically stop the conversion (streaming buffer with linear access mode or one-shot conversion mode with single access) and for the hardware triggered conversion mode in combination with linear streaming
+
+**[SWS\_Adc\_00328]** ⌈Calling function Adc\_GetStreamLastPointer while group status
+
+**[SWS\_Adc\_00215]** ⌈When called while the group status is ADC\_IDLE and the group conversion was not started (no results are available from previous conversions) , the
+
+**[SWS\_Adc\_00218]** ⌈If development error detection for the ADC moduleis enabled: if
+
+**[SWS\_Adc\_00302]** ⌈If development error detection for the ADC moduleis enabled:if called prior to initializing the driver, the function Adc\_GetStreamLastPointer shall raise development error ADC\_E\_UNINIT, set the pointer, passed as parameter
+
+function Adc\_GetStreamLastPointer shall report a runtime error ADC\_E\_IDLE.⌋
+
+the group ID is non-existent, the function Adc\_GetStreamLastPointer shall raise development error ADC\_E\_PARAM\_GROUP, set the pointer, passed as parameter
+
+is ADC\_COMPLETED shall trigger a state transition to ADC\_BUSY.⌋
+
+(PtrToSamplePtr), to NULL and return 0 without any further action.⌋
+
+(PtrToSamplePtr), to NULL and return 0 without any further action.⌋
+
+void Adc\_GetVersionInfo (
+
+Std\_VersionInfoType\* versioninfo
+
+access mode.⌋ (SRS\_Adc\_12291)
+
+(SRS\_Adc\_12291)
+
+(SRS\_BSW\_00386)
+
+(SRS\_BSW\_00406)
+
+**[SWS\_Adc\_00376]**⌈
+
+*Service ID [hex]* 0x0a
+
+*Parameters (in)* None
+
+*Parameters (inout)* None
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Reentrant
+
+*Syntax*
+
+<span id="page-80-0"></span>**8.3.13 Adc\_GetVersionInfo**
+
+*Service Name* Adc\_GetVersionInfo
+
+)
+
+82 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* This API configures the Adc module so that it enters the already prepared power state, chosen between a predefined set of configured ones.
+
+If the API returns E\_OK: ADC\_SERVICE\_ACCEPTED: Power state
+
+If the API returns E\_NOT\_OK: ADC\_NOT\_INIT: ADC Module not initialized. ADC\_SEQUENCE\_ERROR: wrong API call sequence. ADC\_ HW\_FAILURE: the HW module has a failure which prevents it to enter
+
+*Return value* None
+
+*Available via* Adc.h
+
+<span id="page-81-0"></span>**8.3.14 Adc\_SetPowerState**
+
+*Name* Adc\_SetPowerState
+
+)
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+**[SWS\_Adc\_00475]**⌈
+
+⌋()
+
+fails.⌋ ()
+
+*Service* 
+
+*Syntax*
+
+*Service ID* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Return value*
+
+⌋()
+
+*[hex]* 0x10
+
+*(in)* None
+
+*(inout)* None
+
+*(out)* Result
+
+*Available via* Adc.h
+
+**[SWS\_Adc\_00481]** 
+
+Std\_- Return-Type
+
+*Description* Returns the version information of this module.
+
+Std\_ReturnType Adc\_SetPowerState (
+
+change executed.
+
+the required power state.
+
+E\_OK: Power Mode changed E\_NOT\_OK: request rejected
+
+Adc\_PowerStateRequestResultType\* Result
+
+**[SWS\_Adc\_00458]**⌈If development error detection for the ADC module is enabled: The function Adc\_GetVersionInfo shall check the parameter versioninfo for not being NULL and shall raise the development error ADC\_E\_PARAM\_POINTER if the check
+
+83 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+⌈The API configures the HW in order to enter the previously prepared Power State. All preliminary actions to enable this transition (e.g. setting all channels in IDLE status, de-registering of all notifications and so on) must already have been taken by
+
+requested power state is not reachable starting from the current one, no intermediate
+
+⌈In case the target power state is the same as the current one, no action is executed
+
+⌈In case the normal Power State is requested, the API shall refer to the necessary
+
+No separate container or hard coded data shall be used for the normal (i.e. full) power mode, in order to avoid misalignments between initialization parameters used
+
+be executed in the context of this API (i.e. the API cannot be used to apply a completely new configuration to the Adc module). Any other re-configuration not
+
+⌈For the other power states, only power state transition specific reconfigurations shall
+
+⌈The API shall refer to the configuration container related to the required Power State
+
+in order to derive some specific features of the state (e.g support of Power States).⌋()
+
+The API shall report the DET error **ADC\_E\_UNINIT** in case this API is called before
+
+⌈The API shall report a runtime error **ADC\_E\_NOT\_DISENGAGED** in case this API is called when one or more HW channels (where applicable) are in a state different
+
+then IDLE (or similar non-operational states) and/or there are still notification
+
+The API shall not execute preliminary, implicit power state changes (i.e. if a
+
+power state change shall be executed and the request shall be rejected)
+
+the responsible SWCs (e.g. IoHwAbs).
+
+and the API returns immediately with an E\_OK result.
+
+during the init phase and during a power state change.
+
+⌈In case development error reporting is activated:
+
+parameters contained in the same containers used by Adc\_Init.
+
+strictly related to the power state transition shall not take place.⌋()
+
+**[SWS\_Adc\_00482]**
+
+**[SWS\_Adc\_00483]** 
+
+**[SWS\_Adc\_00484]**
+
+**[SWS\_Adc\_00485]**
+
+**[SWS\_Adc\_00486]**
+
+**[SWS\_Adc\_00487]**
+
+⌋()
+
+⌋()
+
+having initialized the HW unit.
+
+registered for the HW module channels.
+
+⌋()
+
+84 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+power mode was returned.
+
+E\_OK: Mode could be read E\_NOT\_OK: Service is rejected
+
+parameter
+
+not initialized.
+
+The current power mode of the ADC HW Unit is returned in this
+
+If the API returns E\_OK: ADC\_SERVICE\_ACCEPTED: Current
+
+If the API returns E\_NOT\_OK: ADC\_NOT\_INIT: ADC Module
+
+**[SWS\_Adc\_00488]** 
+
+**[SWS\_Adc\_00489]** 
+
+**[SWS\_Adc\_00490]**
+
+**[SWS\_Adc\_00476]**⌈
+
+*Service ID [hex]* 0x11
+
+*Parameters (in)* None
+
+*(inout)* None
+
+*Return value* Std\_Return-
+
+*Parameters* 
+
+*Parameters* 
+
+*(out)*
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+⌋()
+
+state.
+
+⌋()
+
+⌋()
+
+*Syntax*
+
+support low power states at all.
+
+⌈In case development error reporting is activated:
+
+⌈In case development error reporting is activated:
+
+of the API Adc\_PreparePowerState().
+
+<span id="page-83-0"></span>**8.3.15 Adc\_GetCurrentPowerState**
+
+)
+
+*Service Name* Adc\_GetCurrentPowerState
+
+CurrentPower
+
+State
+
+Result
+
+Type
+
+The API shall report the DET error **ADC\_E\_POWER\_STATE\_NOT\_SUPPORTED** in case this API is called with an unsupported power state or the peripheral does not
+
+⌈The API shall report a runtime error **ADC\_E\_TRANSITION\_NOT\_POSSIBLE** in case the requested power state cannot be directly reached from the current power
+
+The API shall report the DET error **ADC\_E\_PERIPHERAL\_NOT\_PREPARED** in case the HW unit has not been previously prepared for the target power state by use
+
+> Std\_ReturnType Adc\_GetCurrentPowerState ( Adc\_PowerStateType\* CurrentPowerState, Adc\_PowerStateRequestResultType\* Result
+
+85 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+power mode was returned.
+
+E\_OK: Mode could be read E\_NOT\_OK: Service is rejected
+
+The Target power mode of the ADC HW Unit is returned in this
+
+If the API returns E\_OK: ADC\_SERVICE\_ACCEPTED:Target
+
+If the API returns E\_NOT\_OK: ADC\_NOT\_INIT: ADC Module
+
+*Description* This API returns the current power state of the ADC HW unit.
+
+The API shall report the DET error **ADC\_E\_UNINIT** in case this API is called before
+
+Std\_ReturnType Adc\_GetTargetPowerState ( Adc\_PowerStateType\* TargetPowerState, Adc\_PowerStateRequestResultType\* Result
+
+parameter
+
+not initialized.
+
+*Description* This API returns the Target power state of the ADC HW unit.
+
+⌈In case development error reporting is activated:
+
+*Available via* Adc.h
+
+[**SWS\_Adc\_00491]**
+
+**[SWS\_Adc\_00477]**⌈
+
+*Service ID [hex]* 0x12
+
+*Parameters (in)* None
+
+*(inout)* None
+
+*Return value* Std\_Return-
+
+*Available via* Adc.h
+
+*Parameters* 
+
+*Parameters* 
+
+*(out)*
+
+⌋()
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+having initialized the HW unit.
+
+<span id="page-84-0"></span>**8.3.16 Adc\_GetTargetPowerState**
+
+)
+
+*Service Name* Adc\_GetTargetPowerState
+
+TargetPower
+
+State
+
+Result
+
+Type
+
+⌋()
+
+⌋()
+
+*Syntax*
+
+86 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+⌈The API returns the requested power state of the HW unit. This shall coincide with
+
+The API shall report the DET error **ADC\_E\_UNINIT** in case this API is called before
+
+The API is considered to always succeed except in case of HW failures.
+
+Std\_ReturnType Adc\_PreparePowerState (
+
+Adc\_PowerStateRequestResultType\* Result
+
+State The target power state intended to be attained
+
+power state preparation was started.
+
+E\_OK: Preparation process started E\_NOT\_OK: Service is rejected
+
+*Description* This API starts the needed process to allow the ADC HW module to enter the
+
+If the API returns E\_OK: ADC\_SERVICE\_ACCEPTED: ADC Module
+
+initialized. ADC\_SEQUENCE\_ERROR: wrong API call sequence (Current Power State = Target Power State). ADC\_POWER\_STATE\_NOT\_SUPP: ADC Module does not support the requested power state. ADC\_TRANS\_ NOT\_POSSIBLE: ADC Module cannot transition directly from the current power state to the requested power state or the HW peripheral is still
+
+If the API returns E\_NOT\_OK: ADC\_NOT\_INIT: ADC Module not
+
+Adc\_PowerStateType PowerState,
+
+**[SWS\_Adc\_00492**]
+
+**[SWS\_Adc\_00493]**
+
+**[SWS\_Adc\_00478]**⌈
+
+having initialized the HW unit.
+
+<span id="page-85-0"></span>**8.3.17 Adc\_PreparePowerState**
+
+*Name* Adc\_PreparePowerState
+
+)
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+Power
+
+Std\_- Return-Type
+
+busy.
+
+⌋()
+
+⌋()
+
+*Service* 
+
+*Syntax*
+
+*Service ID* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Parameters* 
+
+*Return value*
+
+*(inout)* None
+
+*(out)* Result
+
+*(in)*
+
+*[hex]* 0x13
+
+the current power state if no transition is ongoing.
+
+⌈In case development error reporting is activated:
+
+87 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+All asynchronous operation, needed to reach the target power state, can be executed
+
+in background in the context of Adc\_Main\_PowerTransitionManager.
+
+requested power state.
+
+whether to use the periphery or not is in his responsibility.
+
+and the API returns immediately with an E\_OK result.
+
+⌈In case development error reporting is activated:
+
+⌈In case development error reporting is activated:
+
+does not support low power states at all.
+
+The responsibility of the preconditions is left to the environment.
+
+⌈This API initiates all actions needed to enable a HW module to enter the target
+
+The possibility to operate the periphery depends on the power state and the HW features. These properties should be known to the integrator and the decision
+
+⌈In case the target power state is the same as the current one, no action is executed
+
+The API shall report the DET error **ADC\_E\_UNINIT** in case this API is called before
+
+The API shall report the DET error **ADC\_E\_POWER\_STATE\_NOT\_SUPPORTED** in case this API is called with an unsupported power state is requested or the peripheral
+
+⌈The API shall report a runtime error **ADC\_E\_TRANSITION\_NOT\_POSSIBLE** in case the requested power state cannot be directly reached from the current power
+
+*Available via* Adc.h
+
+**[SWS\_Adc\_00494**]
+
+**[SWS\_Adc\_00495**]
+
+**[SWS\_Adc\_00496]**
+
+**[SWS\_Adc\_00497]** 
+
+**[SWS\_Adc\_00498]**
+
+having initialized the HW unit.
+
+power state.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+state.
+
+88 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+⌈In case the ADC module is not initialized, this function shall simply return without any further elaboration. This is needed to avoid to elaborate uninitialized variables.
+
+Since the ADC Driver is a module on the lowest architectural layer it doesn't provide
+
+<span id="page-87-0"></span>**8.4 Call-back Notifications**
+
+<span id="page-87-1"></span>**8.5 Scheduled functions**
+
+**[SWS\_Adc\_00479]**⌈
+
+*Service* 
+
+*Syntax*
+
+*Service ID* 
+
+*Description*
+
+⌋()
+
+⌋()
+
+⌋**()**
+
+*[hex]* 0x14
+
+*Available via* SchM\_Adc.h
+
+**[SWS\_Adc\_00499]**
+
+**[SWS\_Adc\_00500]**
+
+**[SWS\_Adc\_00501]**
+
+**[SWS\_Adc\_00502]**
+
+any call-back functions for lower layer modules.
+
+<span id="page-87-2"></span>**8.5.1 Adc\_Main\_PowerTransitionManager**
+
+*Name* Adc\_Main\_PowerTransitionManager
+
+transition requested by Adc\_PreparePowerState().
+
+ void )
+
+void Adc\_Main\_PowerTransitionManager (
+
+⌈This API executes any non-immediate action needed to finalize a power state
+
+⌈The rate of scheduling shall be defined by Adc MainSchedulePeriod and shall be variable, as the function only needs to be called if a transition has been requested
+
+⌈This API shall also issue callback notifications to the eventually registered users
+
+(IoHwAbs) as configured, only in case the asynch mode is chosen.⌋()
+
+This API is cyclically called and supervises the power state transitions, checking for the readiness of the module and issuing the callbacks IoHwAb\_Adc\_NotifyReadyFor PowerState<Mode> (see AdcPowerStateReadyCbkRef configuration parameter).
+
+89 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+No DET error shall be entered, because this condition can easily be verified during
+
+Rationale: during the startup phase it can happen that the OS already schedules tasks, which call main functions, while some modules are not initialised yet. This is no real error condition, although need handling, i.e. returning without execution.
+
+implementation of this API is optional, meaning that if the HW allows for other ways
+
+to deliver notification and watch the transition state the implementation of this
+
+the startup phase (tasks started before the initialization is complete).
+
+Although the transition state monitoring functionality is mandatory, the
+
+function can be skipped.
+
+90 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Note: The notification functions IoHwAb\_Adc\_Notification\_<GroupID>run in interrupt* 
+
+*context. It's the responsibility of the user to keep the code of these functions* 
+
+<span id="page-89-0"></span>**8.6 Expected Interfaces**
+
+<span id="page-89-1"></span>**8.6.1 Mandatory Interfaces**
+
+[**SWS\_Adc\_00530**]⌈**[]**⌈
+
+*API Function Header* 
+
+<span id="page-89-2"></span>**8.6.2 Optional Interfaces**
+
+the module.
+
+Det\_Report-
+
+of the module.
+
+**[SWS\_Adc\_00377]**⌈
+
+**[SWS\_Adc\_00078]**
+
+<span id="page-89-3"></span>**8.6.3 Configurable interfaces**
+
+⌋()⌋(
+
+⌋()
+
+In this chapter all interfaces required from other modules are listed.
+
+*File Description*
+
+*API Function Header File Description*
+
+interfaces are not fixed because they are configurable.
+
+associated notification function.⌋ (SRS\_SPAL\_12129)
+
+This chapter defines all interfaces which are required to fulfill a core functionality of
+
+RuntimeError Det.h Service to report runtime errors. If a callout has been configured then this callout shall be called.
+
+This chapter defines all interfaces which are required to fulfill an optional functionality
+
+In this chapter all interfaces are listed where the target function could be configured.
+
+⌈The ADC module's ISR´s, providing the "conversion completed events", shall be responsible for resetting the interrupt flags (if needed by hardware) and calling the
+
+The target function is usually a call-back function. The names of this kind of
+
+Det\_ReportError Det.h Service to report development errors.
+
+91 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*reasonably short. The names of the group notification functions are configurable (see* 
+
+void IoHwAb\_AdcNotification<#groupID> (
+
+*Description* Will be called by the ADC Driver when a group conversion is completed for
+
+⌈The ADC Driver shall support an individual notification per ADC Channel group (if capability is configured) that is called whenever the conversion for all channels of that
+
+group is completed.⌋ (SRS\_SPAL\_00157, SRS\_Adc\_12447, SRS\_Adc\_12317)
+
+⌈When the notification mechanism is disabled, the ADC module shall send no
+
+for events that occurred while notifications have been disabled.⌋ ()
+
+a function pointer or a NULL pointer.⌋ (SRS\_SPAL\_12056)
+
+⌈When the notifications are re-enabled, the ADC module shall not send notifications
+
+⌈For every group, a particular notification call-back has to be configured. This can be
+
+**8.6.3.1 IoHwAb\_Adc\_Notification<#groupID>**
+
+*Service Name* IoHwAb\_AdcNotification<#groupID>
+
+group <#groupID>.
+
+⌋(SRS\_BSW\_00359, SRS\_BSW\_00360, SRS\_SPAL\_00157)
+
+ void )
+
+*ADC402).*
+
+*Syntax*
+
+*Parameters* 
+
+**[SWS\_Adc\_00082]**⌈
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+*Available via* IoHwAb\_Adc.h
+
+notification.⌋ (SRS\_SPAL\_00157)
+
+*Parameters (in)* None
+
+*(inout)* None
+
+*Parameters (out)* None
+
+*Return value* None
+
+**[SWS\_Adc\_00104]**
+
+**[SWS\_Adc\_00083]**
+
+**[SWS\_Adc\_00416]** 
+
+**[SWS\_Adc\_00084]**
+
+**[SWS\_Adc\_00080]**
+
+92 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+⌈If for a notification call-back the NULL pointer is configured, no call-back shall be
+
+functions within the configuration structure.For all available channel groups, call-back
+
+void IoHwAb\_Adc\_NotifyReadyForPowerState<#Mode> (
+
+*Description* The API shall be invoked by the ADC Driver when the requested power state
+
+This interface provided by CDD or IoHwAbs controlling the peripheral is needed if at
+
+There shall be one such a callback for each power mode in which the ADC has to change power state. It is possible to have the same power state for different power
+
+least one MCAL driver is configured for providing power mode control APIs.
+
+modes, but only one power state for a given power mode.
+
+preparation for mode <#Mode> is completed.
+
+⌈The call-back notifications shall be configurable as pointers to user defined
+
+functions have to be declared during the configuration phase of the module.
+
+**8.6.3.2 IoHwAb\_Adc\_NotifyReadyForPowerState<#Mode>**
+
+*Service Name* IoHwAb\_Adc\_NotifyReadyForPowerState<#Mode>
+
+ void )
+
+executed.⌋ (SRS\_SPAL\_12056)
+
+**[SWS\_Adc\_00085]**
+
+⌋ (SRS\_SPAL\_12056)
+
+**[SWS\_Adc\_00480]**⌈
+
+*Sync/Async* Synchronous
+
+*Reentrancy* Non Reentrant
+
+*Parameters (in)* None
+
+*(inout)* None
+
+*(out)* None
+
+*Return value* None
+
+*Available via* IoHwAb\_Adc.h
+
+*Parameters* 
+
+*Parameters* 
+
+⌋()
+
+*Syntax*
+
+«module» Adc
+
+> «module» Adc
+
+Adc\_Init(const Adc\_ConfigType\*)
+
+Adc\_Init()
+
+**Figure 12: Initialization of the ADC Driver**
+
+Adc\_DeInit()
+
+Adc\_DeInit()
+
+**Figure 13: De-Initialization of the ADC Driver**
+
+<span id="page-92-3"></span>**9.3 Software triggered One-Shot conversion without notification**
+
+93 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-92-0"></span>**9 Sequence diagrams**
+
+<span id="page-92-1"></span>**9.1 Initialization of the ADC Driver**
+
+«module» EcuM
+
+<span id="page-92-2"></span>**9.2 De-Initialization of the ADC Driver**
+
+«module» EcuM
+
+conversion completed(Group1)
+
+start conversion(Group1)
+
+«Peripheral» ADC Conversion Unit
+
+«module» Adc
+
+Adc User
+
+loop Adc\_GetGroupStatus [Adc\_GetGroupStatus = ADC\_BUSY]
+
+Description: Software triggered One-Shot Conversion without Notification
+
+Adc\_ReadGroup()
+
+Adc\_ReadGroup(Std\_ReturnType , Adc\_GroupType, Adc\_ValueGroupType \*): Std\_ReturnType
+
+Adc\_GetGroupStatus(Adc\_StatusType, Adc\_GroupType)
+
+Adc\_GetGroupStatus = ADC\_STREAM\_COMPLETED()
+
+Adc\_GetGroupStatus(Adc\_StatusType, Adc\_GroupType)
+
+Adc\_GetGroupStatus = ADC\_BUSY()
+
+Adc\_StartGroupConversion(Adc\_GroupType)
+
+Adc\_StartGroupConversion()
+
+Configuration: - Group 1: Channel 1, Channel 2 - One Shot Conversion Mode - Single Access Mode
+
+94 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 14: Software triggered one-shot conversion without notification**
+
+conversion completed(Group1)
+
+start conversion(Group1)
+
+conversion completed(Group1)
+
+conversion completed(Group1)
+
+stop conversion(Group1)
+
+«Peripheral» ADC Conversion Unit
+
+> conversion Group1 ongoing
+
+> > conversion Group1 ongoing
+
+> > conversion Group1 ongoing
+
+95 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 15: Software triggered continuous conversion with notification**
+
+<span id="page-94-0"></span>**9.4 Software triggered continuous conversion with notification**
+
+Adc
+
+Adc User «module»
+
+Adc\_StartGroupConversion(Adc\_GroupType)
+
+Adc\_StartGroupConversion()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_GroupType,Adc\_ValueGroupType \*): Std\_ReturnType
+
+Adc\_ReadGroup(Adc\_GroupType\*,
+
+Adc\_EnableGroupNotification(Group1)
+
+Adc\_EnableGroupNotification()
+
+Description: Software triggered continuous conversion with notification
+
+Adc\_StopGroupConversion(Adc\_GroupType) Adc\_Notification\_Group\_1()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_StopGroupConversion()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_ReadGroup()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_ReadGroup(Adc\_GroupType, Adc\_ValueGroupType\*): Std\_ReturnType
+
+Adc\_Notification\_Group\_1()
+
+Adc\_ReadGroup()
+
+> «Peripheral» ADC Conversion Unit
+
+enable hardware trigger(Group1)
+
+«Peripheral» HW Trigger Source
+
+96 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 16: Hardware triggered one-shot conversion with notification**
+
+Description: Hardware triggered One-Shot Conversion with Notification enabled/disabled
+
+Adc\_Notification\_Group\_1()
+
+Adc\_ReadGroup(Std\_ReturnType,
+
+Adc\_DisableGroupNotification(Adc\_GroupType)
+
+Adc\_DisableGroupNotification()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_ReadGroup()
+
+Adc\_GroupType,Adc\_ValueGroupType \*): Std\_ReturnType
+
+Adc\_DisableHardwareTrigger(Adc\_GroupType)
+
+Adc\_DisableHardwareTrigger()
+
+Adc\_EnableGroupNotification(Adc\_GroupType)
+
+Adc\_EnableGroupNotification()
+
+Adc\_EnableHardwareTrigger()
+
+Adc\_EnableHardwareTrigger(Adc\_GroupType)
+
+<span id="page-95-0"></span>**9.5 Hardware triggered One-Shot conversion with notification**
+
+Adc User
+
+loop HW Trigger Event - Notification Enabled
+
+loop HW Trigger Event - Notification Disabled
+
+«module» Adc
+
+conversion completed()
+
+disable hardware trigger source(Group1)
+
+start conversion()
+
+start conversion()
+
+conversion completed()
+
+> «Peripheral» HW Trigger Source
+
+«Peripheral» ADC Conversion Unit
+
+enable hardware trigger(Group1)
+
+trigger(Group1)
+
+trigger(Group1)
+
+disable hardware trigger(Group1)
+
+97 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 17: Hardware triggered one-shot conversion – linear streaming**
+
+<span id="page-96-0"></span>**9.6 HW Trigger- One-Shot conversion - Linear Streaming**
+
+Adc
+
+conversion completed()
+
+conversion completed()
+
+Adc User «module»
+
+Adc\_EnableHardwareTrigger(Adc\_GroupType)
+
+Adc\_EnableHardwareTrigger()
+
+Adc\_EnableGroupNotification()
+
+Adc\_EnableGroupNotification(Adc\_GroupType)
+
+streaming buffer filled with results of first conversion round
+
+streaming buffer filled completely; HW trigger disabled automatically; notifications are still enabled
+
+Adc\_DisableGroupNotification(Adc\_GroupType)
+
+Adc\_GetGroupStatus=ADC\_STREAM\_COMPLETED()
+
+Adc\_GetGroupStatus(Adc\_GroupType)
+
+Adc\_Notification\_Group\_1()
+
+Adc\_DisableGroupNotification()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_GetGroupStatus = ADC\_COMPLETED()
+
+Adc\_GetGroupStatus(Group1)
+
+Adc\_Notification\_Group\_1()
+
+Adc\_Notification\_Group\_1()
+
+Configuration: HW trigger, one-shot, linear streaming Linear streaming buffer : m=2 (2 group results stored in buffer)
+
+> «Peripheral» ADC Conversion Unit
+
+> > conversio n Group1 ongoing
+
+«module» Det
+
+enable hardware trigger(Group3)
+
+conversion completed(Group1)
+
+start conversion(Group1)
+
+HW Trigger Source
+
+98 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 18: No priority mechanism – no queuing**
+
+<span id="page-97-0"></span>**9.7 No Priority Mechanism – No Queuing**
+
+Description: Runtime error for ADC\_StartGroupConversion, priority mechanism NONE, queueing OFF
+
+Configuration: - priority mechanism : NONE - queuing : OFF - SW conversion requests - HW enable requests
+
+Adc\_EnableHardwareTrigger(Adc\_GroupType)
+
+Adc\_EnableHardwareTrigger()
+
+Adc\_EnableHardwareTrigger()
+
+Adc\_EnableHardwareTrigger(Adc\_GroupType)
+
+Adc\_StartGroupConversion()
+
+Adc\_StartGroupConversion(Adc\_GroupType)
+
+Adc\_Notification\_Group\_1()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_EnableHardwareTrigger()
+
+Adc\_EnableHardwareTrigger(Adc\_GroupType)
+
+Adc\_StartGroupConversion(Adc\_GroupType)
+
+Adc\_StartGroupConversion()
+
+Adc\_StartGroupConversion(Adc\_GroupType)
+
+Adc\_StartGroupConversion()
+
+Adc\_EnableGroupNotification()
+
+Adc\_EnableGroupNotification(Group\_x)
+
+Adc User «Peripheral»
+
+Det\_ReportRuntimeError(ADC\_E\_BUSY)
+
+Det\_ReportRuntimeError(ADC\_E\_BUSY)
+
+Det\_ReportRuntimeError(ADC\_E\_BUSY)
+
+Det\_ReportRuntimeError(ADC\_E\_BUSY)
+
+enable group notification for Group 1,2,3,4
+
+«module» Adc
+
+ADC Conversion Unit
+
+conversion Group1 ongoing
+
+conversio n Group2 ongoing
+
+conversion Group1 ongoing
+
+conversion completed (Group2)
+
+start conversion(Group1)
+
+conversion completed (Group1)
+
+99 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 20: No priority mechanism – software queuing**
+
+<span id="page-98-0"></span>**9.8 No Priority Mechanism – SW Queuing**
+
+Adc\_StartGroupConversion(Group1)
+
+Adc\_StartGroupConversion()
+
+Adc\_StartGroupConversion(Group2)
+
+Adc\_StartGroupConversion()
+
+Adc\_EnableGroupNotification(Group\_x)
+
+Adc\_EnableGroupNotification()
+
+Description: SW queue, priority mechanism NONE, queuing ON
+
+Adc\_Notification\_Group\_2()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_Notification\_Group\_2()
+
+Adc\_StartGroupConversion()
+
+Adc\_StartGroupConversion(Group1)
+
+Adc\_Notification\_Group\_1()
+
+Adc\_Notification\_Group\_1()
+
+Configuration: - priority mechanism : NONE - queuing : ON - SW conversion requests - queuing in SW queue
+
+Adc User «Peripheral»
+
+«module» Adc
+
+> enable group notification for Group 1, 2
+
+store conversion request(Group2)
+
+store conversion request(Group1)
+
+start conversion (Group1)
+
+conversion completed (Group1)
+
+start conversion(Group2)
+
+ADC Conversion Unit
+
+conversion Group1 ongoing
+
+conversion Group2 ongoing
+
+start conversion(Group1)
+
+abort/suspend(Group2)
+
+store conversion request(Group2)
+
+store conversion request(Group2)
+
+conversion completed(Group1)
+
+restart/resume conversion(Group2)
+
+conversion completed(Group2)
+
+conversion completed(Group1)
+
+start conversion(Group2)
+
+start conversion(Group1)
+
+converstion Group1 ongoing
+
+conversion Group2 ongoing
+
+100 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 19: Hardware/software priority mechanism – SW queuing**
+
+Description: SW queue, priority mechanism HW\_SW Configuration: - priority mechanism : HW\_SW - SW conversion requests - priorities: Group1 > Group2 - queuing in SW queue - one-shot conversion mode
+
+Adc\_StartGroupConversion(Group1)
+
+Adc\_Notification\_Group\_1()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_Notification\_Group\_2()
+
+Adc\_Notification\_Group\_2()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_StartGroupConversion()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_StartGroupConversion()
+
+Adc\_StartGroupConversion(Group2)
+
+Adc\_StartGroupConversion(Adc\_GroupType)
+
+Adc\_StartGroupConversion()
+
+Adc\_EnableGroupNotification()
+
+Adc\_EnableGroupNotification(Group2)
+
+Adc\_EnableGroupNotification(Group1)
+
+Adc\_EnableGroupNotification()
+
+<span id="page-99-0"></span>**9.9 HW\_SW Priority Mechanism – SW Queuing**
+
+Adc User «Peripheral»
+
+«module» Adc
+
+HW Trigger Source
+
+101 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 22: Hardware priority mechanism – HW queuing**
+
+<span id="page-100-0"></span>**9.10HW Priority Mechanism – HW Queuing**
+
+Description: HW queuing of aborted SW conversion Configuration: - priority mechanism : HW
+
+> - priorities: Group1 > Group2 - queuing in HW queue
+
+Adc\_Notification\_Group\_2()
+
+Adc\_Notification\_Group\_2()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_StartGroupConversion(Adc\_GroupType)
+
+Adc\_StartGroupConversion()
+
+Adc\_EnableHardwareTrigger()
+
+Adc\_EnableHardwareTrigger(Adc\_GroupType)
+
+Adc\_EnableGroupNotification(Group2)
+
+Adc\_EnableGroupNotification()
+
+Adc\_EnableGroupNotification(Group1)
+
+Adc\_EnableGroupNotification()
+
+- SW Group2 conversion aborted / suspended from HW Group1 conversion - SW Group2 conversion restarted / resumed after HW Group1 conversion completed
+
+Adc User «Peripheral»
+
+start conversion(Group2)
+
+conversion completed(Group2)
+
+conversion completed(Group1)
+
+«module» Adc
+
+«Peripheral» ADC Conversion Unit
+
+> conversion Group2 ongoing
+
+enable HW trigger(Group1)
+
+start conversion(Group1)
+
+abort/supend (Group2)
+
+restart/resume conversion (Group2)
+
+trigger(Group1)
+
+102 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-101-0"></span>**9.11HW\_SW Priority Mechanism – HW/SW Queuing**
+
+«Peripheral» ADC Conversion Unit
+
+> conversion Group2 ongoing
+
+enable HW trigger(Group1)
+
+trigger(Group1)
+
+start conversion(Group1)
+
+abort/suspend(Group2)
+
+restart/resume(Group2)
+
+HW Trigger Source
+
+103 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+Group1 and Group2 are prioritized via HW; Group3 and Group4 are prioritized via SW
+
+conversion completed(Group4)
+
+start conversion(Group3)
+
+conversion completed(Group3)
+
+start conversion((Group4))
+
+conversion completed(Group2)
+
+conversion completed(Group1)
+
+store conversion request(Group4)
+
+escription: HW/SW queuing, HW\_SW priority mechanism Configuration: - priority mechanism : HW\_SW - queuing: HW/SW
+
+Adc\_Notification\_Group\_3()
+
+Adc\_Notification\_Group\_3()
+
+Adc\_Notification\_Group\_4()
+
+Adc\_Notification\_Group\_4()
+
+Adc\_Notification\_Group\_2()
+
+Adc\_Notification\_Group\_2()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_Notification\_Group\_1()
+
+Adc\_StartGroupConversion(Adc\_GroupType)
+
+Adc\_StartGroupConversion()
+
+- queuing in HW and SW queue
+
+- priorities : Group1 (high) , Group2, Group4, Group3 (low)
+
+Adc User «Peripheral»
+
+store conversion request(Group3)
+
+start conversion(Group2)
+
+enable group notification for Group 1,2,3,4
+
+«module» Adc
+
+Adc\_EnableGroupNotification(Group\_x)
+
+Adc\_EnableGroupNotification()
+
+Adc\_StartGroupConversion()
+
+Adc\_StartGroupConversion(Adc\_GroupType)
+
+Adc\_EnableHardwareTrigger()
+
+Adc\_EnableHardwareTrigger(Adc\_GroupType)
+
+Adc\_StartGroupConversion(Adc\_GroupType)
+
+Adc\_StartGroupConversion()
+
+104 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**Figure 23: Hardware/software priority mechanism – hardware/software queuing**
+
+105 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+AdcConfigSet 1 This container contains the configuration parameters and sub
+
+AdcGeneral 1 General configuration (parameters) of the ADC Driver software
+
+containers of the AUTOSAR Adc module.
+
+since they are published information.
+
+Additional published parameters not covered by "Common" Published Information. Note that these parameters have "PUBLISHED-INFORMATION" configuration class setting,
+
+<span id="page-104-0"></span>**10 Configuration specification**
+
+<span id="page-104-1"></span>**10.1How to read this chapter**
+
+comprehension.
+
+*SWS\_BSWGeneral.*
+
+<span id="page-104-3"></span>**10.2.1 Adc**
+
+ADC Driver.
+
+In general, this chapter defines configuration parameters and their clustering into
+
+fundamentals. It also specifies a template (table) you shall use for the parameter specification. We intend to leave Chapter 10.1 in the specification to guarantee
+
+Chapter [10.2](#page-104-2) specifies the structure (containers) and the parameters of the module
+
+For details refer to the chapter 10.1 "Introduction to configuration specification"in
+
+The following chapters summarize all configuration parameters. The detailed
+
+**[SWS\_Adc\_00531]** ⌈The ADC module shall reject configurations with partition
+
+*Module Description* Configuration of the Adc (Analog Digital Conversion) module.
+
+module.
+
+*Supported Config Variants* VARIANT-POST-BUILD, VARIANT-PRE-COMPILE
+
+*Container Name Multiplicity Scope / Dependency* 
+
+containers. In order to support the specification Chapter 10.1 describes
+
+Chapter 10.2.3 specifies published information of the module ADC Driver.
+
+<span id="page-104-2"></span>**10.2Configuration and configuration parameters**
+
+meanings of the parameters describe Chapter [7](#page-22-0) and Chapte[r8.](#page-47-0)
+
+mappings which are not supported by the implementation.⌋()
+
+*SWS Item* **ECUC\_Adc\_00462 :** 
+
+*Module Name Adc*
+
+*Post-Build Variant Support* true
+
+AdcPublishedInformation 1
+
+*Included Containers* 
+
+106 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-105-0"></span>**10.2.2 AdcGeneral**
+
+*SWS Item* **ECUC\_Adc\_00027 :** 
+
+*SWS Item* **ECUC\_Adc\_00404 :** 
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_Adc\_00405 :**  *Name* AdcDevErrorDetect
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_Adc\_00452 :**  *Name* AdcEnableLimitCheck
+
+*Type* EcucBooleanParamDef
+
+*Description* General configuration (parameters) of the ADC Driver software module.
+
+*Description* Adds / removes the service Adc\_DeInit() from the code. true: Adc\_DeInit() can be used. false: Adc\_DeInit() can not be used.
+
+> *Link time* -- *Post-build time* --
+
+*Description* Switches the development error detection and notification on or off.
+
+ true: detection and notification is enabled. false: detection and notification is disabled.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Description* Enables or disables limit checking feature in the ADC driver.
+
+*Link time* -- *Post-build time* --
+
+*Container Name* AdcGeneral
+
+*Name* AdcDeInitApi *Parent Container* AdcGeneral
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcGeneral
+
+*Parent Container* Adc
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* false *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcGeneral
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+107 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* Determines, if the group notification mechanism (the functions to enable
+
+and disable the notifications) is available at runtime.
+
+*SWS Item* **ECUC\_Adc\_00391 :**  *Name* AdcEnableQueuing
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_Adc\_00406 :** 
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_Adc\_00105 :**  *Name* AdcGrpNotifCapability
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_Adc\_00408 :** 
+
+*Name* AdcEnableStartStopGroupApi
+
+be used.
+
+not be used.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+true: Enabled. false: Disabled.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Description* Determines, if the queuing mechanism is active in case of priority
+
+*Link time* -- *Post-build time* --
+
+*Description* Adds / removes the services Adc\_StartGroupConversion() and
+
+*Link time* -- *Post-build time* --
+
+priority implementation ADC\_PRIORITY\_NONE.
+
+Adc\_StopGroupConversion() from the code.
+
+Note: If priority mechanism is enabled, queuing mechanism is always active and the parameter ADC\_ENABLE\_QUEUING is not evaluated.
+
+dependency: AdcPriorityImplementation: parameter is only evaluated for
+
+true: Adc\_StartGroupConversion() and Adc\_StopGroupConversion() can
+
+false: Adc\_StartGroupConversion() and Adc\_StopGroupConversion() can
+
+mechanism disabled.
+
+true: Enabled. false: Disabled.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Parent Container* AdcGeneral
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcGeneral
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcGeneral
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+108 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Link time* --
+
+*Description* Enables / disables support of the ADCDriver to the asynchronous power
+
+*Name* AdcHwTriggerApi *Parent Container* AdcGeneral
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_Adc\_00457 :** 
+
+*Type* EcucBooleanParamDef
+
+*Name* AdcLowPowerStatesSupport
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcGeneral
+
+*Multiplicity* 0..1
+
+*Default value* false
+
+*Multiplicity* false *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcGeneral
+
+*Multiplicity* 0..1
+
+*Default value* false
+
+*Multiplicity* false *Post-Build Variant Value* false
+
+*Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_Adc\_00458 :** 
+
+*Type* EcucBooleanParamDef
+
+*Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Description* Adds / removes the services Adc\_EnableHardwareTrigger() and
+
+*Link time* -- *Post-build time* --
+
+*Description* Adds / removes all power state management related APIs
+
+power state management.
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Name* AdcPowerStateAsynchTransitionMode
+
+state transition.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+(ADC\_SetPowerState, ADC\_GetCurrentPowerState, ADC\_GetTargetPowerState, ADC\_PreparePowerState,
+
+*Pre-compile time* X All Variants
+
+ADC\_Main\_PowerTransitionManager), indicating if the HW offers low
+
+can be used.
+
+can not be used.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+Adc\_DisableHardwareTrigger() from the code.
+
+true: Adc\_EnableHardwareTrigger() and Adc\_DisableHardwareTrigger()
+
+false: Adc\_EnableHardwareTrigger() and Adc\_DisableHardwareTrigger()
+
+109 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Post-build time* --
+
+AdcLowPowerStatesSupport is set to true.
+
+*Description* Determines whether a priority mechanism is available for prioritization of the
+
+ImplementationType: Adc\_PriorityImplementationType
+
+*Range* ADC\_PRIORITY\_HW Hardware priority mechanism is
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Description* Adds / removes the service Adc\_ReadGroup() and from the code. true: Adc\_ReadGroup() can be used. false: Adc\_ReadGroup() can not be used.
+
+> *Link time* -- *Post-build time* --
+
+dependency: This parameter shall only be configured if the parameter
+
+conversion requests and if available, the type of prioritization mechanism. The selection applies for groups with trigger source software and trigger source
+
+Two types of prioritization mechanism can be selected. The hardware prioritization mechanism (AdcPriorityHw) uses the ADC hardware features for prioritization of the software conversion requests and hardware trigger signals for groups with trigger source hardware. The mixed hardware and software prioritization
+
+mechanism (AdcPriorityHwSw) uses the ADC hardware features for prioritization of ADC hardware trigger for groups with trigger source hardware and a software implemented prioritization mechanism for groups with trigger source software. The group priorities for software triggered groups are typically configured with lower
+
+available only
+
+mechanism is available
+
+priority levels than the group priorities for hardware triggered groups.
+
+ADC\_PRIORITY\_HW\_SW Hardware and software priority
+
+ADC\_PRIORITY\_NONE priority mechanism is not available
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_Adc\_00393 :**  *Name* AdcPriorityImplementation
+
+hardware.
+
+*Type* EcucEnumerationParamDef
+
+scope: local
+
+*SWS Item* **ECUC\_Adc\_00394 :**  *Name* AdcReadGroupApi *Parent Container* AdcGeneral
+
+*Type* EcucBooleanParamDef
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Parent Container* AdcGeneral
+
+*Multiplicity* 1
+
+*Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_Adc\_00444 :**  *Name* AdcResultAlignment
+
+*Parent Container* AdcGeneral
+
+*Configuration* 
+
+*Value* 
+
+*Class* 
+
+*Scope / Dependency* 
+
+110 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* Maps the ADC kernel to zero or one ECUC partitions to assign the driver
+
+ECUC partitions where the ADC driver is mapped to.
+
+kernel to a certain core. The ECUC partition referenced is a subset of the
+
+*Description* Alignment of ADC raw results in ADC result buffer (left/right alignment). Implementation Type: Adc\_ResultAlignmentType
+
+ADC\_ALIGN\_RIGHT right alignment
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Description* Adds / removes the service Adc\_GetVersionInfo() from the code. true: Adc\_GetVersionInfo() can be used. false: Adc\_GetVersionInfor() can not be used.
+
+> *Link time* -- *Post-build time* --
+
+*Description* Maps the ADC driver to zero or multiple ECUC partitions to make the driver API available in the according partition.
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Range* ADC\_ALIGN\_LEFT left alignment
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Multiplicity* 1
+
+*Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* false *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcGeneral
+
+*Scope / Dependency* scope: ECU
+
+*Parent Container* AdcGeneral
+
+*Multiplicity* 0..1
+
+*SWS Item* **ECUC\_Adc\_00464 :**  *Name* AdcKernelEcucPartitionRef
+
+*Type* Reference to [ EcucPartition ]
+
+*Multiplicity* 0..\*
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Configuration* 
+
+*Value* 
+
+*Class* 
+
+*Scope / Dependency* 
+
+*Type* EcucEnumerationParamDef
+
+scope: local
+
+*SWS Item* **ECUC\_Adc\_00409 :**  *Name* AdcVersionInfoApi *Parent Container* AdcGeneral
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_Adc\_00463 :**  *Name* AdcEcucPartitionRef
+
+*Type* Reference to [ EcucPartition ]
+
+111 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Pre-compile time* X All Variants
+
+AdcPowerStateConfig 0..\* Each instance of this parameter defines a power state and the
+
+AdcKernelEcucPartitionRef shall be a subset of the ECUC partitions referenced by
+
+**[SWS\_Adc\_CONSTR\_00003]**⌈If AdcEcucPartitionRef references one or more ECUC partitions, AdcKernelEcucPartitionRef shall have a multiplicity of one and reference
+
+*Description* Each instance of this parameter defines a power state and the callback to be called when this power state is reached.
+
+the ADC HW module in the referenced power state.
+
+supported by the ADC HW. It should be defined by the HW supplier and used by the ADCDriver to reference specific HW configurations which set
+
+At least the power mode corresponding to full power state shall be always
+
+*Description* Each instance of this parameter describes a different power state
+
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+18446744073709551615
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+callback to be called when this power state is reached.
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+**[SWS\_Adc\_CONSTR\_00001]**⌈The ECUC partitions referenced by
+
+*Container Name Multiplicity Scope / Dependency* 
+
+*Post-Build Variant* 
+
+*Included Containers* 
+
+AdcEcucPartitionRef.⌋()
+
+*Class* 
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: ECU
+
+one of these ECUC partitions as well. ⌋()
+
+*SWS Item* **ECUC\_Adc\_00459 :**  *Container Name* AdcPowerStateConfig
+
+*SWS Item* **ECUC\_Adc\_00461 :**  *Name* AdcPowerState *Parent Container* AdcPowerStateConfig
+
+configured.
+
+<span id="page-110-0"></span>**10.2.3 AdcPowerStateConfig**
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Range* 0 ..
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Parent Container* AdcGeneral
+
+112 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+on the hardware capability.
+
+*Post-build time* --
+
+AdcLowPowerStatesSupport is set to true.
+
+*Description* Each instance of this parameter contains a reference to a power mode
+
+callback defined in a CDD or IoHwAbs component.
+
+dependency: This parameter shall only be configured if the parameter
+
+dependency: This parameter shall only be configured if the parameter
+
+This container contains the Driver configuration (parameters)
+
+This container could contain HW specific parameters which are not defined in the Standardized Module Definition. They must be added in the Vendor Specific Module Definition.
+
+This container contains the channel configuration (parameters) depending
+
+The organization of this data structure could contain dependencies to the
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 1
+
+*Default value* - *maxLength* - *minLength* - *regularExpression* -- *Post-Build Variant Value* false
+
+*No Included Containers* 
+
+<span id="page-111-0"></span>**10.2.4 AdcConfigSet**
+
+*Parent Container* Adc
+
+AdcHwUnit 1..\*
+
+*Configuration Parameters* 
+
+*Included Containers* 
+
+<span id="page-111-1"></span>**10.2.5 AdcChannel**
+
+*Description* 
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_Adc\_00390 :**  *Container Name* AdcConfigSet
+
+*SWS Item* **ECUC\_Adc\_00268 :** 
+
+*Container Name* AdcChannel *Parent Container* AdcHwUnit
+
+*Container Name Multiplicity Scope / Dependency* 
+
+*SWS Item* **ECUC\_Adc\_00460 :** 
+
+*Parent Container* AdcPowerStateConfig
+
+*Type* EcucFunctionNameDef
+
+*Name* AdcPowerStateReadyCbkRef
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+AdcLowPowerStatesSupport is set to true.
+
+*Description* This container contains the configuration parameters and sub containers of
+
+depending on grouping of channels
+
+the AUTOSAR Adc module.
+
+microcontroller so this is left up to the implementer and its location is left
+
+value is converted into digital representation, (in clock cycles) for each
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+Note: Since a AdcChannel can be part of several AdcGroups, this container is not realized as a subcontainer of AdcGroup but instead as a
+
+up to the configuration.
+
+*Configuration Parameters* 
+
+*SWS Item* **ECUC\_Adc\_00011 :**  *Name* AdcChannelConvTime
+
+*Type* EcucIntegerParamDef
+
+*Parent Container* AdcChannel
+
+*Multiplicity* 0..1
+
+*Range* 0 ..
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcChannel
+
+*Multiplicity* 0..1
+
+*Range* 0 ..
+
+*Multiplicity* false *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Default value* --
+
+*Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_Adc\_00455 :** *Name* AdcChannelHighLimit
+
+*Type* EcucIntegerParamDef
+
+*Description* High limit - used for limit checking.
+
+*Default value* --
+
+*Post-Build Variant* 
+
+*Class* 
+
+subcontainer of AdcHwUnit.
+
+*Description* Configuration of conversion time, i.e. the time during which the analogue
+
+ImplementationType: Adc\_ConversionTimeType
+
+channel, if supported by hardware.
+
+18446744073709551615
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+18446744073709551615
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+globally enabled.
+
+AdcChannelLowLimit.
+
+enabled.
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+113 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+AdcChannelLowLimit: has to be greater or equal than
+
+*Pre-compile time* X All Variants
+
+dependency: AdcEnableLimitCheck: not available if limit checking is not
+
+AdcChannelLimitCheck: not available if channel specific limit check is not
+
+114 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Pre-compile time* X All Variants
+
+*SWS Item* **ECUC\_Adc\_00392 :** 
+
+*Type* EcucIntegerParamDef
+
+*SWS Item* **ECUC\_Adc\_00453 :**  *Name* AdcChannelLimitCheck
+
+*Type* EcucBooleanParamDef
+
+*Description* This parameter defines the assignment of the channel to the physical ADC
+
+*Pre-compile time* X All Variants
+
+dependency: AdcEnableLimitCheck: not available if limit checking is not
+
+AdcGroupDefinition: ADC channels with limit checking feature enabled have to be assigned to ADC groups which consist exactly of one limit
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+checking enabled ADC channel.
+
+18446744073709551615
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+globaly enabled.
+
+*Post-build time* X VARIANT-POST-BUILD
+
+ImplementationType: Adc\_ChannelType
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+*Description* Enables or disables limit checking for an ADC channel.
+
+hardware channel.
+
+*Name* AdcChannelId *Parent Container* AdcChannel
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Range* 0 .. 1024
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcChannel
+
+*Multiplicity* 0..1
+
+*Multiplicity* false *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcChannel
+
+*Multiplicity* 0..1
+
+*Range* 0 ..
+
+*Multiplicity* false *Post-Build Variant Value* false
+
+*Default value* --
+
+*Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_Adc\_00454 :**  *Name* AdcChannelLowLimit
+
+*Type* EcucIntegerParamDef
+
+*Description* Low limit - used for limit checking.
+
+*Default value* --
+
+*Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+115 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+Enumeration literals are defined vendor specific.
+
+*Link time* -- *Post-build time* --
+
+*Description* In case of active limit checking: defines which conversion values are taken into
+
+*Range* ADC\_RANGE\_ALWAYS Complete range - independent from
+
+ADC\_RANGE\_NOT\_UNDER\_LOW Range above low limit. ADC\_RANGE\_OVER\_HIGH Range above high limit.
+
+*Pre-compile time* X All Variants
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Description* Upper reference voltage source for each channel.
+
+Implementation Type: Adc\_ChannelRangeSelectType
+
+account related to the boarders defined with AdcChannelLowLimit and
+
+ADC\_RANGE\_BETWEEN Range between low limit and high limit -
+
+ADC\_RANGE\_NOT\_OVER\_HIGH Range below high limit - high limit value
+
+included.
+
+included.
+
+ADC\_RANGE\_NOT\_BETWEEN Range above high limit or below low
+
+ADC\_RANGE\_UNDER\_LOW Range below limit - low limit value
+
+dependency: AdcEnableLimitCheck: not available if limit checking is not globally
+
+AdcChannelLimitCheck: not available if channel specific limit check is not enabled.
+
+globally enabled.
+
+enabled.
+
+AdcChannelHighLimit.
+
+dependency: AdcEnableLimitCheck: not available if limit checking is not
+
+AdcChannelLimitCheck: not available if channel specific limit check is not
+
+AdcChannelHighLimit: has to be less or equal than AdcChannelHighLimit.
+
+channel limit settings.
+
+high limit value included.
+
+limit - low limit value included.
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_Adc\_00456 :**  *Name* AdcChannelRangeSelect
+
+*Type* EcucEnumerationParamDef
+
+scope: local
+
+enabled.
+
+*SWS Item* **ECUC\_Adc\_00089 :**  *Name* AdcChannelRefVoltsrcHigh
+
+*Type* EcucEnumerationParamDef
+
+*Parent Container* AdcChannel
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true
+
+*Range* --
+
+*Post-Build Variant* 
+
+*Parent Container* AdcChannel
+
+*Multiplicity* 0..1
+
+*Post-Build Variant Multiplicity* false
+
+*Post-Build Variant Value* false
+
+*Multiplicity Configuration* 
+
+*Configuration* 
+
+*Class* 
+
+*Value* 
+
+*Class* 
+
+*Scope / Dependency* 
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+dependency: AdcMaxChannelResolution: The actual resolution has to be
+
+sampled, (in clock cycles) for each channel, if supported by hardware.
+
+Enumeration literals are defined vendor specific.
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+ImplementationType: Adc\_ResolutionType
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+*Description* Lower reference voltage source for each channel.
+
+116 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+ImplementationType: Adc\_SamplingTimeType
+
+*Description* Configuration of sampling time, i.e. the time during which the value is
+
+less or equal than the maximum resolution.
+
+*Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcChannel
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcChannel
+
+*Multiplicity* 0..1
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* 1 .. 63 *Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcChannel
+
+*SWS Item* **ECUC\_Adc\_00290 :**  *Name* AdcChannelSampTime
+
+*SWS Item* **ECUC\_Adc\_00019 :**  *Name* AdcChannelResolution
+
+*Description* Channel resolution in bits.
+
+*Type* EcucIntegerParamDef
+
+*Range* --
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_Adc\_00023 :**  *Name* AdcChannelRefVoltsrcLow
+
+*Type* EcucEnumerationParamDef
+
+*Class* 
+
+117 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Range* ADC\_CONV\_MODE\_CONTINUOUS Conversions of an ADC channel group
+
+*Multiplicity* 0..1
+
+*Range* 0 ..
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Container Name* AdcGroup *Parent Container* AdcHwUnit
+
+*SWS Item* **ECUC\_Adc\_00317 :**  *Name* AdcGroupAccessMode
+
+*Type* EcucEnumerationParamDef
+
+scope: local
+
+*SWS Item* **ECUC\_Adc\_00397 :**  *Name* AdcGroupConversionMode
+
+*Type* EcucEnumerationParamDef
+
+*Parent Container* AdcGroup
+
+*Multiplicity* 1
+
+*SWS Item* **ECUC\_Adc\_00028 :** 
+
+*No Included Containers* 
+
+*Configuration Parameters* 
+
+*Parent Container* AdcGroup
+
+*Multiplicity* 1
+
+*Post-Build Variant Value* true
+
+*Configuration* 
+
+*Value* 
+
+*Class* 
+
+*Scope / Dependency* 
+
+<span id="page-116-0"></span>**10.2.6 AdcGroup**
+
+*Default value* --
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Type* EcucIntegerParamDef
+
+18446744073709551615
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+*Description* This container contains the Group configuration (parameters).
+
+ImplementationType: Adc\_GroupAccessModeType
+
+ADC\_ACCESS\_MODE\_STREAMING Streaming access mode
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+not available for one-shot conversion mode with software trigger source.
+
+dependency: AdcGroupTriggSrc / AdcGroupConvMode: streaming access mode is
+
+are performed continuously after a software API call (start). The conversions itself are running
+
+*Range* ADC\_ACCESS\_MODE\_SINGLE Single value access mode
+
+*Link time* --
+
+ImplementationType: Adc\_GroupConvModeType
+
+*Description* Type of access mode to group conversion results.
+
+*Description* Type of conversion mode supported by the driver.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+automatically (no additional software or
+
+group is performed once after a trigger.
+
+hardware trigger needed).
+
+ADC\_CONV\_MODE\_ONESHOT The conversion of an ADC channel
+
+dependency: AdcGroupTriggSrc: Continuous conversion mode only available for
+
+on the API. This symbolic name allows accessing Channel Group data. This value will be assigned to the symbolic name derived of the AdcGroup
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Description* Numeric ID of the group. This parameter is the symbolic name to be used
+
+ImplementationType: Adc\_GroupType
+
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+ImplementationType: Adc\_GroupPriorityType
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+dependency: ADC\_PRIORITY\_IMPLEMENTATION
+
+*Link time* -- *Post-build time* --
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+*Link time* --
+
+container shortName.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+scope: local
+
+*SWS Item* **ECUC\_Adc\_00398 :** 
+
+*Name* AdcGroupId *Parent Container* AdcGroup
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_Adc\_00435 :**  *Name* AdcGroupReplacement
+
+*Parent Container* AdcGroup
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* 0 .. 255 *Default value* --
+
+*Range* 0 .. 1023
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_Adc\_00287 :**  *Name* AdcGroupPriority *Parent Container* AdcGroup
+
+*Type* EcucIntegerParamDef
+
+*Description* Priority level of the AdcGroup.
+
+software triggered groups.
+
+*Post-Build Variant Value* true
+
+*Configuration* 
+
+*Value* 
+
+*Class* 
+
+*Scope / Dependency* 
+
+118 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+Abort/Restart mechanism is used on group level, if a group is interrupted by a higher priority group. The complete conversion round of the interrupted group (all group channels) is restarted after the higher priority group conversion is finished. If the group is configured in streaming access mode, only the results of the interrupted conversion round are discarded. Results of previous conversion rounds which are already written to the
+
+result buffer are not affected.
+
+higher priority group.
+
+conversion is finished.
+
+buffer are not affected.
+
+discarded.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+Suspend/Resume mechanism is used on group level, if a group is interrupted by a
+
+The converions round (conversion of all group channels) of the interrupted group is completed after the higher priority group
+
+If the group is configured in streaming access mode, only the results of the interrupted conversion round are
+
+Results of previous conversion rounds which are already written to the result
+
+119 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Range* ADC\_TRIGG\_SRC\_HW Group is triggered by a hardware event.
+
+ADC\_TRIGG\_SRC\_SW Group is triggered by a software API call.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Replacement mechanism, which is used on ADC group level, if a group conversion
+
+is interrupted by a group which has a higher priority. ImplementationType: Adc\_GroupReplacementType
+
+ADC\_GROUP\_REPL\_SUSPEND\_-
+
+*Link time* --
+
+*Link time* --
+
+ImplementationType: Adc\_TriggerSourceType
+
+*Link time* --
+
+*Description* Type of source event that starts a group conversion.
+
+*Multiplicity* 0..1
+
+*Post-Build Variant Multiplicity* true *Post-Build Variant Value* true
+
+*Multiplicity Configuration* 
+
+*Configuration* 
+
+*Class* 
+
+*Value* 
+
+*Class* 
+
+*Scope / Dependency* 
+
+*Type* EcucEnumerationParamDef *Range* ADC\_GROUP\_REPL\_ABORT\_- RESTART
+
+RESUME
+
+scope: local
+
+*SWS Item* **ECUC\_Adc\_00399 :**  *Name* AdcGroupTriggSrc
+
+*Type* EcucEnumerationParamDef
+
+*Parent Container* AdcGroup
+
+*Multiplicity* 1
+
+*Post-Build Variant Value* true
+
+*Configuration* 
+
+*Value* 
+
+trigger signal (only if supported by the
+
+trigger signal (only if supported by the
+
+trigger signal (only if supported by the
+
+ADC hardware).
+
+ADC hardware).
+
+ADC hardware).
+
+ADC\_HW\_TRIG\_FALLING\_EDGE React on the falling edge of the hardware
+
+ADC\_HW\_TRIG\_RISING\_EDGE React on the rising edge of the hardware
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+dependency: AdcTriggSrcHw: Valid only if the group is configured to be triggered
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+120 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* Reload value of the ADC module embedded timer (only if supported by
+
+ImplementationType: Adc\_HwTriggerTimerType
+
+*Class Post-build time* X VARIANT-POST-BUILD
+
+ImplementationType: Adc\_HwTriggerSignalType
+
+*Link time* --
+
+*Link time* --
+
+*Description* Configures on which edge of the hardware trigger signal the driver should react, i.e. start the conversion (only if supported by the ADC hardware).
+
+*Range* ADC\_HW\_TRIG\_BOTH\_EDGES React on both edges of the hardware
+
+dependency: AdcGroupConvMode: Trigger source HW is not available for
+
+scope: local
+
+*SWS Item* **ECUC\_Adc\_00400 :**  *Name* AdcHwTrigSignal
+
+*Type* EcucEnumerationParamDef
+
+scope: local
+
+*SWS Item* **ECUC\_Adc\_00401 :**  *Name* AdcHwTrigTimer *Parent Container* AdcGroup
+
+*Type* EcucIntegerParamDef
+
+*Multiplicity* 0..1
+
+*Range* 0 ..
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Default value* --
+
+*Post-Build Variant* 
+
+*Class* 
+
+by a hardware event.
+
+ADC hardware).
+
+18446744073709551615
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+*Parent Container* AdcGroup
+
+*Multiplicity* 0..1
+
+*Post-Build Variant Multiplicity* true
+
+*Post-Build Variant Value* true
+
+*Multiplicity Configuration* 
+
+*Configuration* 
+
+*Class* 
+
+*Value* 
+
+*Class* 
+
+*Scope / Dependency*  continuous conversion mode.
+
+*Scope / Dependency* 
+
+dependency: AdcTriggSrcHw: Valid only if the group is configured to be
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+configured available by AdcGrpNotifCapability
+
+*Description* Configure streaming buffer as "linear buffer" (i.e. the ADC Driver stops the
+
+ImplementationType: Adc\_StreamBufferModeType
+
+*Range* ADC\_STREAM\_BUFFER\_CIRCULAR The ADC Driver continues the
+
+*Link time* --
+
+the end of the stream buffer is reached).
+
+dependency: This parameter is only available, if notification capability is
+
+conversion as soon as the stream buffer is full) or as "ring buffer" (wraps around if
+
+ADC\_STREAM\_BUFFER\_LINEAR The ADC Driver stops the conversion as
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+dependency: AdcGroupAccessMode: Valid only for streaming access mode.
+
+conversion even if the stream buffer is full (number of samples reached) by wrapping around the stream buffer itself.
+
+soon as sthe stream buffer is full (number of samples reached).
+
+triggered by a hardware event.
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+121 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* Number of ADC values to be acquired per channel in streaming access
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_Adc\_00316 :**  *Name* AdcStreamingBufferMode
+
+*Type* EcucEnumerationParamDef
+
+scope: local
+
+mode.
+
+*SWS Item* **ECUC\_Adc\_00292 :**  *Name* AdcStreamingNumSamples
+
+*Parent Container* AdcGroup
+
+*Parent Container* AdcGroup
+
+*Multiplicity* 1
+
+*Post-Build Variant Value* true
+
+*Configuration* 
+
+*Value* 
+
+*Class* 
+
+*Scope / Dependency* 
+
+*Default value* - *maxLength* - *minLength* - *regularExpression* --
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_Adc\_00402 :**  *Name* AdcNotification *Parent Container* AdcGroup
+
+*Type* EcucFunctionNameDef
+
+*Description* Callback function for each group
+
+Note: in single access mode this parameter assumes value 1, since only
+
+one sample per channel is processed.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+one sample per channel is processed.
+
+ImplementationType: Adc\_GroupDefType
+
+*Description* Maps an ADC channel group to zero or multiple ECUC partitions to limit
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+*Multiplicity* 1
+
+*Range* 1 .. 255 *Default value* 1 *Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcGroup
+
+*Multiplicity* 1..\*
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Parent Container* AdcGroup
+
+*Multiplicity* 0..\*
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: ECU
+
+*No Included Containers* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_Adc\_00465 :**  *Name* AdcGroupEcucPartitionRef
+
+*Type* Reference to [ EcucPartition ]
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Type* EcucIntegerParamDef
+
+*SWS Item* **ECUC\_Adc\_00014 :**  *Name* AdcGroupDefinition
+
+*Type* Reference to [ AdcChannel ]
+
+*Description* Assignment of AdcChannels to a AdcGroups.
+
+ImplementationType: Adc\_StreamNumSampleType
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+the access to this channel group. The ECUC partitions referenced are a subset of the ECUC partitions where the ADC driver is mapped to.
+
+dependency: AdcGroupAccessMode: Valid only for streaming access mode. In single access mode this parameter assumes value 1, since only
+
+122 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+123 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+*Description* Description: Numeric ID of the HW Unit. This symbolic name allows
+
+**[SWS\_Adc\_CONSTR\_00002]**⌈The ECUC partitions referenced by
+
+zero and reference one or several of these ECUC partitions as well.⌋()
+
+on grouping of channels
+
+Specific Module Definition.
+
+*Description* The ADC module specific clock input for the conversion unit can statically
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+Enumeration literals are defined vendor specific.
+
+AdcEcucPartitionRef.⌋()
+
+(SRS\_Adc\_12447)
+
+<span id="page-122-0"></span>**10.2.7 AdcHwUnit**
+
+*Configuration Parameters* 
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Name* AdcHwUnitId *Parent Container* AdcHwUnit
+
+*Multiplicity* 1
+
+*SWS Item* **ECUC\_Adc\_00389 :** 
+
+*Range* --
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Description* 
+
+*SWS Item* **ECUC\_Adc\_00242 :** 
+
+*SWS Item* **ECUC\_Adc\_00087 :**  *Name* AdcClockSource *Parent Container* AdcHwUnit
+
+*Type* EcucEnumerationParamDef
+
+*Container Name* AdcHwUnit *Parent Container* AdcConfigSet
+
+AdcGroupEcucPartitionRef shall be a subset of the ECUC partitions referenced by
+
+**[SWS\_Adc\_CONSTR\_00004]**⌈ If AdcEcucPartitionRef references one or more ECUC partitions, AdcGroupEcucPartitionRef shall have a multiplicity of greater than
+
+**[SWS\_Adc\_00098]**⌈**(refers to ADC396):** All channels of a group share the same group configuration (channel can have different channel specific configurations).⌋
+
+This container contains the Driver configuration (parameters) depending
+
+be configured to select different clock sources if provided by hardware.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+accessing Hw Unit data. Enumeration literals are defined vendor specific.
+
+This container could contain HW specific parameters which are not defined in the Standardized Module Definition. They must be added in the Vendor
+
+124 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+For details refer to the chapter 10.3 "Published Information"in *SWS\_BSWGeneral.*
+
+AdcGroup 1..\* This container contains the Group configuration (parameters).
+
+**[SWS\_Adc\_00138]**⌈**(refers to ADC242):** The ADC Driver shall support one or several ADC HW Units of the same type. The selection of ADC HW Unit shall be
+
+*Type* EcucEnumerationParamDef
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+*Description* Optional ADC module specific clock prescale factor, if supported by
+
+*Link time* --
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE *Link time* --
+
+ImplementationType: Adc\_PrescaleType
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Post-build time* X VARIANT-POST-BUILD
+
+depending on the hardware capability.
+
+but instead as a subcontainer of AdcHwUnit.
+
+This container contains the channel configuration (parameters)
+
+The organization of this data structure could contain dependencies to the microcontroller so this is left up to the implementer and its location is left up to the configuration. Note: Since a AdcChannel can be part of several AdcGroups, this container is not realized as a subcontainer of AdcGroup
+
+*Range* -- *Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*Name* AdcPrescale *Parent Container* AdcHwUnit
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Included Containers* 
+
+*Class* 
+
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: local
+
+AdcChannel 1..\*
+
+<span id="page-123-0"></span>**10.3Published information**
+
+*SWS Item* **ECUC\_Adc\_00088 :** 
+
+*Type* EcucIntegerParamDef
+
+hardware.
+
+*Container Name Multiplicity Scope / Dependency* 
+
+done by the configuration container AdcHwUnit.⌋ ()
+
+Additional published parameters not covered by "Common" Published
+
+INFORMATION" configuration class setting, since they are published
+
+(true) or not (false). If the result shall be interpreted as signed value it shall
+
+configured (false) or is fixed (true) to a value determined by the ADC HW
+
+Information. Note that these parameters have "PUBLISHED-
+
+*Description* Information whether the result value of the ADC driver has sign information
+
+*Description* Information whether the first channel of an ADC Channel group can be
+
+*Description* Maximum Channel resolution in bits (does not specify accuracy).
+
+apply to C-language rules.
+
+*Value Configuration Class Published Information* X All Variants
+
+*Value Configuration Class Published Information* X All Variants
+
+*Value Configuration Class Published Information* X All Variants
+
+125 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-124-0"></span>**10.3.1 AdcPublishedInformation**
+
+*Parent Container* Adc
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*No Included Containers* 
+
+*Range* 1 .. 63 *Default value* -- *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Scope / Dependency* scope: local
+
+*Scope / Dependency* scope: local
+
+*Description* 
+
+*SWS Item* **ECUC\_Adc\_00030 :**  *Container Name* AdcPublishedInformation
+
+*SWS Item* **ECUC\_Adc\_00410 :**  *Name* AdcChannelValueSigned *Parent Container* AdcPublishedInformation
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_Adc\_00411 :** 
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_Adc\_00412 :**  *Name* AdcMaxChannelResolution *Parent Container* AdcPublishedInformation
+
+*Type* EcucIntegerParamDef
+
+<span id="page-124-1"></span>**10.4Configuration of symbolic names**
+
+*Name* AdcGroupFirstChannelFixed *Parent Container* AdcPublishedInformation
+
+Unit.
+
+information.
+
+126 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+**[SWS\_Adc\_00099]**⌈The symbolic names of ADC channels and ADC channel groups for use by the upper layer shall be defined by the configurator.They are to be defined
+
+in the modules configuration header file.⌋ (SRS\_Adc\_12307, SRS\_Adc\_12447)
+
+127 of 127 Document ID 10: AUTOSAR\_SWS\_ADCDriver
+
+<span id="page-126-0"></span>**11 Not applicable requirements**
+
+SRS\_SPAL\_12092, SRS\_SPAL\_12265)
+
+**[SWS\_Adc\_00460]** ⌈ These requirements are not applicable to this specification.⌋ (SRS\_BSW\_00344, SRS\_BSW\_00167, SRS\_BSW\_00170, SRS\_BSW\_00398, SRS\_BSW\_00375, SRS\_BSW\_00416, SRS\_BSW\_00168, SRS\_BSW\_00423, SRS\_BSW\_00424, SRS\_BSW\_00425, SRS\_BSW\_00426, SRS\_BSW\_00427, SRS\_BSW\_00428, SRS\_BSW\_00429, SRS\_BSW\_00432, SRS\_BSW\_00433, SRS\_BSW\_00417, SRS\_BSW\_00161, SRS\_BSW\_00162, SRS\_BSW\_00005, SRS\_BSW\_00164, SRS\_BSW\_00325, SRS\_BSW\_00342, SRS\_BSW\_00343, SRS\_BSW\_00160, SRS\_BSW\_00007, SRS\_BSW\_00413, SRS\_BSW\_00347, SRS\_BSW\_00307, SRS\_BSW\_00373, SRS\_BSW\_00301, SRS\_BSW\_00302, SRS\_BSW\_00328, SRS\_BSW\_00312, SRS\_BSW\_00006, SRS\_BSW\_00357, SRS\_BSW\_00306, SRS\_BSW\_00308, SRS\_BSW\_00330, SRS\_BSW\_00009, SRS\_BSW\_00010, SRS\_BSW\_00341, SRS\_BSW\_00334, SRS\_SPAL\_12267, SRS\_SPAL\_12463, SRS\_SPAL\_12068, SRS\_SPAL\_12069, SRS\_SPAL\_12169, SRS\_SPAL\_12064, SRS\_SPAL\_12067, SRS\_SPAL\_12077, SRS\_SPAL\_12078,
