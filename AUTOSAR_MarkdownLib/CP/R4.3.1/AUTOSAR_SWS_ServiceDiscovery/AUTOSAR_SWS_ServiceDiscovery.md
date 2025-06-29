@@ -1,0 +1,9629 @@
+1 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**Document Change History**
+
+Document Title Specification of Service
+
+Discovery
+
+Several minor bugfixes
+
+Major improvement (SoAd
+
+Debugging support marked as
+
+Fixed Service Migration support at
+
+Optimized StopSubscribe/Subscribe
+
+Support for more efficient SoAd
+
+ More detailed endpoint handling More detailed message building
+
+Removed chapter(s) on change
+
+No major changes have been made
+
+Editorial changes
+
+interaction) Several bugfixes Editorial changes
+
+obsolete Clarifications Minor bugfixes
+
+client side
+
+interface
+
+Editorial changes
+
+Editorial changes
+
+documentation
+
+Initial Release
+
+load
+
+**Date Release Changed by Change Description**
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Release Management
+
+Administration
+
+2017-12-08 4.3.1 AUTOSAR
+
+**Document Owner** AUTOSAR **Document Responsibility** AUTOSAR
+
+**Part of AUTOSAR Standard** Classic Platform
+
+**Document Identification No** 616
+
+**Document Status** Final
+
+**Part of Standard Release** 4.3.1
+
+2016-11-30 4.3.0 AUTOSAR
+
+2015-07-31 4.2.2 AUTOSAR
+
+2014-10-31 4.2.1 AUTOSAR
+
+2014-03-31 4.1.3 AUTOSAR
+
+2013-10-31 4.1.2 AUTOSAR
+
+2013-03-15 4.1.1 AUTOSAR
+
+2 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+This work (specification and/or software implementation) and the material contained in it, as released by AUTOSAR, is for the purpose of information only. AUTOSAR and the companies that have contributed to it shall not be liable for any use of the
+
+The material contained in this work is protected by copyright and other types of intellectual property rights. The commercial exploitation of the material contained in
+
+This work may be utilized or reproduced without any modification, in any form or by any means, for informational purposes only. For any other purpose, no part of the work may be utilized or reproduced, in any form or by any means, without permission
+
+The work has been developed for automotive applications only. It has neither been
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+
+this work requires a license to such intellectual property rights.
+
+developed, nor tested for non-automotive applications.
+
+**Disclaimer**
+
+in writing from the publisher.
+
+work.
+
+7.4.7 [SubscribeEventgroup entry...................................................................](#page-55-0) 56 7.4.8 StopSubscribeEventgroup entry [...........................................................](#page-55-1) 56 7.4.9 [SubscribeEventgroupAck entry.............................................................](#page-56-0) 57 7.4.10 SubscribeEventgroupNack entry [.......................................................](#page-56-1) 57 7.4.11 [Building SubscribeEventgroup entries...............................................](#page-57-0) 58 7.5 [Sending and Receiving of Messages](#page-59-0) ......................................................... 60 7.5.1 [Sequence for message transmission](#page-59-1) .................................................... 60 7.5.2 Sequence for message reception [.........................................................](#page-60-0) 61 7.5.3 Receiving Entries [..................................................................................](#page-61-0) 62 7.6 [Timings and repetitions for Server Service and Event Handlers](#page-65-0) ................ 66 7.6.1 [Initial Wait Phase for Server Services...................................................](#page-65-1) 66 7.6.2 [Repetition Phase for Server Services](#page-67-0) ................................................... 68 7.6.3 [Main Phase for Server Services............................................................](#page-70-0) 71 7.6.4 [Fan out control......................................................................................](#page-72-0) 73 7.7 [Timings and repetitions for Client Service and Consumed Eventgroups....](#page-75-0) 76 7.7.1 [Down Phase for Client Services............................................................](#page-75-1) 76 7.7.2 [Initial Wait Phase for Client Services](#page-76-0) .................................................... 77 7.7.3 [Repetition Phase for Client Services.....................................................](#page-77-0) 78 7.7.4 Main Phase for Client Services [.............................................................](#page-80-0) 81 7.7.5 Fan in control [........................................................................................](#page-84-0) 85 7.8 Extended Production Errors [.......................................................................](#page-87-0) 88 7.9 [Error classification......................................................................................](#page-88-0) 89 7.10 [Error detection............................................................................................](#page-89-0) 90 7.11 Error notification [.........................................................................................](#page-89-1) 90
+
+4 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+8 [API specification................................................................................................](#page-90-0) 91
+
+8.1 Imported Types [..........................................................................................](#page-90-1) 91 8.2 Type definitions [..........................................................................................](#page-90-2) 91 8.2.1 Sd\_ConfigType [.....................................................................................](#page-90-3) 91 8.2.2 Sd\_ServerServiceSetStateType [...........................................................](#page-90-4) 91 8.2.3 [Sd\\_ClientServiceSetStateType.............................................................](#page-91-0) 92 8.2.4 [Sd\\_ConsumedEventGroupSetStateType](#page-91-1) ............................................. 92 8.2.5 [Sd\\_ClientServiceCurrentStateType](#page-91-2) ...................................................... 92 8.2.6 [Sd\\_ConsumedEventGroupCurrentStateType.......................................](#page-91-3) 92 8.2.7 [Sd\\_EventHandlerCurrentStateType......................................................](#page-91-4) 92 8.2.8 Sd\_ConfigOptionStringType [.................................................................](#page-92-0) 93 8.3 Function definitions [....................................................................................](#page-93-0) 94 8.3.1 [Sd\\_Init...................................................................................................](#page-93-1) 94 8.3.2 [Sd\\_GetVersionInfo................................................................................](#page-94-0) 95 8.3.3 Sd\_ServerServiceSetState [...................................................................](#page-95-0) 96 8.3.4 [Sd\\_ClientServiceSetState.....................................................................](#page-96-0) 97 8.3.5 [Sd\\_ConsumedEventGroupSetState](#page-97-0) ..................................................... 98 8.3.6 Sd\_LocalIpAddrAssignmentChg [...........................................................](#page-98-0) 99 8.3.7 [Sd\\_SoConModeChg...........................................................................](#page-99-0) 100 8.4 Call-back notifications [..............................................................................](#page-100-0) 101 8.4.1 [Sd\\_RxIndication..................................................................................](#page-100-1) 101 8.5 [Scheduled functions.................................................................................](#page-101-0) 102 8.5.1 [Sd\\_MainFunction................................................................................](#page-101-1) 102 8.6 [Expected Interfaces..................................................................................](#page-102-0) 103 8.6.1 Mandatory Interfaces [..........................................................................](#page-102-1) 103
+
+6 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-5-0"></span>**1 Introduction and functional overview**
+
+The AUTOSAR Service Discovery module offers functionality to detect and offer available services – i.e. functional entities – within the vehicle network. To do so, it
+
+The Service Discovery module (Sd) is located between the AUTOSAR BSW Mode
+
+**Figure 1 – Interaction of the AUTOSAR Service Discovery module**
+
+Manager module (BswM) and the AUTOSAR Socket Adaptor module (SoAd).
+
+makes use of the IP Multicast and so called SOME/IP-SD messages.
+
+7 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-6-0"></span>**2 Acronyms and abbreviations**
+
+*Description:*
+
+Sd Service Discovery Module in AUTOSAR
+
+SOME/IP Scalable service-Oriented MiddlwarE over IP
+
+BswM Basis software manager ECU Electronic Control Unit DEM Diagnostic Event Manager
+
+SOME/IP-SD SOME/IP Service Discovery
+
+DET Default Error Tracer SD Service Discovery
+
+SoAd Socket Adaptor
+
+*Abbreviation / Acronym:*
+
+8 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-7-0"></span>**3 Related documentation**
+
+[1] AUTOSAR Layered Software Architecture:
+
+[2] AUTOSAR Basis Software Mode Manager: [AUTOSAR\\_SWS\\_BSWModeManager.pdf](http://svn3.autosar.org/repos2/work/22_Releases/40_Release4.0R0003/01_Standard/AUTOSAR_SWS_BSWModeManager.pdf)
+
+[AUTOSAR\\_SWS\\_SocketAdaptor.pdf](http://svn3.autosar.org/repos2/work/22_Releases/40_Release4.0R0003/01_Standard/AUTOSAR_SWS_SocketAdaptor.pdf)
+
+[AUTOSAR\\_SRS\\_BSWGeneral.pdf](http://svn3.autosar.org/repos2/work/22_Releases/40_Release4.0R0003/01_Standard/AUTOSAR_SRS_BSWGeneral.pdf)
+
+<span id="page-7-2"></span>**3.2 Related standards and norms**
+
+[AUTOSAR\\_EXP\\_LayeredSoftwareArchitecture.pdf](http://svn3.autosar.org/repos2/work/22_Releases/40_Release4.0R0003/02_Auxiliary/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf)
+
+<span id="page-7-1"></span>**3.1 Input documents** 
+
+[3] AUTOSAR Socket Adaptor:
+
+[4] AUTOSAR SRS BSW General
+
+[AUTOSAR\\_SRS\\_Ethernet.pdf](http://svn3.autosar.org/repos2/work/22_Releases/40_Release4.0R0003/02_Auxiliary/AUTOSAR_SRS_Ethernet.pdf)
+
+[5] AUTOSAR SRS Ethernet
+
+N/A
+
+9 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-8-0"></span>**4 Constraints and assumptions**
+
+send wildcard finds for Minor Version.
+
+**4.2 Applicability to car domains**
+
+Although the AUTOSAR SD is able to respond to wildcard requests (ANY) for
+
+Service ID, Instance ID, Major Version, and Minor Version, this module is only able to
+
+This document does not yet contain trace links to the SRS Ethernet, therefore, the
+
+<span id="page-8-1"></span>**4.1 Limitations**
+
+<span id="page-8-2"></span>trace table is empty.
+
+N/A
+
+10 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+In order to be able to report production errors the Service Discovery module has to
+
+<span id="page-9-0"></span>**5 Dependencies to other modules**
+
+<span id="page-9-2"></span>is necessary for the cyclic processes of the Service Discovery.
+
+The BSW Scheduler calls the main functions of the Service Discovery module, which
+
+The BswM module provides the link between the generic mode requests and the
+
+The Socked Adaptor hands over service requests between the Ethernet Stack and
+
+The Service Discovery module shall be able to activate and de-activate the PDU routing from and to TCP/IP-sockets and trigger the initial transport of events
+
+The SoAds Socket Connection Table needs to be pre-configured to receive the unicast and multicast messages sent by Service Discovery modules of other ECUs. As the ECU might be connected to multiple (virtual) networks, there can exist multiple Service Discovery Instances, which may have multiple Socket Connection Table entries. The triples of Unicast Rx, Multicast Rx, and Tx PduIDs for each (virtual) interface need to be configured in the SoAd and known to the Service Discovery
+
+Additionally the Service Discovery module updates endpoint information (IP address and port number) in socket connections (SoAdSocketConnection), which the Service
+
+For robustness reasons these UDP Sockets should only be used for SD messages and the option SoAdSocketUdpStrictHeaderLenCheckEnabledshould be
+
+In order to be able to report development errors, the Service Discovery module has
+
+Discovery module extracts from received Service Discovery messages.
+
+<span id="page-9-1"></span>**5.1 AUTOSAR BSW Scheduler**
+
+**5.2 AUTOSAR BSW Mode Manager**
+
+**5.3 AUTOSAR Socked Adaptor**
+
+**5.4 AUTOSAR Default Error Tracer**
+
+<span id="page-9-5"></span>to have access to the error hook of the Default Error Tracer.
+
+**5.5 AUTOSAR Diagnostic Event Manager**
+
+have access to the Diagnostic Event Manager.
+
+the Service Discovery Module.
+
+<span id="page-9-3"></span>service requests.
+
+(triggered transmit).
+
+module.
+
+<span id="page-9-4"></span>turned on.
+
+11 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**Figure 5.1: Header file structure**
+
+The module shall include the Dem.h file. By this inclusion, the APIs to report errors
+
+This specification defines the name of the Event Id symbols which are provided by XML to the DEM configuration tool. The DEM configuration tool assigns ECU dependent values to the Event Id symbols and publishes the symbols in
+
+The code file structure shall not be defined within this specification completely. At this point it shall be pointed out that the code-file structure shall include the following files
+
+These files shall contain all link time and post-build time configurable parameters.
+
+SD.c
+
+Dem\_IntErrId.h TcpIp\_Types.h
+
+BswM.h Dem.h
+
+Det.h
+
+MemMap.h SchM\_SD.h
+
+- Sd\_Lcfg.c – for link time configurable parameters and - Sd\_PBcfg.c – for post build time configurable parameters.
+
+SD.h SD\_Types.h
+
+SoAd.h
+
+SD\_Cfg.h
+
+as well as the required Event Id symbols are included.
+
+<span id="page-10-0"></span>**5.6 File structure**
+
+**[SWS\_SD\_00001]**⌈
+
+named:
+
+<span id="page-10-2"></span>⌋()
+
+<span id="page-10-1"></span>**5.6.1 Code file structure**
+
+**5.6.2 Header file structure**
+
+ComStack\_Types.h Std\_Types.h
+
+SoAd\_Cfg.h
+
+SoAd\_Types.h
+
+**[SWS\_SD\_00003]**⌈
+
+Dem\_IntErrId.h.
+
+12 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-11-0"></span>**6 Requirements traceability**
+
+**Requirement Description Satisfied by**
+
+13 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+ Server Services – The local ECU **offers** *Server Service Instances* (i.e. located locally) to the rest of the vehicle and can be considered the server for this
+
+ Client Services – The local ECU **may use** *Server Service Instances* offered by another ECU inside the vehicle and can be considered a client to this Service
+
+<span id="page-12-0"></span>**7 Functional specification**
+
+<span id="page-12-1"></span>**7.1 Background & Rationale**
+
+identify available Service Instances and their locations.
+
+Service Discovery).
+
+on/off.
+
+The main tasks of the Service Discovery Module are managing the availability of functional entities called *services* in the in-vehicle communication as well as controlling the send behavior of event messages. This allows sending only event messages to receivers requiring them (Publish/Subscribe). The solution described here is also known as SOME/IP-SD (Scalable service-Oriented MiddlewarE over IP –
+
+With Service Discovery different ECUs can offer Service Instances and find available Service Instances within the vehicle network. An ECU can stop offering a Service Instance it was offering before. Later finds to such a service instance will remain unanswered. Service Instances are single implementations of a service that is defined by its service interface. In the AUTOSAR context, a find is an operation to
+
+In addition to the status of Service Instances, the Service Discovery is able to control
+
+Event – a message send by an ECU implementing a Service Instance to an
+
+[Figure 2](#page-13-0) shows the interaction between Services and Eventgroups. On the abstract level, the service can contain zero to many Eventgroups. However, when creating the overall system, this information has to be configured into different ECUs with different
+
+Eventgroups, the ServerServices and ClientServices as well as the EventHandlers and ConsumedEventgroups are instantiated from the Services and Eventgroups.
+
+roles (clients and servers). When instancing the Services and the contained
+
+Eventgroup – A logical grouping of 1 or more events. An Eventgroup is part of
+
+Eventgroups, which the Service Discovery can turn on/off in a Publish/Subscribe manner; thus, turning the sending and receiving of the events of this Eventgroup
+
+sending special messages called events. These events are grouped into
+
+Stop Offer – A message that stops offering a Service Instance.
+
+For the remainder of this document, the following definitions apply: Service – A functional entity that offers an interface. Service Instance – A single instance of the Service. Offer – A message entry that offers a Service Instance.
+
+Find – A message entry used to find a Service Instance.
+
+A local ECU needs to deal with two different kinds of services:
+
+ECU using this Service Instance.
+
+a Service.
+
+Service Instance.
+
+Instance.
+
+14 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**Figure 2 – Overview of Services and Eventgroups**
+
+For Server Services the local ECUs Service Discovery module has to (server role):
+
+are ready and the service is available in the current state of the ECU. Take back the offer of the local service (stop offer), when the service is no
+
+For Client Services the local ECUs Service Discovery module has to (client role):
+
+Send finds depending on the state of the current ECU and its SWCs.
+
+the Service Discovery based Publish/Subscribe use-case one ECU
+
+Service Instance the Publish/Subscribe Client may subscribe via
+
+single multicast messages instead of a unicast message per client.
+
+Services and Eventgroups Instanciated Services and Eventgroups
+
+Publish/Subscribe Client pending some event or time-out.
+
+data from (subscribing to) another ECU (Publish/Subscribe Server with
+
+longer available.
+
+in volatile memory.
+
+in volatile memory.
+
+EventHandler).
+
+«interface» **Service**
+
+1
+
+\*
+
+<span id="page-13-0"></span>«interface» **Eventgroup**
+
+Answer and respond to finds of other ECUs.
+
+Offer the local service, when it is available; i.e. the SWC(s) offering the service
+
+Listen for offers and finds depending of the configuration store this information
+
+Listen for stop offers and depending of the configuration store this information
+
+Service Discovery can be used to manage Publish/Subscribe relationships as well. In
+
+(Publish/Subscribe Client with ConsumedEventgroup) is interested in receiving some
+
+While the Subscribe is defined explicitly in the SD message, the Publish is based on the availability of the service Instance itself (OfferService entry). Based on the offered
+
+As optimization, the SD supports sending event messages to multiple clients using
+
+1
+
+\*
+
+**ServerService ClientService**
+
+1 \*
+
+<sup>1</sup>
+
+**EventHandler ConsumedEventgroup**
+
+1 \*
+
+\*
+
+SubscribeEventgroup entries. The Publish/Subscribe Server will now use this subscription to register the Publish/Subscribe Client as an interested party in some information specified by the subscription and start sending that information to the
+
+15 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+"SD\_CLIENT\_SERVICE\_RELEASED" implies that the local SWC(s) using this Service
+
+"SD\_SERVER\_SERVICE\_DOWN" implies that the local SWC(s) offering this Service
+
+"SD\_SERVER\_SERVICE\_AVAILABLE" implies that the local SWC(s) offering this
+
+<span id="page-14-0"></span>**7.2 Requirements**
+
+**[SWS\_SD\_00400]**⌈
+
+**[SWS\_SD\_00004]**⌈
+
+**[SWS\_SD\_00005]**⌈
+
+provided via the BswM by calling the
+
+Sd\_ConsumedEventGroupSetState()respectively.
+
+Server SWCs via Sd\_ServerServiceSetState():
+
+Client SWCs via Sd\_ClientServiceSetState():
+
+- SD\_CONSUMED\_EVENTGROUP\_RELEASED - SD\_CONSUMED\_EVENTGROUP\_REQUESTED
+
+Client SWCs via Sd\_ConsumedEventGroupSetState()
+
+Instance do not need to communicate with this Service Instance,
+
+- SD\_SERVER\_SERVICE\_DOWN
+
+Instance are not ready to communicate,
+
+Service Instance are ready to communicate,
+
+- SD\_SERVER\_SERVICE\_AVAILABLE
+
+- SD\_CLIENT\_SERVICE\_RELEASED - SD\_CLIENT\_SERVICE\_REQUESTED
+
+deduced from the state of Server Service by the Service Discovery.
+
+⌋()
+
+⌋()
+
+⌋()
+
+**Note:**
+
+BswM module:
+
+<span id="page-14-1"></span>**7.2.1 General requirements**
+
+It shall be possible to configure the Service Discovery module as an optional AUTOSAR BSW Module. Please refer to the SystemTemplate for configuration.
+
+The Service Discovery shall implement a main function, which shall be called cyclically according to configuration parameter SdMainFunctionCycleTime.
+
+The Service Discovery module shall store the ServiceModeRequest, which is
+
+APIs Sd\_ServerServiceSetState(), Sd\_ClientServiceSetState(), and
+
+Sd\_EventHandlerSetState() does currently not exist, since this state is directly
+
+Based on the interaction with SWCs, the following modes can be requested by the
+
+16 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+"SD\_CLIENT\_SERVICE\_REQUESTED" implies that the local SWC(s) using this service is ready to communicate with this Service Instance and needs this Service
+
+Consumed Eventgroup do not need the events of this Consumed Eventgroup,
+
+The following CurrentStates shall be available for reporting to BswM module via
+
+"SD\_CLIENT\_SERVICE\_DOWN" tells the local SWC(s) that this Service Instance is
+
+"SD\_CLIENT\_SERVICE\_AVAILABLE" tells the local SWC(s) that this Service
+
+"SD\_CONSUMED\_EVENTGROUP\_AVAILABLE" tells the local SWC(s) that this Consumed Eventgroup is currently subscribed (i.e. events are received),
+
+Every configured Server Service Instance shall have an ECU wide, unique
+
+"SD\_CONSUMED\_EVENTGROUP\_DOWN" tells the local SWC(s) that this Consumed
+
+"SD\_EVENT\_HANDLER\_RELEASED" tells the local SWC(s) that no client is currently
+
+"SD\_EVENT\_HANDLER\_REQUESTED" tells the local SWC(s) that at least one client is
+
+Consumed Eventgroup need the events of this Consumed Eventgroup.
+
+BswM\_Sd\_ClientServiceCurrentState(),
+
+BswM\_Sd\_ConsumedEventGroupCurrentState(), and BswM\_Sd\_EventHandlerCurrentState() respectively:
+
+"SD\_CONSUMED\_EVENTGROUP\_RELEASED" implies that the local SWC(s) using this
+
+"SD\_CONSUMED\_EVENTGROUP\_REQUESTED" implies that the local SWC(s) using this
+
+Instance,
+
+⌋()
+
+**Note:**
+
+not available,
+
+Instance is available,
+
+**[SWS\_SD\_00007]**⌈
+
+- SD\_CLIENT\_SERVICE\_DOWN
+
+- SD\_CLIENT\_SERVICE\_AVAILABLE
+
+- SD\_CONSUMED\_EVENTGROUP\_DOWN
+
+- SD\_EVENT\_HANDLER\_RELEASED - SD\_EVENT\_HANDLER\_REQUESTED
+
+Eventgroup is not currently subscribed,
+
+currently subscribed to this Eventgroup.
+
+subscribed to this Eventgroup,
+
+SdServerServiceHandleId.
+
+**[SWS\_SD\_00011]**⌈
+
+⌋()
+
+- SD\_CONSUMED\_EVENTGROUP\_AVAILABLE
+
+17 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**[SWS\_SD\_00437]**⌈
+
+**[SWS\_SD\_00438]**⌈
+
+**[SWS\_SD\_00439]**⌈
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**Note:**
+
+address).
+
+⌋()
+
+SdClientServiceHandleId.
+
+SdEventHandlerHandleId.
+
+<span id="page-16-0"></span>same Service Instance ID.
+
+**[SWS\_SD\_00013]**⌈
+
+**[SWS\_SD\_00017]**⌈
+
+**[SWS\_SD\_00697]**⌈
+
+**[SWS\_SD\_00723]**⌈
+
+configured.
+
+**7.2.2 Ethernet Communication**
+
+SdConsumedEventGroupHandleId.
+
+Every configured Client Service Instance shall have an ECU wide, unique
+
+Every configured Consumed Event Group shall have an ECU wide, unique
+
+The IDs defined by the above requirements are needed in order to identify the Service Instances and Eventgroups in the control API between Sd and BswM.
+
+Every Service Discovery Configuration Instance (see configuration container
+
+RxPdu ID for Multicast (see configuration parameter SdInstanceTxPdu,
+
+For different links, separate Service Discovery instance containers shall be
+
+Links in this regards also includes different virtual links using Ethernet VLANs.
+
+address family shall be learned by means of the SoAd configuration of
+
+A SD Instance does only support a single Address Family (i.e. IPv4 or IPv6). This
+
+SdInstanceTxPdu, SdInstanceUnicastRxPdu, and SdInstanceMulticastRxPdu (local
+
+This is even valid for Instances or Eventgroups with the same Service ID and/or the
+
+SdInstance) shall have at least one TxPdu ID, one RxPdu ID for Unicast, and one
+
+SdInstanceUnicastRxPdu, and SdInstanceMulticastRxPdu respectively).
+
+Every configured Event Handler shall have an ECU wide, unique
+
+**Note for SWS\_SD\_00011, \_00437, \_00438, and \_00439:**
+
+18 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+During initialization of the SD module, the API SoAd\_OpenSoCon() shall be called
+
+The SoAd module needs to be initialized before the SD module is initialized.
+
+SoAd\_GetLocalAddr(), and SoAd\_SetRemoteAddr() can never return errors by validating the source code and configuration of Service Discovery and Socket Adaptor. Failures of SoAd\_SetUniqueRemoteAddr(), SoAd\_GetLocalAddr(), and
+
+The Service Discovery module shall store the status of all statically configured
+
+SdServerServiceAutoAvailable set to true, then the state shall be set to
+
+"SD\_CLIENT\_SERVICE\_RELEASED", unless a Client Service Instance has SdClientServiceAutoRequired set to true, then the state shall be set to
+
+After initialization of the Service Discovery module by the call of the API Sd\_Init(),
+
+After initialization of the Service Discovery module by calling of the API Sd\_Init(),
+
+After initialization of the Service Discovery module by calling of the API Sd\_Init(),
+
+"SdConsumedEventGroupAutoRequired" set to true, then the state shall be set to "SD\_CONSUMED\_EVENTGROUP\_REQUESTED" as soon as the associated Client
+
+all configured Eventgroups shall have the state "SD\_CONSUMED\_EVENTGROUP\_
+
+An implementer has to guarantee that SoAd\_SetUniqueRemoteAddr(),
+
+<span id="page-17-0"></span>SoAd\_SetRemoteAddr() cannot be recovered from.
+
+Service Instances and Eventgroups separately.
+
+"SD\_SERVER\_SERVICE\_AVAILABLE".
+
+"SD\_CLIENT\_SERVICE\_REQUESTED".
+
+RELEASED", unless a Consumed Eventgroup has
+
+all configured Server Service Instances shall have the state
+
+all configured Client Service Instances shall have the state
+
+"SD\_SERVER\_SERVICE\_DOWN", unless a Server Service Instance has
+
+for all Socket Connections associated with SdInstanceTxPdu, SdInstanceUnicastRxPdu and SdInstanceMulticastRxPdu.
+
+⌋()
+
+**Note:**
+
+**Note:**
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**7.2.3 State Handling**
+
+**[SWS\_SD\_00019]**⌈
+
+**[SWS\_SD\_00020]**⌈
+
+**[SWS\_SD\_00021]**⌈
+
+**[SWS\_SD\_00440]**⌈
+
+Service Instance is requested.
+
+19 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**[SWS\_SD\_00402]**⌈
+
+**[SWS\_SD\_00442]**⌈
+
+⌋()
+
+⌋()
+
+The Service Discovery module shall store all IP address assignment states
+
+released (SD\_CLIENT\_SERVICE\_RELEASED) E\_NO\_OK shall be returned.
+
+SD\_CONSUMED\_EVENTGROUP\_REQUESTED while its Client Service Instance is still
+
+referenced by server and client Service Instances.
+
+If Sd\_ConsumedEventGroupSetState is called with
+
+20 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+If Sd\_ClientServiceSetState()is called with SD\_CLIENT\_SERVICE\_RELEASED
+
+(SD\_CONSUMED\_EVENTGROUP\_REQUESTED) the Service Discovery shall interpret
+
+The Service Discovery module shall be able to enable/disable routing groups within
+
+SoAd\_DisableSpecificRouting() for Server- and Client Service Instances.
+
+The Service Discovery module shall be able to reference RoutingGroup(s) per Service Instance/Eventgroup. See the following configuration parameters:
+
+SdClientServiceActivationRef (in SdConsumedMethods)
+
+ SdServerServiceActivationRef (in SdProvidedMethods) SdEventActivationRef (in SdEventHandlerMulticast)
+
+SdConsumedEventGroupMulticastActivationRef
+
+ SdEventActivationRef (in SdEventHandlerTcp) SdEventTriggeringRef (in SdEventHandlerTcp) SdEventActivationRef (in SdEventHandlerUdp) SdEventTriggeringRef (in SdEventHandlerUdp)
+
+ SdConsumedEventGroupTcpActivationRef SdConsumedEventGroupUdpActivationRef
+
+**[SWS\_SD\_00699]**⌈The Service Discovery module shall be able to trigger the sending of initial Events using the API SoAd\_IfSpecificRoutingGroupTransmit().
+
+SoAd\_DisableRouting(), SoAd\_EnableSpecificRouting(), and
+
+while one or more of its Eventgroups are still requested
+
+this the same way as these Eventgroups were called with
+
+the SoAd module using the APIs SoAd\_EnableRouting(),
+
+SD\_CONSUMED\_EVENTGROUP\_RELEASED first.
+
+**7.2.4 Interaction with Socket Adaptor**
+
+**[SWS\_SD\_00443]**⌈
+
+**[SWS\_SD\_00024]**⌈
+
+**[SWS\_SD\_00026]**⌈
+
+<span id="page-19-0"></span>⌋()
+
+⌋()
+
+⌋()
+
+21 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The Service Discovery module shall be able to reference SocketConnections and SocketConnectionGroups per Service Instance/Eventgroup. See the following
+
+The Service Discovery module shall only call SoAd\_IfTransmit() if an IP address is assigned; i.e.: Sd\_LocalIpAddrAssignmentChg() has been called with the
+
+For all SD messages sent and received via the Socket Adaptor module, the header
+
+SoAdTxPduHeaderId and the SoAdRxPduHeaderId shall be set to 0xFFFF8100
+
+**Note:** This ensures that the SoAd creates the first part of the SOME/IP header (32bit
+
+Message ID followed by a 32bit Length field) as needed for SOME/IP-SD. The remainder of the SD messages is created by this module (see chapter [7.3\)](#page-21-0).
+
+For all SD messages sent and received via the Socket Adaptor module, the
+
+ SdClientServiceTcpRef (Service Instance and Eventgroups) SdClientServiceUdpRef (Service Instance and Eventgroups) SdConsumedEventGroupMulticastGroupRef (Eventgroup) SdServerServiceTcpRef (Service Instance and Eventgroups) SdServerServiceUdpRef (Service Instance and Eventgroups) SdMulticastEventSoConRef in SdEventHandlerMulticast
+
+**[SWS\_SD\_00700]**⌈
+
+configuration parameters:
+
+(Eventgroup)
+
+current state TCPIP\_IPADDR\_STATE\_ASSIGNED.
+
+Ignore, if SoAd\_IfTransmit() returns E\_NOT\_OK.
+
+**[SWS\_SD\_00029]**⌈
+
+**[SWS\_SD\_00709]**⌈
+
+**[SWS\_SD\_00459]**⌈
+
+**[SWS\_SD\_00460]**⌈
+
+respectively.
+
+mode shall be activated.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+> Covered by Length
+
+> Covered by Length
+
+22 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+Entries Array (length in bytes defined by the "Length of Entries Array")
+
+Option Array (length in bytes defined by the "Length of Options Array")
+
+=0x01 Interface Version [8 bit] =0x01 Message Type [8 bit] =0x02 Return Code [8 bit] =0x00 Request ID (Client ID / Session ID) [32 bit] <sup>0</sup> <sup>1</sup> <sup>2</sup> <sup>3</sup> <sup>4</sup> <sup>5</sup> <sup>6</sup> <sup>7</sup> <sup>8</sup> <sup>9</sup> <sup>10</sup> <sup>11</sup> <sup>12</sup> <sup>13</sup> <sup>14</sup> <sup>15</sup> <sup>16</sup> <sup>17</sup> <sup>18</sup> <sup>19</sup> <sup>20</sup> <sup>21</sup> <sup>22</sup> <sup>23</sup> <sup>24</sup> <sup>25</sup> <sup>26</sup> <sup>27</sup> <sup>28</sup> <sup>29</sup> <sup>30</sup> <sup>31</sup> bit offset
+
+Length of Entries Array [32 bit]
+
+Entries Array
+
+Length of Options Array [32 bit]
+
+Options Array
+
+If not defined otherwise, all fields in the Service Discovery messages shall be in
+
+All Service Discovery messages shall follow the Service Discovery Message layout
+
+The Service Discovery message format shall contain the following fields in the
+
+**Figure 3 – Overview of the Service Discovery message format**
+
+Flags [8 bit] Reserved [24 bit]
+
+Network Byte Order (i.e. Big Endian Byte Order).
+
+Request ID (Client ID / Session ID) [32 Bit]
+
+<span id="page-21-0"></span>**7.3 Message format**
+
+Protocol Version [8 bit]
+
+<span id="page-21-1"></span>**[SWS\_SD\_00037]**⌈
+
+**[SWS\_SD\_00030]**⌈
+
+shown in [Figure 3.](#page-21-1)
+
+**[SWS\_SD\_00031]**⌈
+
+Flags [8 bit]
+
+Reserved [24 bit]
+
+ Protocol Version [8 bit] Interface Version [8 Bit] Message Type [8 bit] Return Code [8 bit]
+
+Length of Entries Array [32 bit]
+
+Length of Options Array [32 bit]
+
+following order:
+
+⌋()
+
+⌋()
+
+23 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The Protocol Version field is used to describe the current version of SOME/IP.
+
+The length of the Protocol Version field shall be 8 bits.
+
+This chapter describes the requirements related to the Request ID field. The Request ID is made up of Client ID and Session ID. While the Client ID is not used for Service Discovery, the Session ID is used to detect the reboot or restart of other Service Discovery instances in the vehicle in order to repair the local state of the Service
+
+The Request ID field shall consist of a Client ID field [16 bits] and a Session ID field
+
+After initialization of the Service Discovery Module, the Session ID for messages sent
+
+The Session ID shall be incremented and stored separately for multicast and every single unicast communication partner every time SoAd\_IfTransmit() is called.
+
+message sent out to the multicast address has Session ID 0x0001 as well as the first
+
+Every time, the Session ID wraps around, the Session ID shall restart with the value
+
+**Note to SWS\_SD\_00036:** Wrap around means that the current value of the Session ID is the max value (0xFFFF) and the next increment would mean the counter must
+
+**Note to SWS\_SD\_00034 and SWS\_SD\_00035:** This means that the first SD
+
+SD message sent out to any unicast communication partner has the Session ID
+
+<span id="page-22-0"></span>**7.3.1 Request ID**
+
+Discovery module.
+
+**[SWS\_SD\_00032]**⌈
+
+**[SWS\_SD\_00033]**⌈
+
+**[SWS\_SD\_00034]**⌈
+
+**[SWS\_SD\_00035]**⌈
+
+0x0001 as well.
+
+**[SWS\_SD\_00036]**⌈
+
+**[SWS\_SD\_00140]**⌈
+
+**7.3.2 Protocol Version field**
+
+by the local ECU shall be 0x0001.
+
+The Client ID shall be set statically to 0x0000.
+
+[16 bits].
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+0x0001.
+
+<span id="page-22-1"></span>start again.
+
+24 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**[SWS\_SD\_00141]**⌈
+
+**[SWS\_SD\_00142]**⌈
+
+**[SWS\_SD\_00143]**⌈
+
+**[SWS\_SD\_00144]**⌈
+
+**[SWS\_SD\_00145]**⌈
+
+**7.3.5 Return Code field**
+
+statically set to 0x00.
+
+**[SWS\_SD\_00146]**⌈
+
+**[SWS\_SD\_00147]**⌈
+
+**7.3.4 Message Type field**
+
+**7.3.3 Interface Version field**
+
+<span id="page-23-0"></span>⌋()
+
+⌋()
+
+<span id="page-23-1"></span>⌋()
+
+⌋()
+
+<span id="page-23-2"></span>⌋()
+
+⌋()
+
+⌋()
+
+The value for the Protocol Version field shall be statically set to 0x01.
+
+The value for the Interface Version field shall be statically set to 0x01.
+
+The value for the Message Type field shall be statically set to 0x02.
+
+The Return Code is used to signal whether a request was successfully been
+
+processed. This is not applicable for SOME/IP-SD; therefore, the return code will be
+
+service; i.e. the current version of SOME/IP-SD itself.
+
+The length of the Interface Version field shall be 8 bits.
+
+The length of the Message Type field shall be 8 bits.
+
+The length of the Return Code field shall be 8 bits.
+
+The Return Code field shall be statically set to 0x00.
+
+The Interface Version field is used to describe the current version of the SOME/IP
+
+The Message Type field is used to differentiate the types of SOME/IP messages. SOME/IP-SD uses only event messages; thus, it always uses the same type.
+
+25 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+With the Flags field the SOME/IP-SD header starts. It is used to signal global Service Discovery information, which includes currently the state of the last reboot as well as
+
+The first bit of the Flags field (highest order bit) shall be called Reboot Flag.
+
+The Reboot Flag shall be set to '1' for all messages after reboot until the Session ID
+
+of the Request ID field wraps and thus starts with 0x0001 again. After that the
+
+The Service Discovery shall keep track of the last received of a communication partner Session ID value and Reboot Flag value independently for unicast and multicast. This means that the communication partners values received over
+
+A reboot of the communication partner shall be detected based on consecutive Service Discovery messages (for communication partner; unicast and multicast
+
+The Service Discovery may also detect reboots based on the unicast information.
+
+A reboot detected with Session ID and Reboot Flag shall lead to expiration of the
+
+In case of a reboot of a server, of which the client uses a service, the client shall handle the reboot as if a Stop Offer entry was received (see also SWS\_SD\_00367
+
+In case of a reboot of a server, of which the client uses a service, the server shall handle the reboot as if a StopSubscribeEventgroup entry was received (see also
+
+Session ID does not increase, while Reboot Flag stays '1'.
+
+local state that is controlled by this communication partner.
+
+<span id="page-24-0"></span>**7.3.6 Flags field**
+
+**[SWS\_SD\_00149]**⌈
+
+**[SWS\_SD\_00150]**⌈
+
+**[SWS\_SD\_00151]**⌈
+
+**[SWS\_SD\_00445]**⌈
+
+**[SWS\_SD\_00446]**⌈
+
+**[SWS\_SD\_00447]**⌈
+
+**[SWS\_SD\_00448]**⌈
+
+for further details)
+
+Reboot Flag shall be set to '0'.
+
+separated) in the following two ways:
+
+Reboot Flag changes from '0' to '1' or
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+the capability of receiving unicast messages.
+
+The length of the Flags field shall be 8 bits.
+
+multicast shall not be updated by a unicast message.
+
+26 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+Two types of Entries exist: Type 1 Entries for Services and Type 2 Entries for
+
+The first field of the Entries Array shall carry the amount of bytes of the Entries Array
+
+SWS\_SD\_00345 for further details).
+
+The second bit of the Flag field (second highest order bit) shall be called Unicast
+
+The Unicast Flag of the Flag field shall be set to Unicast Flag and shall be set to '1',
+
+This Reserved field is not currently used and left empty for further enhancements of
+
+When SOME/IP-SD find or offers Service Instances or handles subscriptions this is done by so called entries, which are transported in the entry array of the SOME/IP-
+
+meaning: This ECU supports receiving Unicast messages.
+
+Undefined bits within the Flag field shall be statically set to '0'.
+
+All bits of the Reserved field shall be statically set to 0 binary.
+
+The length of the first field of the Entries Array shall be 32 bits.
+
+(excluding this 32 bit field carrying the length information).
+
+The length of the Reserved field shall be 24 bits.
+
+⌋()
+
+Flag. ⌋()
+
+⌋()
+
+<span id="page-25-0"></span>⌋()
+
+⌋()
+
+<span id="page-25-1"></span>⌋()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00152]**⌈
+
+**[SWS\_SD\_00153]**⌈
+
+**[SWS\_SD\_00154]**⌈
+
+**7.3.7 Reserved field**
+
+**[SWS\_SD\_00155]**⌈
+
+**[SWS\_SD\_00156]**⌈
+
+**7.3.8 Entries Array**
+
+**[SWS\_SD\_00157]**⌈
+
+**[SWS\_SD\_00158]**⌈
+
+Eventgroups.
+
+SD message (see [Figure 3\)](#page-21-1). **7.3.8.1 Length of Entries Array**
+
+**7.3.8.2 Entry Format Type 1**
+
+the SOME/IP-SD protocol.
+
+27 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The "Index First Option Run" field of the Type 1 Entry format layout shall have a fixed
+
+The "Index First Option Run" field of the Type 1 Entry format layout shall carry the
+
+index of the first option of the first option run of this entry in the option array.
+
+**[SWS\_SD\_00159]**⌈
+
+**[SWS\_SD\_00160]**⌈
+
+**[SWS\_SD\_00161]**⌈
+
+Type [8 bits]
+
+TTL [24 bits]
+
+**[SWS\_SD\_00162]**⌈
+
+**[SWS\_SD\_00163]**⌈
+
+**[SWS\_SD\_00164]**⌈
+
+size of 8 bits.
+
+ # of opt 1 [4 bits] # of opt 2 [4 bits] Service ID [16 bits] Instance ID [16 bits] Major Version [8 bits]
+
+ Index 1st option [8 bits] Index 2nd option [8 bits]
+
+Minor Version [32 bits]
+
+0x00 to encode FindService
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+values:
+
+The Type 1 Entries shall have the following layout:
+
+Major Version TTL
+
+The length of the Type 1 Entry shall be 16 bytes.
+
+Type <sup>0</sup> <sup>1</sup> <sup>2</sup> <sup>3</sup> <sup>4</sup> <sup>5</sup> <sup>6</sup> <sup>7</sup> <sup>8</sup> <sup>9</sup> <sup>10</sup> <sup>11</sup> <sup>12</sup> <sup>13</sup> <sup>14</sup> <sup>15</sup> <sup>16</sup> <sup>17</sup> <sup>18</sup> <sup>19</sup> <sup>20</sup> <sup>21</sup> <sup>22</sup> <sup>23</sup> <sup>24</sup> <sup>25</sup> <sup>26</sup> <sup>27</sup> <sup>28</sup> <sup>29</sup> <sup>30</sup> <sup>31</sup> bit offset Index 1st options Index 2nd options # of opt <sup>1</sup> # of opt <sup>2</sup>
+
+**Figure 4 – Layout of Type 1 Entries (Entries for Services)**
+
+The Type 1 format shall contain the following fields in the following order and sizes:
+
+The Type field of the Type 1 Entry format layout shall carry one of the following
+
+0x01 to encode OfferService and StopOfferService
+
+Service ID Instance ID
+
+Minor Version
+
+28 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The Service ID field of the Type 1 Entry format layout shall carry the Service ID of the
+
+The "Index Second Option Run" field of the Type 1 Entry format layout shall have a
+
+The "Index Second Option Run" field of the Type 1 Entry format layout shall carry the
+
+index of the first option of the second option run of this entry in the option array.
+
+The "Number of Option 1" field of the Type 1 Entry format layout shall have a fixed
+
+The "Number of Option 1" of the Type 1 Entry format layout shall carry the number of
+
+The "Number of Option 2" field of the Type 1 Entry format layout shall have a fixed
+
+The "Number of Option 2" field of the Type 1 Entry format layout shall carry the
+
+For empty runs the Index (i.e. Index First Option Run and/or Index Second Option
+
+Implementations shall accept and process incoming SD messages with option run
+
+The Service ID field of the Type 1 Entry format shall have a fixed size of 16 bits.
+
+service, statically configured using the parameter SdServerServiceID and
+
+If the number of options is set to zero, the option run is considered empty.
+
+**[SWS\_SD\_00165]**⌈
+
+fixed size of 8 bits.
+
+**[SWS\_SD\_00166]**⌈
+
+**[SWS\_SD\_00167]**⌈
+
+**[SWS\_SD\_00168]**⌈
+
+**[SWS\_SD\_00169]**⌈
+
+**[SWS\_SD\_00170]**⌈
+
+**[SWS\_SD\_00622]**⌈
+
+**[SWS\_SD\_00623]**⌈
+
+**[SWS\_SD\_00624]**⌈
+
+**[SWS\_SD\_00172]**⌈
+
+**[SWS\_SD\_00173]**⌈
+
+Run) shall be set to zero.
+
+size of 4 bits.
+
+options the first option run uses.
+
+number of options the second option run uses.
+
+length set to zero and option index not set to zero.
+
+size of 4 bits.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+29 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The Minor Version field of the Type 1 Entry format layout shall have a fixed size of 32
+
+SdClientServiceID, depending on being a server or client entry.
+
+the service, statically configured using the parameter
+
+The Instance ID field of the Type 1 Entry format layout shall have a fixed size of 16
+
+The Instance ID field of the Type 1 Entry format layout shall carry the Instance ID of
+
+SdServerServiceInstanceID and SdClientServiceInstanceID, depending
+
+If not a single but all instances are addressed, the Instance ID field of the Type 1
+
+The Major Version field of the Type 1 Entry format layout shall have a fixed size of 8
+
+The Major Version field of the Type 1 Entry format layout shall carry the
+
+SdServerServiceMajorVersion and SdClientServiceMajorVersion,
+
+The TTL field of the Type 1 Entry format layout shall have a fixed size of 24 bits.
+
+The TTL field of the Type 1 Entry format layout defines the lifetime of the entry in
+
+seconds configured using the parameter SdServerTimerTTL and SdClientTimerTTL, except for Stop-Entries, which have a TTL of 0.
+
+The Minor Version field of the Type 1 Entry format layout shall carry the
+
+⌋()
+
+bits. ⌋()
+
+⌋()
+
+⌋()
+
+bits. ⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+bits. ⌋()
+
+**[SWS\_SD\_00174]**⌈
+
+**[SWS\_SD\_00175]**⌈
+
+**[SWS\_SD\_00176]**⌈
+
+**[SWS\_SD\_00177]**⌈
+
+**[SWS\_SD\_00178]**⌈
+
+**[SWS\_SD\_00179]**⌈
+
+**[SWS\_SD\_00180]**⌈
+
+**[SWS\_SD\_00181]**⌈
+
+**[SWS\_SD\_00182]**⌈
+
+on being a server or client entry.
+
+Entry format layout shall be set to 0xFFFF.
+
+depending on being a server or client entry.
+
+30 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The "Index First Option Run" field of the Type 2 Entry format layout shall have a fixed
+
+The Type field of the Type 2 Entry format layout shall carry one of the following
+
+0x06 to encode SubscribeEventgroup and StopSubscribeEventgroup
+
+0x07 to encode SubscribeEventgroupAck and SubscribeEventgroupNack⌋()
+
+The "Index First Option Run" field of the Type 2 Entry format layout shall carry the
+
+index of the first option of the first option run of this entry in the option array.
+
+values, depending on the purpose of the message sent:
+
+SdServerServiceMinorVersion and SdClientServiceMinorVersion.
+
+Type <sup>0</sup> <sup>1</sup> <sup>2</sup> <sup>3</sup> <sup>4</sup> <sup>5</sup> <sup>6</sup> <sup>7</sup> <sup>8</sup> <sup>9</sup> <sup>10</sup> <sup>11</sup> <sup>12</sup> <sup>13</sup> <sup>14</sup> <sup>15</sup> <sup>16</sup> <sup>17</sup> <sup>18</sup> <sup>19</sup> <sup>20</sup> <sup>21</sup> <sup>22</sup> <sup>23</sup> <sup>24</sup> <sup>25</sup> <sup>26</sup> <sup>27</sup> <sup>28</sup> <sup>29</sup> <sup>30</sup> <sup>31</sup> bit offset Index 1st options Index 2nd options # of opt <sup>1</sup> # of opt <sup>2</sup>
+
+**Figure 5 – Layout of Type 2 Entries (Entries for Eventgroups)**
+
+The Type 2 format shall contain the following fields in the following order and sizes:
+
+Service ID Instance ID
+
+Reserved (0x000) Counter Eventgroup ID
+
+The Type 2 Entries format shall be used for Eventgroups.
+
+Major Version TTL
+
+The length of Type 2 Entries shall be 16 bytes.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**7.3.8.3 Entry Format Type 2**
+
+**[SWS\_SD\_00183]**⌈
+
+**[SWS\_SD\_00184]**⌈
+
+Type [8 bits]
+
+TTL [24 bits]
+
+**[SWS\_SD\_00385]**⌈
+
+**[SWS\_SD\_00386]**⌈
+
+**[SWS\_SD\_00185]**⌈
+
+ Reserved [12 bits] Counter [4 bits]
+
+Eventgroup ID [16 bits]
+
+ # of opt 1 [4 bits] # of opt 2 [4 bits] Service ID [16 bits] Instance ID [16 bits] Major Version [8 bits]
+
+ Index 1st option [8 bits] Index 2nd option [8 bits]
+
+31 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The "Index Second Option Run" field of the Type 2 Entry format layout shall carry the
+
+The "Index Second Option Run" field of the Type 2 Entry format layout shall have a
+
+The "Number of Option 1" field of the Type 2 Entry format layout shall have a fixed
+
+The "Number of Option 1" field of the Type 2 Entry format layout shall carry the
+
+The "Number of Option 2" field of the Type 2 Entry format layout shall have a fixed
+
+The "Number of Option 2" field of the Type 2 Entry format layout shall carry the
+
+For empty runs the Index (i.e. Index First Option Run and/or Index Second Option
+
+Implementations shall accept and process incoming SD messages with option run
+
+If the number of options is set to zero, the option run is considered empty.
+
+index of the first option of the second option run of this entry in the option array.
+
+size of 8 bits.
+
+**[SWS\_SD\_00187]**⌈
+
+**[SWS\_SD\_00186]**⌈
+
+fixed size of 8 bits.
+
+**[SWS\_SD\_00387]**⌈
+
+**[SWS\_SD\_00188]**⌈
+
+**[SWS\_SD\_00189]**⌈
+
+**[SWS\_SD\_00190]**⌈
+
+**[SWS\_SD\_00625]**⌈
+
+**[SWS\_SD\_00626]**⌈
+
+**[SWS\_SD\_00627]**⌈
+
+**[SWS\_SD\_00192]**⌈
+
+Run) shall be set to zero.
+
+size of 4 bits.
+
+number of options the first option run uses.
+
+number of options the second option run uses.
+
+length set to zero and option index not set to zero.
+
+The Service ID field of the Type 2 shall have a fixed size of 16 bits.
+
+size of 4 bits.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+32 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The Service ID field of the Type 2 Entry format layout shall carry the Service ID of the
+
+SdServerServiceID and SdClientServiceID, depending on being a server or
+
+The Instance ID field of the Type 2 Entry format layout shall have a fixed size of 16
+
+The Instance ID field of the Type 2 Entry format layout shall carry the Instance ID of
+
+SdServerServiceInstanceID and SdClientServiceInstanceID, depending
+
+The Major Version field of the Type 2 Entry format layout shall have a fixed size of 8
+
+The Major Version field of the Type 2 Entry format layout shall carry the
+
+SdServerServiceMajorVersion and SdClientServiceMajorVersion,
+
+The TTL field of the Type 2 Entry format layout shall have a fixed size of 24 bits.
+
+The TTL field of the Type 2 Entry format layout defines the lifetime of the entry in
+
+The Reserved field of the Type 2 Entry format layout shall have a fixed size of 12
+
+The Reserved field, which follows the TTL field of the Type 2 Entry format layout,
+
+SdClientTimerTTL, except for Stop- or Nack-Entries, which use a TTL of 0.
+
+seconds configured using the parameter SdServerTimerTTL and
+
+eventgroups service, statically configured using the parameter
+
+the eventgroups service statically configured using the parameter
+
+**[SWS\_SD\_00193]**⌈
+
+**[SWS\_SD\_00194]**⌈
+
+**[SWS\_SD\_00195]**⌈
+
+**[SWS\_SD\_00197]**⌈
+
+**[SWS\_SD\_00198]**⌈
+
+**[SWS\_SD\_00199]**⌈
+
+**[SWS\_SD\_00200]**⌈
+
+**[SWS\_SD\_00201]**⌈
+
+**[SWS\_SD\_00202]**⌈
+
+shall be statically set to 0x000.
+
+on being a server or client entry.
+
+depending on being a server or client entry.
+
+client entry.
+
+⌋()
+
+bits. ⌋()
+
+⌋()
+
+bits. ⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+bits. ⌋()
+
+> Covered by Length
+
+(incl.
+
+Reserved)
+
+33 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**Figure 6 – Configuration Option**
+
+The Counter field of the Type 2 Entry format layout shall have a fixed size of 4 bits.
+
+The Counter field, which follows the Reserved filed of the Type 2 Entry format layout, is used to differentiate identical Type 2 Entries (e.g. multiple subscriptions to same
+
+The Eventgroup ID field of the Type 2 Entry format layout shall have a fixed size of
+
+The Eventgroup ID field of the Type 2 Entry format layout shall carry the ID of an
+
+Type 2 Entries (Entries for Eventgroups) shall not use "any values" as Service ID (i.e.
+
+0xFFFF), Instance ID (i.e. 0xFFFF), Eventgroup ID (i.e. 0xFFFF), and/or Major
+
+The Option array is the last part of the Service Discovery Message (see [Figure 3\)](#page-21-1).
+
+The Configuration Option transports additional attributes of entries in the Service Discovery messages. Between 0 and n configuration items can be transported using the Configuration Option. These configuration items can include for example the
+
+Type (=0x01) <sup>0</sup> <sup>1</sup> <sup>2</sup> <sup>3</sup> <sup>4</sup> <sup>5</sup> <sup>6</sup> <sup>7</sup> <sup>8</sup> <sup>9</sup> <sup>10</sup> <sup>11</sup> <sup>12</sup> <sup>13</sup> <sup>14</sup> <sup>15</sup> <sup>16</sup> <sup>17</sup> <sup>18</sup> <sup>19</sup> <sup>20</sup> <sup>21</sup> <sup>22</sup> <sup>23</sup> <sup>24</sup> <sup>25</sup> <sup>26</sup> <sup>27</sup> <sup>28</sup> <sup>29</sup> <sup>30</sup> <sup>31</sup> bit offset Length Reserved (=0x00)
+
+Zero-terminated Configuration String ([len]id=value[len]id=value[0])
+
+The options in the options array carry additional information.
+
+Eventgroup, configured using the parameter SdConsumedEventGroupID.
+
+**[SWS\_SD\_00691]**⌈
+
+**[SWS\_SD\_00692]**⌈
+
+**[SWS\_SD\_00203]**⌈
+
+**[SWS\_SD\_00204]**⌈
+
+**[SWS\_SD\_00476]**⌈
+
+Version (i.e. 0xFF).
+
+**7.3.9 Options Array**
+
+**7.3.9.1 Configuration Option**
+
+name of the host or the Service.
+
+Eventgroup).
+
+⌋()
+
+⌋()
+
+⌋()
+
+<span id="page-32-0"></span>⌋()
+
+16 bits. ⌋()
+
+34 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+o The length of this *config\_item\_string* is written as uint8 to the
+
+o The *config\_item\_string* is appended to the configuration string. Append a 0x00 uint8 at the end. This means no further *config\_item\_string*
+
+o A *config\_item\_string* is constructed of the concatenation of key, "=", and
+
+The use of configuration options is limited to Type 1 Entries of any Service-ID and
+
+The option format shall contain the following fields in the following order and sizes:
+
+Zero-terminated Configuration String (format e.g. for two configuration items
+
+The Length field shall carry the total number of bytes occupied by the configuration
+
+The Type field of the Configuration Option field shall be statically set to 0x01.
+
+The Reserved field of the Configuration Option field shall be statically set to 0x00.
+
+option, excluding the 16 bit Length field and the 8 bit type flag.
+
+The Configuration String shall be constructed as follows from the
+
+ For every SdServerCapabilityRecordKey/ SdServerCapabilityRecordValue or
+
+SdClientServiceCapabilityRecordKey/
+
+SdClientServiceCapabilityRecordValue pair:
+
+SdServerCapabilityRecord and SdClientCapabilityRecord (Eventgroups of Services with ID 0xFFFE shall include the Services
+
+**[SWS\_SD\_00715]**⌈
+
+**[SWS\_SD\_00205]**⌈
+
+**[SWS\_SD\_00206]**⌈
+
+**[SWS\_SD\_00207]**⌈
+
+**[SWS\_SD\_00208]**⌈
+
+**[SWS\_SD\_00292]**⌈
+
+CapabilityRecord):
+
+follows.
+
+value.
+
+**Example for Configuration Option**:
+
+configuration string.
+
+ Length [16 bits] Type [8 bits] Reserved [8 bits]
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+Type 2 Entries of Service-ID 0xFFFE.
+
+[len]id=value[len]id=value[0])
+
+> Covered by Length
+
+(incl.
+
+Reserved
+
+)
+
+35 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+When receiving a Service Discovery message offering a service and transporting an IPv4 Endpoint Option, ECUs receiving this message can dynamically configure the
+
+Socket Adaptor for using this service by updating a Socket Connection.
+
+This chapter describes the fields and values of the IPv4 Endpoint Option, which transports IP Address, Layer 4 Protocols (e.g. UDP or TCP), and Port Number; thus,
+
+Type (=0x01) <sup>0</sup> <sup>1</sup> <sup>2</sup> <sup>3</sup> <sup>4</sup> <sup>5</sup> <sup>6</sup> <sup>7</sup> <sup>8</sup> <sup>9</sup> <sup>10</sup> <sup>11</sup> <sup>12</sup> <sup>13</sup> <sup>14</sup> <sup>15</sup> <sup>16</sup> <sup>17</sup> <sup>18</sup> <sup>19</sup> <sup>20</sup> <sup>21</sup> <sup>22</sup> <sup>23</sup> <sup>24</sup> <sup>25</sup> <sup>26</sup> <sup>27</sup> <sup>28</sup> <sup>29</sup> <sup>30</sup> <sup>31</sup> bit offset Length (=0x0010) Reserved (=0x00)
+
+**Figure 7 – Example for Configuration Option**
+
+Receiving a config\_item\_string without an "=" sign shall be interpreted as key present
+
+Multiple config\_item\_string with the same key in a single configuration option shall be
+
+If SdInstanceHostname exists, a key "hostname" with the value set to the string of
+
+Non-SOME/IP-Services exist, that are not identified by a unique 16 Bit Service ID but a unique value of the key *otherserv*. These services use the Service ID 0xFFFE and must always carry a configuration option with an *otherserv* record. ECUs receiving an entry with Service ID 0xFFFE shall use the configuration option and the *otherserv* record within in order to identify the relevant Service or Eventgroup configuration
+
+this configuration item shall be added to the Configuration Option.
+
+the information needed to communicate with a service.
+
+[5] <sup>a</sup> b <sup>c</sup>
+
+ <sup>x</sup> [7] d e f <sup>=</sup> 1
+
+SdClientServiceCapabilityRecordValue are allowed to be empty.
+
+2 3 [0]
+
+This means that after "=" the next length uint8 or "0" follows.
+
+SdServerCapabilityRecordValue and
+
+=
+
+**[SWS\_SD\_00461]**⌈
+
+**[SWS\_SD\_00466]**⌈
+
+**[SWS\_SD\_00467]**⌈
+
+**[SWS\_SD\_00468]**⌈
+
+**[SWS\_SD\_00293]**⌈
+
+**7.3.9.2 IPv4 Endpoint Option**
+
+without value.
+
+supported.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+item. ⌋()
+
+> Covered by Length
+
+(incl.
+
+Reserved)
+
+Type (=0x04)
+
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 bit offset Length (=0x0009) Reserved (=0x00)
+
+**Figure 8 – IPv4 Endpoint Option format**
+
+IPv4-Address [32bit]
+
+Reserved (=0x00) L4-Proto (TCP/UDP…) Port Number
+
+36 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+37 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The Layer 4 Protocol field [8 bits] (*L4-Proto*) of the IPv4 Endpoint Option shall be set
+
+Every OfferService entry shall reference up to two IPv4 Endpoint Options (up to one for UDP and up to one for TCP) that describe endpoint(s) (IP and Port) the server
+
+Different service instances of the same service on the same ECU shall use different endpoints, so that they can be differentiated by the endpoints. Different services may
+
+Every SubscribeEventgroup entry shall reference up to two IPv4 Endpoint Options (up to one for UDP and up to one for TCP) that describe(s) the endpoints (IP and Port) the client wishes to receive events. The client shall use these endpoints for
+
+accepts methods on and sends events from for this service instance.
+
+The *Length* field of the IPv4 Endpoint Option shall be set to 0x0009.
+
+**Note**: That is the size of this option not including the length and type fields.
+
+The *Type* field of the IPv4 Endpoint Option shall be statically set to 0x04.
+
+The *Reserved* field of the IPv4 Endpoint Option (followed by the IPv4-Address field)
+
+The *IPv4-Address* field [32 bits] of the IPv4 Endpoint Option shall be set to the local
+
+The *Reserved* field of the IPv4 Endpoint Option shall statically be set to 0x00.
+
+to one of the following values, depending on the port specified:
+
+**[SWS\_SD\_00653]**⌈
+
+**[SWS\_SD\_00654]**⌈
+
+**[SWS\_SD\_00655]**⌈
+
+**[SWS\_SD\_00209]**⌈
+
+**[SWS\_SD\_00210]**⌈
+
+**[SWS\_SD\_00211]**⌈
+
+**[SWS\_SD\_00212]**⌈
+
+**[SWS\_SD\_00213]**⌈
+
+**[SWS\_SD\_00214]**⌈
+
+ 0x06: TCP 0x11: UDP
+
+shall be statically set to 0x00.
+
+IP address of the relevant Service or Eventgroup.
+
+share the same endpoints.
+
+sending methods as well.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+> Covered by Length
+
+(incl.
+
+Reserved)
+
+38 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The *Port Number* field [16 bits] of the IPv4 Endpoint Option shall carry the UDP or
+
+This chapter describes the fields and values of the IPv6 Endpoint Option, which is the same as the IPv4 Endpoint Option except that it transport IPv6 Addresses instead
+
+Type (=0x06) <sup>0</sup> <sup>1</sup> <sup>2</sup> <sup>3</sup> <sup>4</sup> <sup>5</sup> <sup>6</sup> <sup>7</sup> <sup>8</sup> <sup>9</sup> <sup>10</sup> <sup>11</sup> <sup>12</sup> <sup>13</sup> <sup>14</sup> <sup>15</sup> <sup>16</sup> <sup>17</sup> <sup>18</sup> <sup>19</sup> <sup>20</sup> <sup>21</sup> <sup>22</sup> <sup>23</sup> <sup>24</sup> <sup>25</sup> <sup>26</sup> <sup>27</sup> <sup>28</sup> <sup>29</sup> <sup>30</sup> <sup>31</sup> bit offset Length (=0x0015) Reserved (=0x00)
+
+**Figure 9 – IPv6 Endpoint Option format**
+
+Every OfferService entry shall reference up to two IPv6 Endpoint Options (up to one for UDP and up to one for TCP) that describe endpoint(s) (IP and Port) the server
+
+Different service instances of the same service on the same ECU shall use different endpoints, so that they can be differentiated by the endpoints. Different services may
+
+Every SubscribeEventgroup entry shall reference up to two IPv6 Endpoint Options (up to one for UDP and up to one for TCP) that describe(s) the endpoints (IP and Port) the client wishes to receive events. The client shall use these endpoints for
+
+The *Length* field [16 bits] of the IPv6 Endpoint Option shall be set to 0x0015.
+
+**Note**: That is the size of this option not including the length and type fields.
+
+The *Type* field [8 bits] of the IPv6 Endpoint Option shall be statically set to 0x06.
+
+TCP port number for the service instance or Eventgroup.
+
+Reserved (=0x00) L4-Proto (TCP/UDP…) Port Number IPv6-Address [128bit]
+
+accepts methods on and sends events from for this service instance.
+
+**[SWS\_SD\_00215]**⌈
+
+IPv4 Addresses.
+
+**[SWS\_SD\_00656]**⌈
+
+**[SWS\_SD\_00657]**⌈
+
+**[SWS\_SD\_00658]**⌈
+
+**[SWS\_SD\_00216]**⌈
+
+**[SWS\_SD\_00217]**⌈
+
+share the same endpoints.
+
+sending methods as well.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**7.3.9.3 IPv6 Endpoint Option**
+
+> Covered by Length
+
+(incl.
+
+Reserved)
+
+39 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The *Reserved* field [8 bits] of the IPv6 Endpoint Option (followed by the IPv6-Address
+
+The *IPv6-Address* field [128 bits] of the IPv6 Endpoint Option shall be set to the local
+
+The *Reserved* field [8 bits] of the IPv6 Endpoint Option shall statically be set to 0x00.
+
+The Layer 4 Protocol field [8 bits] (*L4-Proto*) of the IPv6 Endpoint Option shall be set
+
+The *Port Number* field [16 bits] of the IPv6 Endpoint Option shall carry the UDP or
+
+The IPv4 Multicast Option is used by the server to announce the IPv4 multicast address, the transport layer protocol (ISO/OSI layer 4), and the port number the multicast events and multicast notification events are sent to. As transport layer
+
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 bit offset Length (=0x0009) Reserved (=0x00)
+
+**Figure 10 – IPv4 Multicast Option format**
+
+IPv4 Multicast Options shall be only referenced by SubscribeEventgroupAck entries, describing the multicast destination IP address and port multicast events shall be
+
+IPv4-Address [32bit]
+
+The *Length* field [16 bits] of the IPv4 Multicast Option shall be set to 0x0009.
+
+**Note**: That is the size of this option not including the length and type fields.
+
+Reserved (=0x00) L4-Proto (UDP/…) Port Number
+
+Type (=0x14)
+
+field) of the Configuration Option segment shall be statically set to 0x00.
+
+IP address of the relevant Service or Eventgroup.
+
+to one of the following values, depending on the port specified:
+
+TCP port number for the service instance or Eventgroup.
+
+**[SWS\_SD\_00218]**⌈
+
+**[SWS\_SD\_00219]**⌈
+
+**[SWS\_SD\_00220]**⌈
+
+**[SWS\_SD\_00221]**⌈
+
+- 0x06: TCP - 0x11: UDP
+
+**[SWS\_SD\_00222]**⌈
+
+**[SWS\_SD\_00659]**⌈
+
+**[SWS\_SD\_00390]**⌈
+
+sent to. ⌋()
+
+⌋()
+
+**7.3.9.4 IPv4 Multicast Option**
+
+protocol, only UDP is supported.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+> Covered by Length
+
+(incl.
+
+Reserved)
+
+40 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**Figure 11 – IPv6 Multicast Option format**
+
+IPv6 Multicast Options shall be only referenced by SubscribeEventgroupAck entries, describing the multicast destination IP address and port multicast events shall be
+
+The *Type* field [8 bits] of the IPv4 Multicast Option shall be statically set to 0x14.
+
+The *IPv4-Address* field [32 bits] of the IPv4 Multicast Option shall be set to the
+
+The *Reserved* field [8 bits] of the IPv4 Multicast Option shall statically be set to 0x00.
+
+The Layer 4 Protocol field [8 bits] (*L4-Proto*) of the IPv4 Multicast Option shall be set
+
+The *Port Number* field [16 bits] of the IPv4 Multicast Option shall carry the port
+
+The IPv6 Multicast Option is used by the server to announce the IPv6 multicast address, the transport layer protocol (ISO/OSI layer 4), and the port number the multicast events and multicast notification events are sent to. As transport layer
+
+Type (=0x16) <sup>0</sup> <sup>1</sup> <sup>2</sup> <sup>3</sup> <sup>4</sup> <sup>5</sup> <sup>6</sup> <sup>7</sup> <sup>8</sup> <sup>9</sup> <sup>10</sup> <sup>11</sup> <sup>12</sup> <sup>13</sup> <sup>14</sup> <sup>15</sup> <sup>16</sup> <sup>17</sup> <sup>18</sup> <sup>19</sup> <sup>20</sup> <sup>21</sup> <sup>22</sup> <sup>23</sup> <sup>24</sup> <sup>25</sup> <sup>26</sup> <sup>27</sup> <sup>28</sup> <sup>29</sup> <sup>30</sup> <sup>31</sup> bit offset Length (=0x0015) Reserved (=0x00)
+
+number for transporting Multicast Events of the Eventgroup.
+
+Reserved (=0x00) L4-Proto (UDP/…) Port Number IPv6-Address [128bit]
+
+field) of the Configuration Option segment shall be statically set to 0x00.
+
+The *Reserved* field [8 bits] of the IPv4 Multicast Option (followed by the IPv4-Address
+
+**[SWS\_SD\_00391]**⌈
+
+**[SWS\_SD\_00392]**⌈
+
+**[SWS\_SD\_00393]**⌈
+
+**[SWS\_SD\_00394]**⌈
+
+**[SWS\_SD\_00395]**⌈
+
+**[SWS\_SD\_00396]**⌈
+
+**[SWS\_SD\_00660]**⌈
+
+**7.3.9.5 IPv6 Multicast Option**
+
+protocol, only UDP is supported.
+
+to 0x11 (UDP).
+
+Multicast IP address of the Eventgroup.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+41 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The *Length* field [16 bits] of the IPv6 Multicast Option shall be set to 0x0015.
+
+**Note**: That is the size of this option not including the length and type fields.
+
+The *Type* field [8 bits] of the IPv6 Multicast Option shall be statically set to 0x16.
+
+The *Reserved* field [8 bits] of the IPv6 Multicast Option (followed by the IPv6-Address
+
+The *IPv6-Address* field [128 bits] of the IPv6 Multicast shall be set to the Multicast IP
+
+The *Reserved* field [8 bits] of the IPv6 Multicast Option shall statically be set to 0x00.
+
+The Layer 4 Protocol field [8 bits] (*L4-Proto*) of the IPv6 Multicast Option shall be set
+
+The *Port Number* field [16 bits] of the IPv6 Multicast Option shall carry the port
+
+The IPv4 SD Endpoint Option transports the endpoint (i.e. IP-Address and Port) of the senders SD implementation. This is used to identify the SOME/IP-SD Instance in
+
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 bit offset Length (=0x0009) Reserved (=0x00)
+
+IPv4-Address [32bit]
+
+Type (=0x24)
+
+Covered by Length
+
+(incl.
+
+Reserved)
+
+number for transporting Multicast Events of the Eventgroup.
+
+cases in which the IP-Address and/or Port Number cannot be used.
+
+Reserved (=0x00) L4-Proto (UDP/…) Port Number
+
+sent to. ⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00397]**⌈
+
+**[SWS\_SD\_00398]**⌈
+
+**[SWS\_SD\_00399]**⌈
+
+**[SWS\_SD\_00404]**⌈
+
+**[SWS\_SD\_00413]**⌈
+
+**[SWS\_SD\_00414]**⌈
+
+**[SWS\_SD\_00415]**⌈
+
+<span id="page-40-0"></span>**7.3.9.6 IPv4 SD Endpoint Option**
+
+**Figure 12 – IPv4 SD Endpoint Option**
+
+0x11 (UDP).⌋()
+
+address of the Eventgroup.
+
+field) shall be statically set to 0x00.
+
+42 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The IPv4 SD Endpoint Option shall specify the IPv4-Address, the transport layer
+
+The IPv4 SD Endpoint Option shall be included in any SD Options Array up to one
+
+The IPv4 SD Endpoint Option shall only be included if the SOME/IP-SD message is
+
+The IPv4 SD Endpoint Option shall be the first option in the options array, if it exists.
+
+If more than one IPv4 SD Endpoint Option is received, only the first shall be
+
+If the IPv4 SD Endpoint Option is included in the SD message, the receiving SD implementation shall use the content of this option instead of the Source IP Address
+
+Note: This is important for answering the received SD message (e.g. Offer after Find or Subscribe after Offer or Subscribe Ack after Subscribe) as well as the reboot detection (channel based on SD Endpoint Option and not the addresses in the
+
+processed and all further IPv4 SD Endpoint Options shall be ignored.
+
+No SD Entry shall reference the IPv4 SD Endpoint Option.
+
+The IPv4 SD Endpoint Option shall use the Type 0x24.
+
+protocol (ISO/OSI layer 4) used, and a Port Number.
+
+**[SWS\_SD\_00670]**⌈
+
+**[SWS\_SD\_00671]**⌈
+
+**[SWS\_SD\_00672]**⌈
+
+**[SWS\_SD\_00673]**⌈
+
+**[SWS\_SD\_00674]**⌈
+
+**[SWS\_SD\_00675]**⌈
+
+and Source Port Number.
+
+transported over IPv4.
+
+time. ⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+message).
+
+**[SWS\_SD\_00676]**⌈
+
+**[SWS\_SD\_00677]**⌈
+
+> Covered by Length
+
+(incl.
+
+Reserved)
+
+43 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The IPv6 SD Endpoint Option shall be the first option in the options array, if existing.
+
+The IPv6 SD Endpoint Option shall be included in any SD message up to one time.
+
+The IPv6 SD Endpoint Option shall only be included if the SOME/IP-SD message is
+
+**[SWS\_SD\_00678]**⌈
+
+⌋()
+
+as four Bytes.
+
+**7.3.9.7 IPv6 SD Endpoint Option**
+
+**Figure 13 – IPv6 SD Endpoint Option**
+
+**[SWS\_SD\_00679]**⌈
+
+**[SWS\_SD\_00680]**⌈
+
+**[SWS\_SD\_00681]**⌈
+
+transported over IPv6.
+
+⌋()
+
+⌋()
+
+⌋()
+
+The Format of the IPv4 SD Endpoint Option shall be as follows:
+
+protocol of SOME/IP-SD (currently: 0x11 UDP).
+
+cases in which the IP-Address and/or Port Number cannot be used.
+
+Reserved (=0x00) L4-Proto (UDP/…) Port Number IPv6-Address [128bit]
+
+• IPv4-Address [uint32]: Shall transport the unicast IP-Address of SOME/IP-SD
+
+• Transport Protocol Port Number (L4-Port) [uint16]: Shall be set to the transport
+
+• Transport Protocol (L4-Proto) [uint8]: Shall be set to the transport layer
+
+The IPv6 SD Endpoint Option transports the endpoint (i.e. IP-Address and Port) of the senders SD implementation. This is used to identify the SOME/IP-SD Instance in
+
+Type (=0x26) <sup>0</sup> <sup>1</sup> <sup>2</sup> <sup>3</sup> <sup>4</sup> <sup>5</sup> <sup>6</sup> <sup>7</sup> <sup>8</sup> <sup>9</sup> <sup>10</sup> <sup>11</sup> <sup>12</sup> <sup>13</sup> <sup>14</sup> <sup>15</sup> <sup>16</sup> <sup>17</sup> <sup>18</sup> <sup>19</sup> <sup>20</sup> <sup>21</sup> <sup>22</sup> <sup>23</sup> <sup>24</sup> <sup>25</sup> <sup>26</sup> <sup>27</sup> <sup>28</sup> <sup>29</sup> <sup>30</sup> <sup>31</sup> bit offset Length (=0x0015) Reserved (=0x00)
+
+• Length [uint16]: Shall be set to 0x0009.
+
+• Reserved [uint8]: Shall be set to 0x00.
+
+• Reserved [uint8]: Shall be set to 0x00.
+
+layer port of SOME/IP-SD (e.g. 30490).
+
+• Type [uint8]: Shall be set to 0x24.
+
+44 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+• Transport Protocol (L4-Proto) [uint8]: Shall be set to the transport layer
+
+• IPv6-Address [uint128]: Shall transport the unicast IP-Address of SOME/IP-SD
+
+• Transport Protocol Port Number (L4-Port) [uint16]: Shall be set to the transport
+
+**[SWS\_SD\_00682]**⌈
+
+**[SWS\_SD\_00683]**⌈
+
+**[SWS\_SD\_00684]**⌈
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+message).
+
+**[SWS\_SD\_00685]**⌈
+
+**[SWS\_SD\_00686]**⌈
+
+**[SWS\_SD\_00687]**⌈
+
+as 16 Bytes.
+
+If more than one IPv6 SD Endpoint Option is received, only the first shall be
+
+If the IPv6 SD Endpoint Option is included in the SD message, the receiving SD implementation shall use the content of this option instead of the Source IP Address
+
+This is important for answering the received SD messages (e.g. Offer after Find or
+
+The IPv6 SD Endpoint Option shall specify the IPv6-Address, the transport layer
+
+Subscribe after Offer or Subscribe Ack after Subscribe) as well as the reboot detection (channel based on SD Endpoint Option and not the addresses in the
+
+processed and all further IPv6 SD Endpoint Options shall be ignored.
+
+No SD Entry shall reference the IPv6 SD Endpoint Option.
+
+and Source Port for answering this SD messages.
+
+The IPv6 SD Endpoint Option shall use the Type 0x26.
+
+protocol (ISO/OSI layer 4) used, and the Port Number.
+
+• Length [uint16]: Shall be set to 0x0015.
+
+• Reserved [uint8]: Shall be set to 0x00.
+
+• Reserved [uint8]: Shall be set to 0x00.
+
+layer port of SOME/IP-SD (e.g. 30490).
+
+• Type [uint8]: Shall be set to 0x26.
+
+The Format of the IPv6 SD Endpoint Option shall be as follows:
+
+protocol of SOME/IP-SD (currently: 0x11 UDP).
+
+45 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+If the two Configuration Options have conflicting items (same name), all items shall
+
+be handled. There shall be no attempt been made to merge duplicate items.
+
+**7.3.9.8 Handling missing, redundant, and conflicting Options** This section describes the error handling of received options.
+
+If an entry references an unknown option, this option shall be ignored.
+
+this entry shall be answered with a SubscribeEventgroupNack entry.
+
+that are in conflict, this entry shall be silently discarded.
+
+For Service Endpoints Options see SdClientServiceTcpRef and
+
+See also SWS\_SD\_00662 and SWS\_SD\_00420.
+
+at SdEventHandlerUdp/SdEventHandlerTcp/SdEventHandlerMulticast.
+
+When two different Configuration Options are referenced by an entry, the
+
+If an entry references an redundant option (option that is not needed by this specific
+
+If a SubscribeEventgroup entry references two or more options that are in conflict,
+
+If an entry other than a SubscribeEventgroup entry references two or more options
+
+If a received entry does not reference at least the configured options, this entry shall be ignored or a SubscribeEventgroupNack (for SubscribeEventgroup entries) shall be sent. Missing Multicast Endpoint Options shall be ignored by the client, if unicast communication via UDP was set up (UDP Endpoint Option in Offer and Subscribe).
+
+SdClientServiceUdpRef. For Eventgroup Endpoint Options see SdEventActivationRef
+
+**[SWS\_SD\_00661]**⌈
+
+**[SWS\_SD\_00662]**⌈
+
+**[SWS\_SD\_00663]**⌈
+
+**[SWS\_SD\_00714]**⌈
+
+**[SWS\_SD\_00710]**⌈
+
+**[SWS\_SD\_00664]**⌈
+
+**[SWS\_SD\_00665]**⌈
+
+configuration sets shall be merged.
+
+entry), this option shall be ignored.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+Note:
+
+46 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The number of options referenced by the first option run is determined by the field *#* 
+
+The first option run starts with the option referenced by the field *Index 1st options* and
+
+**7.3.9.9 Security considerations for Options**
+
+A SOME/IP-SD implementation shall always check that the IP Addresses received in Endpoint options and SD Endpoint options are topological correct (reference IP Addresses in the IP subnet for which SOME/IP-SD is used) and shall ignore IP Addresses that are not topological correct as well as the entries referencing those
+
+This means that only Clients and Servers in the same subset are accessible. An example for checking the IP Addresses (Endpoint-IP) for topological correctness is:
+
+ECUC\_Sd\_00128 shall be used in order to determine on how many leading bits shall be compared when checking if an address is local. If not present, the value of the
+
+This chapter describes how Entries can reference two runs of Options with zero to
+
+**Note:** Entries support two option runs to allow referencing the same Options by different Entries. With a single option run, sharing Endpoint Options while having
+
+different Configuration Options per Entry would not have work efficiently.
+
+SOME/IP-SD-IP-Address AND Netmask = Endpoint-IP AND Netmask.
+
+For checking whether endpoints are topological correct, the value of
+
+locally configured netmask for the IP address shall be used.
+
+fifteen options each in order to reference additional information.
+
+**[SWS\_SD\_00688]**⌈
+
+**[SWS\_SD\_00720]**⌈
+
+**[SWS\_SD\_00223]**⌈
+
+**[SWS\_SD\_00224]**⌈
+
+<span id="page-45-0"></span>**7.3.10 Entries referencing Options**
+
+references zero to fifteen options.
+
+options.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+*of opt 1*.
+
+**Note:**
+
+47 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The following table shows which Option is allowed to be carried by different Entries
+
+The second option run starts with the option referenced by the field *Index 2nd options*
+
+The number of options referenced by the second option run is determined by the field
+
+**Note to SWS\_SD\_00226:** [Figure 14](#page-46-0) shows an SD message example, which has an
+
+Length of Entries Array in Bytes [32 bit] =0x0000 0010
+
+=0x01 (Offer) Index 1st options =0 Index 2nd options =0 # of opt <sup>1</sup> =2 # of opt <sup>2</sup> =0 (none)
+
+=0xFFFE Instance ID =0x0001
+
+Length of Options Array in Bytes
+
+Minor Version =0x00000032
+
+0x0000 0028
+
+IPv4-Address <sup>=</sup> 192.168.0.1
+
+[0x16]otherserv=internaldiag[0]
+
+=0x00 L4-Proto =0x11 (UDP) Port Number =0xD903 (=55555)
+
+Type
+
+Type
+
+=0x04 (IPv4 Endpoint) Reserved =0x00 Length =0x0009
+
+=0x01 (Config) Reserved =0x00 Length =0x0019
+
+=
+
+=0x01 TTL =300 (offer is valid for <sup>300</sup> seconds)
+
+=0x01 Interface Version [8 bit] =0x01 Message Type [8 bit] =0x02 Return Code [8 bit] =0x00 Request ID (Client ID / Session ID) [32 bit] <sup>0</sup> <sup>1</sup> <sup>2</sup> <sup>3</sup> <sup>4</sup> <sup>5</sup> <sup>6</sup> <sup>7</sup> <sup>8</sup> <sup>9</sup> <sup>10</sup> <sup>11</sup> <sup>12</sup> <sup>13</sup> <sup>14</sup> <sup>15</sup> <sup>16</sup> <sup>17</sup> <sup>18</sup> <sup>19</sup> <sup>20</sup> <sup>21</sup> <sup>22</sup> <sup>23</sup> <sup>24</sup> <sup>25</sup> <sup>26</sup> <sup>27</sup> <sup>28</sup> <sup>29</sup> <sup>30</sup> <sup>31</sup> bit offset
+
+**[SWS\_SD\_00225]**⌈
+
+**[SWS\_SD\_00226]**⌈
+
+Protocol Version [8 bit]
+
+Type
+
+Major Version
+
+Reserved
+
+[**SWS\_SD\_00477**]⌈
+
+*# of opt 2*.
+
+⌋()
+
+⌋()
+
+and references zero to fifteen options.
+
+entry referencing two options in the first run:
+
+Service ID
+
+<span id="page-46-0"></span>**Figure 14 – Example with Entries referencing Options**
+
+(all other combinations shall not be used):
+
+Flags [8 bit] <sup>=</sup> 0x80 Reserved [8 bit =0x00]
+
+Configuration Option
+
+Multicast Options (IPv4 and IPv6)
+
+48 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+All entries concerning Services (FindService, OfferService, StopOfferService) shall
+
+Endpoint Options (IPv4 and IPv6)
+
+<span id="page-47-0"></span>table. Consult the appropriate requirements in this document.
+
+TTL>0 TTL=0
+
+0x01 OfferService StopOfferService
+
+<span id="page-47-1"></span>**Table 2 – Overview of currently supported Entry Types**
+
+Type 0x00, 0x01, 0x02, and 0x03.
+
+**7.4.1 Entries for Services (common requirements)**
+
+Type 0x00 0x04 0x00 0x04
+
+**Table 1 – Allowed Options per Entry**
+
+**7.4 Service Discovery Entry Types**
+
+⌋()
+
+have to be set:
+
+0x00 FindService
+
+specification.
+
+⌋()
+
+**[SWS\_SD\_00294]**⌈
+
+be of Entry Format Type 1.
+
+FindService Allowed OfferService Allowed Allowed StopOfferService Allowed Allowed SubscribeEventgroup Allowed Allowed StopSubscribeEventgroup Allowed Allowed SubscribeEventgroupAck Allowed Allowed SubscribeEventgroupNack Allowed
+
+**Note**: Usage of these Options depends on other factors that are not shown in this
+
+ECUs shall distribute available Service Instances and Service Instances needed as well as the Eventgroups of these Service Instances. For this purpose, they exchange entries using Service Discovery messages. This chapter describes how these entries are encoded to offer and find services as well as find and subscribe Eventgroups.
+
+The following overview table shows to which value the Type field and the TTL field
+
+0x02 SubscribeEventgroup StopSubscribeEventgroup 0x03 SubscribeEventgroupAck SubscribeEventgroupNack
+
+These requirements are valid for all Entries concerning Services including Entries of
+
+**Note:** Currently only Service Entries of type 0x00 and 0x01 are defined in this
+
+49 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+A StopOfferService (type 0x01), shall carry – i.e. reference – the same options as the
+
+An Instance ID of 0xFFFF shall mean any possible instances and are not allowed for
+
+FindService entries shall carry Service ID, Service Instance ID, Major Version, and
+
+SdClientServiceInstanceID, SdClientServiceMajorVersion, and
+
+OfferService and StopOfferService shall carry Service ID, Service Instance ID, Major
+
+SdServerServiceInstanceID, SdServerServiceMajorVersion, and
+
+FindService entries shall carry the TTL as configured in SdClientTimerTTL.
+
+OfferService entries shall carry the TTL as configured in SdServerTimerTTL.
+
+All entries concerning Services (FindService, OfferService and StopOfferService
+
+A StopOfferService (type 0x01) entry shall set the TTL field to 0x000000.
+
+shall carry – i.e. reference – the options as configured.
+
+Version, Minor Version, and as configured in SdServerServiceID,
+
+**[SWS\_SD\_00295]**⌈
+
+**[SWS\_SD\_00296]**⌈
+
+**[SWS\_SD\_00297]**⌈
+
+**[SWS\_SD\_00298]**⌈
+
+**[SWS\_SD\_00299]**⌈
+
+**[SWS\_SD\_00253]**⌈
+
+**[SWS\_SD\_00267]**⌈
+
+**[SWS\_SD\_00281]**⌈
+
+entries trying to stop.
+
+**Note**: see also chapter [7.3.9.6.](#page-40-0)
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+OfferService and StopOfferService entries.
+
+SdClientServiceMinorVersion.
+
+SdServerServiceMinorVersion.
+
+Minor Version as configured in SdClientServiceID,
+
+50 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-49-0"></span>**7.4.2 FindService entry**
+
+**[SWS\_SD\_00240]**⌈
+
+**[SWS\_SD\_00444]**⌈
+
+**[SWS\_SD\_00501]**⌈
+
+Instance shall be returned.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**Example:**
+
+**[SWS\_SD\_00502]**⌈
+
+shall be returned only.
+
+**[SWS\_SD\_00503]**⌈
+
+FindService entries allow finding Service Instances.
+
+A FindService entry has the type field set to 0x00.
+
+Service ID shall be set to the Service ID of the service that shall be found.
+
+Instance ID shall be set to 0xFFFF, if all Service Instances shall be returned. It shall
+
+**Note:** This means that when receiving Instance ID 0xFFFF for all appropriate Service
+
+ECU1 offers Service 0x1234 with Instance 0xabcd. This instance is in Main Phase.
+
+Major Version shall be set to 0xFF, that means that services with any version shall be returned. If set to value different than 0xFF, services with this specific major version
+
+**Note:** It is expected that the Major Version on client side is configured to a specific
+
+value in normal operation since the client should look for an specific interface
+
+Minor Version shall be set to 0xFFFF FFFF, that means that services with any version shall be returned. If set to a value different to 0xFFFF FFFF, services with
+
+**Note:** It is expected that the Minor Version on client side is configured to 0xFFFF FFFF in normal operation since the client should accept all different Minor Versions.
+
+version. Different Major Versions are not compatible to each other.
+
+this specific minor version shall be returned only.
+
+Different Minor Versions shall be compatible to each other.
+
+be set to the Instance ID of a specific Service Instance, if just a single Service
+
+Instances must be answered as if separate Find Entries were received.
+
+ECU2 send out find with Service ID 0x1234 and Instance ID 0xFFFF. ECU1 shall answer with Offer (Service ID 0x1234, Instance ID 0xabcd).
+
+51 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+TTL shall be set to the lifetime of the Service Instance. After this lifetime the Service
+
+**[SWS\_SD\_00504]**⌈
+
+**[SWS\_SD\_00506]**⌈
+
+**[SWS\_SD\_00652]**⌈
+
+**[SWS\_SD\_00505]**⌈
+
+**[SWS\_SD\_00254]**⌈
+
+**[SWS\_SD\_00509]**⌈
+
+**[SWS\_SD\_00510]**⌈
+
+**[SWS\_SD\_00511]**⌈
+
+**[SWS\_SD\_00512]**⌈
+
+**[SWS\_SD\_00513]**⌈
+
+SdServerServiceMajorVersion).
+
+value 0xFF (any) cannot occur in an OfferService entry.
+
+**7.4.3 OfferService entry**
+
+until shutdown (i.e. next reboot).
+
+⌋()
+
+entry. ⌋()
+
+⌋()
+
+<span id="page-50-0"></span>⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+TTL shall be set according to the configuration.
+
+reference configuration options, if configured to do so.
+
+An OfferService entry shall set the type to 0x01.
+
+To offer Service Instances, the OfferService entry shall be used.
+
+Service ID shall be set to the Service ID of the Service Instance offered.
+
+Instance ID shall be set to the Instance ID of the Service Instance offered.
+
+Major Version shall be set to the Major Version of the Service Instance offered (see
+
+Note: Since SdServerServiceMajorVersion can be only a value up to 0xFE, the
+
+Minor Version shall be set to the Minor Version of the Service Instance offered.
+
+TTL shall not be set to 0x000000 since this is considered to be the Stop entry for this
+
+If TTL is set to 0xFFFFFF, the SubscribeEventgroup entry shall be considered valid
+
+FindServer entries shall never reference Endpoint or Multicast Options. They shall
+
+52 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+Instance shall considered not been offered.
+
+If TTL is set to 0xFFFFFF, the OfferService entry shall be considered valid until the
+
+TTL shall be set to another value than 0x000000 since 0x000000 is considered to be
+
+OfferService entries shall always reference at least an IPv4 or IPv6 Endpoint Option
+
+For each L4 protocol needed for the service (i.e. UDP and/or TCP) an IPv4 Endpoint
+
+For each L4 protocol needed for the service (i.e. UDP and/or TCP) an IPv6 Endpoint
+
+The IP addresses and port numbers of the Endpoint Options shall also be used for
+
+In the case of UDP this information is used for the source address and the source
+
+In the case of TCP this is the IP address and port the client needs to open a TCP
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00514]**⌈
+
+**[SWS\_SD\_00515]**⌈
+
+**[SWS\_SD\_00416]**⌈
+
+**[SWS\_SD\_00417]**⌈
+
+**[SWS\_SD\_00418]**⌈
+
+**[SWS\_SD\_00419]**⌈
+
+**[SWS\_SD\_00420]**⌈
+
+**[SWS\_SD\_00421]**⌈
+
+the Stop entry for this entry.
+
+to signal how the service is reachable.
+
+option shall be added if IPv4 is supported.
+
+option shall be added if IPv6 is supported.
+
+transporting events and notification events.
+
+port of the events and notification events.
+
+connection to in order to receive events using TCP.
+
+next reboot.
+
+53 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-52-0"></span>**7.4.4 Building OfferService entries**
+
+This chapter describes how to derive all necessary data to assemble an OfferService
+
+o Container SdServerService: SdServerServiceInstanceId o Container SdServerService: SdServerServiceMajorVersion o Container SdServerService: SdServerServiceMinorVersion
+
+by the configuration parameter SdServerServiceTcpRef
+
+a. The generator derives a SoConID out of the SoConGroup referenced
+
+b. Call the Socket Adaptor's API SoAd\_GetLocalAddr() with the derived SoConID to get back the IP Address, Transport protocol (Layer 4), and
+
+c. Build the relevant Endpoint Option with L4-Protocol set to TCP (shall be
+
+a. The generator derives a SoConID out of the SoConGroup referenced
+
+b. Call the Socket Adaptor's API SoAd\_GetLocalAddr() with the derived SoConID to get back the IP Address, Transport protocol (Layer 4), and
+
+c. Build the relevant Endpoint Option with L4-Protocol set to TCP (shall be
+
+by the configuration parameter SdServerServiceUdpRef
+
+1) Derive all static data from the configuration container. These are e.g: o Container SdServerService: SdServerServiceId
+
+o Container SdServerTimer: SdServerTimerTTL o Container SdInstance: SdInstanceHostname
+
+the port number needed for the Endpoint Option.
+
+the port number needed for the Endpoint Option.
+
+4) Build Configuration Option if configured (see configuration item SdServerCapabilityRecord and SdInstanceHostname).
+
+To stop offering Service Instances, the StopOfferService entry shall be used.
+
+2) If TCP is configured for this service (configuration item
+
+3) If UDP is configured for this service (configuration item
+
+SdServerServiceTcpRef exists):
+
+same as in LocalAddr) .
+
+same as in LocalAddr) .
+
+5) Build OfferService Entry as described above.
+
+<span id="page-52-1"></span>**7.4.5 StopOfferService entry**
+
+SdServerServiceUdpRef exists):
+
+**[SWS\_SD\_00478]**⌈
+
+Message:
+
+54 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+SubscribeEventgroup, and StopSubscribeEventgroup entries shall set the Service
+
+IDs, Service Instance IDs, and Eventgroup IDs based on the configuration
+
+The StopOfferService entry type shall be used to stop offering Service Instances.
+
+StopOfferService entries shall set the entry fields exactly like the OfferService entry
+
+The following requirements are valid for all Entries concerning Eventgroups including
+
+**Note:** Currently only Eventgroup Entry of Type 0x06 and 0x07 are defined in this
+
+Eventgroup entries shall set the Eventgroup ID to the ID of the Eventgroup
+
+**[SWS\_SD\_00422]**⌈
+
+**[SWS\_SD\_00423]**⌈
+
+**[SWS\_SD\_00424]**⌈
+
+**[SWS\_SD\_00425]**⌈
+
+specification.
+
+**[SWS\_SD\_00289]**⌈
+
+**[SWS\_SD\_00290]**⌈
+
+**[SWS\_SD\_00291]**⌈
+
+**[SWS\_SD\_00300]**⌈
+
+**[SWS\_SD\_00301]**⌈
+
+SdEventHandlerEventGroupId).
+
+Eventgroups entries include:
+
+they are stopping, except TTL.
+
+TTL shall be set to 0x000000.
+
+A StopOfferService entry shall set the type to 0x01.
+
+**7.4.6 Eventgroup Entries (Common requirements)**
+
+ SubscribeEventgroup and StopSubscribeEventgroup SubscribeEventgroupAck and SubscribeEventgroupNack
+
+All Eventgroup entries shall use the Entry Format Type 2.
+
+(configuration parameters SdConsumedEventGroupId and
+
+Eventgroup entries shall set the Reserved fields to 0x00 and 0x000.
+
+Entries of Type 0x04, 0x05, 0x06, and 0x07.
+
+⌋()
+
+⌋()
+
+⌋()
+
+<span id="page-53-0"></span>⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+55 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+(configuration parameters SdClientServiceId and
+
+The Service Instance ID shall not be set to 0xFFFF for any "Instance".
+
+the SubscribeEventgroupAck entry shall use the TTL value of the
+
+Eventgroup entries shall carry the options as configured.
+
+SubscribeEventgroup entries shall have the TTL field set to the configured value (configuration parameter SdClientTimerTTL of SdConsumedEventGroup) and
+
+A StopSubscribeEventgroup (type 0x06), and SubscribeEventgroupNack (type 0x07)
+
+SdClientServiceInstanceId).
+
+SubscribeEventgroup entry it acknowledges.
+
+entry shall set the TTL field to 0x000000.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00303]**⌈
+
+**[SWS\_SD\_00304]**⌈
+
+**[SWS\_SD\_00306]**⌈
+
+**[SWS\_SD\_00307]**⌈
+
+56 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+A Stop Subscribe Eventgroup Entry shall reference the same options the Subscribe
+
+Eventgroup Entry referenced. This includes but is not limited to Endpoint and
+
+<span id="page-55-0"></span>**7.4.7 SubscribeEventgroup entry**
+
+**[SWS\_SD\_00312]**⌈
+
+**[SWS\_SD\_00693]**⌈
+
+⌋()
+
+⌋()
+
+Note:
+
+used.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00313]**⌈
+
+**[SWS\_SD\_00427]**⌈
+
+**[SWS\_SD\_00694]**⌈
+
+Configuration options.
+
+**[SWS\_SD\_00426]**⌈
+
+The TTL shall be set to 0x000000.
+
+To subscribe to Eventgroups, the SubscribeEventgroup entry shall be used.
+
+The Counter field in the Type 2 Entry format is used to differentiate different Subscribe Eventgroups to otherwise identical Eventgroups (i.e. same Service ID, same Instance ID, same Eventgroup ID, and same Major Version). The Counter field shall be reflected by the Server to the Subscribe Eventgroup Ack and Nack entries.
+
+If identical Consumed Eventgroups are configured with different Endpoints, then the SD shall use the Counter to differentiate the different Subscriptions. The value of the
+
+A width of 4 bits limits this to 16 different Subscriptions to the same Eventgroup.
+
+To stop subscribing to an Eventgroup, the StopSubscribeEventgroup entry shall be
+
+StopSubscribeEventgroup entries shall set the entry fields exactly like the
+
+SubscribeEventgroup entry they are stopping, except the TTL field.
+
+A SubscribeEventgroup entry shall set the type to 0x06.
+
+Counter can be determined by the implementation.
+
+A StopSubscribeEventgroup entry shall set the type to 0x06.
+
+<span id="page-55-1"></span>**7.4.8 StopSubscribeEventgroup entry**
+
+57 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+If a SubscribeEventgroup entry referencing two conflicting Endpoint Options (UDP or TCP) is received then a SubscribeEventgroupNack shall be generated. Endpoint
+
+<span id="page-56-0"></span>**7.4.9 SubscribeEventgroupAck entry**
+
+SubscribeEventgroup entry, it acknowledges.
+
+events and notification events will be sent to.
+
+**7.4.10 SubscribeEventgroupNack entry**
+
+a SubscribeEventgroupNegativeAcknowledgment include:
+
+• Required TCP-connection was not opened by client
+
+endpoint, or conflicting endpoints)
+
+• Resource problems at the Server
+
+A SubscribeEventgroupAck entry shall set the type to 0x07.
+
+shall be the same value as in the Subscribe that is being answered.
+
+A SubscribeEventgroupAck entry shall set the TTL field to the value of the
+
+it stops.
+
+⌋()
+
+⌋()
+
+⌋()
+
+<span id="page-56-1"></span>⌋()
+
+⌋()
+
+**[SWS\_SD\_00314]**⌈
+
+**[SWS\_SD\_00428]**⌈
+
+**[SWS\_SD\_00315]**⌈
+
+**[SWS\_SD\_00429]**⌈
+
+**[SWS\_SD\_00430]**⌈
+
+unknown
+
+**[SWS\_SD\_00698]**⌈
+
+To acknowledge a SubscribeEventgroup entry, the SubscribeEventgroupAck entry shall be used and shall be used with the values as in the SubscribeEventgroup entry
+
+Service ID, Instance ID, Major Version, Eventgroup ID, TTL, Counter, and Reserved
+
+SubscribeEventgroupAck entries referencing events and notification events that are transported via multicast shall reference an IPv4 Multicast Option and/or and IPv6 Multicast Option. The Multicast Options state to which Multicast address and port the
+
+The SubscribeEventgroupNegativeAcknowledgment entry type shall be used to indicate that SubscribeEventgroup entry was NOT accepted. It shall be always sent instead of a SubscribeEventgroupAck if such an error occurred. Reasons for sending
+
+• Combination of Service ID, Instance ID, Eventgroup ID, and Major Version is
+
+• Problems with the references options occurred (wrong values, missing
+
+58 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+Option of the OfferService entry (finding SoCon within).
+
+options are considered conflicting if they are of the same type but hold different
+
+Service ID, Instance ID, Major Version, Eventgroup ID, Counter, and Reserved shall
+
+This requirement describes how to derive all necessary data to assemble a
+
+1) Derive all static data from the configuration container. These are e.g: o Container SdClientService: SdClientServiceId
+
+o Container SdInstance: SdInstanceHostname
+
+Option of the OfferService entry (finding SoCon within).
+
+4), and the port number needed for the Endpoint Option.
+
+b. Call the Socket Adaptor's API SoAd\_GetLocalAddr() with the
+
+a. Find the relevant SocketConnection based on the
+
+2) If TCP is configured for this service (configuration item
+
+3) If UDP is configured for this service (configuration item
+
+a. Find the relevant SocketConnection based on the
+
+o Container SdClientService: SdClientServiceInstanceId
+
+o Container SdConsumedEventGroupTimerRef - SdClientTimer:
+
+o Container SdClientService: SdClientServiceMajorVersion o Container SdClientService: SdClientServiceMinorVersion
+
+SdClientServiceTcpRef (finding SoConGroup) and the Endpoint
+
+derived SoConID to get back the IP Address, Transport protocol (Layer
+
+c. Build the relevant Endpoint Option with L4-Protocol set to TCP (shall be
+
+SdClientServiceUdpRef (finding SoConGroup) and the Endpoint
+
+SdClientTimerTTL
+
+be the same value as in the subscribe that is being answered.
+
+A SubscribeEventgroupNack entry shall set the type to 0x07.
+
+values, like different IP or Port number.
+
+⌋()
+
+⌋()
+
+⌋()
+
+<span id="page-57-0"></span>⌋()
+
+**[SWS\_SD\_00431]**⌈
+
+**[SWS\_SD\_00316]**⌈
+
+**[SWS\_SD\_00432]**⌈
+
+**[SWS\_SD\_00701]**⌈
+
+The TTL shall be set to 0x000000.
+
+SubscribeEventgroup Message:
+
+**7.4.11 Building SubscribeEventgroup entries**
+
+SdClientServiceTcpRef exists):
+
+same as in LocalAddr).
+
+SdClientServiceUdpRef exists):
+
+b. Call the Socket Adaptor's API SoAd\_GetLocalAddr() with the
+
+4), and the port number needed for the Endpoint Option.
+
+4) Build Configuration Option if configured (see configuration item SdClientCapabilityRecord and SdInstanceHostname).
+
+5) Build SubscribeEventgroup Entry as described above.
+
+same as in LocalAddr).
+
+⌋()
+
+derived SoConID to get back the IP Address, Transport protocol (Layer
+
+c. Build the relevant Endpoint Option with L4-Protocol set to UDP (shall be
+
+59 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+60 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-59-0"></span>**7.5 Sending and Receiving of Messages**
+
+configuration parameter SdInstanceTxPdu).
+
+Sd\_SoAdIfRxIndication() and the configuration items
+
+Check that entries reference existing options.
+
+SD\_E\_MALFORMED\_MSG shall be reported.
+
+**7.5.1 Sequence for message transmission**
+
+address must be saved in the call context of the Sd\_RxIndication.
+
+Adaptor module.
+
+⌋()
+
+⌋()
+
+⌋()
+
+<span id="page-59-1"></span>⌋()
+
+ignored.
+
+**[SWS\_SD\_00039]**⌈
+
+**[SWS\_SD\_00040]**⌈
+
+[**SWS\_SD\_00479]**⌈
+
+[**SWS\_SD\_00708]**⌈
+
+array).
+
+**[SWS\_SD\_00480]**⌈
+
+Service Discovery messages:
+
+This chapter describes how messages are transmitted and received using the Socket
+
+The Service Discovery module sends Service Discovery messages (Offer, StopOffer, Find,.. ) using the SoAd\_IfTransmit() API carrying the referenced TxPdu (see
+
+The Service Discovery module receives Service Discovery messages via the API
+
+SdInstanceUnicastRxPdu and SdInstanceMulticastRxPdu. The remote
+
+When receiving Service Discovery messages the values of all reserved fields shall be
+
+Every time the Service Discovery module receives a SOME/IP-SD message, the consistency of this message has to be checked. This includes but is not limited to:
+
+In case a malformed message has been received, the extended production error
+
+This chapter describes the interaction with the Socket Adaptor module to send
+
+1) Precondition: Service Discovery message is assembled
+
+- Call the Socket Adaptor's API SoAd\_SetRemoteAddr
+
+2) In case the message shall be sent via unicast:
+
+ Validating that the SOME/IP-SD message is long enough to fit the entries and options arrays (total length = 12 + length of entries array + length of options
+
+61 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+5) Reset the SoCon back to Wildcard using SoAd\_ReleaseRemoteAddr()
+
+*Please also refer to the sequence "CLIENT/SERVER: Sd\_RxIndication" shown in* 
+
+6) The entries shall be processed exactly in the order they arrived.
+
+3) In case the message shall be sent via multicast:
+
+*in Chapter 9.*
+
+**[SWS\_SD\_00650]**⌈
+
+**[SWS\_SD\_00651]**⌈
+
+**[SWS\_SD\_00482]**⌈
+
+*Chapter 9.*
+
+⌋()
+
+<span id="page-60-0"></span>Discovery message as well.⌋()
+
+Discovery messages are received:
+
+to be determined.
+
+**7.5.2 Sequence for message reception** 
+
+Sd\_RxIndication() is called.
+
+⌋()
+
+**Note:**
+
+ignored⌋()
+
+- Call the API SoAd\_SetRemoteAddr to set the destination
+
+*Please also refer to the sequence "CLIENT/SERVER: TransmitSdMessage" shown* 
+
+This can be achieved for example by checking the status of all Service Instances and Eventgroups cyclically and afterwards assembling the Service Discovery Messages.
+
+Entries received with the unicast flag set to 0, shall not be answered with unicast but
+
+The amount of separate Service Discovery messages shall be reduced, i.e.: Combine as much information as possible into one Service Discovery message before calling the Socket Adaptor's transmit API. This means that when a entry is sent after waiting the appropriate delay (i.e. based on Request-Response-Delay) all
+
+other entries for this communication partner may be packed into the Service
+
+This chapter describes the interaction with the Socket Adaptor on how Service
+
+3) Call API SoAd\_GetRemoteAddr() with this SoConId.
+
+4) Store address and message for further processing.
+
+1) When the SocketAdaptor receives a Service Discovery message, the API
+
+2) Using the indicated RxPduId, the associated SoConId for this SD Instance has
+
+4) Call SoAd\_IfTransmit() to send the message on the bus
+
+62 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+For deriving the SoConId, the SoAdSocketRoute corresponding to this RxPduId should refer either to a SoAdSocketConnection or to a SoAdSocketConnectionGroup
+
+If the entries of a single Service Discovery Message would lead to closing and opening the same Socket Connection in the Socket Adaptor, the Service Discovery
+
+the behavior of the Service Discovery and leads to suboptimal reaction times.
+
+Note: Closing and opening Socket Connections (especially with TCP), conflicts with
+
+When receiving Service Discovery messages, the receiver shall ignore Entries of
+
+When receiving Service Discovery messages, the receiver shall ignore Options of
+
+When receiving Service Discovery messages, the receiver shall ignore the values of
+
+When receiving entries the relevant Service Instance or Eventgroups have to be
+
+When receiving a FindService Entry Service ID, Instance ID, Major Version, and Minor Version must match exactly to the configured values to identify a Service
+
+SdServerServiceInstanceId, SdServerServiceMajorVersion, and
+
+0xFFFF for Service ID, 0xFFFF for Instance ID, 0xFF for Major Version, and
+
+See configuration parameters SdServerServiceServiceId,
+
+Instances and its associated Eventgroups, except if "any values" are in the Entry (i.e.
+
+containing a single SoAdSocketConnection.
+
+shall not close the Socket Connection first.
+
+**Note:**
+
+⌋()
+
+⌋()
+
+⌋()
+
+<span id="page-61-0"></span>⌋()
+
+⌋()
+
+**Note:**
+
+**[SWS\_SD\_00696]**⌈
+
+**[SWS\_SD\_00483]**⌈
+
+**[SWS\_SD\_00484]**⌈
+
+**[SWS\_SD\_00485]**⌈
+
+**[SWS\_SD\_00486]**⌈
+
+**7.5.3 Receiving Entries** 
+
+0xFFFFFF for Minor Version.)
+
+SdServerServiceMinorVersion.
+
+identified, which is explained in this section.
+
+unknown type.
+
+unknown type.
+
+reserved fields.
+
+63 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+A received Type 2 SD entry with Service ID 0xFFFE shall be matched accordingly to
+
+When receiving a FindService with Service ID 0x0001, Instance ID 0xFFFF, Major Version 0x02, and Minor Version 0xFFFFFF, only the Service ID and the Major Version shall be used to match the local Service Instances and its associated
+
+When receiving an OfferService or StopOfferService the Service ID, Instance ID, Major Version must match exactly to the configured values to identify a Service
+
+SdClientServiceInstanceId, and SdClientServiceMajorVersion.
+
+If SdClientServiceMinorVersion is set to 0xFFFFFF the Minor Version in a received OfferService or StopOfferService entry is not checked for identifying Service
+
+If SdClientServiceMinorVersion is set to any value except 0xFFFFFF the Minor Version in a received OfferService or StopOfferService shall be checked for
+
+SubscribeEventgroupNack) the Service ID, Instance ID, Eventgroup ID, and Major
+
+We call each configured service instance fulfilling the SWS items [SWS\_SD\_00486] -
+
+If either the received Type 1 SD entry references a configuration option or a service match candidate has capability records configured (i.e., SdServerCapabilityRecord in
+
+case of a received FindService entry or SdClientCapabilityRecord in case of a
+
+SdCapabilityRecordMatchCallout shall be invoked by the SD implementation.
+
+(SdServerCapabilityRecord in case of a received SubscribeEventgroup or
+
+See configuration parameters SdClientServiceServiceId,
+
+identifying Service Instances and its associated Eventgroups.
+
+When receiving Eventgroup entries (i.e.SubscribeEventgroup, StopSubscribeEventgroup, SubscribeEventgroupAck, and
+
+Version shall be exactly matched to identify the Eventgroup.
+
+[SWS\_SD\_00489] a service instance match candidate.
+
+OfferService or a StopOfferService entry), the configured
+
+**SWS\_SD\_00716** with the capability records of the Service
+
+Eventgroups fitting to this FindService.
+
+Instances and its associated Eventgroups.
+
+Instances and its associated Eventgroups.
+
+**[SWS\_SD\_00487]**⌈
+
+**[SWS\_SD\_00488]**⌈
+
+**[SWS\_SD\_00489]**⌈
+
+**[SWS\_SD\_00490]**⌈
+
+**[SWS\_SD\_00716]**⌈
+
+**[SWS\_SD\_00717]**⌈
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**Note:**
+
+64 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The configuration parameters for delaying SubscribeEventgroup entries as response to OfferService entries received by multicast shall be taken from the Timer containers
+
+StopSubscribeEventgroup entry or SdClientCapabilityRecord in case of
+
+If the invoked SdCapabilityRecordMatchCallout returns true, the respective service instance match candidate actually provides a match for the received SD message
+
+If the invoked SdCapabilityRecordMatchCallout returns false, the respective service instance match candidate actually does not provide a match for the received SD message due to the mismatch with respect to the configured capability records.
+
+When receiving Service Discovery messages using multicast, these messages may be received by multiple ECUs at once and multiple ECUs may answer to such a message in parallel. This could lead to overload situations of the ECU that sent the first message. In order to cope with this problem the Service Discovery shall allow
+
+Answers to Entries received using multicast shall be delayed based on the
+
+o SdServerTimerRequestResponseMinDelay o SdServerTimerRequestResponseMaxDelay
+
+o SdClientTimerRequestResponseMinDelay o SdClientTimerRequestResponseMaxDelay
+
+The configuration parameters for delaying OfferService entries as response to FindService entries received by multicast shall be taken from the Timer containers
+
+SubscribeEventgroupAck or SubscribeEventgroupNack entry).
+
+including the configured capability records.
+
+**7.5.3.1 Receiving Entries using Multicast**
+
+delaying answers to multicast as described in this section.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00718]**⌈
+
+**[SWS\_SD\_00719]**⌈
+
+**[SWS\_SD\_00491]**⌈
+
+**[SWS\_SD\_00492]**⌈
+
+**[SWS\_SD\_00493]**⌈
+
+**[SWS\_SD\_00494]**⌈
+
+appropriate configuration items: - For ServerServices:
+
+- For ConsumedEventgroups:
+
+referenced by the Service container:
+
+referenced by the Eventgroup containers: - SdConsumedEventGroup
+
+- SdServerService
+
+65 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+There shall be a random delay between the appropriate MinDelay and MaxDelay
+
+SdServerTimerRequestResponseMaxDelay are set to the same value, this
+
+SdServerTimerRequestResponseMaxDelay are set to 0, no delay shall be
+
+SdClientTimerRequestResponseMaxDelay are set to the same value, this
+
+SdClientTimerRequestResponseMaxDelay are set to 0, no delay shall be
+
+Delayed answering Entries received via multicast (as in SWS\_SD\_00494) shall no
+
+before answering to an Entry received via multicast.
+
+If SdServerTimerRequestResponseMinDelay and
+
+If SdServerTimerRequestResponseMinDelay and
+
+If SdClientTimerRequestResponseMinDelay and
+
+If SdClientTimerRequestResponseMinDelay and
+
+influence other timers (e.g. for handling the Repetition Phase).
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00724]**⌈
+
+**[SWS\_SD\_00725]**⌈
+
+**[SWS\_SD\_00495]**⌈
+
+introduced.
+
+introduced.
+
+value shall be used as delay.
+
+value shall be used as delay.
+
+"Find" received
+
+66 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+Sd\_ServerServiceSetState() with SD\_SERVER\_SERVICE\_AVAILABLE
+
+<span id="page-65-0"></span>**7.6 Timings and repetitions for Server Service and Event Handlers**
+
+Therefore, the Service Discovery can be configured with a suitable message sending
+
+For every Server Service Instance different phases are defined as shown in [Figure](#page-65-2) 
+
+*tx* Main Phase
+
+*tx tx tx tx tx*
+
+Especially after starting multiple ECUs, the multicast messages of the Service Discovery come with the risk of overflowing ECUs with too many messages.
+
+behavior.
+
+Down
+
+Server UP
+
+**[SWS\_SD\_00605]** ⌈
+
+**[SWS\_SD\_00317]**⌈
+
+this Server Service Instance.
+
+DOWN
+
+<span id="page-65-1"></span>⌋()
+
+Available
+
+o Initial Wait Phase o Repetition Phase
+
+Initial Wait Phase Repetition Phase
+
+*rx*
+
+When the Down Phase is entered (coming from states other than init), the API SoAd\_CloseSoCon() shall be called for all Socket Connections associated with
+
+This chapter describes the behavior of the Service Discovery in regard of a Server
+
+If the following conditions apply, the Initial Wait Phase for this configured Server
+
+"Find" received "Find" received
+
+o Main Phase
+
+<span id="page-65-2"></span>**Figure 15 – Communication phases Server**
+
+**7.6.1 Initial Wait Phase for Server Services**
+
+Service Instance in the Initial Wait Phase.
+
+Service Instance shall be entered: Sd\_Init() has been called
+
+has been called
+
+[15:](#page-65-2)
+
+67 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+SdServerTimerInitialOfferRepetitionsMax equal '0', the Main Phase shall
+
+Sd\_LocalIpAddrAssignmentChg() with state
+
+associated with the SdInstanceTxPdu.
+
+affects the control path and data path simultaneously.
+
+random value within the configured range of SdServerTimerInitialOfferDelayMin and SdServerTimerInitialOfferDelayMax.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00330]**⌈
+
+**[SWS\_SD\_00318]**⌈
+
+**[SWS\_SD\_00319]**⌈
+
+**[SWS\_SD\_00320]**⌈
+
+**[SWS\_SD\_00321]**⌈
+
+shall be sent out.
+
+**[SWS\_SD\_00434]**⌈
+
+**[SWS\_SD\_00435]**⌈
+
+Repetition Phase shall be entered.
+
+Instance, it shall be ignored.
+
+"TCPIP\_IPADDR\_STATE\_ASSIGNED" has been called for the first IpAddrId
+
+**Note:** Service Discovery expects that the IP address of the data/control path to be always the same. This means that a call of Sd\_LocalIpAddrAssignmentChg()
+
+When the Initial Wait Phase is entered, the routing of the Server Service shall be enabled. See SdServerServiceActivationRef of this Server Service Instance.
+
+When entering the Initial Wait Phase, a random timer shall be started, using a
+
+If a FindService Entry is received within the Initial Wait Phase for this Server Service
+
+If a SubscribeEventgroup Entry or StopSubscribeEventgroup Entry are received within the Initial Wait Phase (or other phases) for an Event Handler of this Server Service Instance, it shall only be processed within the Service Discovery. Please
+
+SdServerTimerInitialOfferDelayMax expires, the first OfferService entry
+
+SdServerTimerInitialOfferRepetitionsMax does not equals '0', the
+
+refer to the according sequence diagrams and section [7.6.4.](#page-72-0)
+
+When the calculated random timer expires and the parameter
+
+When the calculated random timer expires and the parameter
+
+SdServerTimerInitialOfferDelayMin and
+
+When the calculated random timer based on the min and max values
+
+68 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+Additionally sent OfferService messages which have been triggered by received FindService messages shall have no influence on the counter value of the cyclically
+
+After the amount of cyclically sent OfferServices within the Repetition Phase equals the amount of SdServerTimerInitialOfferRepetitionsMax, the Main Phase
+
+be entered.
+
+**[SWS\_SD\_00323]**⌈
+
+**[SWS\_SD\_00325]**⌈
+
+**[SWS\_SD\_00606]**⌈
+
+**[SWS\_SD\_00329]**⌈
+
+OfferService Entry.
+
+**[SWS\_SD\_00336]**⌈
+
+shall be entered.
+
+OfferService messages.
+
+Enter the Down Phase.
+
+If Sd\_ServerServiceSetState() is called with a state other than SD\_SERVER\_SERVICE\_AVAILABLE while being in Initial Wait Phase:
+
+report it to the BswM by calling the API BswM\_Sd\_EventHandlerCurrentState.
+
+shall be left and the Down Phase shall be entered.
+
+**Note:** As soon as an IP address is assigned again and no
+
+<span id="page-67-0"></span>reentered with the random timer reset to the random value.
+
+If the Repetition Phase is entered, the Service Discovery shall wait
+
+SdServerTimerInitialOfferRepetitionBaseDelay and send an
+
+**7.6.2 Repetition Phase for Server Services**
+
+Server Service Instances in the Repetition Phase.
+
+Set all associated EventHandler to SD\_EVENT\_HANDLER\_RELEASED and
+
+"TCPIP\_IPADDR\_STATE\_ASSIGNED" while being in Initial Wait Phase, this phase
+
+When the Initial Wait Phase is entered, the API SoAd\_OpenSoCon() shall be called
+
+Cancle all relevant timers for service instance (see SWS\_SD\_00318).
+
+If Sd\_LocalIpAddrAssignmentChg() is called with a state other than
+
+for all Socket Connections associated with this Server Service Instance.
+
+SD\_SERVER\_SERVICE\_DOWN was received, the Initial Wait Phase shall be
+
+This chapter describes the timing behavior of the Service Discovery in regard of
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**Note:** 
+
+69 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+In the Repetition Phase up to SdServerTimerInitialOfferRepetitionsMax
+
+OfferService Entries, 2x BaseDelay, second OfferService Entries, 4x BaseDelay,
+
+OfferService Entries shall be sent with doubling intervals (BaseDelay, first
+
+SdServerTimerInitialOfferRepetitionBaseDelay=30
+
+SdServerTimerInitialOfferRepetitionsMax=3
+
+Wait Initial Wait Delay based on Configured Min and Max
+
+).
+
+).
+
+.
+
+If the Service Discovery Module receives a FindService Entry, the following step(s)
+
+- Send an "OfferService Entry" considering the appropriate delay (see chapter [7.5.3\)](#page-61-0) without changing the current counter value and without influencing the
+
+**Note:** Currently this specification does not allow sending "FindService Entries" using
+
+- Send a SubscribeEventgroupAck / Nack entry using Unicast considering the appropriate delay (see chapter [7.5.3\)](#page-61-0) without changing the current counter
+
+- Call the BswM with the API BswM\_Sd\_EventHandlerCurrentState() with
+
+EventHandler changed (i.e. has not been SD\_EVENT\_HANDLER\_REQUESTED)
+
+unicast. For compatibility reasons receiving such entries shall be supported.
+
+If the Service Discovery Module receives a "SubscribeEventgroup" entry, the
+
+value and without influencing the current running repetition timer.
+
+state SD\_EVENT\_HANDLER\_REQUESTED only if the state for this
+
+- Start the TTL timer according to the value received via the
+
+following step(s) shall be performed in the following order:
+
+**[SWS\_SD\_00331]**⌈
+
+⌋()
+
+third OfferService Entries).
+
+Send entry.
+
+Send entry.
+
+Send entry.
+
+Send entry.
+
+**[SWS\_SD\_00332]**⌈
+
+**[SWS\_SD\_00333]**⌈
+
+⌋()
+
+⌋()
+
+**Note:** Example config and resulting behavior:
+
+[Initial Wait Phase starts]
+
+[Initial Wait Phase ends] [Repetition Phase starts] Wait 30ms (=30ms \* 2<sup>0</sup>
+
+Wait 60ms (=30ms \* 2<sup>1</sup>
+
+Wait 120ms (=30ms \* 22)
+
+[Repetition Phase ends]
+
+shall be performed in the following order:
+
+current running repetition timer.
+
+SubscribeEventgroup Entry.
+
+70 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**Note:** Currently this specification does not allow sending "SubscribeEventgroup Entries" using multicast. For compatibility reasons receiving such entries shall be
+
+If the Service Discovery Module receives a StopSubscribeEventgroup Entry, the
+
+"SD\_EVENT\_HANDLER\_RELEASED" to the BswM by calling the API
+
+If the TTL of a received SubscribeEventgroup Entry expires, the following step shall
+
+BswM\_Sd\_EventHandlerCurrentState() and update the state within the
+
+SD\_EVENT\_HANDLER\_RELEASED and indicated to the BswM by calling the
+
+"SD\_EVENT\_HANDLER\_RELEASED" to the BswM by calling the API
+
+SD\_SERVER\_SERVICE\_AVAILABLE (i.e. SD\_SERVER\_SERVICE\_DOWN ) while
+
+If Sd\_ServerServiceSetState() is called with a state other than
+
+SD\_EVENT\_HANDLER\_RELEASED shall be changed to
+
+If Sd\_LocalIpAddrAssignmentChg()is called with a state other than
+
+If the TCP/IP connection has been lost (Socket connection is other than
+
+"TCPIP\_IPADDR\_STATE\_ASSIGNED" while being in Repetition Phase, this phase
+
+SOAD\_SOCON\_ONLINE), the Service Discovery Module shall leave the Repetition
+
+API BswM\_Sd\_EventHandlerCurrentState().
+
+following step(s) shall be performed in the following order:
+
+- If this has been the last subscribed client, report
+
+- If this has been the last subscribed client, report
+
+Leave this phase and enter the Down Phase.
+
+All associated EventHandler which state is not
+
+shall be left and the Down Phase shall be entered.
+
+When the state SD\_SERVER\_SERVICE\_DOWN is set by
+
+BswM\_Sd\_EventHandlerCurrentState().
+
+- Stop the TTL timer for this client
+
+be performed in the following order:
+
+Service Discovery Module
+
+supported.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00334]**⌈
+
+- Update State
+
+**[SWS\_SD\_00458]**⌈
+
+**[SWS\_SD\_00338]**⌈
+
+**[SWS\_SD\_00340]**⌈
+
+**[SWS\_SD\_00732]**⌈
+
+**[SWS\_SD\_00341]**⌈
+
+Phase and enter the Wait Phase.
+
+being in Repetition Phase:
+
+Sent a StopOfferService.
+
+71 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+Sd\_ServerServiceSetState()in Repetition Phase, the routing of this Server Service Instance shall be disabled. See SdServerServiceActivationRef of this
+
+The Service Discovery Module shall stay in the Main Phase for the configured Server
+
+(i.e. Sd\_LocalIpAddrAssignmentChg has been called with status
+
+If SdServerTimerOfferCyclicDelay is greater than 0, in the Main Phase an OfferService entry shall be sent cyclically with an interval defined by configuration
+
+The first OfferService is sent SdServerTimerOfferCyclicDelay after the
+
+If SdServerTimerOfferCyclicDelay is 0, no OfferService entries shall be sent
+
+If the Service Discovery Module receives a FindService Entry the following step shall
+
+- Send an "OfferService Entry" considering the appropriate delay (see chapter
+
+**Note:** Currently this specification does not allow sending "FindService Entries" using
+
+If the Service Discovery Module receives a "SubscribeEventgroup", the following
+
+unicast. For compatibility reasons receiving such entries shall be supported.
+
+Sd\_ServerServiceSetState()has been called with State
+
+Server Service Instance.
+
+**[SWS\_SD\_00342]**⌈
+
+**[SWS\_SD\_00449]**⌈
+
+**[SWS\_SD\_00450]**⌈
+
+**[SWS\_SD\_00451]**⌈
+
+**[SWS\_SD\_00343]**⌈
+
+[7.5.3\)](#page-61-0).
+
+**[SWS\_SD\_00344]**⌈
+
+be performed:
+
+beginning of the Main Phase.
+
+**7.6.3 Main Phase for Server Services**
+
+Service as long as the following conditions apply:
+
+Server Service is in state "AVAILABLE" (i.e.
+
+"SD\_SERVER\_SERVICE\_AVAILABLE") IP address is assigned and can be used
+
+TCPIP\_IPADDR\_STATE\_ASSIGNED)
+
+item SdServerTimerOfferCyclicDelay.
+
+in Main Phase for this Server Service Instance.
+
+step(s) shall be performed in the following order:
+
+<span id="page-70-0"></span>⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+- Send a SubscribeEventgroupAck / Nack entry using Unicast considering the appropriate delay (see chapter [7.5.3\)](#page-61-0) without influencing the current running
+
+- Report to the BswM SD\_EVENT\_HANDLER\_REQUESTED by calling the API
+
+**Note:** Currently this specification does not allow sending "SubscribeEventgroup Entries" using multicast. For compatibility reasons receiving such entries shall be
+
+If the Service Discovery Module receives a StopSubscribeEventgroup", the following
+
+- If no other client is subscribed to this Eventgroup anymore, enter the State "SD\_EVENT\_HANDLER\_RELEASED" and report it to the BswM by calling the
+
+If the API LocalIpAddrAssignmentChg has been called with a state other than
+
+The Service Discovery Module shall leave the Main Phase and enter the
+
+ All EventHandler which are not in state SD\_EVENT\_HANDLER\_RELEASED shall be set to SD\_EVENT\_HANDLER\_RELEASED and be indicated to the BswM module by calling the API BswM\_Sd\_EventHandlerCurrentState
+
+SOAD\_SOCON\_ONLINE), the Service Discovery Module shall leave the Main Phase
+
+If the TCP/IP connection has been lost (Socket connection is other than
+
+If the API Server Sd\_ServerServiceSetState() is called with state "SD\_SERVER\_SERVICE\_DOWN" while the IP address is still assigned (i.e.
+
+TCPIP\_IPADDR\_STATE\_ASSIGNED), the Service Discovery module shall
+
+Sd\_LocalIpAddrAssignmentChg has been called with state
+
+BswM\_Sd\_EventHandlerCurrentState
+
+API BswM\_Sd\_EventHandlerCurrentState () with state
+
+BswM\_Sd\_EventHandlerCurrentState().
+
+- Start the TTL timer according to the value received via the
+
+- Stop the TTL timer and remove it from the notification list
+
+main phase timer.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+supported.
+
+**[SWS\_SD\_00345]**⌈
+
+**[SWS\_SD\_00347]**⌈
+
+**[SWS\_SD\_00733]**⌈
+
+**[SWS\_SD\_00348]**⌈
+
+"SubscribeEventgroup".
+
+step(s) shall be performed in the following order:
+
+SD\_SERVER\_SERVICE\_AVAILABLE.
+
+TCPIP\_IPADDR\_STATE\_ASSIGNED,
+
+DOWN Phase
+
+and enter the Wait Phase.⌋()
+
+ send a StopOfferService enter the DOWN Phase
+
+72 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+ all subscriptions of the eventgroup(s) of this service instance shall be deleted and SD\_EVENT\_HANDLER\_RELEASED and reported to BswM using the API
+
+73 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+When the Main Phase is left, the routing of this Server Service Instance shall be disabled. See SdServerServiceActivationRef of this Server Service Instance.
+
+When the TTL timer (contained in TTL field find or Subscribe entry) expires in state
+
+enter the state SD\_EVENT\_HANDLER\_RELEASED and report it to the BswM by calling
+
+This chapter describes the interaction between Service Discovery and Socket Adaptor (SoAd) in order to configure the TX path for sending out events (fan out).
+
+ago than the time specified in its TTL field of that SubscribeEventgroup entry.
+
+Address/Port of Endpoint Option (UDP) referenced in the
+
+mode is not SOAD\_SOCON\_ONLINE, answer using
+
+The Service Discovery shall keep track of the subscribed clients per Event Handler and remove clients from the fan out, if the last SubscribeEventgroup entry was longer
+
+If SdEventHandlerTCP is configured: For every SubscribeEventgroup entry of this
+
+o The relevant Routing Groups shall be identified by SdEventHandlerTcp. o The relevant TCP Socket Connection of this client shall be identified using the
+
+o Check state of incoming TCP connection using SoAd\_GetSoConMode. If
+
+SubscribeEventgroupNack. Only if the client was not subscribed before
+
+o SoAd\_IfSpecificRoutingGroupTransmit with
+
+Address/Port of Endpoint Option (UDP) referenced in the
+
+SdEventTriggeringRef and the Socket Connection.
+
+If SdEventHandlerUDP is configured: For every SubscribeEventgroup entry of this
+
+ The relevant Routing Groups shall be identified by SdEventHandlerUdp. The relevant UDP Socket Connection of this client shall be identified using the
+
+SubscribeEventgroup entry and the SdServerServiceTcpRef, or shall be
+
+o SoAd\_EnableSpecificRouting with SdEventActivationRef
+
+**[SWS\_SD\_00349]**⌈
+
+**[SWS\_SD\_00403]**⌈
+
+**7.6.4 Fan out control**
+
+**[SWS\_SD\_00452]**⌈
+
+**[SWS\_SD\_00453]**⌈
+
+"SD\_EVENT\_HANDLER\_REQUESTED",
+
+Event Handler, the following shall be done:
+
+set up, if not existed before.
+
+Eventhandler, the following shall be done:
+
+receiving the aforementioned entry:
+
+and the Socket Connection.
+
+o Answer using SubscribeEventgroup entry.
+
+the BswM\_Sd\_EventHandlerCurrentState().
+
+⌋()
+
+<span id="page-72-0"></span>⌋()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00454]**⌈
+
+SubscribeEventgroup entry and the SdServerServiceUdpRef, or shall be
+
+o If no Wildcard Socket Connection is left, SD\_E\_OUT\_OF\_RES shall be
+
+o SoAd\_EnableSpecificRouting with SdEventActivationRef
+
+clients and the SdEventHandlerMulticastThreshhold.
+
+SdEventTriggeringRef and the Socket Connection.
+
+and the Socket Connection depending on current number of subscribed
+
+set up (SoAd\_SetUniqueRemoteAddr()), if not existed before.
+
+Only if the client was not subscribed before receiving this entry:
+
+o SoAd\_IfSpecificRoutingGroupTransmit with
+
+reported.
+
+⌋()
+
+74 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+75 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**[SWS\_SD\_00455]**⌈
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00569]**⌈
+
+groups are disabled.)
+
+SoAd\_DisableSpecificRouting**:**
+
+subscribed clients:
+
+Multicast disabled.
+
+The SdEventHandlerMulticastThreshhold shall be used to control when to
+
+subscribed client (Multicast always disabled).
+
+o If SdEventHandlerMulticastThreshhold > 1:
+
+o With 0 clients: nothing enabled.
+
+Every wildcard socket connection shall be reset to wildcard using SoAd\_ReleaseRemoteAddr() if the following conditions apply:
+
+more clients are subscribed (Unicast always disabled).
+
+SdEventHandlerMulticastThreshhold,
+
+enable/disable Unicast/Multicast by using SoAd\_EnableSpecificRouting and
+
+o If SdEventHandlerMulticastThreshhold = 0: Setup Unicast to every
+
+o If SdEventHandlerMulticastThreshhold = 1: Setup Multicast if one or
+
+o else setup Multicast. Switch dynamically based on the number of
+
+o Setup Unicast for all subscribed clients if number of subscribed clients <
+
+o With clients < threshold: unicast for subscribed clients enabled.
+
+o With clients ≥ threshold: multicast enabled. Unicast disabled.
+
+- Remote address of a socket connection has been set. (e.g. by SoAd or Sd) - No subscription for this socket connection exists any more (i.e. all routing
+
+76 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+If an OfferService entry was received and its TTL timer did not expire yet:
+
+If no OfferService entry was received before or its TTL timer expired already:
+
+<span id="page-75-0"></span>**7.7 Timings and repetitions for Client Service and Consumed** 
+
+messages sent while allowing for very fast synchronization upon ECU start.
+
+This de-emphasis is realized by the following Phases:
+
+Initial Wait Phase Repetition Phase
+
+If an OfferService Entry is received during Down Phase,
+
+Service instance is considered Available.
+
+If Sd\_ClientServiceSetState() is called with state
+
+SD\_CLIENT\_SERVICE\_REQUESTED while being in Down Phase:
+
+o The Initial Wait Phase shall be entered,
+
+"Offer Service" received
+
+*rx*
+
+As long as a service is not requested by the BswM, the Service Discovery shall not
+
+The Service Discovery shall store the state of this Service instance.
+
+A timer shall be set/reset to the TTL value of the received OfferService entry
+
+Until the TTL Timer expires or a StopOfferService entry is received, the
+
+o Initial Wait Phase o Repetition Phase
+
+o Main Phase
+
+<span id="page-75-1"></span>**Figure 16 – Communication phases Client**
+
+send FindService Entry entries.
+
+**7.7.1 Down Phase for Client Services**
+
+The Service Discovery phases allow minimizing the number of Service Discovery
+
+*tx* Main Phase *tx tx tx tx*
+
+**Eventgroups**
+
+Down
+
+Client Request
+
+**[SWS\_SD\_00462]**⌈
+
+**[SWS\_SD\_00463]**⌈
+
+**[SWS\_SD\_00464]**⌈
+
+(TTL timer).
+
+⌋()
+
+⌋()
+
+DOWN
+
+Requested
+
+77 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The calculated random timer, which has been started when entering the Initial
+
+If received TTL is not equal to the max value, set the TTL timer for this entry to
+
+o If SoAd\_OpenSoCon() was not called before, the API
+
+This chapter describes the behavior of the Service Discovery in regard of a Client
+
+If the following conditions apply, the Initial Wait Phase for this configured Client
+
+has been called OR SdClientServiceAutoRequired = TRUE.
+
+"TCPIP\_IPADDR\_STATE\_ASSIGNED" has been called for the first
+
+This Client Service Instance shall stay in the Initial Wait Phase for a time within the
+
+SdClientTimerInitialFindDelayMax unless an OfferService entry for this
+
+If an OfferService Entry for this Client Service Instance is received within the Initial
+
+Sd\_ClientServiceSetState() with SD\_CLIENT\_SERVICE\_REQUESTED
+
+associated with this Client Service Instance.
+
+was not opened before.
+
+<span id="page-76-0"></span>**7.7.2 Initial Wait Phase for Client Services**
+
+Service Instance in the Initial Wait Phase.
+
+Service Instance shall be entered:
+
+Sd\_Init() has been called.
+
+**[SWS\_SD\_00350]**⌈
+
+**[SWS\_SD\_00604]**⌈
+
+**[SWS\_SD\_00351]**⌈
+
+**[SWS\_SD\_00352]**⌈
+
+Wait Phase,
+
+⌋()
+
+⌋()
+
+Instance.
+
+⌋ ()
+
+⌋()
+
+o The Main Phase shall be entered.
+
+Sd\_LocalIpAddrAssignmentChg() with state
+
+IpAddrId associated with the SdInstanceTxPdu.
+
+When a OfferService for a required Client Service is received and
+
+configured range of SdClientTimerInitialFindDelayMin and
+
+Client Service Instance is received or this random timer expires.
+
+Wait Phase, shall be canceled.
+
+the received TTL value.
+
+SoAd\_OpenSoCon()was not called before, the API SoAd\_OpenSoCon() shall be called for all Socket Connections associated with this Client Service
+
+SoAd\_OpenSoCon() shall be called for all Socket Connections
+
+o The API SoAd\_EnableSpecificRouting() shall be called with
+
+the relevant Socket Connections for this Client Service Instance. o Open TCP connection if SdClientServiceTcpRef is configured and
+
+SdClientServiceActivationRef (see SdConsumedMethods) and
+
+78 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+When the Repetition Phase is entered, the Service Discovery Module shall start the
+
+timer SdClientTimerInitialFindRepetitionsBaseDelay
+
+Open TCP connection if SdClientServiceTcpRef is configured and was
+
+SdClientTimerInitialFindDelayMax expires (i.e. no OfferService has been received within this timespan), the following shall be done in the following order:
+
+o If the SdClientTimerInitialFindRepetitionsMax>0, enter the
+
+o If the SdClientTimerInitialFindRepetitionsMax=0, enter the Main
+
+SD\_CLIENT\_SERVICE\_RELEASED while being in Initial Wait Phase, this phase shall
+
+If for any reasons the Initial Wait Phase is left, the calculated random timer (of the
+
+"TCPIP\_IPADDR\_STATE\_ASSIGNED" while being in Initial Wait Phase, the Down
+
+If the API Sd\_Init() is called while being in Initial Wait Phase, the Down Phase shall
+
+If Sd\_LocalIpAddrAssignmentChg() is called with a state other than
+
+Leave the Initial Wait Phase Enter the Main Phase.
+
+When the calculated random timer based on the parameters
+
+If Sd\_ClientServiceSetState() is called with state
+
+Initial Wait Phase) for this Service Instance shall be stopped.
+
+be left and the Service shall enter Down Phase.
+
+**7.7.3 Repetition Phase for Client Services**
+
+SdClientTimerInitialFindDelayMin and
+
+o FindService Entry shall be sent.
+
+Repetition Phase
+
+not opened before.
+
+**[SWS\_SD\_00353]**⌈
+
+Phase
+
+**[SWS\_SD\_00355]**⌈
+
+**[SWS\_SD\_00456]**⌈
+
+**[SWS\_SD\_00357]**⌈
+
+**[SWS\_SD\_00354]**⌈
+
+**[SWS\_SD\_00358]**⌈
+
+be entered.
+
+Phase shall be entered.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+<span id="page-77-0"></span>⌋()
+
+79 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+When the timer SdClientTimerInitialFindRepetitionsBaseDelay expires
+
+In the Repetition Phase up to SdClientTimerInitialFindRepetitionsMax FindServer entries shall be sent with doubling intervals (BaseDelay, first FindService Entry, 2x BaseDelay, second FindService Entry, 4x BaseDelay, third FindService
+
+**Note:** Example config and resulting behavior (no OfferService received during
+
+SdClientTimerInitialFindRepetitionBaseDelay=30
+
+SdClientTimerInitialFindRepetitionMax=3
+
+).
+
+).
+
+.
+
+Wait Initial Wait Delay based on Configured Min and Max
+
+[Initial Wait Phase starts]
+
+[Initial Wait Phase ends] [Repetition Phase starts] Wait 30ms (=30ms \* 2<sup>0</sup>
+
+Wait 60ms (=30ms \* 2<sup>1</sup>
+
+Wait 120ms (=30ms \* 22)
+
+[Repetition Phase ends]
+
+Send entry.
+
+Send entry.
+
+Send entry.
+
+Send entry.
+
+within the Repetition Phase, a FindOffer Message shall be sent.
+
+**[SWS\_SD\_00457]**⌈
+
+**[SWS\_SD\_00363]**⌈
+
+Entry, …).
+
+example):
+
+⌋()
+
+80 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+If the Service Discovery Module receives an OfferService Entry while the current state SD\_CLIENT\_SERVICE\_REQUESTED is for this Client Service Instance, the
+
+- If received TTL is not equal to the max value, set the TTL timer for this entry to
+
+- Open TCP connection if SdClientServiceTcpRef is configured and was
+
+- Leave the Repetition Phase immediately and enter the Main Phase.
+
+SdClientTimerInitialFindRepetitionsMax) of FindService entries,
+
+If Sd\_ClientServiceSetState()is called with state SD\_CLIENT\_SERVICE\_RELEASED while being in Repetition Phase, this phase shall be left and the service instance
+
+following step(s) shall be performed in the following order:
+
+After sending the maximum amount of repetitions (defined by
+
+the Repetition Phase shall be left and the Main Phase shall be entered.
+
+If Sd\_LocalIpAddrAssignmentChg() is called with a state other than
+
+If the TCP/IP connection has been lost (Socket connection is other than
+
+"TCPIP\_IPADDR\_STATE\_ASSIGNED" while being in Repetition Phase the Down
+
+SOAD\_SOCON\_ONLINE), the Service Discovery Module shall leave the Repetition Phase, enter the Wait Phase, and stop the TTL timers of the associated Client
+
+- Cancel the repetition timer.
+
+the received TTL value.
+
+not opened before.
+
+**[SWS\_SD\_00365]**⌈
+
+**[SWS\_SD\_00369]**⌈
+
+**[SWS\_SD\_00371]**⌈
+
+**[SWS\_SD\_00373]**⌈
+
+**[SWS\_SD\_00730]**⌈
+
+shall enter Down Phase.
+
+Phase shall be entered.
+
+Service Instances and EventGroups.
+
+⌋()
+
+⌋()
+
+⌋()
+
+⌋()
+
+81 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+BswM\_Sd\_ClientServiceCurrentState(). - For each currently requested Consumed Eventgroup of this Client Service
+
+if SdConsumedEventGroupAutoRequire is configured to true), the
+
+<span id="page-80-0"></span>**7.7.4 Main Phase for Client Services**
+
+shall be performed in the following order:
+
+The Service Discovery Module shall stay in the Main Phase as long as the following
+
+Client Service is needed (i.e. Sd\_ClientServiceSetState()has been
+
+If the Service Discovery Module receives an OfferService Entry, the following step(s)
+
+- If received TTL is not equal to the max value, update the timer by the received
+
+- Open TCP connection if SdClientServiceTcpRef is configured and was
+
+**Note:** The amount of separate Service Discovery messages shall be reduced, i.e.: Combine as much information as possible into one Service Discovery message
+
+If an OfferService entry was received and its TTL timer did not expire yet, the associated Socket Connections are in state SOAD\_SOCON\_ONLINE in the Main
+
+> o the API SoAd\_EnableSpecificRouting() shall be called with SdClientServiceActivationRef (see SdConsumedMethods)
+
+o SD\_CLIENT\_SERVICE\_AVAILABLE shall be indicated to the BswM
+
+and the relevant Socket Connections for this Client Service
+
+SD\_CONSUMED\_EVENTGROUP\_REQUESTED or automatically on startup
+
+o StopSubscribeEventgroup entry shall be sent out, if the last
+
+entry received via Multicast, it was never answered with a
+
+SubscribeEventgroup entry was sent as reaction to an OfferService
+
+Sd\_LocalIpAddrAssignmentChg has been called with status
+
+called with State "SD\_CLIENT\_SERVICE\_REQUESTED")
+
+IP address assigned and can be used (i.e.
+
+TCPIP\_IPADDR\_STATE\_ASSIGNED).
+
+before calling the Socket Adaptor's transmit API.
+
+- If the client service has not been reported as SD\_CLIENT\_SERVICE\_AVAILABLE:
+
+module by calling the API
+
+following shall be done in exactly this order:
+
+Instance (Consumed Eventgroups are requested using Sd\_ConsumedEventGroupSetState() and with state
+
+Instance.
+
+<span id="page-80-1"></span>**[SWS\_SD\_00375]**⌈
+
+**[SWS\_SD\_00376]**⌈
+
+**[SWS\_SD\_00721]**⌈
+
+TTL value.
+
+not opened before.
+
+conditions apply:
+
+⌋()
+
+⌋()
+
+phase:
+
+SubscribeEventgroupAck, and the current OfferService entry was
+
+received via Multicast.
+
+elapses before the associated Socket Connections are in state
+
+by calling the API BswM\_Sd\_ClientServiceCurrentState()
+
+- the API SoAd\_DisableSpecificRouting() shall be called with
+
+Socket Connections for this Client Service Instance.
+
+Instance (Consumed Eventgroups are requested using Sd\_ConsumedEventGroupSetState and with state
+
+o A SubscribeEventgroup entry shall be sent out
+
+⌋()
+
+⌋()
+
+⌋()
+
+**Note:** 
+
+no response to this Offer entry.
+
+**[SWS\_SD\_00722]**⌈
+
+**[SWS\_SD\_00695]**⌈
+
+message (no entry between them).
+
+shall be done in exactly this order:
+
+received via Multicast.
+
+o A SubscribeEventgroup entry shall be sent out.
+
+Refer to SWS\_SD\_00702, SWS\_SD\_00703 and SWS\_SD\_00704 for the enabling of routing groups. The transmission of a response to an Offer received via multicast shall be delayed with the configured delay. When the request response delay
+
+SOAD\_SOCON\_ONLINE, the StopSubscribeEventgroup and SubscribeEventgroup shall be delayed until the Socket Connections are online and shall not be considered
+
+response delay elapses while the ClientService is in state RELEASED, there shall be
+
+When the Client Service is reported as SD\_CLIENT\_SERVICE\_DOWN to the BswM
+
+If a StopSubscribeEventgroup and SubscribeEventgroup for the same Eventgroup (i.e. same Service ID, Instance ID, Eventgroup ID, Counter, and Major Version) have to be sent out, these entries have to be directly after each other in the same SD
+
+- For each currently requested Consumed Eventgroup of this Client Service
+
+SD\_CONSUMED\_EVENTGROUP\_REQUESTED or automatically on startup if SdConsumedEventGroupAutoRequire is configured to true), the following
+
+SubscribeEventgroup entry was sent as reaction to an OfferService
+
+SubscribeEventgroupAck, and the current OfferService entry was
+
+o StopSubscribeEventgroup entry shall be sent out, if the last
+
+entry received via Multicast, it was never answered with a
+
+SdClientServiceActivationRef (see SdConsumedMethods) and the relevant
+
+as reaction to an OfferService entry received via Multicast. When the request
+
+82 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+83 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+If the Service Discovery Module receives a SubscribeEventgroupAck fitting this Consumed Eventgroup for the first time after this Consumed Eventgroup was requested, the following step(s) shall be performed in the following order:
+
+Multicast Information in SoAd (see SoConId related to SdConsumedEventGroupMulticastActivationRef).
+
+received by the SubscribeEventgroupAck message.
+
+SD\_CONSUMED\_EVENTGROUP\_AVAILABLE.
+
+and restart the TCP connection (if applicable)
+
+BswM\_Sd\_ClientServiceCurrentState with
+
+- Stay in Main Phase and do not send FindService entries.
+
+- Call BswM\_Sd\_ConsumedEventGroupCurrentState with
+
+all socket connections associated to this service instance
+
+- Setup TTL timer with the TTL of the SubscribeEventgroupAck entry.
+
+- Use the information of the Multicast Option (if existing) to set up relevant
+
+- Call the API SoAd\_RequestIpAddrAssignment() using the IP address
+
+If a Service Discovery Message contains only a SubscribeEventgroupNack entry but no SubscribeEventgroupAck entry for the same Eventgroup, Service Discovery shall
+
+Report the DEM error SD\_E\_SUBSCR\_NACK\_RECV (see ECUC\_SD\_00123)
+
+call the API SoAd\_CloseSoCon()with parameter abort set to TRUE to close
+
+call the API SoAd\_OpenSoCon() to reopen all socket connections associated
+
+If the Service Discovery Module receives a StopOfferService Entry, the following
+
+SD\_CLIENT\_SERVICE\_DOWN and the Client Service's handle ID).
+
+before (call BswM\_Sd\_ConsumedEventGroupCurrentState with
+
+- Stop the TTL timers of this Client Service Instance and all related Consumed
+
+- Report this Client Service as DOWN if it was reported AVAILABLE before (call
+
+- Report all Consumed Eventgroups as DOWN that were reported AVAILABLE
+
+- Close all Socket Connections associated with this Client Service Instance that
+
+SD\_CONSUMED\_EVENTGROUP\_DOWN and the Consumed Eventgroup's handle
+
+**[SWS\_SD\_00377]**⌈
+
+**[SWS\_SD\_00465]**⌈
+
+do the following:
+
+**[SWS\_SD\_00367]**⌈
+
+ID).
+
+Eventgroups.
+
+to this service instance
+
+step(s) shall be performed in the following order:
+
+have been opened before.
+
+⌋()
+
+⌋()
+
+84 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**[SWS\_SD\_00712]**⌈
+
+**[SWS\_SD\_00731]**⌈
+
+**[SWS\_SD\_00380]**⌈
+
+**[SWS\_SD\_00381]**⌈
+
+().
+
+**[SWS\_SD\_00713]**⌈
+
+Service Instances and EventGroups.
+
+[SWS\\_SD\\_00375](#page-80-1) does not apply any more.
+
+⌋()
+
+⌋()
+
+⌋()
+
+steps:
+
+⌋()
+
+If Sd\_LocalIpAddrAssignmentChg() is called with a state other than
+
+associated ConsumedEventgroups, if the present state is
+
+If the TCP/IP connection has been lost (Socket connection is other than
+
+SOAD\_SOCON\_ONLINE), the Service Discovery Module shall leave the Main Phase, enter the Wait Phase, and stop the TTL timers of the associated Client
+
+The Service Discovery Module shall leave the Main Phase and enter the state SD\_CLIENT\_SERVICE\_DOWN if at least one of the listed conditions described in
+
+If the Client goes DOWN which is indicated by a call of Sd\_ClientServiceSetState () with State "SD\_CLIENT\_SERVICE\_RELEASED" while all other conditions listed in [SWS\\_SD\\_00375](#page-80-1) still apply, the Service Discovery module shall perform the following
+
+ For all subscribed eventgroups of this Client Service, o a StopSubscribeEventgroup shall be sent
+
+reported to BswM by calling the API
+
+perform the following steps for the consumed event group:
+
+A StopSubscribeEventgroup shall be sent.
+
+reported to the BswM by calling the API
+
+Sd\_ConsumedEventGroupSetState with state
+
+ Enter the Down Phase and indicate the state SD\_CLIENT\_SERVICE\_DOWN to the BswM by calling the API BswM\_Sd\_ClientServiceCurrentState
+
+o the status shall be set to SD\_CONSUMED\_EVENTGROUP\_DOWN and
+
+BswM\_Sd\_ConsumedEventGroupCurrentState().
+
+If the Consumed Event Group is not requested anymore as indicated by a call of
+
+SD\_CONSUMED\_EVENTGROUP\_RELEASED, the Service Discovery module shall
+
+The status shall be set to SD\_CONSUMED\_EVENTGROUP\_DOWN and be
+
+"SD\_CLIENT\_SERVICE\_DOWN" shall be indicated to the BswM module by
+
+calling the API BswM\_Sd\_ClientServiceCurrentState(), if the present state is
+
+ "SD\_CONSUMED\_EVENTGROUP\_DOWN" shall be indicated to the BswM module by calling the API BswM\_Sd\_ConsumedEventGroupCurrentState() for all
+
+"TCPIP\_IPADDR\_STATE\_ASSIGNED" while being in Main Phase:
+
+The Down Phase shall be entered.
+
+SD\_CLIENT\_SERVICE\_AVAILABLE.
+
+SD\_CONSUMED\_EVENTGROUP\_AVAILABLE.
+
+BswM\_Sd\_ConsumedEventGroupCurrentState(), if the status is not currently
+
+All subscribed Eventgroups of this Client Service shall expired in this instance
+
+the status shall be set to SD\_CONSUMED\_EVENTGROUP\_DOWN and reported to
+
+- The API SoAd\_DisableSpecificRouting()shall be called for all Socket Connections associated with this Client Service ID that have been opened
+
+- Close all Socket Connections associated with this Client Service Instance that
+
+This section describes the interaction between Service Discovery and Socket
+
+If SdConsumedEventGroupTcpActivationRef is configured: When sending SubscribeEventgroup entries for this Eventgroup, the following shall be done:
+
+A TCP Endpoint option shall be constructed with these parameters.
+
+Adaptor (SoAd) to configure the RX path for receiving events (fan in).
+
+ The relevant Routing Group shall be identified by following SdConsumedEventGroupTcpActivationRef.
+
+The relevant TCP Socket Connection shall be identified by
+
+Only if this client is currently not subscribed yet:
+
+If the TTL Timer of a Client Service expires, the Service Discovery module shall
+
+(stop TTL timer) and the expiration shall be handled as describe in
+
+If the TTL Timer of an Eventgroup expires, the Service Discovery module shall
+
+BswM\_Sd\_ConsumedEventGroupCurrentState().
+
+SD\_CLIENT\_SERVICE\_DOWN to the BswM by calling the API
+
+SD\_CONSUMED\_EVENTGROUP\_DOWN.
+
+Enter the Initial Wait Phase and indicate the state
+
+BswM\_Sd\_ClientServiceCurrentState ().
+
+⌋()
+
+⌋()
+
+⌋()
+
+<span id="page-84-0"></span>⌋()
+
+⌋()
+
+**[SWS\_SD\_00600]**⌈
+
+**[SWS\_SD\_00601]**⌈
+
+**[SWS\_SD\_00382]**⌈
+
+before.
+
+**7.7.5 Fan in control**
+
+**[SWS\_SD\_00702]**⌈
+
+perform the following steps:
+
+SWS\_SD\_00601**.**
+
+perform the following step(s):
+
+When the Main Phase is left,
+
+BswM by calling the API
+
+have been opened before.
+
+SdClientServiceTcpRef.
+
+85 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+o SoAd\_EnableSpecificRouting with the two parameters above.
+
+86 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+If SdConsumedEventGroupUdpActivationRef is configured: When sending SubscribeEventgroup entries for this Eventgroup, the following shall be done:
+
+A UDP Endpoint option shall be constructed with these parameters.
+
+If SdConsumedEventGroupMulticastActivationRef is configured: When receiving SubscribeEventgroupAck entries for this Eventgroup and with a referenced Multicast Endpoint Option, the following shall be done if this client is currently not
+
+o SoAd\_EnableSpecificRouting with the two parameters above.
+
+SdConsumedEventGroupMulticastGroupRef with the local Address and Port of the Multicast Endpoint Option or set one up. o Find the relevant Socket Connection in this Socket Connection Group by finding the Address and Port of this Services Endpoint or set one up.
+
+ The relevant Routing Group shall be identified by following SdConsumedEventGroupUdpActivationRef.
+
+The relevant TCP Socket Connection shall be identified by
+
+ The relevant Routing Group shall be identified by following SdConsumedEventGroupMulticastActivationRef.
+
+o Find the relevant Socket Connection Group using
+
+SoAd\_EnableSpecificRouting with the two parameters above.
+
+The relevant UDP Socket Connection shall be identified:
+
+Every wildcard socket connection shall be reset to wildcard using SoAd\_ReleaseRemoteAddr() if the following conditions apply:
+
+SdConsumedEventGroupUdpActivationRef, and SdConsumedEventGroupMulticastActivationRef)
+
+received or ConsumedEventgroup was released).
+
+Remote address of the socket connection has been set by SD.
+
+No Client Service and Eventgroup Subscription for this Socket Connection is
+
+Routing Groups of EventGroups (see SdConsumedEventGroupTcpActivationRef,
+
+shall be deactivated, if they are not needed anymore (Main phase was left, StopOffer
+
+Only if this client is currently not subscribed yet:
+
+SdClientServiceUdpRef.
+
+**[SWS\_SD\_00703]**⌈
+
+**[SWS\_SD\_00704]**⌈
+
+subscribed yet:
+
+**[SWS\_SD\_00705]**⌈
+
+**[SWS\_SD\_00711]**⌈
+
+used anymore.
+
+⌋()
+
+⌋()
+
+⌋()
+
+87 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+**[SWS\_SD\_00706]**⌈
+
+<span id="page-86-0"></span>⌋()
+
+Every wildcard socket connection group shall be reset to wildcard using
+
+Local address of the socket connection has been set by SD.
+
+No Eventgroup Subscription for this Socket Connection is used anymore.
+
+SoAd\_ReleaseRemoteAddr() if the following conditions apply:
+
+88 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-87-0"></span>**7.8 Extended Production Errors**
+
+*Error Name:* SD\_E\_OUT\_OF\_RES *Short Description:* SD out of resources
+
+*Recommended DTC:* N/A
+
+*Time Required:* N/A
+
+*MIL illumination:* N/A
+
+*Recommended DTC:* N/A
+
+*Time Required:* N/A
+
+*MIL illumination:* N/A
+
+*Recommended DTC:* N/A
+
+*Time Required:* N/A
+
+*MIL illumination:* N/A
+
+*Monitor Frequency* Continuous
+
+*Monitor Frequency* Continuous
+
+*Detection Criteria:*
+
+*Monitor Frequency* Continuous
+
+*Error Name:* SD\_E\_MALFORMED\_MSG
+
+*Short Description:* SD received malformed SOME/IP-SD message
+
+*Secondary Parameters:* IP Address of Sender (Source IP Address)
+
+*Short Description:* SD received SubscribeEventgroupNack entry
+
+*Detection Criteria:* FAIL Every time a NACK is received.
+
+*Secondary Parameters:* IP Address of Sender (Source IP Address)
+
+entry, which is not expected.
+
+*Error Name:* SD\_E\_SUBSCR\_NACK\_RECV
+
+message. This includes:
+
+options length
+
+*Detection Criteria:*
+
+Fan-Out.
+
+*Long Description:* SD Instance does not have SoAd socket resources left to add client to
+
+*Secondary Parameters:* Local IP-Address and Port Number of Socket Connection Group that has not enough Wildcard Socket Connections left
+
+*Long Description:* The Service Discovery module received an inconsistent SOME/IP-SD
+
+Inconsistent length field of option
+
+received
+
+*Long Description:* The Service Discovery module received a SubscribeEventgroupNack
+
+PASS After first startup until first error occurred.
+
+FAIL Every time when a Socket connection has to be opened but no Wildcard Socket Connection is available.
+
+Inconsistent combination of SOME/IP length, entries length, and
+
+FAIL Every time a malformed SOME/IP-SD message has been
+
+Illegal values of fields (e.g. IP Addresses and Ports).
+
+PASS After first startup until first error occurred.
+
+PASS After first startup until first error occurred.
+
+SD\_E\_PARAM\_POINTER
+
+*[hex]*
+
+0x02
+
+*[hex]*
+
+DEM
+
+DEM
+
+DEM
+
+Assigned by
+
+Assigned by
+
+Assigned by
+
+89 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+Values for production code Event Ids are assigned externally by the configuration of the Dem. They are published in the file Dem\_IntErrId.h and included via Dem.h.
+
+*Type or error Relevance Related error code Value* 
+
+SD has not been initialized Development SD\_E\_UNINIT 0x01
+
+Invalid mode request Development SD\_E\_INV\_MODE 0x03 Invalid Id Development SD\_E\_INV\_ID 0x04 Initialization failed Development SD\_E\_INIT\_FAILED 0x05
+
+The following table lists production errors that shall be distinguished by the Sd
+
+*Type or error Relevance Related error code Value* 
+
+Production SD\_E\_MALFORMED\_MSG
+
+Production SD\_E\_SUBSCR\_NACK\_RECV
+
+Production SD\_E\_OUT\_OF\_RES
+
+Extended
+
+Extended
+
+Extended
+
+**Table 4 – Error classification (Extended Production Errors**
+
+Development
+
+<span id="page-88-0"></span>**7.9 Error classification**
+
+Development error values are of type uint8.
+
+**Table 3 – Error classification (Development Errors)**
+
+**[SWS\_SD\_00106]**⌈
+
+**[SWS\_SD\_00107]**⌈
+
+Null pointer has been passed as an argument
+
+**[SWS\_SD\_00707]**⌈
+
+Received Malformed
+
+Negative Acknowledge
+
+Out of resources
+
+⌋()
+
+⌋()
+
+module:
+
+Message
+
+received
+
+90 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The detection of development errors shall be configurable (*ON* / *OFF*) at pre-compile time. The switch *SdDevErrorDetect* (see chapter 10) shall activate or deactivate
+
+If the *SdDevErrorDetect* switch is enabled API parameter checking is enabled. The detailed description of the detected errors can be found in chapter [7.8](#page-86-0) and
+
+Detected development errors shall be reported to the *Det\_ReportError* service of the Default Error Tracer (DET) if the pre-processor switch *SdDevErrorDetect* is
+
+<span id="page-89-1"></span>**Note:** The detection of production code errors cannot be switched off.
+
+Production errors shall be reported to Diagnostic Event Manager.
+
+<span id="page-89-0"></span>**7.10Error detection**
+
+the detection of all development errors.
+
+**[SWS\_SD\_00108]**⌈
+
+**[SWS\_SD\_00109]**⌈
+
+**7.11Error notification**
+
+**[SWS\_SD\_00110]**⌈
+
+set (see chapter 10).
+
+**[SWS\_SD\_00111]**⌈
+
+chapter [8.](#page-90-0)
+
+⌋()
+
+⌋()
+
+⌋()
+
+91 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Range:* SD\_SERVER\_SERVICE\_DOWN 0x00 --
+
+*Description:* This type defines the Server states that are reported to the SD using the expected
+
+SD\_SERVER\_SERVICE\_AVAILABLE 0x01 --
+
+The content of the configuration data structure is
+
+implementation specific.
+
+<span id="page-90-0"></span>**8 API specification**
+
+*Module Imported Type* ComStack\_Types PduIdType
+
+Dem Dem\_EventIdType
+
+Std\_Types Std\_ReturnType
+
+**8.2 Type definitions**
+
+<span id="page-90-3"></span>**8.2.1 Sd\_ConfigType**
+
+*Name:* Sd\_ConfigType *Type:* Structure
+
+*Range:* implementation
+
+specific
+
+**8.2.2 Sd\_ServerServiceSetStateType**
+
+*Type:* Enumeration
+
+*Description:* Configuration data structure of Sd module.
+
+*Name:* Sd\_ServerServiceSetStateType
+
+API Sd\_ServerServiceSetState.
+
+**[SWS\_SD\_00690]** ⌈
+
+**[SWS\_SD\_00118]** ⌈
+
+PduInfoType
+
+SoAd SoAd\_RoutingGroupIdType
+
+TcpIp TcpIp\_IpAddrAssignmentType
+
+Dem\_EventStatusType
+
+SoAd\_SoConIdType SoAd\_SoConModeType
+
+Std\_VersionInfoType
+
+TcpIp\_IpAddrStateType TcpIp\_SockAddrType
+
+<span id="page-90-1"></span>**8.1 Imported Types**
+
+**[SWS\_SD\_00117]** ⌈
+
+<span id="page-90-2"></span>⌋ ()
+
+<span id="page-90-4"></span>⌋ ()
+
+⌋ ()
+
+92 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-91-0"></span>**8.2.3 Sd\_ClientServiceSetStateType**
+
+*Type:* Enumeration
+
+*Type:* Enumeration
+
+*Name:* Sd\_ClientServiceSetStateType
+
+**8.2.4 Sd\_ConsumedEventGroupSetStateType**
+
+*Name:* Sd\_ConsumedEventGroupSetStateType
+
+Client Service.
+
+*Name:* Sd\_ClientServiceCurrentStateType
+
+**8.2.6 Sd\_ConsumedEventGroupCurrentStateType**
+
+Client Service.
+
+**8.2.7 Sd\_EventHandlerCurrentStateType**
+
+*Name:* Sd\_ConsumedEventGroupCurrentStateType
+
+**8.2.5 Sd\_ClientServiceCurrentStateType**
+
+Service.
+
+*Range:* SD\_CLIENT\_SERVICE\_RELEASED 0x00 --
+
+*Description:* This type defines the Client states that are reported to the BswM using the
+
+*Range:* SD\_CONSUMED\_EVENTGROUP\_RELEASED 0x00 --
+
+*Description:* This type defines the subscription policy by consumed EventGroup for the
+
+*Range:* SD\_CLIENT\_SERVICE\_DOWN 0x00 --
+
+*Description:* This type defines the modes to indicate the current mode request of a Client
+
+*Range:* SD\_CONSUMED\_EVENTGROUP\_DOWN 0x00 --
+
+*Description:* This type defines the subscription policy by consumed EventGroup for the
+
+expected API Sd\_ClientServiceSetState.
+
+SD\_CLIENT\_SERVICE\_REQUESTED 0x01 --
+
+SD\_CONSUMED\_EVENTGROUP\_REQUESTED 0x01 --
+
+SD\_CLIENT\_SERVICE\_AVAILABLE 0x01 --
+
+SD\_CONSUMED\_EVENTGROUP\_AVAILABLE 0x01 --
+
+**[SWS\_SD\_00405]** ⌈
+
+**[SWS\_SD\_00550]** ⌈
+
+**[SWS\_SD\_00551]** ⌈
+
+**[SWS\_SD\_00552]** ⌈
+
+**[SWS\_SD\_00553]** ⌈
+
+*Type:* Enumeration
+
+*Type:* Enumeration
+
+<span id="page-91-1"></span>⌋ ()
+
+<span id="page-91-2"></span>⌋ ()
+
+<span id="page-91-3"></span>⌋ ()
+
+<span id="page-91-4"></span>⌋ ()
+
+93 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Name:* Sd\_EventHandlerCurrentStateType
+
+*Range:* SD\_EVENT\_HANDLER\_RELEASED 0x00 --
+
+*Description:* This type defines the subscription policy by EventHandler for the Server Service.
+
+SD\_EVENT\_HANDLER\_REQUESTED 0x01 --
+
+*Type:* Enumeration
+
+**8.2.8 Sd\_ConfigOptionStringType**
+
+*Type:* const uint8\*
+
+*Name:* Sd\_ConfigOptionStringType
+
+*Description:* Type for a zero-terminated string of configuration options.
+
+**[SWS\_SD\_91002]** ⌈
+
+<span id="page-92-0"></span>⌋ ()
+
+⌋ ()
+
+94 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-93-0"></span>**8.3 Function definitions**
+
+*Syntax:* void Sd\_Init(
+
+*Sync/Async:* Synchronous *Reentrancy:* Non Reentrant
+
+)
+
+None
+
+*Description:* Initializes the Service Discovery.
+
+according to SWS\_SD\_00020 and SWS\_SD\_00021. ⌋()
+
+subsequent API calls to access the configuration data.
+
+API functions to check for proper module initialization.
+
+**8.3.1 Sd\_Init**
+
+*Parameters (inout):*
+
+⌋ ()
+
+⌋()
+
+⌋()
+
+**[SWS\_SD\_00119]** ⌈ *Service name:* Sd\_Init
+
+*Service ID[hex]:* 0x01
+
+*Parameters (out):* None *Return value:* None
+
+**[SWS\_SD\_00120]**⌈
+
+**[SWS\_SD\_00121]**⌈
+
+**[SWS\_SD\_00122]**⌈
+
+<span id="page-93-1"></span>This is a list of functions provided for upper layer modules.
+
+const Sd\_ConfigType\* ConfigPtr
+
+The Sd\_Init function shall initialize the state machines for all Service Instances
+
+The Sd\_Init function shall internally store the configuration data address to enable
+
+The Sd\_Init function shall remember internally the successful initialization for other
+
+*Parameters (in):* ConfigPtr Pointer to a selected configuration structure.
+
+95 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-94-0"></span>**8.3.2 Sd\_GetVersionInfo**
+
+*Service name:* Sd\_GetVersionInfo
+
+)
+
+None
+
+module. The version information includes:
+
+- Vendor specific version numbers
+
+*Description:* Returns the version information of this module.
+
+*Syntax:* void Sd\_GetVersionInfo(
+
+Std\_VersionInfoType\* versioninfo
+
+*Parameters (out):* versioninfo Pointer to where to store the version information of this module.
+
+The Sd\_GetVersionInfo function shall return the version information of this
+
+Configuration of Sd\_GetVersionInfo: This function shall be pre compile time configurable On/Off by the configuration parameter: SdVersionInfoApi
+
+If development error detection for the Service Discovery module is enabled, then the function Sd\_GetVersionInfo shall check whether the parameter VersioninfoPtr is a NULL pointer (NULL\_PTR). If VersioninfoPtr is a NULL pointer, then the function Sd\_GetVersionInfo shall raise the development error SD\_E\_PARAM\_POINTER
+
+**[SWS\_SD\_00124]** ⌈
+
+*Service ID[hex]:* 0x02
+
+*Return value:* None
+
+**[SWS\_Sd\_00125]**⌈
+
+**[SWS\_SD\_00126]**⌈
+
+**[SWS\_SD\_00497]**⌈
+
+and return. ⌋ ()
+
+- Module Id - Vendor Id
+
+*Parameters (inout):*
+
+⌋ ()
+
+⌋()
+
+⌋()
+
+*Sync/Async:* Synchronous *Reentrancy:* Reentrant *Parameters (in):* None
+
+96 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-95-0"></span>**8.3.3 Sd\_ServerServiceSetState**
+
+*Service name:* Sd\_ServerServiceSetState
+
+)
+
+None
+
+*Sync/Async:* Asynchronous *Reentrancy:* Reentrant
+
+*Syntax:* Std\_ReturnType Sd\_ServerServiceSetState(
+
+*Return value:* Std\_ReturnType E\_OK: State accepted
+
+shall raise the development error code SD\_E\_UNINIT and the Sd\_ServerServiceSetState function shall return E\_NOT\_OK.
+
+module shall not store the requested mode and return E\_NOT\_OK.
+
+additionally raise the development error code SD\_E\_INV\_MODE.
+
+uint16 SdServerServiceHandleId,
+
+*Parameters (in):* SdServerServiceHandleId ID to identify the Server Service Instance.
+
+*Description:* This API function is used by the BswM to set the Server Service Instance state.
+
+If development error detection is enabled and the Service Discovery module has not been initialized using Sd\_Init(), the Sd\_ServerServiceSetState function
+
+If the parameter ServerServiceState has an undefined value, the Service Discovery
+
+In case development error detection is enabled, the Service Discovery module shall
+
+**[SWS\_SD\_00607]**⌈ If the parameter SdServerServiceHandleId has an invalid value, the Service Discovery Module shall not store the requested mode and return E\_NOT\_OK. In case development error detection is enabled, the Service Discovery module shall additionally raise the development error code SD\_E\_INV\_ID.⌋ ()
+
+Sd\_ServerServiceSetStateType ServerServiceState
+
+ServerServiceState The state the Server Service Instance shall be set to.
+
+E\_NOT\_OK: State not accepted
+
+**[SWS\_SD\_00496]** ⌈
+
+*Service ID[hex]:* 0x07
+
+*Parameters (out):* None
+
+**[SWS\_SD\_00407]**⌈
+
+**[SWS\_SD\_00408]**⌈
+
+*Parameters (inout):*
+
+⌋ ()
+
+⌋()
+
+97 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-96-0"></span>**8.3.4 Sd\_ClientServiceSetState**
+
+*Service name:* Sd\_ClientServiceSetState
+
+)
+
+None
+
+*Sync/Async:* Asynchronous *Reentrancy:* Reentrant
+
+*Syntax:* Std\_ReturnType Sd\_ClientServiceSetState(
+
+*Return value:* Std\_ReturnType E\_OK: State accepted
+
+shall raise the development error code SD\_E\_UNINIT and the Sd\_ClientServiceSetState function shall return E\_NOT\_OK.
+
+module shall not store the requested mode and return E\_NOT\_OK.
+
+additionally raise the development error code SD\_E\_INV\_MODE.
+
+uint16 ClientServiceHandleId,
+
+*Parameters (in):* ClientServiceHandleId ID to identify the Client Service Instance.
+
+*Description:* This API function is used by the BswM to set the Client Service Instance state.
+
+If development error detection is enabled and the Service Discovery module has not been initialized using Sd\_Init(), the Sd\_ClientServiceSetState function
+
+If the parameter ClientServiceState has an undefined value, the Service Discovery
+
+In case development error detection is enabled, the Service Discovery module shall
+
+**[SWS\_SD\_00608]**⌈ If the parameter ClientServiceHandleId has an invalid value, the Service Discovery module shall not store the requested mode and return E\_NOT\_OK. In case development error detection is enabled, the Service Discovery module shall additionally raise the development error code SD\_E\_INV\_ID.⌋ ⌋ ()
+
+Sd\_ClientServiceSetStateType ClientServiceState
+
+ClientServiceState The state the Client Service Instance shall be set to.
+
+E\_NOT\_OK: State not accepted
+
+**[SWS\_SD\_00409]** ⌈
+
+*Service ID[hex]:* 0x08
+
+*Parameters (out):* None
+
+**[SWS\_SD\_00410]**⌈
+
+**[SWS\_SD\_00411]**⌈
+
+*Parameters (inout):*
+
+⌋ ()
+
+⌋()
+
+E\_NOT\_OK: State not accepted
+
+98 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-97-0"></span>**8.3.5 Sd\_ConsumedEventGroupSetState**
+
+)
+
+None
+
+EventGroupStatus.
+
+*Sync/Async:* Asynchronous *Reentrancy:* Reentrant
+
+*Service name:* Sd\_ConsumedEventGroupSetState
+
+*Syntax:* Std\_ReturnType Sd\_ConsumedEventGroupSetState(
+
+*Return value:* Std\_ReturnType E\_OK: State accepted
+
+*Description:* This API function is used by the BswM to set the requested state of the
+
+If development error detection is enabled and the Service Discovery module has not
+
+If ConsumedEventGroupSetState has an undefined value, the Service Discovery
+
+In case development error detection is enabled, the Service Discovery module shall
+
+**[SWS\_SD\_00609]**⌈ If the parameter SdConsumedEventGroupHandleId has an invalid value, the Service Discovery module shall not store the requested mode and return E\_NOT\_OK. In case development error detection is enabled, the Service
+
+been initialized using Sd\_Init(), the Sd\_ConsumedEventGroupSetState
+
+function shall raise the development error code SD\_E\_UNINIT and the Sd\_ConsumedEventGroupSetState function shall return E\_NOT\_OK.
+
+module shall not store the requested mode and return E\_NOT\_OK.
+
+Discovery module shall additionally raise the development error code
+
+additionally raise the development error code SD\_E\_INV\_MODE.
+
+ConsumedEventGroupState
+
+uint16 SdConsumedEventGroupHandleId, Sd\_ConsumedEventGroupSetStateType
+
+*Parameters (in):* SdConsumedEventGroupHandleId ID to identify the Consumed Eventgroup
+
+ConsumedEventGroupState The state the EventGroup shall be set to.
+
+**[SWS\_SD\_00560]** ⌈
+
+*Service ID[hex]:* 0x09
+
+*Parameters (out):* None
+
+**[SWS\_SD\_00469]**⌈
+
+**[SWS\_SD\_00470]**⌈
+
+SD\_E\_INV\_ID.⌋ ⌋ ()
+
+*Parameters (inout):*
+
+⌋ ()
+
+⌋()
+
+99 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-98-0"></span>**8.3.6 Sd\_LocalIpAddrAssignmentChg**
+
+)
+
+None
+
+not store the requested mode and return.
+
+becomes invalid).
+
+shall raise the development error code SD\_E\_UNINIT and the
+
+additionally raise the development error code SD\_E\_INV\_MODE.
+
+*Service name:* Sd\_LocalIpAddrAssignmentChg
+
+*Syntax:* void Sd\_LocalIpAddrAssignmentChg(
+
+SoAd\_SoConIdType SoConId, TcpIp\_IpAddrStateType State
+
+State state of IP address assignment.
+
+*Reentrancy:* Reentrant for different SoConIds. Non Reentrant for the same SoConId.
+
+address assigment has changed.
+
+*Description:* This function gets called by the SoAd if an IP address assignment related to a
+
+If development error detection is enabled and the Service Discovery module has not been initialized using Sd\_Init(), the Sd\_LocalIpAddrAssignmentChg function
+
+If the parameter State has an undefined value, the Service Discovery module shall
+
+In case development error detection is enabled, the Service Discovery module shall
+
+If the parameter SoConId has an invalid value, the Service Discovery module shall not store the requested mode and return. In case development error detection is enabled, the Service Discovery module shall additionally raise the development error
+
+Sd\_LocalIpAddrAssignmentChg function shall return without further action.
+
+SoConId socket connection index specifying the socket connection where the IP
+
+socket connection changes (i.e. new address assigned or assigned address
+
+**[SWS\_SD\_00412]** ⌈
+
+*Service ID[hex]:* 0x05
+
+*Parameters (out):* None *Return value:* None
+
+**[SWS\_SD\_00471]**⌈
+
+**[SWS\_SD\_00472]**⌈
+
+**[SWS\_SD\_00610]** ⌈
+
+code SD\_E\_INV\_ID.
+
+*Parameters (in):*
+
+*Parameters (inout):*
+
+⌋ ()
+
+⌋()
+
+⌋()
+
+⌋()
+
+*Sync/Async:* Synchronous
+
+100 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-99-0"></span>**8.3.7 Sd\_SoConModeChg**
+
+*Service name:* Sd\_SoConModeChg
+
+)
+
+None
+
+gets online
+
+*Syntax:* void Sd\_SoConModeChg(
+
+SoAd\_SoConIdType SoConId, SoAd\_SoConModeType Mode
+
+*Reentrancy:* Reentrant for different SoConIds. Non reentrant for the same SoConId.
+
+*Description:* Notification about a SoAd socket connection state change, e.g. socket connection
+
+change.
+
+Mode new mode
+
+SoConId socket connection index specifying the socket connection with the mode
+
+**[SWS\_SD\_91002]** ⌈
+
+*Service ID[hex]:* 0x43
+
+*Parameters (out):* None *Return value:* None
+
+*Parameters (in):*
+
+*Parameters (inout):*
+
+⌋ ()
+
+*Sync/Async:* Synchronous
+
+101 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+This is a list of functions provided for other modules. The function prototypes of the
+
+<span id="page-100-0"></span>**8.4 Call-back notifications**
+
+<span id="page-100-1"></span>**8.4.1 Sd\_RxIndication**
+
+*Service name:* Sd\_RxIndication
+
+*Syntax:* void Sd\_RxIndication(
+
+)
+
+None
+
+message and return without further action.
+
+**[SWS\_SD\_00129]** ⌈
+
+*Service ID[hex]:* 0x42
+
+*Parameters (out):* None *Return value:* None
+
+**[SWS\_SD\_00473]**⌈
+
+**[SWS\_SD\_00474]**⌈
+
+**[SWS\_SD\_00475]**⌈
+
+return without further action.
+
+*Parameters (in):*
+
+*Parameters (inout):*
+
+⌋ ()
+
+⌋()
+
+⌋()
+
+⌋()
+
+*Sync/Async:* Synchronous
+
+callback functions shall be provided in the file Sd\_Cbk.h
+
+PduIdType RxPduId,
+
+RxPduId ID of the received PDU.
+
+this PDU.
+
+additionally raise the development error code SD\_E\_INV\_ID.
+
+const PduInfoType\* PduInfoPtr
+
+*Description:* Indication of a received PDU from a lower layer communication interface module.
+
+If development error detection is enabled and the Service Discovery module has not been initialized using Sd\_Init(), the Sd\_RxIndication function shall raise the development error code SD\_E\_UNINIT and the Sd\_RxIndication function shall
+
+If RxPduId has an undefined value, the Service Discovery module shall discard the
+
+In case development error detection is enabled, the Service Discovery module shall
+
+If development error detection is enabled: The function shall check parameter PduInfoPtr for being a null pointer. In this case, the function shall raise the development error SD\_E\_PARAM\_POINTER and return without further action.
+
+PduInfoPtr Contains the length (SduLength) of the received PDU, a pointer to a
+
+buffer (SduDataPtr) containing the PDU, and the MetaData related to
+
+*Reentrancy:* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+102 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+The following functions are called directly by Basic Software Scheduler. The following functions shall have no return value and no parameter. All functions shall be non-
+
+If development error detection is enabled and the Service Discovery module has not been initialized using Sd\_Init(), the Sd\_MainFunction function shall raise the development error code SD\_E\_UNINIT and the Sd\_MainFunction function shall
+
+The Sd\_MainFunction shall update all counters, timers, states and phases and
+
+<span id="page-101-0"></span>**8.5 Scheduled functions**
+
+**8.5.1 Sd\_MainFunction**
+
+*Service name:* Sd\_MainFunction
+
+)
+
+*Syntax:* void Sd\_MainFunction(
+
+void
+
+**[SWS\_SD\_00130]** ⌈
+
+*Service ID[hex]:* 0x06 *Description:* --
+
+**[SWS\_SD\_00132]**⌈
+
+**[SWS\_SD\_00131]**⌈
+
+return without further action.
+
+prozess the Rx and Tx data path.
+
+<span id="page-101-1"></span>reentrant.
+
+⌋ ()
+
+⌋()
+
+103 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-102-0"></span>**8.6 Expected Interfaces**
+
+**8.6.1 Mandatory Interfaces**
+
+*API function Description*
+
+the module.
+
+⌋ ()
+
+**[SWS\_SD\_00133]** ⌈
+
+<span id="page-102-1"></span>In this chapter, all interfaces required from other modules are listed.
+
+This chapter defines all interfaces, which are required to fulfill the core functionality of
+
+Dem\_SetEventStatus Called by SW-Cs or BSW modules to report monitor status
+
+SoAd\_DisableSpecificRouting Disables routing of a group of PDUs in the SoAd related to the
+
+SoAd\_EnableSpecificRouting Enables routing of a group of PDUs in the SoAd related to the
+
+SoAd\_GetLocalAddr Retrieves the local address (IP address and port) actually used
+
+SoAd\_GetRemoteAddr Retrieves the remote address (IP address and port) actually
+
+SoAd\_GetSoConMode Returns current state of the socket connection specified by
+
+SoAd\_IfSpecificRoutingGroupTransmit Triggers the transmission of all If-TxPDUs identified by the
+
+SoAd\_ReleaseRemoteAddr By this API service the remote address (IP address and port) of
+
+SoAd\_SetRemoteAddr By this API service the remote address (IP address and port) of
+
+SoConId.
+
+SoAd\_IfTransmit Requests transmission of a PDU.
+
+netmask and default router SoAd\_GetPhysAddr Retrieves the physical source address of the EthIf controller
+
+connection identified by SoConId.
+
+connection identified by SoConId.
+
+information to the Dem. BSW modules calling
+
+Dem\_SetEventStatus can safely ignore the return value.
+
+RoutingGroup specified by parameter id only on the socket
+
+RoutingGroup specified by parameter id only on the socket
+
+for the SoAd socket connection specified by SoConId, the
+
+used by the SoAd socket connection specified by SoConId.
+
+used for the SoAd socket connection specified by SoConId
+
+parameter id on the socket connection specified by SoConId
+
+the specified socket connection shall be released, i.e. set back
+
+after requesting the data from the related upper layer.
+
+to the configured remote address setting.
+
+the specified socket connection shall be set.
+
+104 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-103-0"></span>**8.6.2 Optional Interfaces**
+
+functionality of the module.
+
+**[SWS\_SD\_00134]** ⌈
+
+⌋ ()
+
+This chapter defines all interfaces, which are required to fulfill an optional
+
+Det\_ReportError Service to report development errors.
+
+BswM\_Sd\_ClientServiceCurrentState Function called by Service Discovery to indicate current
+
+BswM\_Sd\_ConsumedEventGroupCurrentState Function called by Service Discovery to indicate current
+
+BswM\_Sd\_EventHandlerCurrentState Function called by Service Discovery to indicate current status of the
+
+SoAd\_CloseSoCon This service closes the socket connection specified by SoConId.
+
+SoAd\_EnableRouting Enables routing of a group of PDUs in the SoAd related
+
+SoAd\_IfRoutingGroupTransmit Triggers the transmission of all If-TxPDUs identified by
+
+SoAd\_OpenSoCon This service opens the socket connection specified by SoConId. SoAd\_ReleaseIpAddrAssignment By this API service the local IP address assignment
+
+released. SoAd\_RequestIpAddrAssignment By this API service the local IP address assignment
+
+specified TxPduId.
+
+the parameter id after
+
+by SoConId is initiated.
+
+socket connection from the same SoAdSocketConnectionGroup.
+
+SoAd\_DisableRouting Disables routing of a group of PDUs in the SoAd
+
+SoAd\_GetSoConId Returns socket connection index related to the
+
+SoAd\_SetUniqueRemoteAddr This API service shall either return the socket
+
+state of the Client Service (available/down).
+
+EventHandler (requested/released).
+
+around specified by a SocketRoute.
+
+around specified by a SocketRoute.
+
+to the RoutingGroup specified by parameter id. Routing of PDUs can be either forwarding of PDUs from the upper layer to a TCP or UDP socket of the TCP/IP stack specified by a PduRoute or the other way
+
+requesting the data from the related upper layer.
+
+used for the socket connection specified by SoConId is
+
+which shall be used for the socket connection specified
+
+connection index of the SoAdSocketConnectionGroup where the specified remote address (IP address and port) is set or assign the remote address to an unused
+
+status of the Consumed Eventgroup (available/down).
+
+related to the RoutingGroup specified by parameter id. Routing of PDUs can be either forwarding of PDUs from the upper layer to a TCP or UDP socket of the TCP/IP stack specified by a PduRoute or the other way
+
+*API function Description*
+
+105 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+This callout must be configured in the SdCapabilityRecordMatchCallout container.
+
+SdCapabilityRecordMatchCalloutName configuration element.
+
+*Description:* This callout is invoked to determine whether the configuration options contained in
+
+(i.e., SdServerCapabilityRecord or SdClientCapabilityRecord).
+
+<span id="page-104-0"></span>**8.6.3 Configurable Interfaces**
+
+)
+
+None
+
+The name of the callout functions is given by the
+
+**[SWS\_SD\_91001]** ⌈
+
+*Service ID[hex]:* 0x10
+
+*Parameters (in):*
+
+*Parameters (inout):*
+
+*Return value:*
+
+⌋ ()
+
+*Parameters (out):* None
+
+*Sync/Async:* Synchronous
+
+**8.6.3.1 Sd\_CapabilityRecordMatchCallout**
+
+*Service name:* <SdCapabilityRecordMatchCallout>
+
+*Syntax:* boolean <SdCapabilityRecordMatchCallout>( PduIdType pduID, uint8 type,
+
+> uint16 serviceID, uint16 instanceID, uint8 majorVersion, uint32 minorVersion,
+
+receivedConfigOptionPtrArray,
+
+configuredConfigOptionPtrArray
+
+*Reentrancy:* Reentrant for different PduIds. Non reentrant for the same PduId.
+
+const Sd\_ConfigOptionStringType\*
+
+const Sd\_ConfigOptionStringType\*
+
+pduID ID of the received I-PDU (used to to distinguish
+
+type Content of the Type field of the received entry (see section 7.3.8) serviceID Content of the Service ID field of the received
+
+instanceID Content of the Instance ID field of the received
+
+majorVersion Content of the Major Version field of the received
+
+minorVersion Content of the Minor Version field of the received
+
+receivedConfigOptionPtrArray NULL\_PTR terminated array of pointers to zero-
+
+configuredConfigOptionPtrArray NULL\_PTR terminated array of pointers to zero-
+
+boolean TRUE: The received configuration options match the configured ones.
+
+a received SD message match the ones configured in the local SD configuration
+
+Configuration Option)
+
+between different SD instances)
+
+entry (see section 7.3.8)
+
+entry (see section 7.3.8)
+
+entry (see section 7.3.8)
+
+entry (see section 7.3.8)
+
+Figure 6 - Configuration Option)
+
+not match the configured ones.
+
+local SD configuration (see Figure 6 -
+
+terminated configuration strings received in the incoming entry, i.e. received SD message (see
+
+terminated configuration strings configured in the
+
+FALSE: The received configuration options do
+
+106 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-105-0"></span>**9 Sequence diagrams**
+
+<span id="page-105-1"></span>**9.1 CLIENT / SERVER: Sd\_RxIndication**
+
+**Figure 9.1: Sequence CLIENT / SERVER: Sd\_RxIndication**
+
+> «module» SoAd
+
+107 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-106-0"></span>**9.2 SERVER: Response Behavior**
+
+opt if entry is in Main Phase and entry is available
+
+buildOfferServiceEntry()
+
+sendTime="now"+delay)
+
+addClientToFanOut()
+
+buildSubscribeAckEntry()
+
+removeClientFromFanOut()
+
+sendTime="now")
+
+addToSendQueue(dest, entry, options,
+
+disassembleIncomingMessage() :entries, options
+
+SdServerTimerRequestResponseMaxDelay)
+
+addToSendQueue(dest, entry, options,
+
+determineRequestResponseDelay(SdServerTimerRequestResponseMinDelay,
+
+opt if eventgroup entry is available
+
+«module» S d
+
+alt over received entries [entry==FindService]
+
+[entry==SubscribeEventgroup]
+
+[entry==StopSubscribeEventgroup]
+
+opt if client is subscribed
+
+**Figure 9.2: Sequence: SERVER: Response Behavior**
+
+[else]
+
+108 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-107-0"></span>**9.3 CLIENT: Response Behavior**
+
+> All Subscribe Eventgroup entries to a single client shall be send in a SD
+
+Generator can determine SoConId by SdConsumedEventGroupMulticastActivationR
+
+e f
+
+message.
+
+«module» SoAd
+
+109 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+«module» S d
+
+loop over received entries [entry==OfferService]
+
+opt Service contains TCP and SoCon not set up yet
+
+updateState()
+
+disassembleIncomingMessage(entries, options)
+
+SoAd\_SetUniqueRemoteAddr(SdClientServiceTcpRef, IpAddrPtr, TcpSoConId)
+
+SoAd\_OpenSoCon(SdClientServiceTcpRef)
+
+SoAd\_EnableSpecificRouting(SdClientServiceActivationRef, TcpSoConId)
+
+SoAd\_SetUniqueRemoteAddr(SdClientServiceUdpRef, IpAddrPtr, UdpSoConId)
+
+SoAd\_EnableSpecificRouting(SdClientServiceActivationRef, TcpSoConId)
+
+determineRequestResponseDelay(SdServerTimerRequestResponseMinDelay,
+
+addToSendQueue(dest, entry, options, sendTime="Now"+delay)
+
+SoAd\_RequestIpAddrAssignment(SoConId)
+
+SoAd\_EnableSpecificRouting(SdConsumedEventGroupMulticastActivationRef, SoConId)
+
+opt Service contains UDP and SoCon not set up yet
+
+loop over all active Eventgroups of this service instance
+
+SdServerTimerRequestResponseMaxDelay)
+
+updateStateOfServiceAndRelatedEventgroups()
+
+DisableRoutingForServiceAndEventgroups()
+
+buildSubscribeEventgroupEntry()
+
+opt Service contains Multicast and SoCon not set up yet
+
+DEM\_reportError()
+
+cleanUpSoCons()
+
+[entry==StopOfferService]
+
+[entry==SubscribeEventgroupAck]
+
+[entry==SubscribeEventgroupNack]
+
+[else]
+
+> «module» SoAd
+
+110 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+All options and entries used are filled out with static parameters only; thus, they can be stored in rom.
+
+SoAd\_GetLocalAddr(Std\_ReturnType, SoAd\_SoConIdType, TcpIp\_SockAddrType\*, uint8\*, TcpIp\_SockAddrType\*)
+
+SoAd\_GetLocalAddr(Std\_ReturnType, SoAd\_SoConIdType, TcpIp\_SockAddrType\*, uint8\*, TcpIp\_SockAddrType\*)
+
+<span id="page-109-0"></span>**Figure 9.3: Sequence CLIENT: Response Behavior**
+
+**9.4 SERVER: buildOfferServiceEntry**
+
+buildEndpointOptionUdp(LocalAddrPtr)
+
+buildEndpointOptionTcp(LocalAddrPtr)
+
+«module» S d
+
+opt SdServerServiceUdpRef exists
+
+opt SdServerServiceTcpRef exists
+
+opt SdServerCapability and/or SdInstanceHostname exists
+
+buildConfigurationOption()
+
+buildOfferServiceEntry()
+
+**Figure 9.4: Sequence SERVER: buildOfferServiceEntry**
+
+UdpSoConId is determined by choosing the
+
+SdClientServiceUdpRef that fits the Endpoint
+
+TcpSoConId is determined by choosing the
+
+SdClientServiceTcpRef that fits the Endpoint
+
+SoConId from SoConGroup
+
+SoConId from SoConGroup
+
+«module» SoAd
+
+111 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-110-0"></span>**9.5 CLIENT: buildSubscribeEventgroupEntry**
+
+SoAd\_GetLocalAddr(UdpSoConId)
+
+SoAd\_EnableSpecificRouting(SdConsumedEventGroupUdpActivationRef, UdpSoConId)
+
+SoAd\_GetLocalAddr(TcpSoConId)
+
+SoAd\_EnableSpecificRouting(SdConsumedEventGroupTcpActivationRef, TcpSoConId)
+
+buildEndpointOptionUdp(LocalAddrPtr)
+
+buildEndpointOptionTcp(LocalAddrPtr)
+
+«module» S d
+
+opt Routing not active
+
+opt Routing not active
+
+opt SdConsumedEventGroupUdpActivationRef exists
+
+opt SdConsumedEventGroupTcpActivationRef exists
+
+opt SdClientCapability and/or SdInstanceHostname exists
+
+buildConfigurationOption()
+
+buildSubscribeEventgroupEntry()
+
+**Figure 9.5: Sequence CLIENT: buildSubscribeEventgroupEntry**
+
+Generate SoConId from SdEventTriggeringRef
+
+and/or SdEventActivationRef of
+
+112 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-111-0"></span>**9.6 SERVER: buildSubscribeEventgroupAckEntry**
+
+«module» SoAd
+
+SoAd\_GetRemoteAddr(return, SoConId, IpAddrPtr) SdEventHandlerMulticast
+
+«module» S d
+
+opt SdEventHandlerMulticast exists
+
+opt SdServerCapabilityRecord exists
+
+buildMulticastOption()
+
+buildConfigurationOption()
+
+buildSubscribeEventgroupAckEntry()
+
+**Figure 9.6: Sequence CLIENT: buildSubscribeEventgroupAckEntry**
+
+> entries and options are taken from send queue based on destination and sendTime
+
+> unicastAddress from SoAd\_GetRemoteAddr in
+
+multicastSoConId generated based on SdInstanceMulticastRxPdu
+
+Sd\_RxIndication
+
+«module» SoAd
+
+113 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-112-0"></span>**9.7 CLIENT / SERVER: TransmitSdMessage**
+
+combineEntriesAndOptionsToSdMessage(entries, options)
+
+SoAd\_SetRemoteAddr(unicastAddress)
+
+SoAd\_GetLocalAddr(multicastSoConId) :destination
+
+SoAd\_SetRemoteAddr(destination)
+
+SoAd\_IfTransmit(Std\_ReturnType, PduIdType, const PduInfoType\*)
+
+**Figure 9.7: Sequence CLIENT / SERVER: TransmitSdMessage**
+
+«module» S d
+
+alt
+
+[unicast entries]
+
+[multicast entries]
+
+> SoCon list generated based on SdEventActivationRef and/or SdEventTriggeringRef
+
+SoConIds for all relevant SoCons must be determined
+
+«module» SoAd
+
+114 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-113-0"></span>**9.8 SERVER: AddClientToFanOut**
+
+«module» BswM
+
+SWC (Server)
+
+opt [numOfSubs==0]
+
+RTE ModeSwitch
+
+«module» S d
+
+loop Find SoConId in SoCons
+
+alt if SoCon not found [TCP]
+
+[UDP]
+
+alt
+
+BswM\_Sd\_EventHandlerCurrentState( )
+
+**Figure 9.8: Sequence SERVER: AddClientToFanOut**
+
+opt if no SoConId is known for client and eventgroup (first for TCP, then for UDP)
+
+SoAd\_GetRemoteAddr(Std\_ReturnType, SoAd\_SoConIdType, TcpIp\_SockAddrType\*)
+
+SoAd\_SetUniqueRemoteAddr( )
+
+SoAd\_EnableSpecificRouting(SdEventHandlerTcp->SdEventActivationRef, TcpSoConId)
+
+SoAd\_IfSpecificRoutingGroupTransmit(SdEventHandlerTcp->SdEventTriggeringRef, TcpSoConId)
+
+SoAd\_EnableSpecificRouting(SdEventHandlerUdp->SdEventActivationRef, SoConId)
+
+SoAd\_EnableSpecificRouting(SdEventHandlerMulticast->SdEventActivationRef, SdEventHandlerMulticast->SdMulticastEventSoConRef)
+
+SoAd\_DisableSpecificRouting(SdEventHandlerUdp-->SdEventActivationRef, SoConId)
+
+SoAd\_IfSpecificRoutingGroupTransmit(SdEventHandlerUdp->SdEventTriggeringRef, UdpSoConId)
+
+numOfSubs++()
+
+checkIfAddrMatches()
+
+buildSubscribeNackEntry() addToSendQueue()
+
+exit()
+
+SD\_EVENTGROUP\_REQUESTED\_AND\_AVAILABLE
+
+rememberSoConId()
+
+[MulticastThreshhold==0 || numOfSubs<MulticastThreshhold]
+
+loop over all subscribed clients (new client needs only Activate)
+
+[numOfSubs==MulticastThreshhold]
+
+> «module» SoAd
+
+115 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-114-0"></span>**9.9 SERVER: Start**
+
+SWC (Server) «module»
+
+"Available"()
+
+RTE Mode Request
+
+Server == DOWN
+
+Server == AVAILABLE
+
+BswM
+
+Don't answer "Find entry" for this service instance in Initial Wait Phase
+
+Timings for Repetition Phase: SdServerServiceTimerRef -> SdServerTimer: - SdServerTimerInitialOfferRepetitionBaseDelay - SdServerTimerInitialOfferRepetitionMax
+
+Timings for Main Phase "Send cyclic Offers": SdServerServiceTimerRef -> SdServerTimer: - SdServerTimerOfferCyclicDelay
+
+**Figure 9.9: Sequence Sconfiguration variantsERVER: Start**
+
+«module» S d
+
+SD\_SERVER\_SERVICE\_DOWN
+
+seq DOWN
+
+Sd\_ServerServiceSetState(SdServerServiceHandleId, SD\_SERVER\_SERVICE\_AVAILABLE)
+
+opt Activate Routing Groups
+
+SD\_SERVER\_SERVICE\_AVAILABLE
+
+opt SdServerTimerInitialOfferRepetitionMax > 0 seq Repetition Phase
+
+loop Send cyclic Offer Messages
+
+loop e.g. 30ms, 60ms, 120ms
+
+critical : Send combined with other entries and options
+
+initialWaitTimerExpired() buildOfferServiceEntry()
+
+addToSendQueue(dest, entry, options, sendTime)
+
+buildOfferServiceEntryAndOptions()
+
+buildOptionsAndEntries()
+
+addToSendQueue(dest, entry, options, sendTime)
+
+addToSendQueue(dest, entry, options, sendTime)
+
+critical : Send combined with other entries and options
+
+seq Initial Wait Phase
+
+seq Main Phase
+
+opt LocalIPAddrAssignment==TCPIP\_IPADDR\_STATE\_ASSIGNED
+
+SoAd\_OpenSoCon(SoConId)
+
+SdServerTimerInitialOfferDelayMax) startTimer(initialWait)
+
+SoAd\_EnableRouting(SdServerServiceActivationRef)
+
+calculateInitialWaitTimer(SdServerTimerInitialOfferDelayMin,
+
+check HandleID() update State()
+
+116 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-115-0"></span>**9.10CLIENT: Start**
+
+**Figure 9.10: Sequence CLIENT: Start**
+
+117 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-116-0"></span>**10 Containers and configuration parameters**
+
+meanings of the parameters describe Chapters [7](#page-12-0) and Chapter [8.](#page-90-0)
+
+**10.2Containers and configuration parameters**
+
+*Module Description* Configuration of the Service Discovery module.
+
+*Container Name Multiplicity Scope / Dependency* 
+
+The Service Discovery module shall support tool based configuration.
+
+**[SWS\_SD\_00135]**⌈
+
+**[SWS\_SD\_00136]**⌈
+
+<span id="page-116-2"></span>SWS\_BSWGeneral.
+
+system configuration time.
+
+**10.1How to read this chapter**
+
+*SWS Item* **ECUC\_SD\_00001 :** 
+
+*Module Name Sd*
+
+*Post-Build Variant Support* true
+
+*Included Containers* 
+
+⌋()
+
+<span id="page-116-1"></span>⌋()
+
+<span id="page-116-3"></span>specific.
+
+**10.2.1 Sd**
+
+The following chapters summarize all configuration parameters. The detailed
+
+The configuration tool shall check the consistency of the configuration parameters at
+
+For details refer to the chapter 10.1 "Introduction to configuration specification" in
+
+The configuration parameters as defined in this chapter are used to create a data model for an AUTOSAR tool chain. The realization in the code is implementation
+
+*Supported Config Variants* VARIANT-LINK-TIME, VARIANT-POST-BUILD, VARIANT-PRE-COMPILE
+
+SdConfig 1 This container contains the configuration parameters and sub
+
+SdGeneral 1 This container lists the general configuration parameters for
+
+the Service Discovery module.
+
+containers of the AUTOSAR Service Discovery module.
+
+> Pdu : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+> > *(from EcucPdu)*
+
++destination
+
+DemEventParameter : EcucParamConfContainerDef upperMultiplicity = 65535 lowerMultiplicity = 1
+
+DemEventId : EcucIntegerParamDef max = 65535 min = 1
+
+symbolicNameValue = true *(from Dem)*
+
++parameter
+
+*(from Dem)*
+
+118 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+SdGeneral : EcucParamConfContainerDef
+
+> SdClientService : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+SdRxPduId : EcucIntegerParamDef min = 0 max = 65535
+
++parameter
+
++parameter
+
++subContainer
+
++subContainer
+
++parameter
+
+SdRxPduRef : EcucReferenceDef
+
++reference +destination
+
++destination +reference
+
+SdRxPduId : EcucIntegerParamDef min = 0 max = 65535 SdRxPduRef : EcucReferenceDef
+
+SdTxPduRef : EcucReferenceDef
+
++reference +destination
+
+SdClientTimer : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+SdInstanceLocalAdressCheckLength : EcucIntegerParamDef
+
+> min = 0 max = 128 lowerMultiplicity = 0 upperMultiplicity = 1
+
++reference
+
+SD\_E\_MALFORMED\_MSG : EcucSymbolicNameReferenceDef lowerMultiplicity = 0 upperMultiplicity = 1 SD\_E\_OUT\_OF\_RES : EcucSymbolicNameReferenceDef lowerMultiplicity = 0 upperMultiplicity = 1
+
++reference +destination
+
++reference +destination
+
+SD\_E\_SUBSCR\_NACK\_RECV : EcucSymbolicNameReferenceDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdConfig :EcucParamConfContainerDef
+
+SdServerService : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+SdInstanceUnicastRxPdu : EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 1
+
+SdInstanceMulticastRxPdu : EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 1
+
+SdInstanceTxPdu : EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = 1
+
++container
+
++subContainer
+
++subContainer
+
++subContainer
+
++subContainer
+
++subContainer
+
++parameter
+
++subContainer
+
++container
+
+SdInstanceHostname : EcucStringParamDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdInstanceDemEventParameterRefs : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdServerTimer : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+Sd :EcucModuleDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdInstance : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
++subContainer
+
+119 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-118-0"></span>**10.2.2 SdGeneral**
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* false *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Parent Container* SdGeneral
+
+*Range* ]0 .. INF[
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* false *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00008 :**  *Name* SdMainFunctionCycleTime
+
+*Type* EcucFloatParamDef
+
+*SWS Item* **ECUC\_SD\_00007 :**  *Name* SdVersionInfoApi *Parent Container* SdGeneral
+
+*Type* EcucBooleanParamDef
+
+*SWS Item* **ECUC\_SD\_00002 :** 
+
+*SWS Item* **ECUC\_SD\_00006 :**  *Name* SdDevErrorDetect
+
+*Type* EcucBooleanParamDef
+
+*Description* This container lists the general configuration parameters for the Service
+
+*Description* Switches the development error detection and notification on or off.
+
+ true: detection and notification is enabled. false: detection and notification is disabled.
+
+Discovery module.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+Sd main function.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Description* Enables and disables the version info API.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Description* This parameter defines the cycle time in seconds of the periodic calling of
+
+*Container Name* SdGeneral
+
+*Parent Container* SdGeneral
+
+SdDevErrorDetect : EcucBooleanParamDef
+
+defaultValue = false
+
+SdVersionInfoApi : EcucBooleanParamDef
+
+defaultValue = false
+
+min = 0 max = INF
+
+*Description* This container contains the configuration parameters and sub containers of the AUTOSAR Service Discovery module.
+
+SdInstance 0..\* This container represents an instance of the SD; i.e. the
+
+or SdClientCapabilityRecord.
+
+SD configuration for a certain link.
+
++parameter
+
++parameter
+
++parameter
+
+SdMainFunctionCycleTime : EcucFloatParamDef
+
+Callout that is invoked by the Sd implementation to determine whether the configuration options contained in the entries of a received SD message match the capability record elements configured in SdServerCapabilityRecord
+
+120 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*No Included Containers* 
+
+<span id="page-119-0"></span>**10.2.3 SdConfig**
+
+*SWS Item* **ECUC\_SD\_00003 :** 
+
+*Container Name Multiplicity Scope / Dependency* 
+
+*Container Name* SdConfig
+
+*Configuration Parameters* 
+
+SdCapabilityRecordMatchCallou
+
+<sup>t</sup>0..\*
+
+*Included Containers* 
+
+SdGeneral : EcucParamConfContainerDef
+
+Callout that is invoked by the Sd implementation to determine whether the configuration options contained in the entries of a received SD message
+
+match the capability record elements configured in SdServerCapabilityRecord or SdClientCapabilityRecord.
+
+*Description* Function name (i.e., C-identifier) of the SdCapabilityRecordMatchCallout.
+
+*Post-build time* -- *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-build time* --
+
+*Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME, VARIANT-POST-BUILD
+
+121 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Description* This container represents an instance of the SD; i.e. the SD configuration
+
+for a certain link.
+
+*Description* Configuration parameter to specify the Hostname.
+
+<span id="page-120-0"></span>**10.2.4 SdCapabilityRecordMatchCallout**
+
+*SWS Item* **ECUC\_Sd\_00124 :** 
+
+*SWS Item* **ECUC\_Sd\_00125 :** 
+
+*Type* EcucFunctionNameDef
+
+*Description* 
+
+*Post-Build Variant* 
+
+*Multiplicity* false
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* - *maxLength* - *minLength* - *regularExpression* --
+
+*Multiplicity* false *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00084 :** 
+
+*SWS Item* **ECUC\_SD\_00012 :**  *Name* SdInstanceHostname
+
+*Type* EcucStringParamDef
+
+*Container Name* SdInstance
+
+*Parent Container* SdInstance
+
+*Multiplicity* 0..1
+
+*Multiplicity Configuration* 
+
+*No Included Containers*
+
+<span id="page-120-1"></span>**10.2.5 SdInstance**
+
+*Configuration Parameters* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Container Name* SdCapabilityRecordMatchCallout
+
+*Name* SdCapabilityRecordMatchCalloutName *Parent Container* SdCapabilityRecordMatchCallout
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+to determine, if a remote address is acceptable to be used.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+the security checks use the configured netmask instead.
+
+This shall support IPv4 (0..32) and IPv6 (0..128). If this item is not present,
+
+"0" meaning not to check at all. For example "8" means that the first 8 bits of a remote address must be equal to the local address to be considered
+
+Discovery module for Client Services.
+
+Container for the references to DemEventParameter elements which shall be invoked using the API Dem\_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container
+
+and can be extended by vendor-specific error
+
+*Description* This item describes on how many bits of the addresses shall be compared
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+0..1
+
+SdInstanceMulticastRxPdu 1 This container specifies the received PDU. SdInstanceTxPdu 1 This container specifies the transmitted PDU. SdInstanceUnicastRxPdu 1 This container specifies the received PDU.
+
+122 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+references.
+
+SdClientService 0..\* This container specifies all parameters used by Client services. SdClientTimer 0..\* This container specifies all timers used by the Service
+
+*Default value* - *maxLength* - *minLength* - *regularExpression* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Parent Container* SdInstance
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: ECU
+
+SdInstanceDemEventParameterRef
+
+*Post-Build Variant* 
+
+*Included Containers* 
+
+*Class* 
+
+s
+
+*Range* 0 .. 128 *Default value* --
+
+*SWS Item* **ECUC\_Sd\_00128 :** 
+
+*Type* EcucIntegerParamDef
+
+*Name* SdInstanceLocalAdressCheckLength
+
+acceptable.
+
+*Container Name Multiplicity Scope / Dependency* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+Discovery module for Server Services.
+
+SdServerService 0..\* This container specifies all parameters used by Server services. SdServerTimer 0..\* This container specifies all timers used by the Service
+
+*Description* This container specifies all timers used by the Service Discovery module
+
+*Description* Max value in [s] to delay randomly the transmission of a find message. This parameter is mandatory for ClientService.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Description* Min value in [s] to delay randomly the transmission of a find message. This parameter is mandatory for ClientService.
+
+for Client Services.
+
+<span id="page-122-0"></span>**10.2.6 SdClientTimer**
+
+*Configuration Parameters* 
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* [0 .. INF]
+
+*Scope / Dependency* scope: ECU
+
+*Parent Container* SdClientTimer
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* [0 .. INF]
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_SD\_00044 :** 
+
+*Type* EcucFloatParamDef
+
+*Name* SdClientTimerInitialFindDelayMin
+
+*SWS Item* **ECUC\_SD\_00043 :**  *Container Name* SdClientTimer
+
+*SWS Item* **ECUC\_SD\_00063 :** 
+
+*Type* EcucFloatParamDef
+
+*Parent Container* SdClientTimer
+
+*Name* SdClientTimerInitialFindDelayMax
+
+123 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+124 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Description* Maximum allowable response delay to entries received by multicast in
+
+*SWS Item* **ECUC\_SD\_00047 :** 
+
+*Type* EcucFloatParamDef
+
+*Parent Container* SdClientTimer
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* [0 .. INF]
+
+*Scope / Dependency* scope: ECU
+
+*Parent Container* SdClientTimer
+
+*Multiplicity* 0..1
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* 0 .. 10 *Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: ECU
+
+*Parent Container* SdClientTimer
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* [0 .. INF]
+
+*SWS Item* **ECUC\_SD\_00036 :** 
+
+*Type* EcucFloatParamDef
+
+*Name* SdClientTimerRequestResponseMaxDelay
+
+*SWS Item* **ECUC\_SD\_00046 :** 
+
+*Type* EcucIntegerParamDef
+
+*Name* SdClientTimerInitialFindRepetitionsMax
+
+*Name* SdClientTimerInitialFindRepetitionsBaseDelay
+
+*Description* The base delay in [s] for find repetitions. Successive finds have an
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+is mandatory for ClientService.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+...). This parameter is mandatory for ClientService.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+seconds. This parameter is mandatory for ConsumedEventGroups.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Description* Configuration for the maximum number of find repetitions. This parameter
+
+exponential back off delay (1x base delay, 2x base delay, 4x base delay,
+
+125 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Time to live for find and subscribe messages.
+
+*Description* Minimum allowable response delay to the find message in seconds. This
+
+parameter is mandatory for ConsumedEventGroups.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Scope / Dependency* scope: ECU
+
+*Parent Container* SdClientTimer
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* [0 .. INF]
+
+*Scope / Dependency* scope: ECU
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*No Included Containers* 
+
+*SWS Item* **ECUC\_SD\_00075 :**  *Name* SdClientTimerTTL *Parent Container* SdClientTimer
+
+*Type* EcucIntegerParamDef
+
+*Range* 1 .. 16777215
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_SD\_00064 :** 
+
+*Type* EcucFloatParamDef
+
+*Name* SdClientTimerRequestResponseMinDelay
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+EcucFloatParamDef
+
+SdClientTimerInitialFindRepetitionsMax : EcucIntegerParamDef
+
+SdClientTimerRequestResponseMinDelay : EcucFloatParamDef
+
+min = 0 lowerMultiplicity = 0 upperMultiplicity = 1
+
+min = 0 max = 10 lowerMultiplicity = 0 upperMultiplicity = 1
+
+min = 0 max = INF lowerMultiplicity = 0
+
+126 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+SdClientTimer : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+SdClientTimerInitialFindDelayMin : EcucFloatParamDef
+
+SdClientTimerInitialFindRepetitionsBaseDelay : EcucFloatParamDef
+
+SdClientTimerTTL :EcucIntegerParamDef
+
+EcucFloatParamDef
+
+*Description* This container specifies all timers used by the Service Discovery module
+
+*Description* Max value in [s] to delay randomly the first offer. This parameter is
+
+mandatory for ServerService.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+upperMultiplicity = 1 SdClientTimerInitialFindDelayMax :
+
++parameter
+
+SdClientTimerRequestResponseMaxDelay : upperMultiplicity = 1
+
++parameter
+
++parameter
+
+min = 0 lowerMultiplicity = 0
+
++parameter
+
++parameter
+
++parameter
+
++parameter
+
+*SWS Item* **ECUC\_SD\_00035 :**  *Container Name* SdServerTimer
+
+*SWS Item* **ECUC\_SD\_00039 :** 
+
+*Type* EcucFloatParamDef
+
+*Parent Container* SdServerTimer
+
+*Name* SdServerTimerInitialOfferDelayMax
+
+<span id="page-125-0"></span>**10.2.7 SdServerTimer**
+
+*Configuration Parameters* 
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* [0 .. INF]
+
+*Scope / Dependency* scope: ECU
+
+min = 0 max = INF lowerMultiplicity = 0 upperMultiplicity = 1
+
+min = 1 max = 16777215
+
+min = 0 max = INF lowerMultiplicity = 0 upperMultiplicity = 1
+
+for Server Services.
+
+127 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*SWS Item* **ECUC\_SD\_00038 :** 
+
+*Type* EcucFloatParamDef
+
+*Parent Container* SdServerTimer
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* [0 .. INF]
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_SD\_00041 :** 
+
+*Type* EcucFloatParamDef
+
+*Parent Container* SdServerTimer
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* [0 .. INF]
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_SD\_00040 :** 
+
+*Type* EcucIntegerParamDef
+
+*Parent Container* SdServerTimer
+
+*Multiplicity* 0..1
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* 0 .. 10 *Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Name* SdServerTimerInitialOfferRepetitionsMax
+
+*Name* SdServerTimerInitialOfferDelayMin
+
+*Description* Min value in [s] to delay randomly the first offer. This parameter is mandatory for ServerService.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* The base delay in [s] for offer repetitions. Successive offers have an
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Configure the maximum amount of offer repetition. This parameter is
+
+mandatory for ServerService.
+
+...). This parameter is mandatory for ServerService.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Name* SdServerTimerInitialOfferRepetitionBaseDelay
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+exponential back off delay (1x base delay, 2x base delay, 4x base delay,
+
+128 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Interval between cyclic offers in the main phase. This parameter is
+
+mandatory for ServerService.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Maximum allowable response delay to entries received by multicast in
+
+*Description* Minimum allowable response delay to entries received by multicast in
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Name* SdServerTimerRequestResponseMaxDelay
+
+*Name* SdServerTimerRequestResponseMinDelay
+
+seconds.
+
+seconds.
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_SD\_00076 :** 
+
+*Type* EcucFloatParamDef
+
+*Parent Container* SdServerTimer
+
+*Multiplicity* 0..1
+
+*Default value* --
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* [0 .. INF]
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00114 :** 
+
+*Type* EcucFloatParamDef
+
+*SWS Item* **ECUC\_SD\_00115 :** 
+
+*Type* EcucFloatParamDef
+
+*SWS Item* **ECUC\_SD\_00037 :** 
+
+*Parent Container* SdServerTimer
+
+*Parent Container* SdServerTimer
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Range* [0 .. INF]
+
+*Scope / Dependency* scope: ECU
+
+*Range* [0 .. INF]
+
+*Scope / Dependency* scope: ECU
+
+*Name* SdServerTimerOfferCyclicDelay
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+SdServerTimerTTL :EcucIntegerParamDef
+
+SdServerTimerRequestResponseMaxDelay : EcucFloatParamDef
+
+EcucFloatParamDef
+
+SdServerTimerInitialOfferRepetitionsMax : EcucIntegerParamDef
+
+min = 1 max = 16777215
+
++parameter
+
++parameter
+
++parameter
+
+min = 0 max = INF lowerMultiplicity = 1 upperMultiplicity = 1
+
+min = 0 lowerMultiplicity = 0 upperMultiplicity = 1
+
+min = 0 max = 10 lowerMultiplicity = 0 upperMultiplicity = 1
+
+129 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Description* Reference to the "global" Pdu structure to allow harmonization of handle
+
+SdServerTimerRequestResponseMinDelay : EcucFloatParamDef
+
+SdServerTimerOfferCyclicDelay : EcucFloatParamDef
+
+min = 0 max = INF lowerMultiplicity = 1 upperMultiplicity = 1
+
+*Description* This container specifies the transmitted PDU.
+
++parameter
+
+*SWS Item* **ECUC\_SD\_00030 :**  *Container Name* SdInstanceTxPdu
+
+*SWS Item* **ECUC\_SD\_00109 :** 
+
+*Name* SdTxPduRef *Parent Container* SdInstanceTxPdu
+
+<span id="page-128-0"></span>**10.2.8 SdInstanceTxPdu**
+
+*Configuration Parameters* 
+
++parameter
+
+min = 0 max = INF lowerMultiplicity = 0 upperMultiplicity = 1
+
+min = 0 lowerMultiplicity = 0
+
+min = 0 max = INF lowerMultiplicity = 0 upperMultiplicity = 1
+
+*Name* SdServerTimerTTL *Parent Container* SdServerTimer
+
+*Type* EcucIntegerParamDef
+
+*Range* 1 .. 16777215
+
+*Scope / Dependency* scope: ECU
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*No Included Containers* 
+
+SdServerTimer : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+*Description* Time to live for offer service.
+
++parameter
+
++parameter
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+SdServerTimerInitialOfferDelayMin : EcucFloatParamDef
+
+SdServerTimerInitialOfferRepetitionBaseDelay : EcucFloatParamDef
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+upperMultiplicity = 1 SdServerTimerInitialOfferDelayMax :
+
++parameter
+
+130 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+IDs in the COM-Stack.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* ID of the PDU that will be received via the API Sd\_SoAdIfRxIndication().
+
+*Description* Reference to the "global" Pdu structure to allow harmonization of handle
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+IDs in the COM-Stack.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Multiplicity* 1
+
+*No Included Containers* 
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Multiplicity* 1
+
+*No Included Containers* 
+
+*Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+<span id="page-129-0"></span>**10.2.9 SdInstanceMulticastRxPdu**
+
+*SWS Item* **ECUC\_SD\_00081 :** 
+
+*SWS Item* **ECUC\_SD\_00028 :** 
+
+*Type* EcucIntegerParamDef
+
+*Name* SdRxPduId
+
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: ECU
+
+*Name* SdRxPduRef
+
+*SWS Item* **ECUC\_SD\_00029 :** 
+
+*Type* Reference to [ Pdu ]
+
+*Parent Container* SdInstanceMulticastRxPdu
+
+*Container Name* SdInstanceMulticastRxPdu
+
+*Parent Container* SdInstanceMulticastRxPdu
+
+*Description* This container specifies the received PDU.
+
+*Type* Reference to [ Pdu ]
+
+131 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-130-0"></span>**10.2.10 SdInstanceUnicastRxPdu**
+
+*SWS Item* **ECUC\_SD\_00027 :**  *Container Name* SdInstanceUnicastRxPdu
+
+*SWS Item* **ECUC\_SD\_00082 :** 
+
+*Parent Container* SdInstanceUnicastRxPdu
+
+*Type* EcucIntegerParamDef
+
+*Name* SdRxPduId
+
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: ECU
+
+*Name* SdRxPduRef
+
+*SWS Item* **ECUC\_SD\_00083 :** 
+
+*Type* Reference to [ Pdu ]
+
+*Parent Container* SdInstanceUnicastRxPdu
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Multiplicity* 1
+
+*No Included Containers* 
+
+*Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*Description* This container specifies the received PDU.
+
+*Description* ID of the PDU that will be received via the API Sd\_SoAdIfRxIndication().
+
+*Description* Reference to the "global" Pdu structure to allow harmonization of handle
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+IDs in the COM-Stack.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+132 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Description* Configuration parameter to specify Instance Id of the Service implemented
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+<span id="page-131-0"></span>**10.2.11 SdServerService**
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Default value* false *Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: local
+
+*Range* 0 .. 65534
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00011 :** 
+
+*Parent Container* SdServerService
+
+*Name* SdServerServiceInstanceId
+
+*SWS Item* **ECUC\_SD\_00009 :**  *Name* SdServerServiceId *Parent Container* SdServerService
+
+*Type* EcucIntegerParamDef
+
+*SWS Item* **ECUC\_SD\_00110 :**  *Name* SdServerServiceHandleId
+
+*Parent Container* SdServerService
+
+*SWS Item* **ECUC\_SD\_00004 :**  *Container Name* SdServerService
+
+*SWS Item* **ECUC\_SoAd\_00085 :** 
+
+*Type* EcucBooleanParamDef
+
+*Parent Container* SdServerService
+
+*Name* SdServerServiceAutoAvailable
+
+*Description* This container specifies all parameters used by Server services.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* If existing and set to true, this Service will be set to "Available" on start.
+
+*Description* The HandleId by which the BswM can identify this Server Service Instance.
+
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+*Link time* -- *Post-build time* --
+
+*Description* Id to identify the service. This is unique for the service interface.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+by the Server Service.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+133 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Multiplicity* 1
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Range* 0 .. 254 *Default value* -- *Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_Sd\_00126 :** 
+
+*Parent Container* SdServerService
+
+*Name* SdServerCapabilityRecordMatchCalloutRef
+
+*Type* Reference to [ SdCapabilityRecordMatchCallout ]
+
+*SWS Item* **ECUC\_SD\_00069 :** 
+
+*Type* EcucIntegerParamDef *Range* 0 .. 4294967294
+
+*Parent Container* SdServerService
+
+*Name* SdServerServiceMinorVersion
+
+*Range* 0 .. 65534
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00068 :** 
+
+*Type* EcucIntegerParamDef
+
+*Parent Container* SdServerService
+
+*Name* SdServerServiceMajorVersion
+
+*Type* EcucIntegerParamDef
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Major version number of the Service as used in SD Entries.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Reference to a SdCapabilityRecordMatchCallout, The referenced
+
+*Description* Minor version number of the Service as used e.g. in Offer Service entries.
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+SdCapabilityRecordMatchCallout is invoked to determine whether the configuration options contained in the entries of a received SD message match the server's configured SdServerCapabilityRecord elements.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+134 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+SdEventHandler 0..\* Container Element for representing an EventGroup as part of the Service Instance.
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: ECU
+
+*Multiplicity* 1
+
+*Post-Build Variant Value* true
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: ECU
+
+*Post-Build Variant* 
+
+*Included Containers* 
+
+*Class* 
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_SD\_00089 :**  *Name* SdServerServiceUdpRef
+
+*Parent Container* SdServerService
+
+*SWS Item* **ECUC\_SD\_00086 :**  *Name* SdServerServiceTimerRef
+
+*Type* Reference to [ SdServerTimer ]
+
+*Parent Container* SdServerService
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00088 :**  *Name* SdServerServiceTcpRef
+
+*Description* Reference to SoAdSocketConnectionGroup used for methods.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* The reference of the SdServerTimer container for this service.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Reference to SoAdSocketConnectionGroup used for methods.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Type* Reference to [ SoAdSocketConnectionGroup ]
+
+*Container Name Multiplicity Scope / Dependency* 
+
+endpoint option for offers of this service.
+
+*Type* Reference to [ SoAdSocketConnectionGroup ]
+
+endpoint option for offers of this service.
+
+This is used to access the local IP address and port for building the
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+This is used to access the local IP address and port for building the
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Parent Container* SdServerService
+
+SdProvidedMethods 0..1 Container element for representing the needed elements of the
+
+required for this service)
+
+SdServerCapabilityRecord 0..\*
+
++parameter
+
++parameter
+
++reference
+
++parameter
+
++reference
+
++subContainer
+
++reference
+
++reference
+
++subContainer
+
++subContainer
+
+SdServerServiceId : EcucIntegerParamDef
+
+SdServerServiceMajorVersion : EcucIntegerParamDef
+
+SdServerServiceHandleId : EcucIntegerParamDef
+
+SdServerCapabilityRecord : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+SdEventHandler : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+SdServerServiceUdpRef :EcucReferenceDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdProvidedMethods : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdServerCapabilityRecordMatchCalloutRef : EcucReferenceDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdServerServiceTcpRef :EcucReferenceDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdServerServiceTimerRef : EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1
+
+min = 0 max = 65534
+
+min = 0 max = 254
+
+min = 0 max = 65535 symbolicNameValue = true
+
+SdServerService : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+data path for the methods provided by the service.
+
+The following use cases are supported:
+
+3) Key present, with non-empty value (e.g.
+
+"PlugIns=JPEG,MPEG2,MPEG4")
+
+SdServerServiceInstanceId : EcucIntegerParamDef
+
+SdServerServiceMinorVersion : EcucIntegerParamDef
+
+SdServerServiceAutoAvailable : EcucBooleanParamDef lowerMultiplicity = 1 upperMultiplicity = 1 defaultValue = False
+
+SdServerCapabilityRecordKey : EcucStringParamDef SdServerCapabilityRecordValue : EcucStringParamDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+> SoAdSocketConnectionGroup : EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
+
+> > *(from SoAd)*
+
+SdCapabilityRecordMatchCallout : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+SdServerServiceActivationRef : EcucSymbolicNameReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1
+
++destination
+
++destination
+
++reference
+
++destination
+
+SoAdRoutingGroup : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \* *(from SoAd)*
+
++destination +parameter
+
+SoAdRoutingGroupId : EcucIntegerParamDef min = 0 max = 65535 symbolicNameValue = true *(from SoAd)*
+
+SdServerTimer : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+min = 0 max = 65534
+
++parameter
+
++parameter
+
++parameter
+
++destination
+
++parameter
+
++parameter
+
+min = 0 max = 4294967294
+
+Sd uses capability records to store arbitrary name/value pairs conveying additional information about the named service.
+
+1) Key present, with no value (e.g. "passreq" -- password
+
+2) Key present, with empty value (e.g. "PlugIns=" server supports plugins, but none are presently installed)
+
+135 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+136 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Description* Configuration parameter to specify Instance Id of the service as used in SD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+<span id="page-135-0"></span>**10.2.12 SdClientService**
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Default value* false *Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00079 :**  *Name* SdClientServiceHandleId
+
+*Parent Container* SdClientService
+
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: local
+
+*Range* 0 .. 65534
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00022 :**  *Name* SdClientServiceInstanceId
+
+entries.
+
+*Parent Container* SdClientService
+
+*SWS Item* **ECUC\_SD\_00020 :**  *Name* SdClientServiceId *Parent Container* SdClientService
+
+*Type* EcucIntegerParamDef
+
+*SWS Item* **ECUC\_SD\_00005 :**  *Container Name* SdClientService
+
+*SWS Item* **ECUC\_SoAd\_00098 :**  *Name* SdClientServiceAutoRequire
+
+*Type* EcucBooleanParamDef
+
+*Parent Container* SdClientService
+
+*Description* This container specifies all parameters used by Client services.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* If existing and set to true, this Service will be set to "required" on start.
+
+*Description* The HandleId by which the BswM can identify this Client Service Instance.
+
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+*Link time* -- *Post-build time* --
+
+*Description* Id to identify the service. This is unique for the service interface.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+137 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Multiplicity* 1
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_Sd\_00127 :** 
+
+*Parent Container* SdClientService
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Name* SdClientCapabilityRecordMatchCalloutRef
+
+*Type* Reference to [ SdCapabilityRecordMatchCallout ]
+
+*Range* 0 .. 254 *Default value* -- *Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00071 :** 
+
+*Type* EcucIntegerParamDef *Range* 0 .. 4294967295
+
+*Parent Container* SdClientService
+
+*Name* SdClientServiceMinorVersion
+
+*Range* 0 .. 65534
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00070 :** 
+
+*Type* EcucIntegerParamDef
+
+*Parent Container* SdClientService
+
+*Name* SdClientServiceMajorVersion
+
+*Type* EcucIntegerParamDef
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Major version number of the Service as used in the SD entries.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Reference to a SdCapabilityRecordMatchCallout, The referenced
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+configured to 0xffffffff (any), SD will accept all Minor Versions.
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+SdCapabilityRecordMatchCallout is invoked to determine whether the configuration options contained in the entries of a received SD message match the client's configured SdClientCapabilityRecord elements.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME
+
+*Description* Minor version number of the Service as used in the SD Service Entries. If
+
+*Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+This element is also used to set the remote address of the server.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+This element is also used to set the remote address of the server and to
+
+*Description* Reference to the SoAdSocketConnection representing the data path (TCP)
+
+for communication with methods.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* The reference of the SdClientTimer container for this service.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Reference to the SoAdSocketConnection representing the data path (UDP) for communication with methods.
+
+*Type* Reference to [ SoAdSocketConnectionGroup ]
+
+*Container Name Multiplicity Scope / Dependency* 
+
+open the TCP connection.
+
+*Type* Reference to [ SoAdSocketConnectionGroup ]
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00100 :**  *Name* SdClientServiceTcpRef
+
+*Parent Container* SdClientService
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00103 :**  *Name* SdClientServiceTimerRef
+
+*Type* Reference to [ SdClientTimer ]
+
+*Parent Container* SdClientService
+
+*Multiplicity* 1
+
+*Post-Build Variant Value* true
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Post-Build Variant* 
+
+*Included Containers* 
+
+*Class* 
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_SD\_00101 :**  *Name* SdClientServiceUdpRef
+
+*Parent Container* SdClientService
+
+*Post-Build Variant* 
+
+*Class* 
+
+138 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+Sd uses capability records to store arbitrary name/value pairs conveying additional information about the named service.
+
+1) Key present, with no value (e.g. "passreq" -- password
+
+2) Key present, with empty value (e.g. "PlugIns=" server supports plugins, but none are presently installed)
+
+The following use cases are supported:
+
+3) Key present, with non-empty value (e.g.
+
+"PlugIns=JPEG,MPEG2,MPEG4")
+
+required for this service)
+
+SdConsumedEventGroup 0..\* This container specifies all parameters for consumed event
+
+SdConsumedMethods 0..1 Container element for representing the data path for accessing the server methods.
+
+groups.
+
+139 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+SdClientCapabilityRecord 0..\*
+
+> SoAdRoutingGroup : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+> > *(from SoAd)*
+
+SoAdRoutingGroupId : EcucIntegerParamDef min = 0 max = 65535 symbolicNameValue = true *(from SoAd)*
+
++parameter
+
+SdClientTimer : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+lowerMultiplicity = 1 upperMultiplicity = 1
+
+SdClientServiceActivationRef : EcucSymbolicNameReferenceDef
+
+SdClientServiceCapabilityRecordKey : EcucStringParamDef
+
+SdClientServiceCapabilityRecordValue : EcucStringParamDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+> SdCapabilityRecordMatchCallout : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
++destination
+
+SdClientServiceMajorVersion : EcucIntegerParamDef
+
+SdClientServiceMinorVersion : EcucIntegerParamDef
+
+SoAdSocketConnectionGroup : EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \*
+
+*(from SoAd)*
+
+min = 0 max = 254
+
+min = 0 max = 4294967295
+
++destination
+
++reference +destination +subContainer
+
++parameter
+
++destination
+
++parameter
+
++parameter
+
++parameter
+
+140 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+SdClientService : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+> SdClientServiceId : EcucIntegerParamDef
+
+SdClientServiceHandleId : EcucIntegerParamDef
+
+SdClientServiceInstanceId : EcucIntegerParamDef
+
+SdClientServiceTcpRef : EcucReferenceDef lowerMultiplicity = 0 upperMultiplicity = 1
+
++destination +reference
+
+SdClientServiceUdpRef : EcucReferenceDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdConsumedEventGroup : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+SdClientServiceAutoRequire : EcucBooleanParamDef lowerMultiplicity = 1 upperMultiplicity = 1 defaultValue = False
+
+SdClientCapabilityRecordMatchCalloutRef : EcucReferenceDef
+
+lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdClientCapabilityRecord : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
++subContainer
+
++reference
+
++subContainer
+
++parameter
+
++reference
+
+SdClientServiceTimerRef : EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1
+
+SdConsumedMethods : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+min = 0 max = 65534
+
+min = 0 max = 65535 symbolicNameValue = true
+
+min = 0 max = 65534
+
++parameter
+
++parameter
+
++parameter
+
++reference
+
+Sd uses capability records to store arbitrary name/value pairs conveying
+
+1) Key present, with no value (e.g. "passreq" -- password required for this
+
+2) Key present, with empty value (e.g. "PlugIns=" server supports plugins,
+
+additional information about the named service.
+
+The following use cases are supported:
+
+3) Key present, with non-empty value (e.g.
+
+but none are presently installed)
+
+"PlugIns=JPEG,MPEG2,MPEG4")
+
+141 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+<span id="page-140-0"></span>**10.2.13 SdClientCapabilityRecord**
+
+*SWS Item* **ECUC\_SD\_00072 :**  *Container Name* SdClientCapabilityRecord
+
+*SWS Item* **ECUC\_SD\_00073 :** 
+
+*Type* EcucStringParamDef
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..1
+
+*Default value* - *maxLength* - *minLength* - *regularExpression* --
+
+*Multiplicity* false *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00074 :** 
+
+*Type* EcucStringParamDef
+
+*Parent Container* SdClientCapabilityRecord
+
+*Parent Container* SdClientCapabilityRecord *Description* Defines a CapabilityRecord key.
+
+service)
+
+*Name* SdClientServiceCapabilityRecordKey
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Description* Defines the corresponding CapabilityRecord value.
+
+*Name* SdClientServiceCapabilityRecordValue
+
+*Link time* -- *Post-build time* --
+
+*Description* 
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* - *maxLength* - *minLength* - *regularExpression* -- *Post-Build Variant Value* false
+
+A Service may have event groups which can be consumed. A service consumer has to subscribe to the corresponding event-group. After the subscription the event consumer takes the role of a server and the event
+
+142 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Link time* --
+
+*No Included Containers* 
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Range* 0 .. 65534
+
+*Default value* false *Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00057 :** 
+
+*Type* EcucIntegerParamDef
+
+*Name* SdConsumedEventGroupId *Parent Container* SdConsumedEventGroup
+
+well.
+
+*SWS Item* **ECUC\_SD\_00116 :** 
+
+*Parent Container* SdConsumedEventGroup
+
+*Name* SdConsumedEventGroupHandleId
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Description* 
+
+<span id="page-141-0"></span>**10.2.14 SdConsumedEventGroup**
+
+*SWS Item* **ECUC\_SD\_00056 :**  *Container Name* SdConsumedEventGroup
+
+*SWS Item* **ECUC\_SoAd\_00108 :** 
+
+*Parent Container* SdConsumedEventGroup
+
+*Type* EcucBooleanParamDef
+
+*Name* SdConsumedEventGroupAutoRequire
+
+provider that of a client.
+
+*Description* If existing and set to true, this EventGroup will be set to "required" on start.
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* The HandleId by which the BswM can identify this EventGroup.
+
+*Link time* -- *Post-build time* --
+
+*Description* The Eventgroup Id of this eventGroup as a unique identifier of the
+
+eventgroup in this service. This identifier is used for EventGroup entries as
+
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+143 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Description* The reference of the Routing Group for activation of the data path for
+
+*Post-build time* --
+
+SoAd\_RequestIpAddrAssignment.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* The reference of a Routing Group in order to activate and setup the Socket
+
+from the received Multicast option is setup by
+
+Connection for Multicast Events of this EventGroup. The multicast address
+
+The local address is the same as for the unicast events; thus, it was sent in
+
+This is usually equal to the SdConsumedEventGroupUdpActivationRef.
+
+the UDP Endpoint option of the Subscribe EventGroup entry.
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+This element is also being used for getting the IP address and port number for building the TCP endpoint option for the Subscribe EventGroup entry.
+
+If no TCP methods are used in the service, this element is also being used for setting the remote address (TCP Endpoint option referenced by the Offer Service entry) and opening the TCP connection to the server before sending the Subscribe EventGroup entry. If multiple EventGroups of the
+
+*Description* Reference to the SoAdSocketConnectionGroup representing the multicast
+
+*Name* SdConsumedEventGroupMulticastActivationRef
+
+*Type* Symbolic name reference to [ SoAdRoutingGroup ]
+
+*Name* SdConsumedEventGroupMulticastGroupRef
+
+data path (UDP).
+
+*Type* Reference to [ SoAdSocketConnectionGroup ]
+
+*Name* SdConsumedEventGroupTcpActivationRef
+
+receiving TCP events.
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..\*
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00105 :** 
+
+*Parent Container* SdConsumedEventGroup
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00119 :** 
+
+*Parent Container* SdConsumedEventGroup
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00106 :** 
+
+*Parent Container* SdConsumedEventGroup
+
+same Service Instance are subscribed the TCP connection will be shared
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+This element is also being used for getting the IP address and port number for building the UDP endpoint option for the Subscribe EventGroup entry.
+
+If no UDP methods are used in the service, this element is also being used for setting the remote address (UDP Endpoint option referenced by the Offer Service entry). If multiple EventGroups of the same Service Instance are subscribed the UDP Socket Connection will be shared and must be set
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+and must be opened only once.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* The reference of the SdClientTimer container for this eventGroup.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* The reference of the Routing Group for activation of the data path for
+
+*Type* Symbolic name reference to [ SoAdRoutingGroup ]
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 1
+
+*Post-Build Variant Value* true
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*No Included Containers* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00104 :** 
+
+*Parent Container* SdConsumedEventGroup
+
+*SWS Item* **ECUC\_SD\_00107 :** 
+
+*Parent Container* SdConsumedEventGroup
+
+*Type* Reference to [ SdClientTimer ]
+
+*Name* SdConsumedEventGroupTimerRef
+
+*Name* SdConsumedEventGroupUdpActivationRef
+
+only once.
+
+receiving UDP events.
+
+*Type* Symbolic name reference to [ SoAdRoutingGroup ]
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-Build Variant* 
+
+*Class* 
+
+144 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
++parameter
+
+SoAdRoutingGroupId : EcucIntegerParamDef min = 0 max = 65535 symbolicNameValue = true *(from SoAd)*
+
+SdClientTimer : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+SoAdRoutingGroup : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+*(from SoAd)*
+
+SoAdSocketConnectionGroup : EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \* *(from SoAd)*
+
++destination
+
++destination
+
++destination
+
+*Description* Container element for representing the data path for accessing the server
+
+*Description* Reference to a SoAdRoutingGroupRef to activate/deactivate the data path
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
++destination
+
++destination
+
+SdConsumedEventGroup : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+SdConsumedEventGroupId :EcucIntegerParamDef
+
+SdConsumedEventGroupUdpActivationRef : EcucSymbolicNameReferenceDef
+
+SdConsumedEventGroupTimerRef :EcucReferenceDef
+
+SdConsumedEventGroupMulticastGroupRef : EcucReferenceDef
+
+SdConsumedEventGroupMulticastActivationRef : EcucSymbolicNameReferenceDef
+
+SdConsumedEventGroupTcpActivationRef : EcucSymbolicNameReferenceDef
+
+SdConsumedEventGroupAutoRequire : EcucBooleanParamDef
+
+lowerMultiplicity = 1 upperMultiplicity = 1
+
+lowerMultiplicity = 0 upperMultiplicity = 1
+
+lowerMultiplicity = 0 upperMultiplicity = \*
+
+lowerMultiplicity = 0 upperMultiplicity = 1
+
+lowerMultiplicity = 0 upperMultiplicity = 1
+
+lowerMultiplicity = 1 upperMultiplicity = 1 defaultValue = False
+
+methods.
+
+for the methods.
+
+*Type* Symbolic name reference to [ SoAdRoutingGroup ]
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+SdConsumedEventGroupHandleId : EcucIntegerParamDef
+
+min = 0 max = 65534
+
+min = 0 max = 65535 symbolicNameValue = true
+
++parameter
+
++parameter
+
++reference
+
++reference
+
++reference
+
++reference
+
++parameter
+
+<span id="page-144-0"></span>**10.2.15 SdConsumedMethods**
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*No Included Containers* 
+
+*Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00099 :**  *Container Name* SdConsumedMethods
+
+*SWS Item* **ECUC\_SD\_00102 :** 
+
+*Name* SdClientServiceActivationRef *Parent Container* SdConsumedMethods
+
++reference
+
+145 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+146 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+<span id="page-145-0"></span>**10.2.16 SdEventHandler**
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* false
+
+*Multiplicity* 1
+
+*Default value* -- *Post-Build Variant Value* true
+
+*Range* 0 .. 65535
+
+*Range* 0 .. 65534
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00112 :**  *Name* SdEventHandlerHandleId
+
+*Parent Container* SdEventHandler
+
+*Range* 0 .. 65535
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_SD\_00097 :** 
+
+*Type* EcucIntegerParamDef
+
+*Parent Container* SdEventHandler
+
+*Name* SdEventHandlerMulticastThreshold
+
+*SWS Item* **ECUC\_SD\_00055 :**  *Container Name* SdEventHandler
+
+*SWS Item* **ECUC\_SD\_00061 :** 
+
+*Type* EcucIntegerParamDef
+
+*Parent Container* SdEventHandler
+
+*Name* SdEventHandlerEventGroupId
+
+Instance.
+
+as well.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+using unicast only.
+
+*Description* Container Element for representing an EventGroup as part of the Service
+
+*Description* The EventGroup Id of this EventGroup as a unique identifier of the
+
+*Link time* -- *Post-build time* --
+
+*Description* The HandleId by which the BswM can identify this EventGroup.
+
+*Link time* -- *Post-build time* --
+
+*Description* Specifies the number of subscribed clients that trigger the Server to
+
+change the transmission of events to Multicast. If configured to 0 only unicast will be used.
+
+If configured to 1 the first client will be already served by multicast.
+
+the second client arrives both will be served by multicast.
+
+If configured to 2 the first client will be served with unicast and as soon as
+
+This does not influence the handling of initial events, which are served
+
+*Type* EcucIntegerParamDef (Symbolic Name generated for this parameter)
+
+EventGroup in this service. This identifier is used for EventGroup entries
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+Events sent over Multicast.
+
+before subscription).
+
+Subscribe EventGroup Ack entry.
+
+The subcontainer including the Routing Group for Activation of
+
+The activation ref is also being used for identification of the related Socket Connection in order to find the Multicast Address used in the Multicast Option referenced by the
+
+The subcontainer including the Routing Groups for Activation
+
+The activation ref (or triggering ref if no activation ref exists) is
+
+The subcontainer including the Routing Groups for Activation
+
+The activation ref (or triggering ref if no activation ref exists) is
+
+connections in order to set the remote address of the client or find the related client by iterating the SdEventHandlerUdp
+
+and Trigger Transmit for Events sent over TCP.
+
+and Trigger Transmit for Events sent over UDP.
+
+also being used for identification of the related socket
+
+elements (remote address statically configured or automatically set by method call before subscription).
+
+also being used for identification of the related socket connections in order to find the related client by iterating the SdEventHandlerTcp elements (remote address statically configured or automatically set by opening TCP connection
+
+*Description* The reference of the SdServerTimer container for this EventGroup.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00113 :**  *Name* SdEventHandlerTimerRef
+
+*Type* Reference to [ SdServerTimer ]
+
+*Container Name Multiplicity Scope / Dependency* 
+
+*Parent Container* SdEventHandler
+
+*Multiplicity* 1
+
+*Included Containers* 
+
+*Post-Build Variant Value* true
+
+*Scope / Dependency* scope: local
+
+SdEventHandlerMulticast 0..1
+
+SdEventHandlerTcp 0..1
+
+SdEventHandlerUdp 0..1
+
+147 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+> SoAdRoutingGroup : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
++parameter
+
+SoAdRoutingGroupId : EcucIntegerParamDef min = 0 max = 65535 symbolicNameValue = true *(from SoAd)*
+
+*(from SoAd)*
+
+SoAdSocketConnection : EcucParamConfContainerDef lowerMultiplicity = 1 upperMultiplicity = \* *(from SoAd)*
+
++destination
+
++destination
+
++destination
+
+SoAdSocketId : EcucIntegerParamDef symbolicNameValue = true min = 0 max = 65535 *(from SoAd)*
+
++parameter
+
+148 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+SdServerTimer : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
++reference
+
++reference
+
++reference +reference
+
++reference
+
++reference
+
++destination
+
+SdEventActivationRef : EcucSymbolicNameReferenceDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdMulticastEventSoConRef : EcucSymbolicNameReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1
+
+SdEventTriggeringRef : EcucSymbolicNameReferenceDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdEventHandler : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = \*
+
+> SdEventHandlerEventGroupId : EcucIntegerParamDef
+
+SdEventHandlerUdp : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdEventHandlerTcp : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdEventHandlerTimerRef : EcucReferenceDef lowerMultiplicity = 1 upperMultiplicity = 1
+
+SdEventHandlerMulticastThreshold : EcucIntegerParamDef
+
+min = 0 max = 65535
+
++reference
+
++parameter
+
++subContainer
+
++subContainer
+
++subContainer
+
+SdEventHandlerMulticast : EcucParamConfContainerDef lowerMultiplicity = 0 upperMultiplicity = 1
+
+SdEventHandlerHandleId : EcucIntegerParamDef
+
+min = 0 max = 65534
+
++parameter
+
++parameter
+
+min = 0 max = 65535 symbolicNameValue = true
+
+The subcontainer including the Routing Group for Activation of Events sent
+
+The activation ref is also being used for identification of the related Socket Connection in order to find the Multicast Address used in the Multicast
+
+subscribed client (start sending events after subscribe). This is usually equal to the SdEventActivationRef referenced by SdEventHandlerUdp
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+Option referenced by the Subscribe EventGroup Ack entry.
+
+*Description* Reference to a SoAdRoutingGroup for activation of the data path for a
+
+149 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-148-0"></span>**10.2.17 SdEventHandlerMulticast**
+
+*SWS Item* **ECUC\_SD\_00094 :**  *Container Name* SdEventHandlerMulticast
+
+*SWS Item* **ECUC\_SD\_00096 :**  *Name* SdEventActivationRef *Parent Container* SdEventHandlerMulticast
+
+over Multicast.
+
+*Type* Symbolic name reference to [ SoAdRoutingGroup ]
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Reference to the SoAdSocketConnection representing the multicast data
+
+*Description* 
+
+*Configuration Parameters* 
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*No Included Containers* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00118 :** 
+
+*Name* SdMulticastEventSoConRef *Parent Container* SdEventHandlerMulticast
+
+path (UDP).
+
+*Type* Symbolic name reference to [ SoAdSocketConnection ]
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-Build Variant* 
+
+*Class* 
+
+The subcontainer including the Routing Groups for Activation and Trigger
+
+The activation ref (or triggering ref if no activation ref exists) is also being used for identification of the related socket connections in order to find the related client by iterating the SdEventHandlerTcp elements (remote address statically configured or automatically set by opening TCP
+
+subscribed client (start sending events after subscribe). This is usually equal to the SdEventActivationRef referenced by SdEventHandlerUdp
+
+Triggering is needed to sent out initial events on the server side after a
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+Transmit for Events sent over TCP.
+
+connection before subscription).
+
+*Type* Symbolic name reference to [ SoAdRoutingGroup ]
+
+client got subscribed.
+
+*Type* Symbolic name reference to [ SoAdRoutingGroup ]
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Reference to a SoAdRoutingGroup that is used for triggered transmit.
+
+*Description* Reference to a SoAdRoutingGroup for activation of the data path for a
+
+150 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-149-0"></span>**10.2.18 SdEventHandlerTcp**
+
+*Description* 
+
+*Configuration Parameters* 
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*No Included Containers* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00095 :**  *Name* SdEventTriggeringRef *Parent Container* SdEventHandlerTcp
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00093 :**  *Container Name* SdEventHandlerTcp
+
+*SWS Item* **ECUC\_SD\_00096 :**  *Name* SdEventActivationRef *Parent Container* SdEventHandlerTcp
+
+The subcontainer including the Routing Groups for Activation and Trigger
+
+The activation ref (or triggering ref if no activation ref exists) is also being used for identification of the related socket connections in order to set the remote address of the client or find the related client by iterating the SdEventHandlerUdp elements (remote address statically configured or
+
+subscribed client (start sending events after subscribe). This is usually equal to the SdEventActivationRef referenced by SdEventHandlerUdp
+
+Triggering is needed to sent out initial events on the server side after a
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Pre-compile time* X VARIANT-PRE-COMPILE *Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+Transmit for Events sent over UDP.
+
+*Description* Reference to a SoAdRoutingGroup for activation of the data path for a
+
+*Type* Symbolic name reference to [ SoAdRoutingGroup ]
+
+client got subscribed.
+
+*Type* Symbolic name reference to [ SoAdRoutingGroup ]
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Description* Reference to a SoAdRoutingGroup that is used for triggered transmit.
+
+automatically set by method call before subscription).
+
+151 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-150-0"></span>**10.2.19 SdEventHandlerUdp**
+
+*Description* 
+
+*Configuration Parameters* 
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..1
+
+*Multiplicity* true *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*No Included Containers* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00095 :**  *Name* SdEventTriggeringRef *Parent Container* SdEventHandlerUdp
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00092 :**  *Container Name* SdEventHandlerUdp
+
+*SWS Item* **ECUC\_SD\_00096 :**  *Name* SdEventActivationRef *Parent Container* SdEventHandlerUdp
+
+152 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+153 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+<span id="page-152-0"></span>**10.2.20 SdProvidedMethods**
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*No Included Containers* 
+
+*Post-Build Variant Value* true
+
+*Scope / Dependency* scope: ECU
+
+*SWS Item* **ECUC\_SD\_00087 :**  *Container Name* SdProvidedMethods
+
+*SWS Item* **ECUC\_SD\_00090 :** 
+
+*Parent Container* SdProvidedMethods
+
+*Name* SdServerServiceActivationRef
+
+*Description* Container element for representing the needed elements of the data path for the methods provided by the service.
+
+*Description* Reference to a SoAdRoutingGroup to activated and deactivate the data
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+path for methods of the service.
+
+*Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Type* Symbolic name reference to [ SoAdRoutingGroup ]
+
+Sd uses capability records to store arbitrary name/value pairs conveying
+
+1) Key present, with no value (e.g. "passreq" -- password required for this
+
+2) Key present, with empty value (e.g. "PlugIns=" server supports plugins,
+
+additional information about the named service.
+
+The following use cases are supported:
+
+3) Key present, with non-empty value (e.g.
+
+but none are presently installed)
+
+"PlugIns=JPEG,MPEG2,MPEG4")
+
+154 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Pre-compile time* X All Variants
+
+*Link time* -- *Post-build time* --
+
+*Link time* -- *Post-build time* --
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+<span id="page-153-0"></span>**10.2.21 SdServerCapabilityRecord**
+
+*SWS Item* **ECUC\_SD\_00032 :**  *Container Name* SdServerCapabilityRecord
+
+*SWS Item* **ECUC\_SD\_00033 :** 
+
+*Type* EcucStringParamDef
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..1
+
+*Default value* - *maxLength* - *minLength* - *regularExpression* --
+
+*Multiplicity* false *Post-Build Variant Value* false
+
+*Scope / Dependency* scope: local
+
+*Multiplicity Configuration* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00034 :** 
+
+*Type* EcucStringParamDef
+
+*Name* SdServerCapabilityRecordValue *Parent Container* SdServerCapabilityRecord
+
+*Name* SdServerCapabilityRecordKey *Parent Container* SdServerCapabilityRecord *Description* Defines a CapabilityRecord key.
+
+*Value Configuration Class Pre-compile time* X All Variants
+
+*Description* Defines the corresponding CapabilityRecord value.
+
+*Link time* -- *Post-build time* --
+
+service)
+
+*Description* 
+
+*Configuration Parameters* 
+
+*Multiplicity* 1
+
+*Default value* - *maxLength* - *minLength* - *regularExpression* -- *Post-Build Variant Value* false
+
+Container for the references to DemEventParameter elements which shall be invoked using the API Dem\_SetEventStatus in case the corresponding
+
+DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-
+
+error occurs. The EventId is taken from the referenced
+
+*Description* Reference to the DemEventParameter which shall be issued when the SD Instance received malformed messsage.
+
+*Pre-compile time* X All Variants
+
+*Description* Reference to the DemEventParameter which shall be issued when the SD
+
+*Pre-compile time* X All Variants
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+Instance does not have enough resources to handle client.
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+155 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*No Included Containers* 
+
+*Configuration Parameters* 
+
+*Multiplicity* 0..1
+
+*Multiplicity* false *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*Multiplicity* 0..1
+
+*Multiplicity* false *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+*SWS Item* **ECUC\_SD\_00123 :** 
+
+*Name* SD\_E\_SUBSCR\_NACK\_RECV
+
+*Post-Build Variant* 
+
+*Class* 
+
+*SWS Item* **ECUC\_SD\_00122 :**  *Name* SD\_E\_OUT\_OF\_RES
+
+*Parent Container* SdInstanceDemEventParameterRefs
+
+*Type* Symbolic name reference to [ DemEventParameter ]
+
+*Link time* -- *Post-build time* -- *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Description* 
+
+<span id="page-154-0"></span>**10.2.22 SdInstanceDemEventParameterRefs**
+
+*Container Name* SdInstanceDemEventParameterRefs
+
+specific error references.
+
+*Type* Symbolic name reference to [ DemEventParameter ]
+
+*Link time* -- *Post-build time* -- *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+*SWS Item* **ECUC\_SD\_00120 :** 
+
+*SWS Item* **ECUC\_SD\_00121 :** 
+
+*Name* SD\_E\_MALFORMED\_MSG
+
+*Parent Container* SdInstanceDemEventParameterRefs
+
+156 of 156 Document ID 616: AUTOSAR\_SWS\_ServiceDiscovery - AUTOSAR confidential -
+
+*Parent Container* SdInstanceDemEventParameterRefs
+
+*Multiplicity* 0..1
+
+*Multiplicity* false *Post-Build Variant Value* true *Multiplicity Configuration* 
+
+*Scope / Dependency* scope: local
+
+<span id="page-155-0"></span>**10.3Published Information**
+
+*No Included Containers* 
+
+*Post-Build Variant* 
+
+*Class* 
+
+*Description* Reference to the DemEventParameter which shall be issued when receiving SubscribeEventgroupNack entry.
+
+*Link time* -- *Post-build time* -- *Value Configuration Class Pre-compile time* X VARIANT-PRE-COMPILE
+
+Published information contains data defined by the implementer of the SW module that does not change when the module is adapted (i.e. configured) to the actual HW/SW environment. It thus contains version and manufacturer information.
+
+For details refer to the chapter 10.3 "Published Information" in *SWS\_BSWGeneral.*
+
+*Pre-compile time* X All Variants
+
+*Link time* X VARIANT-LINK-TIME *Post-build time* X VARIANT-POST-BUILD
+
+*Type* Symbolic name reference to [ DemEventParameter ]

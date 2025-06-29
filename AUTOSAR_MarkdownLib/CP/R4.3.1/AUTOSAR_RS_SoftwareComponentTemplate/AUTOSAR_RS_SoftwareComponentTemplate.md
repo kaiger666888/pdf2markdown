@@ -1,0 +1,3227 @@
+Component Template
+
+• Editorial changes.
+
+• Layout update.
+
+conventions.
+
+• Formatting updated.
+
+[TPS\_STDT\_00078]
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+• Added requirements for rapid
+
+• Added requirements for configuration
+
+prototyping support.
+
+of data transformation.
+
+• Added requirement for naming
+
+• Editorial changes for AR 4.1.2.
+
+• Added requirements for extensions of the internal behavior and further concepts introduced in AR 4.1.1 • Adaptions due to the requirement on the representation of AUTOSAR requirements with respect to
+
+• Deleted superfluous requirements considered in other RS documents
+
+**Document Title** Requirements on Software
+
+**Document Change History**
+
+**Document Owner** AUTOSAR
+
+**Document Responsibility** AUTOSAR
+
+**Part of AUTOSAR Standard** Classic Platform
+
+**Date Release Changed by Description**
+
+AUTOSAR Release Management
+
+AUTOSAR Release Management
+
+AUTOSAR Release Management
+
+AUTOSAR Release Management
+
+AUTOSAR Release Management
+
+Administration
+
+— AUTOSAR CONFIDENTIAL —
+
+**Document Identification No** 212
+
+**Document Status** Final
+
+**Part of Standard Release** 4.3.1
+
+2017-12-08 4.3.1
+
+2016-11-30 4.3.0
+
+2015-07-31 4.2.2
+
+2014-10-31 4.2.1
+
+2013-10-31 4.1.2
+
+1 of 51
+
+2013-03-15 4.1.1 AUTOSAR
+
+Added requirements for: • Record Type subsetting
+
+Added requirements for:
+
+• End-to-end communication
+
+• Integrity and scaling at ports
+
+• Document meta information
+
+• "Advice for users" revised • "Revision Information" added
+
+• Small layout adaptations made
+
+• Partial networking
+
+• Variant handling
+
+protection • Documentation • Triggered events
+
+extended
+
+Administration Legal disclaimer revised
+
+Administration Legal disclaimer revised
+
+Administration Initial release
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+2011-12-22 4.0.3 AUTOSAR
+
+2009-12-18 4.0.1 AUTOSAR
+
+2008-08-13 3.1.1 AUTOSAR
+
+2007-12-21 3.0.1 AUTOSAR
+
+2007-01-24 2.1.15 AUTOSAR
+
+2006-11-28 2.1.0 AUTOSAR
+
+2006-11-28 2.1.0 AUTOSAR
+
+2 of 51
+
+Administration
+
+Administration
+
+Administration
+
+Administration
+
+This work (specification and/or software implementation) and the material contained in it, as released by AUTOSAR, is for the purpose of information only. AUTOSAR and the
+
+The material contained in this work is protected by copyright and other types of intellectual property rights. The commercial exploitation of the material contained in this
+
+This work may be utilized or reproduced without any modification, in any form or by any means, for informational purposes only. For any other purpose, no part of the work may be utilized or reproduced, in any form or by any means, without permission in
+
+The work has been developed for automotive applications only. It has neither been
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+
+companies that have contributed to it shall not be liable for any use of the work.
+
+work requires a license to such intellectual property rights.
+
+developed, nor tested for non-automotive applications.
+
+**Disclaimer**
+
+3 of 51
+
+writing from the publisher.
+
+[1 Introduction](#page-7-0) 8
+
+[2 Requirements](#page-11-0) 12
+
+[2.1 Category: AUTOSAR Main Requirements](#page-11-1) . . . . . . . . . . . . . . . . 12 [2.1.1 Support of ECU-communication](#page-11-2) . . . . . . . . . . . . . . . . 12 [2.1.2 Interfaces to application software and basic software modules](#page-11-3) 12 [2.1.3 Abstraction and Independence of the application software](#page-12-0) . . 13 [2.1.4 Functional interface view](#page-13-0) . . . . . . . . . . . . . . . . . . . . 14 [2.1.5 Protection/unlock mechanisms for software](#page-13-1) . . . . . . . . . . 14
+
+[2.1.6 Protection of SW-Components from malicious SW-](#page-13-2)
+
+[2.1.8 Diagnostics during runtime, for production and services pur-](#page-14-1)
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+[2.1.7 Compositionality](#page-14-0) . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+[2.1.9 Hierarchical design methods](#page-14-2) . . . . . . . . . . . . . . . . . . 15 [2.1.10 Relations between SW components](#page-14-3) . . . . . . . . . . . . . . 15 [2.1.11 Protection from illegal access](#page-15-0) . . . . . . . . . . . . . . . . . . 16 [2.1.12 Management of vehicle diversity](#page-15-1) . . . . . . . . . . . . . . . . 16 [2.1.13 Naming conventions](#page-15-2) . . . . . . . . . . . . . . . . . . . . . . . 16 [2.2 Category: AUTOSAR Feature Definition Requirements](#page-16-0) . . . . . . . . . 17 [2.2.1 Top-down hierarchical design](#page-16-1) . . . . . . . . . . . . . . . . . . 17 [2.2.2 Interfaces of atomic software-components](#page-16-2) . . . . . . . . . . 17 [2.2.3 Bottom-up design of CompositionTypes](#page-17-0) . . . . . . . . . . . . 18 [2.2.4 Specification of Communications](#page-17-1) . . . . . . . . . . . . . . . . 18 [2.2.5 Interaction with basic software](#page-17-2) . . . . . . . . . . . . . . . . . 18 [2.2.6 Sensor Actuator Components](#page-18-0) . . . . . . . . . . . . . . . . . 19 [2.2.7 Data-consistency for communication among RunnableEntities](#page-18-1) 19 [2.2.8 Physical units](#page-18-2) . . . . . . . . . . . . . . . . . . . . . . . . . . 19 [2.2.9 Comments](#page-19-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20 [2.3 Category: Software Component Template Requirements](#page-19-1) . . . . . . . . 20 [2.3.1 Compositions](#page-19-2) . . . . . . . . . . . . . . . . . . . . . . . . . . . 20 [2.3.2 Interfaces](#page-19-3) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20 [2.3.3 Behavior](#page-20-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21 [2.3.4 RTE Events](#page-20-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21 [2.3.5 Schedulability](#page-21-0) . . . . . . . . . . . . . . . . . . . . . . . . . . 22 [2.3.6 Runnable Entities](#page-21-1) . . . . . . . . . . . . . . . . . . . . . . . . 22 [2.3.7 Needed and usable sensors and actuators](#page-22-0) . . . . . . . . . . 23 [2.3.8 Variants](#page-23-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24 [2.3.9 Modes](#page-23-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24 [2.3.10 Connections between PortInterfaces](#page-24-0) . . . . . . . . . . . . . . 25
+
+[Components](#page-13-2) . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+[poses](#page-14-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+[1.1 Scope of this document](#page-7-1) . . . . . . . . . . . . . . . . . . . . . . . . . . 8 [1.2 Document Conventions](#page-8-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 [1.3 Guidelines](#page-9-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10 [1.4 Requirements Tracing](#page-10-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+**Table of Contents**
+
+4 of 51
+
+[2.3.11 Conditional existence of Prototypes due to variant handling](#page-26-0) . 27 [2.3.12 Configurable size of Arrays](#page-27-0) . . . . . . . . . . . . . . . . . . . 28
+
+[2.3.14 Conditional existence of RunnableEntitys](#page-27-2) . . . . . . . . . . . 28 [2.3.15 Conditional existence of RTEEvents](#page-28-0) . . . . . . . . . . . . . . 29 [2.3.16 Conditional existence of InterRunnableVariables](#page-28-1) . . . . . . . 29 [2.3.17 Conditional accessibility for measurement](#page-28-2) . . . . . . . . . . . 29 [2.3.18 Conditional existence of parameter prototypes](#page-29-0) . . . . . . . . 30 [2.3.19 Support of conditional ports for SW-C](#page-29-1) . . . . . . . . . . . . . 30 [2.3.20 Support of Interfaces with different resolutions](#page-30-0) . . . . . . . . 31 [2.3.21 Fixed data exchange](#page-31-0) . . . . . . . . . . . . . . . . . . . . . . 32 [2.3.22 M2 support for definition of calibration datasets](#page-31-1) . . . . . . . . 32 [2.3.23 Support of SAE J1939 Protocol Features](#page-32-0) . . . . . . . . . . . 33
+
+[adjustable by an System Constant Definition](#page-27-1) . . . . . . . . . 28
+
+[number of elements within the maximum size](#page-33-0) . . . . . . . . . 34
+
+[number of elements](#page-33-1) . . . . . . . . . . . . . . . . . . . . . . . 34
+
+[sources of an SWC](#page-33-2) . . . . . . . . . . . . . . . . . . . . . . . 34
+
+[Concept](#page-34-0) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+
+[data type](#page-35-2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+
+[Properties](#page-38-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+[2.3.13 Attributes swMinAxisPoints and swMaxAxisPoints shall be](#page-27-1)
+
+[2.3.24 Need data type and access support for arrays of variable](#page-33-0)
+
+[2.3.25 Need data type and access support for byte arrays of variable](#page-33-1)
+
+[2.3.26 Ability to publish/specify the diagnostic capabilities and its re-](#page-33-2)
+
+[2.3.27 Add support for Vehicle and Application Mode Management](#page-34-0)
+
+[2.3.30 Need to add application data type on top of implementation](#page-35-2)
+
+[2.3.35 Allow Port Specific Configuration of Data Transformation](#page-38-1)
+
+[3 Change History](#page-45-0) 46
+
+— AUTOSAR CONFIDENTIAL —
+
+5 of 51
+
+[3.1 Change History for AUTOSAR 4.0.1 against 3.1.5](#page-45-1) . . . . . . . . . . . . 46
+
+[2.3.28 Add support for Portgroups](#page-35-0) . . . . . . . . . . . . . . . . . . . 36 [2.3.29 Integrity and Scaling at Ports](#page-35-1) . . . . . . . . . . . . . . . . . . 36
+
+[2.3.31 Application data type](#page-36-0) . . . . . . . . . . . . . . . . . . . . . . 37 [2.3.32 Implementation data type](#page-36-1) . . . . . . . . . . . . . . . . . . . . 37 [2.3.33 Data Types for Primitive Data Mapping](#page-37-0) . . . . . . . . . . . . 38 [2.3.34 Allow Communication Attributes on Compositions](#page-38-0) . . . . . . 39
+
+[2.3.36 Error notification of data transformation](#page-39-0) . . . . . . . . . . . . 40 [2.3.37 Enhancing the Non-Volatile \(NV\) memory interface](#page-39-1) . . . . . . 40 [2.3.38 Documentation of M1 artifacts](#page-39-2) . . . . . . . . . . . . . . . . . 40 [2.3.39 Support end-to-end communication protection](#page-40-0) . . . . . . . . 41 [2.3.40 Partial Networking](#page-40-1) . . . . . . . . . . . . . . . . . . . . . . . . 41 [2.3.41 Bidirectional communication](#page-41-0) . . . . . . . . . . . . . . . . . . 42 [2.3.42 Initialization of Data](#page-41-1) . . . . . . . . . . . . . . . . . . . . . . . 42 [2.3.43 Instance specific timing](#page-42-0) . . . . . . . . . . . . . . . . . . . . . 43 [2.3.44 Rapid Prototyping support](#page-42-1) . . . . . . . . . . . . . . . . . . . 43 [2.3.45 Initialization of Runnables](#page-44-0) . . . . . . . . . . . . . . . . . . . . 45 [2.3.46 Diagnostics over IP](#page-44-1) . . . . . . . . . . . . . . . . . . . . . . . 45
+
+[3.1.1 Added Specification Items](#page-45-2) . . . . . . . . . . . . . . . . . . . 46 [3.1.2 Changed Specification Items](#page-46-0) . . . . . . . . . . . . . . . . . . 47 [3.1.3 Deleted Specification Items](#page-46-1) . . . . . . . . . . . . . . . . . . . 47 [3.2 Change History for AUTOSAR 4.0.2 against 4.0.1](#page-47-0) . . . . . . . . . . . . 48 [3.2.1 Added Specification Items](#page-47-1) . . . . . . . . . . . . . . . . . . . 48 [3.2.2 Changed Specification Items](#page-47-2) . . . . . . . . . . . . . . . . . . 48 [3.2.3 Deleted Specification Items](#page-47-3) . . . . . . . . . . . . . . . . . . . 48 [3.3 Change History for AUTOSAR 4.0.3 against 4.0.2](#page-47-4) . . . . . . . . . . . . 48 [3.3.1 Added Specification Items](#page-47-5) . . . . . . . . . . . . . . . . . . . 48 [3.3.2 Changed Specification Items](#page-47-6) . . . . . . . . . . . . . . . . . . 48 [3.3.3 Deleted Specification Items](#page-47-7) . . . . . . . . . . . . . . . . . . . 48 [3.4 Change History for AUTOSAR 4.1.1 against 4.0.3](#page-47-8) . . . . . . . . . . . . 48 [3.4.1 Added Specification Items](#page-47-9) . . . . . . . . . . . . . . . . . . . 48 [3.4.2 Changed Specification Items](#page-48-0) . . . . . . . . . . . . . . . . . . 49 [3.4.3 Deleted Specification Items](#page-48-1) . . . . . . . . . . . . . . . . . . . 49 [3.5 Change History for AUTOSAR 4.1.2 against 4.1.1](#page-49-0) . . . . . . . . . . . . 50 [3.5.1 Added Specification Items](#page-49-1) . . . . . . . . . . . . . . . . . . . 50 [3.5.2 Changed Specification Items](#page-49-2) . . . . . . . . . . . . . . . . . . 50 [3.5.3 Deleted Specification Items](#page-49-3) . . . . . . . . . . . . . . . . . . . 50 [3.6 Change History for AUTOSAR 4.2.1 against 4.1.2](#page-49-4) . . . . . . . . . . . . 50 [3.6.1 Added Specification Items](#page-49-5) . . . . . . . . . . . . . . . . . . . 50 [3.6.2 Changed Specification Items](#page-49-6) . . . . . . . . . . . . . . . . . . 50 [3.6.3 Deleted Specification Items](#page-49-7) . . . . . . . . . . . . . . . . . . . 50 [3.7 Change History for AUTOSAR 4.2.2 against 4.2.1](#page-49-8) . . . . . . . . . . . . 50 [3.8 Change History for AUTOSAR 4.3.0 against 4.2.2](#page-50-0) . . . . . . . . . . . . 51 [3.8.1 Added Specification Items](#page-50-1) . . . . . . . . . . . . . . . . . . . 51 [3.8.2 Changed Specification Items](#page-50-2) . . . . . . . . . . . . . . . . . . 51 [3.8.3 Deleted Specification Items](#page-50-3) . . . . . . . . . . . . . . . . . . . 51 [3.9 Change History for AUTOSAR 4.3.1 against 4.3.0](#page-50-4) . . . . . . . . . . . . 51 [3.9.1 Added Specification Items](#page-50-5) . . . . . . . . . . . . . . . . . . . 51 [3.9.2 Changed Specification Items](#page-50-6) . . . . . . . . . . . . . . . . . . 51 [3.9.3 Deleted Specification Items](#page-50-7) . . . . . . . . . . . . . . . . . . . 51
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+6 of 51
+
+**Bibliography**
+
+<span id="page-6-0"></span>[1] Software Component Template
+
+<span id="page-6-1"></span>[2] Standardization Template
+
+AUTOSAR\_RS\_Main
+
+AUTOSAR\_RS\_Features
+
+<span id="page-6-2"></span>[3] Main Requirements
+
+<span id="page-6-4"></span>[5] Feature Definition
+
+7 of 51
+
+AUTOSAR\_TPS\_SoftwareComponentTemplate
+
+<span id="page-6-5"></span>[6] Specification of SW-C End-to-End Communication Protection Library
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+AUTOSAR\_TPS\_StandardizationTemplate
+
+<span id="page-6-3"></span>[4] Requirements on AUTOSAR Features
+
+AUTOSAR\_FeatureDefinition.pdf
+
+AUTOSAR\_SWS\_E2ELibrary
+
+This document collects the requirements on the Software Component Template
+
+The requirements collected in this document will be satisfied by the Software Component Template specification [\[1\]](#page-6-0). That document implements most of the require-
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+<span id="page-7-0"></span>**1 Introduction**
+
+(SWC-T).
+
+8 of 51
+
+ments stated here.
+
+<span id="page-7-1"></span>**1.1 Scope of this document**
+
+The representation of requirements in AUTOSAR documents follows the table specified in [TPS\_STDT\_00078], see Standardization Template, chapter Support for Traceability
+
+The verbal forms for the expression of obligation specified in [TPS\_STDT\_00053] shall be used to indicate requirements, see Standardization Template, chapter Support for
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+<span id="page-8-0"></span>**1.2 Document Conventions**
+
+([\[2\]](#page-6-1)).
+
+9 of 51
+
+Traceability ([\[2\]](#page-6-1)).
+
+Existing specifications shall be referenced (in form of a single requirement). Differences to these specifications are specified as additional requirements. All Require-
+
+Requirements shall not be repeated within one requirement or in other require-
+
+All requirements shall allow one possibility of interpretation only. Used technical
+
+Each Requirement shall only contain one requirement. A Requirement is atomic
+
+<span id="page-9-0"></span>**1.3 Guidelines**
+
+• Redundancy
+
+ments.
+
+• Clearness
+
+• Atomicity
+
+• Testability
+
+• Traceability
+
+10 of 51
+
+ments shall have the following properties:
+
+terms that are not in the glossary must be defined.
+
+Requirements shall be testable by analysis, review or test.
+
+The source and status of a requirement shall be visible at all times.
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+if it cannot be split up in further requirements.
+
+The following table references the requirements specified in [\[3\]](#page-6-2) and [\[4\]](#page-6-3) and links to
+
+<span id="page-10-9"></span><span id="page-10-6"></span><span id="page-10-1"></span>**[Main141]** No description [\[RS\\_SWCT\\_00090\]](#page-12-1) **[Main240]** No description [\[RS\\_SWCT\\_00150\]](#page-13-3) **[Main50]** No description [\[RS\\_SWCT\\_00010\]](#page-11-4) **[Main70]** No description [\[RS\\_SWCT\\_00030\]](#page-11-5)
+
+**Requirement Description Satisfied by**
+
+<span id="page-10-16"></span><span id="page-10-3"></span>**[RS\_BRF\_01024]** AUTOSAR shall provide naming rules for public
+
+<span id="page-10-17"></span>**[RS\_BRF\_01028]** AUTOSAR shall provide naming conventions for symbols in its documentation
+
+<span id="page-10-18"></span>**[RS\_BRF\_01316]** AUTOSAR RTE shall support data transformation
+
+<span id="page-10-20"></span>**[RS\_BRF\_01393]** AUTOSAR RTE shall support a bypass selectable after generation of an ECU image
+
+<span id="page-10-21"></span>**[RS\_BRF\_01394]** AUTOSAR shall support a memory interface for RTE-managed buffer access
+
+<span id="page-10-22"></span>**[RS\_BRF\_01395]** AUTOSAR shall support synchronization points for
+
+<span id="page-10-2"></span>**[RS\_Main\_00060]** AUTOSAR shall provide a standardized software
+
+<span id="page-10-4"></span>**[RS\_Main\_00130]** AUTOSAR shall provide an abstraction from
+
+<span id="page-10-5"></span>**[RS\_Main\_00140]** AUTOSAR shall provide network independent
+
+<span id="page-10-8"></span>**[RS\_Main\_00180]** AUTOSAR shall provide mechanisms to protect
+
+<span id="page-10-11"></span>**[RS\_Main\_00260]** AUTOSAR shall provide diagnostics means during
+
+<span id="page-10-12"></span>**[RS\_Main\_00310]** AUTOSAR shall support hierarchical Application Software design methods
+
+<span id="page-10-13"></span>**[RS\_Main\_00320]** AUTOSAR shall provide formats to specify system
+
+interfaces of the entire system.
+
+<span id="page-10-7"></span>**[RS\_Main\_00160]** AUTOSAR shall provide means to describe
+
+<span id="page-10-10"></span>**[RS\_Main\_00250]** AUTOSAR methodology shall provide a
+
+development
+
+11 of 51
+
+<span id="page-10-14"></span>**[RS\_Main\_00330]** AUTOSAR shall support the principle of information hiding
+
+<span id="page-10-19"></span>**[RS\_BRF\_01392]** AUTOSAR RTE shall support a bypass implementation
+
+buffer access
+
+hardware
+
+process
+
+transparent to the Software Components
+
+interface for communication between Applications
+
+communication mechanisms for applications
+
+intellectual property in a shared development
+
+predefinition of typical roles and activities.
+
+runtime, for production and services purposes
+
+<span id="page-10-15"></span>**[RS\_Main\_00360]** AUTOSAR shall support variant management [\[RS\\_SWCT\\_00220\]](#page-15-5)
+
+**Table 1.1: Requirements tracing**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+symbols
+
+<span id="page-10-0"></span>**1.4 Requirements Tracing**
+
+the fulfillments of these.
+
+AUTOSAR CP Release 4.3.1
+
+[\[RS\\_SWCT\\_00230\]](#page-15-3)
+
+[\[RS\\_SWCT\\_00230\]](#page-15-3)
+
+[\[RS\\_SWCT\\_03221\]](#page-38-2) [\[RS\\_SWCT\\_03222\]](#page-39-3)
+
+[\[RS\\_SWCT\\_03281\]](#page-43-0) [\[RS\\_SWCT\\_03282\]](#page-43-1)
+
+[\[RS\\_SWCT\\_03281\]](#page-43-0)
+
+[\[RS\\_SWCT\\_03281\]](#page-43-0)
+
+[\[RS\\_SWCT\\_03282\]](#page-43-1)
+
+[\[RS\\_SWCT\\_00020\]](#page-11-6)
+
+[\[RS\\_SWCT\\_00070\]](#page-12-2)
+
+[\[RS\\_SWCT\\_00080\]](#page-12-3)
+
+[\[RS\\_SWCT\\_00110\]](#page-13-4)
+
+[\[RS\\_SWCT\\_00120\]](#page-13-5)
+
+[\[RS\\_SWCT\\_00160\]](#page-14-4)
+
+[\[RS\\_SWCT\\_00170\]](#page-14-5)
+
+[\[RS\\_SWCT\\_00190\]](#page-14-6)
+
+[\[RS\\_SWCT\\_00200\]](#page-14-7)
+
+[\[RS\\_SWCT\\_00210\]](#page-15-4)
+
+This chapter describes all requirements driving the work to define the Software Component Template specification [\[1\]](#page-6-0). The requirements trace back to Main Re-
+
+This section re-defines requirements from relevant requirements defined in Main Re-
+
+<span id="page-11-4"></span>**[RS\_SWCT\_00010] AUTOSAR shall support inter- and intra-ECU-communication**
+
+<span id="page-11-6"></span>**[RS\_SWCT\_00020] AUTOSAR shall provide open and standardized software in-**
+
+<span id="page-11-3"></span>**2.1.2 Interfaces to application software and basic software modules**
+
+<span id="page-11-5"></span>**[RS\_SWCT\_00030] AUTOSAR shall provide complete interfaces to application**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+<span id="page-11-0"></span>**2 Requirements**
+
+quirements [\[3\]](#page-6-2).
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00060\)](#page-10-2)*
+
+*Type:* valid
+
+12 of 51
+
+*Supporting*
+
+*Supporting*
+
+c*[\(Main50\)](#page-10-1)*
+
+quirements [\[3\]](#page-6-2) and AUTOSAR Features [\[4\]](#page-6-3).
+
+<span id="page-11-2"></span>**2.1.1 Support of ECU-communication**
+
+*Use Case:* See requirement [Main50].
+
+*Description:* See requirement [RS\_Main\_00050]. *Rationale:* See requirement [RS\_Main\_00050].
+
+**terfaces for intra-ECU and inter-ECU communication** d
+
+*Description:* See requirement [\[RS\\_Main\\_00060\]](#page-10-2). *Rationale:* See requirement [\[RS\\_Main\\_00060\]](#page-10-2). *Use Case:* See requirement [\[RS\\_Main\\_00060\]](#page-10-2).
+
+**software and basic software modules** d
+
+*Description:* See requirement [Main70].
+
+**mechanisms with high reliability** d
+
+<span id="page-11-1"></span>**2.1 Category: AUTOSAR Main Requirements**
+
+*Rationale:* See requirement [Main70] *Use Case:* See requirement [Main70].
+
+*Description:* See requirement [\[RS\\_Main\\_00130\]](#page-10-4).
+
+*Rationale:* See requirement [\[RS\\_Main\\_00130\]](#page-10-4). *Use Case:* See requirement [\[RS\\_Main\\_00130\]](#page-10-4).
+
+**ware from in-vehicle communication technologies** d
+
+*Description:* See requirement [\[RS\\_Main\\_00140\]](#page-10-5). *Rationale:* See requirement [\[RS\\_Main\\_00140\]](#page-10-5). *Use Case:* See requirement [\[RS\\_Main\\_00140\]](#page-10-5).
+
+*Description:* See requirement [RS\_Main\_00141]. *Rationale:* See requirement [RS\_Main\_00141]. *Use Case:* See requirement [RS\_Main\_00141].
+
+<span id="page-12-0"></span>**2.1.3 Abstraction and Independence of the application software**
+
+<span id="page-12-2"></span>**[RS\_SWCT\_00070] AUTOSAR shall provide an abstraction of the application**
+
+<span id="page-12-3"></span>**[RS\_SWCT\_00080] AUTOSAR shall provide an independence of application soft-**
+
+<span id="page-12-1"></span>**[RS\_SWCT\_00090] AUTOSAR should provide an independence of application**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Dependencies:* –
+
+*Material:* –
+
+**software from hardware** d
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00130\)](#page-10-4)*
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00140\)](#page-10-5)*
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+*Supporting*
+
+c*[\(Main141\)](#page-10-6)*
+
+13 of 51
+
+**software from operating systems** d
+
+*Supporting*
+
+*Supporting*
+
+*Supporting*
+
+c*[\(Main70\)](#page-10-3)*
+
+<span id="page-13-4"></span>**[RS\_SWCT\_00110] AUTOSAR shall provide a functional interface view of the en-**
+
+<span id="page-13-5"></span>**[RS\_SWCT\_00120] AUTOSAR shall provide protection/unlock mechanisms for**
+
+<span id="page-13-0"></span>**2.1.4 Functional interface view**
+
+*Description:* See requirement [\[RS\\_Main\\_00160\]](#page-10-7). *Rationale:* See requirement [\[RS\\_Main\\_00160\]](#page-10-7). *Use Case:* See requirement [\[RS\\_Main\\_00160\]](#page-10-7).
+
+<span id="page-13-1"></span>**2.1.5 Protection/unlock mechanisms for software**
+
+*Description:* See requirement [\[RS\\_Main\\_00180\]](#page-10-8). *Rationale:* See requirement [\[RS\\_Main\\_00180\]](#page-10-8). *Use Case:* See requirement [\[RS\\_Main\\_00180\]](#page-10-8).
+
+**software through appropriate services in the infrastructure** d
+
+<span id="page-13-2"></span>**2.1.6 Protection of SW-Components from malicious SW-Components**
+
+<span id="page-13-3"></span>**[RS\_SWCT\_00150] AUTOSAR shall provide means to protect SW-Components**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+**tire system** d
+
+*Supporting*
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00160\)](#page-10-7)*
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00180\)](#page-10-8)*
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+*Supporting*
+
+c*[\(Main240\)](#page-10-9)*
+
+14 of 51
+
+**from malicious SW-Components** d
+
+*Description:* See requirement [RS\_Main\_00240]. *Rationale:* See requirement [RS\_Main\_00240]. *Use Case:* See requirement [RS\_Main\_00240].
+
+*Supporting*
+
+<span id="page-14-4"></span>**[RS\_SWCT\_00160] AUTOSAR shall provide means to achieve compositionality** d
+
+<span id="page-14-1"></span>**2.1.8 Diagnostics during runtime, for production and services purposes**
+
+<span id="page-14-6"></span>**[RS\_SWCT\_00190] AUTOSAR shall support hierarchical design methods** d
+
+<span id="page-14-7"></span>**[RS\_SWCT\_00200] Definitions of relations between SW components are exhaus-**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+<span id="page-14-5"></span>**[RS\_SWCT\_00170] AUTOSAR shall provide diagnostics means during runtime,**
+
+<span id="page-14-0"></span>**2.1.7 Compositionality**
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00250\)](#page-10-10)*
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00260\)](#page-10-11)*
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00310\)](#page-10-12)*
+
+**tive and formal** d
+
+15 of 51
+
+*Supporting*
+
+*Supporting*
+
+*Supporting*
+
+*Description:* See requirement [\[RS\\_Main\\_00250\]](#page-10-10). *Rationale:* See requirement [\[RS\\_Main\\_00250\]](#page-10-10). *Use Case:* See requirement [\[RS\\_Main\\_00250\]](#page-10-10).
+
+**for production and services purposes** d
+
+<span id="page-14-2"></span>**2.1.9 Hierarchical design methods**
+
+*Description:* See requirement [\[RS\\_Main\\_00260\]](#page-10-11). *Rationale:* See requirement [\[RS\\_Main\\_00260\]](#page-10-11). *Use Case:* See requirement [\[RS\\_Main\\_00260\]](#page-10-11).
+
+*Description:* See requirement [\[RS\\_Main\\_00310\]](#page-10-12). *Rationale:* See requirement [\[RS\\_Main\\_00310\]](#page-10-12). *Use Case:* See requirement [\[RS\\_Main\\_00310\]](#page-10-12).
+
+<span id="page-14-3"></span>**2.1.10 Relations between SW components**
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00320\)](#page-10-13)*
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00330\)](#page-10-14)*
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_Main\\_00360\)](#page-10-15)*
+
+<span id="page-15-2"></span>**2.1.13 Naming conventions**
+
+*Type:* valid
+
+16 of 51
+
+*Supporting*
+
+*Supporting*
+
+*Supporting*
+
+*Description:* See requirement [\[RS\\_Main\\_00320\]](#page-10-13). *Rationale:* See requirement [\[RS\\_Main\\_00320\]](#page-10-13). *Use Case:* See requirement [\[RS\\_Main\\_00320\]](#page-10-13).
+
+<span id="page-15-0"></span>**2.1.11 Protection from illegal access**
+
+*Description:* See requirement [\[RS\\_Main\\_00330\]](#page-10-14). *Rationale:* See requirement [\[RS\\_Main\\_00330\]](#page-10-14). *Use Case:* See requirement [\[RS\\_Main\\_00330\]](#page-10-14).
+
+<span id="page-15-1"></span>**2.1.12 Management of vehicle diversity**
+
+*Description:* See requirement [\[RS\\_Main\\_00360\]](#page-10-15). *Rationale:* See requirement [\[RS\\_Main\\_00360\]](#page-10-15). *Use Case:* See requirement [\[RS\\_Main\\_00360\]](#page-10-15).
+
+**to define naming conventions for public symbols** d
+
+<span id="page-15-4"></span>**[RS\_SWCT\_00210] SW components are protected from illegal access** d
+
+<span id="page-15-5"></span>**[RS\_SWCT\_00220] Management of vehicle diversity is supported by AUTOSAR** d
+
+<span id="page-15-3"></span>**[RS\_SWCT\_00230] The Software Component Template shall provide the ability**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+The Software Component Template shall provide the ability to define naming conventions for public symbols. This especially includes requirement ids, module abbreviations, meta data and configuration symbols used in the
+
+Avoid ambiguities and name clashes inside the specification. Provide a consistent uniform presentation of meta data to the reader of the specification.
+
+Allow automatic processing of specification elements
+
+The Software Component Template does not define specific naming conventions. Such
+
+This section defines the requirements from use cases in chapter 3.2 in Feature Definition [\[5\]](#page-6-4). The referenced document is obsolete from release 4.0 of AUTOSAR,
+
+<span id="page-16-4"></span>**[RS\_SWCT\_02000] AUTOSAR shall support a top-down hierarchical design** d
+
+<span id="page-16-3"></span>**[RS\_SWCT\_02010] Interfaces of atomic software-components shall be sup-**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+naming conventions are actually defined in the AUTOSAR AISpecification [\[2\]](#page-6-1).
+
+<span id="page-16-0"></span>**2.2 Category: AUTOSAR Feature Definition Requirements**
+
+*Description:*
+
+*Rationale:*
+
+*Use Case:*
+
+*Supporting*
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_BRF\\_01024,](#page-10-16) [RS\\_BRF\\_01028\)](#page-10-17)*
+
+but it exists in previous releases.
+
+*Type:* valid
+
+*Material:* –
+
+*Type:* valid
+
+*Supporting*
+
+c*()*
+
+**ported** d
+
+17 of 51
+
+<span id="page-16-1"></span>**2.2.1 Top-down hierarchical design**
+
+*Dependencies:* [\[RS\\_SWCT\\_00190\]](#page-14-6)
+
+*Description:* See use case in [\[5\]](#page-6-4), chapter 3.2.1 *Rationale:* See use case in [\[5\]](#page-6-4), chapter 3.2.1 *Use Case:* See use case in [\[5\]](#page-6-4), chapter 3.2.1
+
+<span id="page-16-2"></span>**2.2.2 Interfaces of atomic software-components**
+
+*Description:* See use case in [\[5\]](#page-6-4), chapter 3.2.2 *Rationale:* See use case in [\[5\]](#page-6-4), chapter 3.2.2 *Use Case:* See use case in [\[5\]](#page-6-4), chapter 3.2.2
+
+document of a release
+
+*Dependencies:* [\[RS\\_SWCT\\_00020\]](#page-11-6)
+
+<span id="page-17-0"></span>**2.2.3 Bottom-up design of CompositionTypes**
+
+*Description:* See use case in [\[5\]](#page-6-4), chapter 3.2.3 *Rationale:* See use case in [\[5\]](#page-6-4), chapter 3.2.3 *Use Case:* See use case in [\[5\]](#page-6-4), chapter 3.2.3 *Dependencies:* [\[RS\\_SWCT\\_00160\]](#page-14-4), [\[RS\\_SWCT\\_00200\]](#page-14-7)
+
+<span id="page-17-1"></span>**2.2.4 Specification of Communications**
+
+<span id="page-17-2"></span>**2.2.5 Interaction with basic software**
+
+*Dependencies:* [\[RS\\_SWCT\\_00030\]](#page-11-5)
+
+*Description:* See use case in [\[5\]](#page-6-4), chapter 3.2.9 *Rationale:* See use case in [\[5\]](#page-6-4), chapter 3.2.9 *Use Case:* See use case in [\[5\]](#page-6-4), chapter 3.2.9
+
+*Description:* See use case in [\[5\]](#page-6-4), chapter 3.2.5 *Rationale:* See use case in [\[5\]](#page-6-4), chapter 3.2.5 *Use Case:* See use case in [\[5\]](#page-6-4), chapter 3.2.5 *Dependencies:* [\[RS\\_SWCT\\_00010\]](#page-11-4), [\[RS\\_SWCT\\_00020\]](#page-11-6)
+
+<span id="page-17-3"></span>**[RS\_SWCT\_02020] Bottom-up design of CompositionTypes shall be supported** d
+
+<span id="page-17-5"></span>**[RS\_SWCT\_02030] Specification of Communications shall be supported** d
+
+<span id="page-17-4"></span>**[RS\_SWCT\_02060] Interaction with basic software shall be considered** d
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Supporting*
+
+*Supporting*
+
+*Supporting*
+
+*Supporting*
+
+18 of 51
+
+c*()*
+
+c*()*
+
+c*()*
+
+*Material:* –
+
+*Type:* valid
+
+*Material:* –
+
+*Type:* valid
+
+*Material:* –
+
+*Type:* valid
+
+*Material:* –
+
+<span id="page-18-3"></span>**[RS\_SWCT\_02080] Designing a Sensor Actuator Component shall be supported**
+
+<span id="page-18-1"></span>**2.2.7 Data-consistency for communication among RunnableEntities**
+
+<span id="page-18-5"></span>**[RS\_SWCT\_02100] Definition of physical units shall be supported** d
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+<span id="page-18-4"></span>**[RS\_SWCT\_02090] Data-consistency for communication among RunnableEnti-**
+
+c*()*
+
+d
+
+c*()*
+
+<span id="page-18-0"></span>**2.2.6 Sensor Actuator Components**
+
+*Description:* See use case in [\[5\]](#page-6-4), chapter 3.2.14 *Rationale:* See use case in [\[5\]](#page-6-4), chapter 3.2.14 *Use Case:* See use case in [\[5\]](#page-6-4), chapter 3.2.14
+
+*Description:* See use case in [\[5\]](#page-6-4), chapter 3.2.20 *Rationale:* See use case in [\[5\]](#page-6-4), chapter 3.2.20 *Use Case:* See use case in [\[5\]](#page-6-4), chapter 3.2.20
+
+*Description:* See use case in [\[5\]](#page-6-4), chapter 3.2.21 *Rationale:* See use case in [\[5\]](#page-6-4), chapter 3.2.21 *Use Case:* See use case in [\[5\]](#page-6-4), chapter 3.2.21
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+**ties shall be supported** d
+
+*Dependencies:* [\[RS\\_SWCT\\_00010\]](#page-11-4)
+
+*Type:* valid
+
+*Material:* –
+
+<span id="page-18-2"></span>**2.2.8 Physical units**
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+*Supporting*
+
+c*()*
+
+19 of 51
+
+*Supporting*
+
+c*()*
+
+*Supporting*
+
+<span id="page-19-0"></span>**2.2.9 Comments**
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+<span id="page-19-2"></span>**2.3.1 Compositions**
+
+*Type:* valid
+
+*Rationale:* –
+
+*Material:* –
+
+<span id="page-19-3"></span>**2.3.2 Interfaces**
+
+*Description:*
+
+*Use Case:*
+
+20 of 51
+
+*Type:* valid
+
+*Rationale:* –
+
+it.)
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+Methodology and Configuration etc.
+
+*Supporting*
+
+c*()*
+
+<span id="page-19-4"></span>**[RS\_SWCT\_02110] Definition of comments shall be supported** d
+
+<span id="page-19-1"></span>**2.3 Category: Software Component Template Requirements**
+
+This section defines requirements from various AUTOSAR Work Packages, e.g. WP
+
+**[RS\_SWCT\_03000] The SW-Component template shall support compositions** d
+
+SW-Component(s) as a component, which may also be aggregated.
+
+The SW-Component template must allow specifying interfaces independently from the SW Components. (A definition might exist even if no component uses
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Description:* The SW-Component template must allow the aggregation of existing
+
+**[RS\_SWCT\_03010] The SW-Component template shall support interfaces** d
+
+— AUTOSAR CONFIDENTIAL —
+
+*Dependencies:* [\[RS\\_SWCT\\_02010\]](#page-16-3), [\[RS\\_SWCT\\_00010\]](#page-11-4), [\[RS\\_SWCT\\_00020\]](#page-11-6)
+
+*Dependencies:* [\[RS\\_SWCT\\_02020\]](#page-17-3), [\[RS\\_SWCT\\_00160\]](#page-14-4)
+
+*Description:* See use case in [\[5\]](#page-6-4), chapter 3.2.22 *Rationale:* See use case in [\[5\]](#page-6-4), chapter 3.2.22 *Use Case:* See use case in [\[5\]](#page-6-4), chapter 3.2.22
+
+**[RS\_SWCT\_03040] The SW-Component template shall support description of the**
+
+*Description:* The SW-Component Template must allow linking of the SW-Component to a
+
+<span id="page-20-2"></span>**[RS\_SWCT\_03045] The SW-Component template shall allow enabling of RTE-**
+
+<span id="page-20-3"></span>**[RS\_SWCT\_03046] The SW-Component template shall support instance specific**
+
+— AUTOSAR CONFIDENTIAL —
+
+The Software Component Template shall provide means to request, that the RTE activates the feature to pass the activating RTE-Event to the called Runnable Entity. The request shall be available per Runnable Entity.
+
+In case the RTE-Api is not required by the Runnable Entity code it shall not be
+
+A Runnable Entity is defined to be activated by a "TimingEvent" as well as by a "DataReceivedEvent". During the execution of the Runnable Entity the code needs to distinguish which activation source actually triggered the execution.
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+available and the generated RTE shall not keep track of the activating
+
+"...components are in theory exchangeable as long as they implement the same logic and provide the same public communication..." Thus the functionality / logic of a SW-Component should be describable..
+
+formal description of its behavior.
+
+**Feature to get the activating RTE-Event of Runnable Entity** d
+
+RTE-Events for this Runnable Entity.
+
+*Use Case:* Exchange / compatibility of SW-components
+
+*Supporting*
+
+c*()*
+
+*Material:* –
+
+<span id="page-20-0"></span>**2.3.3 Behavior**
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+<span id="page-20-1"></span>**2.3.4 RTE Events**
+
+*Type:* valid
+
+*Description:*
+
+*Rationale:*
+
+*Use Case:*
+
+*Supporting*
+
+**RTE-Events** d
+
+c*()*
+
+21 of 51
+
+*Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+**behavior** d
+
+*Rationale:*
+
+*Supporting*
+
+c*()*
+
+*Description:* The Software Component Template shall provide means to describe instance
+
+**[RS\_SWCT\_03050] The SW-Component template shall support the definition of**
+
+multiple SW-Component(s) on one ECU or networked ECUs.
+
+<span id="page-21-2"></span>**[RS\_SWCT\_03055] The SW-Component template shall support optional configu-**
+
+The software component configuration shall support specifying optional configuration information for each implemented RunnableEntitiy to describe • which ExclusiveAreas are used in a nested way by the entity and
+
+The additional configuration information can be checked by a tool at
+
+— AUTOSAR CONFIDENTIAL —
+
+• which other RunnableEntities are invoced from within an ExclusiveArea
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+configuration time. The goal is to prevent deadlocks by providing warnings to the implementer in case of possible conflicts when resources are shared
+
+*Rationale:* The information needs to be sufficient to enable/support scheduling of
+
+Reuse of components in different cycles, i.e. the execution of a timing event is determined by the time base of the controller individually for each instance of a
+
+The SW-Component Template must contain enough information, as far as the component can provide, for generating the runtime environment and integrating
+
+specific RTE-Events.
+
+software component.
+
+components
+
+**ration of ExclusiveArea usage within RunnableEntities** d
+
+or nested ExclusiveArea.
+
+between different RunnableEntities.
+
+*Dependencies:* [\[RS\\_SWCT\\_00090\]](#page-12-1)
+
+*Rationale:* s. Use Case
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Dependencies:* –
+
+*Material:* –
+
+<span id="page-21-0"></span>**2.3.5 Schedulability**
+
+*Type:* valid
+
+**schedulability** d
+
+*Description:*
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Material:* –
+
+<span id="page-21-1"></span>**2.3.6 Runnable Entities**
+
+*Type:* valid
+
+*Description:*
+
+*Rationale:*
+
+22 of 51
+
+*Use Case:* – *Dependencies:* –
+
+<span id="page-22-1"></span>**[RS\_SWCT\_03065] The SW-Component template shall support the definition of**
+
+This can conceptually be condensed to two basic use cases:
+
+**[RS\_SWCT\_03090] The SW-Component template shall support the definition of**
+
+• enumerating the sensors / actuators that can be used
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+• referencing external descriptions of sensors / actuators for a
+
+The SW-Component Template must allow:
+
+SW-Component
+
+• listing the required sensors / actuators
+
+*Rationale:* Ensure correct environmental behavior for Software Components.
+
+DataPrototypes
+
+The AUTOSAR Software Component Template shall support the exchange of supporting information to configure the implicit communication behavior of the RTE according the requirements of the Software Components. The information can be defined first time at the design of a Atomic Software Component but can be added as well if compositions are created. For example, stable data are typically expected for RunnableEntitys of several Atomic Software
+
+• stable data during the execution of a group of Runnable Entities
+
+• coherent data consumption and propagation for a group of
+
+*Supporting*
+
+*Description:*
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+*Rationale:* – *Use Case:* – *Dependencies:* –
+
+*Material:* –
+
+*Description:*
+
+*Supporting*
+
+c*()*
+
+23 of 51
+
+c*()*
+
+*Material:* –
+
+*Type:* valid
+
+**implicit communication behavior** d
+
+Components.
+
+<span id="page-22-0"></span>**2.3.7 Needed and usable sensors and actuators**
+
+**needed and usable sensors and actuators** d
+
+<span id="page-23-2"></span>**[RS\_SWCT\_03100] The SW-Component template shall support variant handling**
+
+*Description:* The SW-Component template must allow specifying the different variants of a
+
+SW-Component e.g. SW Configuration.
+
+**[RS\_SWCT\_03110] The SW-Component template shall support modes** d
+
+The SW-Component template must provide some simple means to define modes. The name of the mode is the most important attribute that has to be
+
+<span id="page-23-3"></span>**[RS\_SWCT\_03115] The SW-Component template shall support mapping of mode**
+
+— AUTOSAR CONFIDENTIAL —
+
+A receiving Software Component has to be connected to a Mode Manager providing a ModeDeclarationGroup with different ModeDeclarations than the
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Description:* The Software Component Template shall support the mapping of Mode
+
+The assumption from the SW-Component point of view is that State Managers are using a Standardized AUTOSAR Interface to influence the SW-Component and also provide an interface to get requests and confirmations from the
+
+<span id="page-23-0"></span>**2.3.8 Variants**
+
+*Type:* valid
+
+*Rationale:* – *Use Case:* – *Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+*Use Case:* – *Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+*Rationale:* s. Use Case
+
+provided
+
+SW-Component.
+
+Declarations.
+
+user.
+
+*Supporting*
+
+<span id="page-23-1"></span>**2.3.9 Modes**
+
+*Description:*
+
+*Rationale:*
+
+*Supporting*
+
+**declarations** d
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+24 of 51
+
+c*()*
+
+d
+
+c*()*
+
+**[RS\_SWCT\_03120] The SW-Component template shall support dependency on**
+
+<span id="page-24-2"></span>**[RS\_SWCT\_03202] The SW-Component template shall support enabling SWCs**
+
+*Use Case:* Use cases which require a control of the basic software and runnable execution
+
+<span id="page-24-3"></span>**[RS\_SWCT\_03203] The SW-Component template shall support propagation of**
+
+*Description:* A mode can affect SWCs located on several ECUs. Therefore by configuration the mode information must be propagated to several ECUs.
+
+*Use Case:* All use cases which require controlling the basic software and runnable control.
+
+<span id="page-24-1"></span>**[RS\_SWCT\_03130] The SW-Component template shall support connections be-**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Rationale:* See "Vehicle and Application Mode Management Concept".
+
+*Rationale:* See "Vehicle and Application Mode Management Concept".
+
+depending on mode information.
+
+SW-Component must provide a matrix where the runnable entities and ports are enabled or disabled depending on the modes coming from the State
+
+A SW-Component can change its active interface due to the different modes provided by the State Managers. There could be a different communication behavior in the diagnostic mode than in the normal operational mode.
+
+If configured, on each ECU one or several ECUs SWCs can request a mode. The mode request is propagated to a specific functionality, which is responsible
+
+to control the affected BSW according to the mode requests received.
+
+**modes** d
+
+*Description:*
+
+*Rationale:*
+
+*Supporting*
+
+*Description:*
+
+*Supporting*
+
+*Supporting*
+
+c*()*
+
+c*()*
+
+25 of 51
+
+*Material:* –
+
+**mode information** d
+
+*Material:* –
+
+**tween PortInterfaces** d
+
+*Type:* valid
+
+c*()*
+
+*Type:* valid
+
+*Use Case:* – *Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+**to request dedicated modes** d
+
+*Dependencies:* [\[RS\\_SWCT\\_03200\]](#page-34-1)
+
+*Dependencies:* [\[RS\\_SWCT\\_03200\]](#page-34-1)
+
+<span id="page-24-0"></span>**2.3.10 Connections between PortInterfaces**
+
+Managers.
+
+The Software Component Template shall support means to define connections
+
+between compatible PortInterfaces irrespective from the names of the
+
+<span id="page-25-0"></span>**[RS\_SWCT\_03135] The SW-Component template shall support record type sub-**
+
+subset of the elements contained in the provide port.
+
+<span id="page-25-1"></span>**[RS\_SWCT\_03136] The SW-Component template shall support record type sub-**
+
+— AUTOSAR CONFIDENTIAL —
+
+subset of the provided data.
+
+specific receiver.
+
+by primitive types.
+
+*Rationale:* see [\[RS\\_SWCT\\_03135\]](#page-25-0) *Use Case:* see [\[RS\\_SWCT\\_03135\]](#page-25-0)
+
+Support work-share in large inter-company development groups. (Short) Names are not necessarily coordinated defined in distributed development. But Short Names are relevant for SWC implementation and shouldn't be change
+
+The Software Component Template shall support that ports are connected which are typed by different interfaces and where elements of the provide port are typed by composite data types, which composite elements are mapped to elements of the require port. Hereby the require port might contain only a
+
+Since the handling of data in a consistent manner requires using a record type, it shall be allowed at the receiver of a RecordType to only receive a subset of the sent record data elements. Since different receivers do require a different
+
+4 wheel speed signals and the movement direction signal are provided in one record. If a receiver is only interested in the movement direction information all of the other information from this record does not have to be considered at this
+
+The Software Component Template shall support that ports are connected which are typed by different interfaces and where elements of the provide port are typed by composite data types, while elements of the require port are typed
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Type:* valid
+
+*Dependencies:* [\[RS\\_SWCT\\_00200\]](#page-14-7)
+
+PortInterface Elements.
+
+just for the need of defining a connection.
+
+*Description:*
+
+*Rationale:*
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+**setting** d
+
+*Description:*
+
+*Rationale:*
+
+*Use Case:*
+
+*Supporting*
+
+*Description:*
+
+*Supporting*
+
+c*()*
+
+26 of 51
+
+c*()*
+
+*Dependencies:* –
+
+*Material:* –
+
+**setting with primitive types** d
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+*Material:* –
+
+*Type:* valid
+
+<span id="page-26-0"></span>**2.3.11 Conditional existence of Prototypes due to variant handling**
+
+*Rationale:* Conditional data flow depended from system configuration.
+
+**tence of PortPrototypes** d
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+PortPrototypes.
+
+interfaces.
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+**existence of ComponentPrototypes** d
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+**existence of ConnectorPrototypes** d
+
+configurations.
+
+*Type:* valid
+
+*Use Case:*
+
+*Supporting*
+
+*Description:*
+
+*Use Case:*
+
+*Supporting*
+
+*Use Case:*
+
+*Supporting*
+
+*Material:* –
+
+*Type:* valid
+
+c*()*
+
+c*()*
+
+27 of 51
+
+*Material:* –
+
+*Type:* valid
+
+c*()*
+
+*Material:* –
+
+**types in an interface** d
+
+*Type:* valid
+
+<span id="page-26-1"></span>**[RS\_SWCT\_03140] The SW-Component template shall support conditional exis-**
+
+*Description:* The AUTOSAR Meta Model shall support the description of conditional existent
+
+<span id="page-26-2"></span>**[RS\_SWCT\_03141] The SW-Component template shall support the conditional existence of data element prototypes, operation prototypes, parameter proto-**
+
+*Rationale:* Conditional data, services and calibration characteristics differ between system
+
+<span id="page-26-3"></span>**[RS\_SWCT\_03142] The SW-Component template shall support the conditional**
+
+*Rationale:* Conditional use of ComponentPrototypes depended from system configuration.
+
+<span id="page-26-4"></span>**[RS\_SWCT\_03143] The SW-Component template shall support the conditional**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Description:* The SWCT shall support the description of conditional existence
+
+*Description:* The SWCT shall support the description of conditional existence
+
+*Rationale:* Conditional data flow depended from system configuration.
+
+ComponentPrototypes.
+
+ConnectorPrototypes.
+
+The SWCT shall support the description of conditional existence of data element prototypes, operation prototype and parameter prototypes in
+
+*Use Case:*
+
+*Supporting*
+
+**size of arrays** d
+
+*Supporting*
+
+c*()*
+
+*Material:* –
+
+*Type:* valid
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+28 of 51
+
+*Material:* –
+
+*Type:* valid
+
+c*()*
+
+*Material:* –
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+<span id="page-27-0"></span>**2.3.12 Configurable size of Arrays**
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+<span id="page-27-3"></span>**[RS\_SWCT\_03144] The SW-Component template shall support a configurable**
+
+<span id="page-27-1"></span>**2.3.13 Attributes swMinAxisPoints and swMaxAxisPoints shall be adjustable by**
+
+<span id="page-27-4"></span>**[RS\_SWCT\_03148] Attributes swMinAxisPoints and swMaxAxisPoints shall be**
+
+*Description:* The Attributes swMinAxisPoints and swMaxAxisPoints shall be adjustable by a
+
+*Rationale:* Adjustment of calibration axis to configurable number of cylinders or number of
+
+<span id="page-27-5"></span>**[RS\_SWCT\_03149] The SW-Component template shall support the conditional**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Rationale:* Smart adaptation of interfaces to the number of existing system parts. *Use Case:* Adjustment of interfaces to configurable number of cylinders or number of
+
+*Description:* The SWCT shall support configurable Size of Arrays. (maxNumberOfElements).
+
+cylinder banks.
+
+**an System Constant Definition**
+
+**adjustable by an System Constant Definition** d
+
+cylinder banks.
+
+<span id="page-27-2"></span>**2.3.14 Conditional existence of RunnableEntitys**
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+**existence of RunnableEntitys** d
+
+System Constant Definition.
+
+*Type:* valid
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Material:* –
+
+**existence of RTEEvents** d
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+**existence of InterRunnableVariables** d
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+**accessibility for measurement** d
+
+*Type:* valid
+
+*Material:* –
+
+*Type:* valid
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+29 of 51
+
+*Material:* –
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Description:* The SWCT shall support the description of conditional existence
+
+*Rationale:* Adaptation of algorithms depended from System Configuration
+
+<span id="page-28-3"></span>**[RS\_SWCT\_03150] The SW-Component template shall support the conditional**
+
+*Description:* The SWCT shall support the description of conditional existence of RTEEvent.
+
+<span id="page-28-4"></span>**[RS\_SWCT\_03151] The SW-Component template shall support the conditional**
+
+<span id="page-28-5"></span>**[RS\_SWCT\_03152] The SW-Component template shall support the conditional**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Rationale:* Adaptation of algorithms depended from System Configuration.
+
+*Description:* The SWCT shall support the description of conditional existent
+
+*Rationale:* Adaptation of algorithms depended from System Configuration.
+
+<span id="page-28-1"></span>**2.3.16 Conditional existence of InterRunnableVariables**
+
+InterRunnableVariables.
+
+<span id="page-28-2"></span>**2.3.17 Conditional accessibility for measurement**
+
+RunnableEntitys.
+
+<span id="page-28-0"></span>**2.3.15 Conditional existence of RTEEvents**
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+*Description:* The SWCT shall support the description of conditional accessibility for external
+
+<span id="page-29-2"></span>**[RS\_SWCT\_03153] The SW-Component template shall support the conditional**
+
+<span id="page-29-3"></span>**[RS\_SWCT\_03154] The SW-Component template shall support conditional ports**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Description:* The SWCT shall support the description of conditional existent parameter
+
+*Rationale:* Adaptation of algorithms depended from System Configuration.
+
+*Rationale:* Switch off ability of measurability of elements in later development steps for
+
+*Type:* valid
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+**existence of parameter prototypes** d
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+prototypes.
+
+<span id="page-29-1"></span>**2.3.19 Support of conditional ports for SW-C**
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Material:* –
+
+*Type:* valid
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+30 of 51
+
+*Material:* –
+
+**for software components** d
+
+*Type:* valid
+
+measurement tools.
+
+resource optimization.
+
+<span id="page-29-0"></span>**2.3.18 Conditional existence of parameter prototypes**
+
+If a particular SWC is available, then the interface must be implemented, i.e. is a core interface; the presence of such elements depend only on the vehicle
+
+• A Port associated to a SW-Component is said as being a Provider "Conditional" Port if a certain condition is fulfilled that justifies that the corresponding information needs to be sent by this SW - Component. Such conditions can be the presence of a certain SW –Component on board the vehicle, the presence of a certain function within a SW – Component that is present, a particular safety concept, etc ... In that
+
+• A Port associated to a SW-Component is said as being a Receiver "Conditional" Port if a certain condition is fulfilled that justifies that the corresponding information needs to be received by this SW-Component. Such conditions can be the presence of a certain function within this SW-Component, etc ... In that case, the condition has to be indicated
+
+case, the condition has to be indicated precisely.
+
+*Use Case:* [VH30] Support of connection of ports with different names, [VH31] Support of
+
+<span id="page-30-1"></span>**[RS\_SWCT\_03155] The SW-Component template shall support interfaces with**
+
+it can be very sizing for the communication network bus.
+
+— AUTOSAR CONFIDENTIAL —
+
+For some signals in the MasterTable the resolution seems too high, especially in case these signals would eventually be exchanged by 2 ECU's, because then
+
+• some Torque signals sent by a 10.2 SW-C to a 10.3 SW-C are 22 bits. It is too much for 10.3, but at the same type, this signal is probably used internally between 2 SW-C's in 10.2, which justifies their definition of 22
+
+• some 10.3 internal signals (only exchanged by 2 SW-C's within chassis domain) have a high resolution for premium cars, whereas for more "standard" cars, a lower resolution (for instance, 8 bytes instead of 16) would be "enough". As this high resolution would induce some additional costs, we cannot be satisfied with using this high resolution for these
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Description:*
+
+*Rationale:*
+
+*Supporting*
+
+c*()*
+
+*Material:* –
+
+**different resolutions** d
+
+*Type:* valid
+
+*Description:*
+
+*Rationale:*
+
+*Use Case:*
+
+31 of 51
+
+configuration
+
+precisely.
+
+core ports for SW-C.
+
+<span id="page-30-0"></span>**2.3.20 Support of Interfaces with different resolutions**
+
+bits.
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+"standard" cars.
+
+*Dependencies:* [\[RS\\_SWCT\\_03100\]](#page-23-2)
+
+<span id="page-31-2"></span>**[RS\_SWCT\_03170] The SW-Component template shall support fixed data ex-**
+
+tuning engineer are implemented as const calibration.
+
+<span id="page-31-3"></span>**[RS\_SWCT\_03175] The SW-Component template shall support the definition of**
+
+Need to augment the common approach to specify initial values. The
+
+also possible to consider initial values of DataElementPrototypes.
+
+— AUTOSAR CONFIDENTIAL —
+
+specification of initial values might not be limited to Calibration Parameters.It is
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+([RS\_BRF\_00157])
+
+parameter
+
+<span id="page-31-1"></span>**2.3.22 M2 support for definition of calibration datasets**
+
+Fixed data (macros) and calibration are handled by a unique parameter interfaces. Compatibility rules allow to interconnect data, fixed data, constant, calibration and NV data. Current situation: Fixed data that do not change frequently are implemented as macros. Fixed data that can be changed by
+
+• UC1: the integrator wants to fix the value of an input data of a SWC
+
+• UC2: a SWC produces a fixed data that is set in the SWC template • UC3: the integrator wants to definitively set the value of a calibration
+
+*Supporting*
+
+**change** d
+
+*Description:*
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+c*()*
+
+*Material:* –
+
+<span id="page-31-0"></span>**2.3.21 Fixed data exchange**
+
+*Type:* valid
+
+*Rationale:* –
+
+*Dependencies:* –
+
+*Material:* –
+
+**calibration datasets** d
+
+*Type:* valid
+
+*Rationale:* –
+
+*Description:*
+
+32 of 51
+
+• UC1: Provide initial values for calibration parameter types. Predefine
+
+• UC2: Provide initial values for calibration parameter instances. Utilizes
+
+• UC3: Provide multiple sets of initial values. The initial values are often
+
+• UC4: Provide initial values in multiple domains (physical and coded). Allow to transfer values between different projects. Maintain highest
+
+• UC5: Support "'Variant coding"'. "'Variant coding"' provides multiple
+
+• UC6: Provide initial values related to SWCT names. It appears that there are various name domains. To support a comprehensive methodology,
+
+start values for the calibration process.
+
+values for a particular calibration parameter
+
+initial values shall be related to SWCT names.
+
+<span id="page-32-1"></span>**[RS\_SWCT\_03180] The SW-Component template shall support SAE J1939 Pro-**
+
+*Description:* Subset of selected SAE J1939 protocol features to allow proper communication
+
+— AUTOSAR CONFIDENTIAL —
+
+with multiple networks, including SAE J1939.
+
+The requested subset of SAE J1939 functionality will allow integration and communication with J1939 CAs. Many Truck OEMs needs to maintain systems
+
+• Use Case A: Existing SAE J1939 off-the-shelf components can be
+
+• Use Case B: SAE J1939 protocol is an industry standard in many markets. Therefore support of J1939 is mandatory for Truck OEMs.
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+the result of the calibration process.
+
+taken from previous projects.
+
+accuracy within a project.
+
+<span id="page-32-0"></span>**2.3.23 Support of SAE J1939 Protocol Features**
+
+with SAE J1939 components.
+
+integrated or reused.
+
+*Use Case:*
+
+*Dependencies:* –
+
+*Material:* –
+
+**tocol Features** d
+
+*Rationale:*
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+33 of 51
+
+*Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+*Supporting*
+
+c*()*
+
+<span id="page-33-0"></span>**2.3.24 Need data type and access support for arrays of variable number of ele-**
+
+<span id="page-33-3"></span>**[RS\_SWCT\_03181] The SW-Component template shall support arrays of variable**
+
+<span id="page-33-1"></span>**2.3.25 Need data type and access support for byte arrays of variable number of**
+
+<span id="page-33-4"></span>**[RS\_SWCT\_03182] The SW-Component template shall support byte arrays of**
+
+<span id="page-33-2"></span>**2.3.26 Ability to publish/specify the diagnostic capabilities and its resources of**
+
+<span id="page-33-5"></span>**[RS\_SWCT\_03190] The SW-Component template shall support the ability to pub-**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+**lish/specify the diagnostic capabilities and its resources of an SWC** d
+
+without the zero termination semantics.
+
+*Rationale:* See Support of SAE J1939 Protocol Features
+
+*Use Case:* Signal modeling in e.g. ECUID.
+
+*Dependencies:* [\[RS\\_SWCT\\_03180\]](#page-32-1)
+
+Add support for a primitive type byte arrays of variable size with no termination or a configurable termination. The handling shall be comparable to strings but
+
+Add support for array of complex type, with variable number of elements (0 .. maxNumberOfElements). Arrays containing a variable number of data sets to access COM signal groups where only the first few signals are really available.
+
+**ments within the maximum size**
+
+**number of elements within the maximum size** d
+
+*Use Case:* Use case: Signal modeling in DM1.
+
+*Dependencies:* [\[RS\\_SWCT\\_03180\]](#page-32-1)
+
+*Rationale:* See Support of SAE J1939 Protocol Features
+
+*Type:* valid
+
+*Description:*
+
+*Supporting*
+
+c*()*
+
+*Material:* –
+
+**elements**
+
+*Type:* valid
+
+*Description:*
+
+*Supporting*
+
+c*()*
+
+34 of 51
+
+*Material:* –
+
+**an SWC**
+
+*Type:* valid
+
+**variable number of elements** d
+
+The SWC designer need to be able to publish and specify the relationship of diagnostic capabilities and its resources (e.g. ports, data elements, service needs, etc.) These diagnostic capabilities cover the following aspects:
+
+VariableDataPrototype in AUTOSAR) Read only access for diagnostics
+
+• IOcontrol of a IO-signal (which is ... e.g. in a Sensor/Actuator SWC)
+
+• DiagnosticMonitor (represents the detection of a DTC/event)
+
+• Parameter (which is represented as a ParameterDataPrototype e.g. for CalibrationParameter) Read and Write access for diagnostic testers • DiagtnosticRoutine (which is represented ...) RoutineControl access for
+
+• Current value of a signal (which is represented as a
+
+Read and control access for diagnostic testers
+
+*Use Case:* SWC designer should be able to publish/specify diagnostic capabilities and its resources (e.g. ports, data elements, service needs, etc.)
+
+<span id="page-34-0"></span>**2.3.27 Add support for Vehicle and Application Mode Management Concept**
+
+<span id="page-34-1"></span>**[RS\_SWCT\_03200] The SW-Component template shall support vehicle and ap-**
+
+The SWC Template is affected by the following features:
+
+— AUTOSAR CONFIDENTIAL —
+
+are required by the same functionality. • Enable SWCs to request dedicated Modes
+
+• Propagation of Mode Information One sub-requirement per feature is created. *Rationale:* See "Vehicle and Application Mode Management Concept". *Use Case:* See "Vehicle and Application Mode Management Concept".
+
+• PortGroups shall represent the concept of users of the communication management in the VFB and shall be used to group ports of a SWC that
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+testers
+
+diagnostic tester
+
+*Description:*
+
+*Rationale:* –
+
+*Dependencies:* –
+
+*Material:* –
+
+**plication mode management** d
+
+*Type:* valid
+
+*Description:*
+
+*Supporting*
+
+c*()*
+
+35 of 51
+
+*Dependencies:* –
+
+*Material:* –
+
+*Supporting*
+
+c*()*
+
+<span id="page-35-0"></span>**2.3.28 Add support for Portgroups**
+
+PortGroups
+
+*Dependencies:* [\[RS\\_SWCT\\_03200\]](#page-34-1)
+
+<span id="page-35-1"></span>**2.3.29 Integrity and Scaling at Ports**
+
+consistent.
+
+data.
+
+*Type:* valid
+
+*Description:*
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Material:* –
+
+**scaling at ports** d
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+36 of 51
+
+*Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+*Type:* valid
+
+<span id="page-35-4"></span>**[RS\_SWCT\_03201] The SW-Component template shall support Portgroups** d
+
+<span id="page-35-5"></span>**[RS\_SWCT\_03210] The SW-Component template shall support integrity and**
+
+*Description:* Specify means to connect ports with incompatible interfaces and to use lower
+
+<span id="page-35-2"></span>**2.3.30 Need to add application data type on top of implementation data type**
+
+**application data type on top of implementation data type** d
+
+<span id="page-35-3"></span>**[RS\_SWCT\_03215] The SW-Component template shall define the need to add**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Rationale:* Be able to ensure that the port interface conversions between SWC are
+
+resolution data types for low bandwidth inter-ECU communication.
+
+The engineer shall be able to connect ports with incompatible interfaces without any need for explicitly specifying a conversion formula. The re-scaling of the data shall be done automatically. The engineer shall be able to select an alternative data type if data is communicated inter-ECU instead of intra-ECU. The conversion between the internal data type and the data type sent over the network shall be done automatically. Maintain integrity of re-scaled/converted
+
+*Rationale:* See "Vehicle and Application Mode Management Concept".
+
+PortGroups shall represent the concept of users of the communication
+
+management in the VFB (internal behavior) and shall be used to group ports of a SWC that are required by the same functionality. These ports will logically be one COMM-user. A PortGroup shall communicate with the COMM as one user.
+
+It is common use cases that a software component has some ports that have to be highly available and some ports that are required only for some special functionality. This could be realized by grouping these ports into two
+
+*Description:* Define two different breeds of AUTOSAR data types; ApplicationDataType and
+
+• ApplicationDataType should be used whenever something "physical" is at stake. ApplicationDataType is not limited to physical attributes, no
+
+• ImplementationDataType formalize implementation aspects of data types e.g. pointer. This is needed for e.g. debugging concepts. Can also be
+
+• It shall be possible to model a VFB system (without Services) completely
+
+• Application types are used to describe semantics (unit, compuMethod, name) as well as data structure from the application perspective.
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+• Application types are used to check interface compatibility.
+
+Software-Components may use a mixture of ApplicationDataTypes and
+
+<span id="page-36-2"></span>**[RS\_SWCT\_03216] The SW-Component template shall support application data**
+
+<span id="page-36-3"></span>**[RS\_SWCT\_03217] The SW-Component template shall support implementation**
+
+— AUTOSAR CONFIDENTIAL —
+
+with application types.
+
+Need to redefine the data type concept in AUTOSAR to support the usage of types on a "physical/application level" apart from the usage of types on an
+
+ImplementationDataType.
+
+"implementation level". *Dependencies:* [\[RS\\_SWCT\\_00070\]](#page-12-2), [\[RS\\_SWCT\\_00080\]](#page-12-3)
+
+bit-size, endianess, etc.
+
+used for specifying data mapping.
+
+ImplementationDataTypes where applicable.
+
+*Use Case:*
+
+*Rationale:*
+
+*Supporting*
+
+c*()*
+
+**type** d
+
+*Description:*
+
+*Supporting*
+
+**data type** d
+
+37 of 51
+
+c*()*
+
+*Material:* –
+
+<span id="page-36-0"></span>**2.3.31 Application data type**
+
+*Rationale:* See [\[RS\\_SWCT\\_03215\]](#page-35-3) *Use Case:* See [\[RS\\_SWCT\\_03215\]](#page-35-3) *Dependencies:* [\[RS\\_SWCT\\_03215\]](#page-35-3)
+
+*Material:* See [\[RS\\_SWCT\\_03215\]](#page-35-3)
+
+<span id="page-36-1"></span>**2.3.32 Implementation data type**
+
+*Type:* valid
+
+• Implementation types represent the data types communicated between
+
+• It shall be possible to model all Service Interfaces with implementation
+
+• It shall be possible to model AR debug variables with implementation
+
+• It shall be possible to model all BSW Interfaces with implementation
+
+• An implementation type can be specified independently of any
+
+<span id="page-37-1"></span>**[RS\_SWCT\_03218] The SW-Component template shall support data types for**
+
+— AUTOSAR CONFIDENTIAL —
+
+The Software Component Template shall provide means to define the criteria for Data Types, which can be used for the Primitive Data Mapping. The criteria shall be defined for ApplicationDataTypes and ImplementationDataTypes.
+
+The System Template allows for a Primitive Data Mapping of arrays if they fulfill the UINT8 array criteria. Unfortunately there are no definitions what the criteria are which make an Application- or Implementation Data Type compatible to a
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+• It shall be possible to use implementation types in port interfaces without
+
+*Type:* valid
+
+SWCs and RTE.
+
+needing application types.
+
+application types.
+
+types only.
+
+types.
+
+types.
+
+*Rationale:* See [\[RS\\_SWCT\\_03215\]](#page-35-3) *Use Case:* See [\[RS\\_SWCT\\_03215\]](#page-35-3) *Dependencies:* [\[RS\\_SWCT\\_03215\]](#page-35-3)
+
+*Material:* See [\[RS\\_SWCT\\_03215\]](#page-35-3)
+
+**primitive data mapping** d
+
+*Use Case:* s. Rationale
+
+*Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+*Description:*
+
+*Rationale:*
+
+*Supporting*
+
+c*()*
+
+38 of 51
+
+<span id="page-37-0"></span>**2.3.33 Data Types for Primitive Data Mapping**
+
+UINT8 array.
+
+*Description:*
+
+*Supporting*
+
+c*()*
+
+<span id="page-38-0"></span>**2.3.34 Allow Communication Attributes on Compositions**
+
+belonging to a CompositionType.
+
+provided by the OEM).
+
+PortPrototypes.
+
+**uration of data transformation properties** d
+
+for inter-ECU communication.
+
+signal but port specific.
+
+safe for the other SW-C.
+
+*Dependencies:* [\[RS\\_SWCT\\_00160\]](#page-14-4)
+
+**tributes on compositions** d
+
+*Type:* valid
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Material:* –
+
+*Type:* valid
+
+*Description:*
+
+*Use Case:*
+
+*Supporting*
+
+39 of 51
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_BRF\\_01316\)](#page-10-18)*
+
+<span id="page-38-3"></span>**[RS\_SWCT\_03220] The SW-Component template shall allow communication at-**
+
+*Description:* Specify means to connect ports with incompatible interfaces and to use lower
+
+*Rationale:* Allow the exchange of Software Component descriptions which contain empty compositions and still describe the communication attributes.
+
+resolution data types for low bandwidth inter-ECU communication.
+
+Today (AR rel. 3.1) it is forbidden to attach ComSpecs to a PortPrototype
+
+This is a strong restriction in use-cases where not the complete information of a system shall be exchanged (e.g. the OEM provides a description of parts of the Software (especially the communication related parts) and the Supplier does introduce his AtomicSoftwareComponents in the predefined containers
+
+It should be possible to transport the requirements on the ComSpec even when
+
+no AtomicSoftwareComponentType is available yet. When the actual AtomicSoftwareComponentType is added the ComSpec shall be attached (manually or tool supported) to the AtomicSoftwareComponentType's
+
+The RTE Generation should only consider the ComSpec at the
+
+AtomicSoftwareComponentType's PortPrototypes.
+
+<span id="page-38-1"></span>**2.3.35 Allow Port Specific Configuration of Data Transformation Properties**
+
+*Rationale:* Some properties of transformers used for inter-ECU communication are not
+
+— AUTOSAR CONFIDENTIAL —
+
+<span id="page-38-2"></span>**[RS\_SWCT\_03221] The SW-Component template shall allow port specific config-**
+
+The SW-Component template shall allow port specific configuration of data transformation properties which will specify properties of the transformers used
+
+The same safety related signal is received by two SW-components inside an ECU. The two SW-Components have different safety requirements with different acceptance criteria. The signal might be unsafe for one SW-C but still
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+<span id="page-39-0"></span>**2.3.36 Error notification of data transformation**
+
+**for transformed data communication** d
+
+**non-volatile (NV) memory interface** d
+
+ECU.
+
+<span id="page-39-2"></span>**2.3.38 Documentation of M1 artifacts**
+
+*Dependencies:* [\[RS\\_SWCT\\_00030\]](#page-11-5), [\[RS\\_SWCT\\_00070\]](#page-12-2)
+
+*Type:* valid
+
+*Dependencies:* –
+
+*Material:* –
+
+c*[\(RS\\_BRF\\_01316\)](#page-10-18)*
+
+*Type:* valid
+
+*Rationale:*
+
+*Use Case:*
+
+*Supporting*
+
+**M1 artifacts** d
+
+40 of 51
+
+*Type:* valid
+
+c*()*
+
+*Material:* –
+
+*Supporting*
+
+<span id="page-39-3"></span>**[RS\_SWCT\_03222] The SW-Component template shall support error notification**
+
+*Description:* The Software Component Template shall provide means to configure the error
+
+*Use Case:* Safety related SWCs react on errors during safety-checks in the transformation.
+
+<span id="page-39-4"></span>**[RS\_SWCT\_03225] The SW-Component template shall support an enhanced**
+
+*Description:* Specify means to define and configure one NvBlockComponent that all SW Components in one ECU can use to access NvData.
+
+Ensure data consistency by defining an NvBlockComponent with
+
+<span id="page-39-5"></span>**[RS\_SWCT\_03230] The SW-Component template shall support documentation of**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+sender-receiver interfaces that will be provided to the SW-Components. By using one common NvBlockComponent the amount of RAM needed for keeping RAM copies of the NvData in each SW Component decreases.
+
+One use case is to provide a really efficient (both memory and calculation) for Nv memory accesses from only one SW Component in the ECU. The other use case concerns providing a NvBlockComponent that can be used as Nv memory interface from many SW Components. This common Nv memory interface can ensure consistency and configuration means for all SW components in the
+
+notification of data transformation. *Rationale:* SWCs might want to react on transformation errors.
+
+<span id="page-39-1"></span>**2.3.37 Enhancing the Non-Volatile (NV) memory interface**
+
+Specify means to be able to provide documentation of M1 artifacts that
+
+• more efficient documentation information exchange among stakeholders
+
+• easier and faster integration of new team member working on artifacts
+
+It shall be possible to assign a unique data ID to a specific communication path (in the context of an ECU) and also the selection of a E2E Profile ID shall be
+
+• more efficient maintenance of the M1 artifacts' documentation
+
+• structuring (e.g. paragraph, list, cross-references)
+
+• more precise and clear documentation of M1 artifacts
+
+• validation and identification of document parts
+
+*Use Case:* The OEM or supplier need to be able to provide a more efficient, precise and
+
+<span id="page-40-2"></span>**[RS\_SWCT\_03240] The SW-Component template shall support end-to-end com-**
+
+*Rationale:* Adding these properties will allow protected end-to-end communication
+
+*Use Case:* The OEM or supplier need to be able to specify protected end-to-end communication between SW components.
+
+*Material:* The details of the end-to-end protection in AUTOSAR are described in [\[6\]](#page-6-5)
+
+<span id="page-40-3"></span>**[RS\_SWCT\_03241] The SW-Component template shall support partial network-**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+clearer documentation of M1 artifacts.
+
+*Description:*
+
+*Rationale:*
+
+*Supporting*
+
+c*()*
+
+*Material:* –
+
+**munication protection** d
+
+*Type:* valid
+
+*Description:*
+
+*Supporting*
+
+c*()*
+
+**ing** d
+
+41 of 51
+
+supports:
+
+• content focus
+
+Adding this will allow:
+
+*Dependencies:* [\[RS\\_SWCT\\_02110\]](#page-19-4), [\[RS\\_SWCT\\_02060\]](#page-17-4)
+
+<span id="page-40-0"></span>**2.3.39 Support end-to-end communication protection**
+
+between SW components.
+
+supported.
+
+*Dependencies:* [\[RS\\_SWCT\\_00010\]](#page-11-4)
+
+<span id="page-40-1"></span>**2.3.40 Partial Networking**
+
+*Type:* valid
+
+*Description:* Software Component Template shall support the definition of Virtual Function
+
+*Rationale:* Partial networking is supported by means of a Virtual Function Cluster (VFC)
+
+<span id="page-41-2"></span>**[RS\_SWCT\_03250] The SW-Component template shall support bidirectional**
+
+react on the current status of the VFC.
+
+support that the own software component
+
+• can invoke own server runnables,
+
+• can trigger own runnables.
+
+algorithm for the next iteration.
+
+A VFC defines all ports, which participate in the communication of a partial network. Some ports control the VFC-behavior and other ports read out and
+
+The Software Component Template shall support ports which are expressing the combined semantic of require and provide ports. This kind of port shall
+
+Further on a bidirectional data flow shall be possible if such require and provide port is connected to other ports with provide, require or provide and require
+
+NvBlockComponents do typically provide read and write access to the same
+
+• can access the same data element for reading and writing,
+
+• can trigger own runnables incase of mode switch and
+
+Software algorithms requiring produced data as well as an input.
+
+*Use Case:* A software component produces a data which is as well input for the own
+
+<span id="page-41-3"></span>**[RS\_SWCT\_03260] The SW-Component template shall support rule-based initial-**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+Clusters (VFC).
+
+on VFB Level.
+
+<span id="page-41-0"></span>**2.3.41 Bidirectional communication**
+
+semantic.
+
+data.
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Dependencies:* –
+
+*Material:* –
+
+**communication** d
+
+*Description:*
+
+*Rationale:*
+
+*Supporting*
+
+c*()*
+
+42 of 51
+
+*Dependencies:* –
+
+*Material:* –
+
+**ization of arrays** d
+
+*Type:* valid
+
+<span id="page-41-1"></span>**2.3.42 Initialization of Data**
+
+*Type:* valid
+
+*Description:* The Software Component Template shall provide means to define rule-based
+
+*Rationale:* DataPrototypes may require a high volume of initialization data (in terms of
+
+<span id="page-42-2"></span>**[RS\_SWCT\_03270] The SW-Component template shall support overriding the ac-**
+
+The Software Component Template shall support the ability to override the applicable period of a time periodic runnable entity activation for particular
+
+Reuse of components in different time rasters. As an example there might be a component providing a closed loop controller. This component can be applied to slow and fast control paths. As the time base of the controller is derived from
+
+the scheduling it should be possible to specify this on an instance level.
+
+<span id="page-42-3"></span>**[RS\_SWCT\_03280] The SW-Component template shall support the description of**
+
+— AUTOSAR CONFIDENTIAL —
+
+the bypass data flow between the bypass points.
+
+The Software Component Template shall support the description of bypass points and bypass scenarios at software component level. A bypass consists in reading/modifying/writing a data for testing or rapid prototyping purposes. A bypass point is a place in the logical data flow where the bypass can be
+
+implemented. A bypass scenario is composed of bypass points and represents
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+terms of initialization values.
+
+instances of a software component. *Rationale:* Support closed loop controllers with different time base.
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+*Description:*
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+*Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+*Description:*
+
+43 of 51
+
+<span id="page-42-0"></span>**2.3.43 Instance specific timing**
+
+**tivation period time on instance level** d
+
+<span id="page-42-1"></span>**2.3.44 Rapid Prototyping support**
+
+**bypass points and bypass scenarios** d
+
+initialization of DataPrototypes, whose data type is of an array-nature.
+
+AUTOSAR XML). This can be improved by a rule-based initialization of arrays.
+
+For example, an ApplicationArrayDataType that has 100 elements would need to be initialized such that for each element a dedicated initial value is provided. In the most prominent cases the majority of these elements are initialized with an identical value (e.g. 0) and only the first few elements differ in
+
+To support the exchange of bypass requirements between the OEM and the ECU supplier. To support re-use of bypass configuration over different projects
+
+An OEM provides to an ECU supplier the description of the bypass points that the ECU shall support. The ECU supplier configures the ECU to support the bypass points and delivers the ECU and a bypass tool to the OEM. The OEM provides to the bypass tool the description of a bypass scenario based on the bypass points available in the ECU. The bypass tool interacts with the ECU to
+
+The Software Component Template shall the support post-build hooking tools for rapid prototyping through the specification of the required rapid prototyping memory interface. The rapid prototyping memory interface mandates a code generation strategy that includes a write-read cycle which provides an unambiguous point at which rapid prototyping tools can modify the value
+
+<span id="page-43-0"></span>**[RS\_SWCT\_03281] The SW-Component template shall support post-build hook-**
+
+*Rationale:* To support the use of post-build hooking the SWC must include use of the rapid
+
+<span id="page-43-1"></span>**[RS\_SWCT\_03282] The SW-Component template shall support the description of**
+
+represents the data flow between the service points. *Rationale:* To support the use of service-based bypass the SWC must include manually
+
+assigned service points which must be documented in the SWCT.
+
+— AUTOSAR CONFIDENTIAL —
+
+The Software Component Template shall support the description of service points and associated rapid prototyping scenarios at RTE Event level within a software component. A service point is a location where one or more rapid prototyping service functions provided by an rapid prototyping service
+
+component are invoked. An rapid prototyping service function is an invocation of a function provided by a rapid prototyping service component where data is sampled and/or stimulated. An rapid prototyping service component is an AUTOSAR or vendor specific BSW module providing an rapid prototyping service. An rapid prototyping scenario is composed of service points and
+
+An OEM provides to an ECU supplier the description of the service points that the ECU shall support for a SWC. The ECU supplier configures the ECU to support the service points and delivers the ECU and a service component to
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+and with different bypass tools.
+
+implement the bypass scenario.
+
+subsequently used.
+
+c*[\(RS\\_BRF\\_01392,](#page-10-19) [RS\\_BRF\\_01393,](#page-10-20) [RS\\_BRF\\_01394\)](#page-10-21)*
+
+**service points and rapid prototyping scenarios** d
+
+the OEM.
+
+prototyping memory interface.
+
+*Rationale:*
+
+*Use Case:*
+
+*Supporting*
+
+*Description:*
+
+*Supporting*
+
+*Description:*
+
+*Use Case:*
+
+44 of 51
+
+*Use Case:* . *Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+c*()*
+
+*Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+**ing tools for rapid prototyping** d
+
+<span id="page-44-2"></span>**[RS\_SWCT\_03290] The SW-Component template shall support the initialization**
+
+*Rationale:* This requirement has been realized by tool vendors without being standardized
+
+<span id="page-44-3"></span>**[RS\_SWCT\_03310] The SW-Component template shall support Diagnostics over**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+*Description:* The Software Component Template shall provide means to define service
+
+needs for diagnostics over IP.
+
+of complexity for this simple circumstance.
+
+The Software Component Template shall provide means to define a
+
+mechanism for initialization of runnables without using the AUTOSAR Mode
+
+A function developer delivers a set of runnables, where some of them are created for initialization purposes. This shall be described without using the AUTOSAR Mode Management feature, since this would introduce a new level
+
+*Dependencies:* –
+
+*Material:* –
+
+*Type:* valid
+
+*Description:*
+
+*Use Case:*
+
+*Supporting*
+
+c*()*
+
+**IP** d
+
+c*()*
+
+45 of 51
+
+*Dependencies:* –
+
+*Material:* –
+
+<span id="page-44-1"></span>**2.3.46 Diagnostics over IP**
+
+*Type:* valid
+
+*Rationale:* – *Use Case:* – *Dependencies:* –
+
+*Material:* –
+
+*Supporting*
+
+c*[\(RS\\_BRF\\_01392,](#page-10-19) [RS\\_BRF\\_01395\)](#page-10-22)*
+
+<span id="page-44-0"></span>**2.3.45 Initialization of Runnables**
+
+**of runnables without usage of mode management** d
+
+Management feature.
+
+by AUTOSAR.
+
+*Supporting*
+
+<span id="page-45-0"></span>**3 Change History**
+
+**Number Heading**
+
+<span id="page-45-2"></span>**3.1.1 Added Specification Items**
+
+high reliability
+
+software modules
+
+functional domains
+
+mentations
+
+ing systems
+
+Components
+
+[\[RS\\_SWCT\\_02000\]](#page-16-4) Top-down hierarchical design
+
+[\[RS\\_SWCT\\_02100\]](#page-18-5) Definition of physical units [\[RS\\_SWCT\\_02110\]](#page-19-4) Definition of comments
+
+[\[RS\\_SWCT\\_03144\]](#page-27-3) Configurable size of Arrays
+
+46 of 51
+
+services purposes
+
+[\[RS\\_SWCT\\_02010\]](#page-16-3) Interfaces of atomic software-components [\[RS\\_SWCT\\_02020\]](#page-17-3) Bottom-up design of CompositionTypes [\[RS\\_SWCT\\_02030\]](#page-17-5) Specification of Communications
+
+[\[RS\\_SWCT\\_02060\]](#page-17-4) Consider interaction with basic software [\[RS\\_SWCT\\_02080\]](#page-18-3) Designing a Sensor Actuator Component
+
+[\[RS\\_SWCT\\_03130\]](#page-24-1) Connections between PortInterfaces [\[RS\\_SWCT\\_03140\]](#page-26-1) Conditional existence of PortPrototypes
+
+<span id="page-45-1"></span>**3.1 Change History for AUTOSAR 4.0.1 against 3.1.5**
+
+and inter-ECU communication
+
+communication technologies
+
+[\[RS\\_SWCT\\_00010\]](#page-11-4) AUTOSAR shall support inter- and intra-ECU-communication mechanisms with
+
+[\[RS\\_SWCT\\_00020\]](#page-11-6) AUTOSAR shall provide open and standardized software interfaces for intra-ECU
+
+[\[RS\\_SWCT\\_00030\]](#page-11-5) AUTOSAR shall provide complete interfaces to application software and basic
+
+[RS\_SWCT\_00040] AUTOSAR shall ease the re-usability of software and its concepts and imple-
+
+[RS\_SWCT\_00050] AUTOSAR shall provide a software architecture that is applicable across different
+
+[\[RS\\_SWCT\\_00070\]](#page-12-2) AUTOSAR shall provide an abstraction of the application software from hardware [\[RS\\_SWCT\\_00080\]](#page-12-3) AUTOSAR shall provide an independency of application software from in-vehicle
+
+[\[RS\\_SWCT\\_00090\]](#page-12-1) AUTOSAR should provide an independency of application software from operat-
+
+[\[RS\\_SWCT\\_00120\]](#page-13-5) AUTOSAR shall provide protection/unlock mechanisms for software through ap-
+
+[\[RS\\_SWCT\\_00150\]](#page-13-3) AUTOSAR shall provide means to protect SW-Components from malicious SW-
+
+[\[RS\\_SWCT\\_00170\]](#page-14-5) AUTOSAR shall provide diagnostics means during runtime, for production and
+
+[\[RS\\_SWCT\\_03141\]](#page-26-2) Conditional existence of data element prototypes, operation prototypes, param-
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+[\[RS\\_SWCT\\_00200\]](#page-14-7) Definitions of relations between SW components are exhaustive and formal
+
+[RS\_SWCT\_02050] Specification of timing resources for software-component description
+
+[\[RS\\_SWCT\\_02090\]](#page-18-4) Data-consistency for communication among RunnableEntities
+
+eter prototypes in an interface [\[RS\\_SWCT\\_03142\]](#page-26-3) Conditional existence of ComponentPrototypes [\[RS\\_SWCT\\_03143\]](#page-26-4) Conditional existence of ConnectorPrototypes
+
+[\[RS\\_SWCT\\_00110\]](#page-13-4) AUTOSAR shall provide a functional interface view of the entire system
+
+propriate services in the infrastructure [RS\_SWCT\_00130] AUTOSAR shall provide interoperability with legacy software
+
+[\[RS\\_SWCT\\_00160\]](#page-14-4) AUTOSAR shall provide means to achieve compositionality
+
+[\[RS\\_SWCT\\_00220\]](#page-15-5) Management of vehicle diversity is supported by AUTOSAR
+
+[\[RS\\_SWCT\\_00190\]](#page-14-6) AUTOSAR shall support hierarchical design methods
+
+[\[RS\\_SWCT\\_00210\]](#page-15-4) SW components are protected from illegal access
+
+[RS\_SWCT\_03145] Describe supported combinations of System Constant Value of an Software
+
+[RS\_SWCT\_03146] Describe supported combinations of System Constant Value of an InternalBe-
+
+[RS\_SWCT\_03147] Describe supported combinations of System Constant Value of an Implementa-
+
+[\[RS\\_SWCT\\_03148\]](#page-27-4) Attributes swMinAxisPoints and swMaxAxisPoints shall be adjustable by an Sys-
+
+[\[RS\\_SWCT\\_03181\]](#page-33-3) Need data type and access support for arrays of variable number of elements
+
+[\[RS\\_SWCT\\_03182\]](#page-33-4) Need data type and access support for byte arrays of variable number of ele-
+
+[\[RS\\_SWCT\\_03190\]](#page-33-5) Ability to publish/specify the diagnostic capabilities and its resources of an SWC
+
+**Table 3.1: Added Specification Items in 4.0.1**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+[\[RS\\_SWCT\\_03200\]](#page-34-1) Add support for Vehicle and Application Mode Management Concept
+
+[\[RS\\_SWCT\\_03215\]](#page-35-3) Need to add application data type on top of implementation data type
+
+Component Type
+
+tem Constant Definition [\[RS\\_SWCT\\_03149\]](#page-27-5) Conditional existence of RunnableEntitys [\[RS\\_SWCT\\_03150\]](#page-28-3) Conditional existence of RTEEvents
+
+[\[RS\\_SWCT\\_03151\]](#page-28-4) Conditional existence of InterRunnableVariables [\[RS\\_SWCT\\_03152\]](#page-28-5) Conditional accessibility for measurement [\[RS\\_SWCT\\_03153\]](#page-29-2) Conditional existence of parameter prototypes
+
+[\[RS\\_SWCT\\_03155\]](#page-30-1) Support of Interfaces with different resolutions
+
+[\[RS\\_SWCT\\_03175\]](#page-31-3) M2 support for definition of calibration datasets [\[RS\\_SWCT\\_03180\]](#page-32-1) Support of SAE J1939 Protocol Features
+
+within the maximum size
+
+[\[RS\\_SWCT\\_03202\]](#page-24-2) Enable SWCs to request dedicated Modes
+
+[\[RS\\_SWCT\\_03220\]](#page-38-3) Allow Communication Attributes on Compositions [\[RS\\_SWCT\\_03225\]](#page-39-4) Enhancing the Non-Volatile (NV) memory interface
+
+[\[RS\\_SWCT\\_03240\]](#page-40-2) Support end-to-end communication protection
+
+[\[RS\\_SWCT\\_03154\]](#page-29-3) Support of conditional ports for SW-C
+
+havior
+
+tion
+
+[\[RS\\_SWCT\\_03170\]](#page-31-2) Fixed data exchange
+
+ments
+
+[\[RS\\_SWCT\\_03201\]](#page-35-4) Add support for Portgroups
+
+[\[RS\\_SWCT\\_03216\]](#page-36-2) Application data type [\[RS\\_SWCT\\_03217\]](#page-36-3) Implementation data type
+
+<span id="page-46-0"></span>**3.1.2 Changed Specification Items**
+
+<span id="page-46-1"></span>**3.1.3 Deleted Specification Items**
+
+N/A
+
+N/A
+
+47 of 51
+
+[\[RS\\_SWCT\\_03203\]](#page-24-3) Propagation of Mode Information [\[RS\\_SWCT\\_03210\]](#page-35-5) Integrity and Scaling at Ports
+
+[\[RS\\_SWCT\\_03230\]](#page-39-5) Documentation of M1 artifacts
+
+<span id="page-47-0"></span>**3.2 Change History for AUTOSAR 4.0.2 against 4.0.1**
+
+<span id="page-47-4"></span>**3.3 Change History for AUTOSAR 4.0.3 against 4.0.2**
+
+<span id="page-47-8"></span>**3.4 Change History for AUTOSAR 4.1.1 against 4.0.3**
+
+activating RTE-Event of Runnable Entity
+
+**Table 3.2: Added Specification Items in 4.0.3**
+
+[\[RS\\_SWCT\\_03045\]](#page-20-2) The SW-Component template shall allow enabling of RTE-Feature to get the
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+[\[RS\\_SWCT\\_03136\]](#page-25-1) Record Type Subsetting with Primitive Types
+
+<span id="page-47-1"></span>**3.2.1 Added Specification Items**
+
+<span id="page-47-2"></span>**3.2.2 Changed Specification Items**
+
+<span id="page-47-3"></span>**3.2.3 Deleted Specification Items**
+
+<span id="page-47-5"></span>**3.3.1 Added Specification Items**
+
+[\[RS\\_SWCT\\_03135\]](#page-25-0) Record Type Subsetting
+
+<span id="page-47-6"></span>**3.3.2 Changed Specification Items**
+
+<span id="page-47-7"></span>**3.3.3 Deleted Specification Items**
+
+<span id="page-47-9"></span>**3.4.1 Added Specification Items**
+
+**Number Heading**
+
+[\[RS\\_SWCT\\_03241\]](#page-40-3) Support for partial networking
+
+**Number Heading**
+
+N/A
+
+N/A
+
+N/A
+
+N/A
+
+N/A
+
+48 of 51
+
+[\[RS\\_SWCT\\_03046\]](#page-20-3) The SW-Component template shall support instance specific RTE-Events [\[RS\\_SWCT\\_03055\]](#page-21-2) The SW-Component template shall support optional configuration of Exclu-
+
+[\[RS\\_SWCT\\_03115\]](#page-23-3) The SW-Component template shall support mapping of mode declarations [\[RS\\_SWCT\\_03218\]](#page-37-1) The SW-Component template shall support data types for primitive data mapping
+
+[\[RS\\_SWCT\\_03250\]](#page-41-2) The SW-Component template shall support bidirectional communication [\[RS\\_SWCT\\_03260\]](#page-41-3) The SW-Component template shall support rule-based initialization of arrays [\[RS\\_SWCT\\_03270\]](#page-42-2) The SW-Component template shall support overriding the activation period time
+
+[\[RS\\_SWCT\\_03065\]](#page-22-1) The SW-Component template shall support the definition of implicit communica-
+
+[\[RS\\_SWCT\\_03280\]](#page-42-3) The SW-Component template shall support the description of bypass points and
+
+[\[RS\\_SWCT\\_03290\]](#page-44-2) The SW-Component template shall support the initialization of runnables without
+
+**Table 3.3: Added Specification Items in 4.1.1**
+
+[RS\_SWCT\_00040] AUTOSAR shall ease the re-usability of software and its concepts and imple-
+
+[RS\_SWCT\_00050] AUTOSAR shall provide a software architecture that is applicable across different
+
+[RS\_SWCT\_03145] Describe supported combinations of System Constant Value of an Software
+
+[RS\_SWCT\_03146] Describe supported combinations of System Constant Value of an InternalBe-
+
+[RS\_SWCT\_03147] Describe supported combinations of System Constant Value of an Implementa-
+
+**Table 3.4: Deleted Specification Items in 4.1.1**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+siveArea usage within RunnableEntities
+
+tion behavior
+
+on instance level
+
+bypass scenarios
+
+<span id="page-48-0"></span>**3.4.2 Changed Specification Items**
+
+<span id="page-48-1"></span>**3.4.3 Deleted Specification Items**
+
+mentations
+
+[RS\_SWCT\_03030] Integration on object code level
+
+havior
+
+tion
+
+functional domains
+
+[RS\_SWCT\_03060] Sequence of execution of runnable entities [RS\_SWCT\_03070] Needed resources for SW Components [RS\_SWCT\_03080] Timing-requirements of SW-Components
+
+Component Type
+
+[RS\_SWCT\_00130] AUTOSAR shall provide interoperability with legacy software
+
+[RS\_SWCT\_02050] Specification of timing resources for software-component description
+
+**Number Heading**
+
+[RS\_SWCT\_03020] Libraries
+
+N/A
+
+49 of 51
+
+usage of mode management
+
+[\[RS\\_SWCT\\_03310\]](#page-44-3) The SW-Component template shall support Diagnostics over IP
+
+<span id="page-49-0"></span>**3.5 Change History for AUTOSAR 4.1.2 against 4.1.1**
+
+<span id="page-49-4"></span>**3.6 Change History for AUTOSAR 4.2.1 against 4.1.2**
+
+conventions for public symbols
+
+<span id="page-49-8"></span>**3.7 Change History for AUTOSAR 4.2.2 against 4.2.1**
+
+formation properties
+
+data commmunication
+
+[\[RS\\_SWCT\\_00230\]](#page-15-3) The Software Component Template shall provide the ability to define naming
+
+[\[RS\\_SWCT\\_03221\]](#page-38-2) The SW-Component template shall allow port specific configuration of data trans-
+
+[\[RS\\_SWCT\\_03222\]](#page-39-3) The SW-Component template shall support error notification for transformed
+
+**Table 3.5: Added Specification Items in 4.2.1**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+<span id="page-49-1"></span>**3.5.1 Added Specification Items**
+
+<span id="page-49-2"></span>**3.5.2 Changed Specification Items**
+
+<span id="page-49-3"></span>**3.5.3 Deleted Specification Items**
+
+<span id="page-49-5"></span>**3.6.1 Added Specification Items**
+
+<span id="page-49-6"></span>**3.6.2 Changed Specification Items**
+
+<span id="page-49-7"></span>**3.6.3 Deleted Specification Items**
+
+**Number Heading**
+
+N/A
+
+N/A
+
+N/A
+
+N/A
+
+N/A
+
+N/A
+
+50 of 51
+
+<span id="page-50-0"></span>**3.8 Change History for AUTOSAR 4.3.0 against 4.2.2**
+
+[\[RS\\_SWCT\\_03281\]](#page-43-0) The SW-Component template shall support post-build hooking tools for rapid
+
+[\[RS\\_SWCT\\_03282\]](#page-43-1) The SW-Component template shall support the description of service points and
+
+**Table 3.6: Added Specification Items in 4.3.0**
+
+— AUTOSAR CONFIDENTIAL —
+
+Document ID 212: AUTOSAR\_RS\_SoftwareComponentTemplate
+
+<span id="page-50-1"></span>**3.8.1 Added Specification Items**
+
+<span id="page-50-2"></span>**3.8.2 Changed Specification Items**
+
+<span id="page-50-3"></span>**3.8.3 Deleted Specification Items**
+
+<span id="page-50-5"></span>**3.9.1 Added Specification Items**
+
+<span id="page-50-6"></span>**3.9.2 Changed Specification Items**
+
+<span id="page-50-7"></span>**3.9.3 Deleted Specification Items**
+
+prototyping
+
+rapid prototyping scenarios
+
+<span id="page-50-4"></span>**3.9 Change History for AUTOSAR 4.3.1 against 4.3.0**
+
+**Number Heading**
+
+N/A
+
+N/A
+
+N/A
+
+N/A
+
+N/A
+
+51 of 51
