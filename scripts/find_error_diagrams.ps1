@@ -1,11 +1,11 @@
 $scriptPath = Split-Path -Parent $MyInvocation.MyCommand.Path
 $rootPath = Split-Path -Parent $scriptPath
 $genOutputsPath = Join-Path -Path $rootPath -ChildPath "GenOutputs"
-$destinationPath = Join-Path -Path $genOutputsPath -ChildPath "Uploaded\AsToFix"
+$destinationPath = Join-Path -Path $genOutputsPath -ChildPath "AsToFix"
 $diagramDetector = Join-Path -Path $scriptPath -ChildPath "diagram_detector.py"
 
 # 要排除的特殊文件夹名称
-$excludeFolders = @("Uploaded", "AsToFix", "ToUpload")
+$excludeFolders = @("AsToFix","ToUpload")
 
 # 设置并行作业的最大数量
 $maxJobs = 1 # 减少到1，便于调试问题

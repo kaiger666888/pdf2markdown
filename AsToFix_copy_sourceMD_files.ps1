@@ -2,7 +2,7 @@
 $ErrorActionPreference = "Stop"
 
 # 定义源目录和目标目录
-$baseDir = ".\GenOutputs\Uploaded\AsToFix"
+$baseDir = ".\GenOutputs\AsToFix"
 $targetDir = ".\sourceMarkdownFull"
 
 # 确保目标目录存在
