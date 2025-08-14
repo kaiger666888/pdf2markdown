@@ -30,11 +30,7 @@ if (!(Test-Path $FullSourcePath)) {
     exit 1
 }
 
-# 检查目标目录是否存在，如果不存在则创建
-if (!(Test-Path $FullTargetPath)) {
-    Write-Host "创建目标目录: $FullTargetPath" -ForegroundColor Yellow
-    New-Item -ItemType Directory -Path $FullTargetPath -Force | Out-Null
-}
+# 注意：目标目录将在需要时创建
 
 # 获取源目录中的第一个文件夹（按字母顺序）
 $FirstFolder = Get-ChildItem -Path $FullSourcePath -Directory | Sort-Object Name | Select-Object -First 1
@@ -61,7 +57,7 @@ if ($HasFinalMarkdownModified -and $HasSourceMD) {
     # 两个文件夹都存在，按原操作执行（移动到output）
     Write-Host "✅ 两个必要文件夹都存在，执行移动操作..." -ForegroundColor Green
     
-    # 清空目标目录（如果有内容的话）
+    # 确保目标目录存在并清空内容
     if (Test-Path $FullTargetPath) {
         $ExistingItems = Get-ChildItem -Path $FullTargetPath -Force
         if ($ExistingItems.Count -gt 0) {
@@ -69,6 +65,7 @@ if ($HasFinalMarkdownModified -and $HasSourceMD) {
             Remove-Item -Path "$FullTargetPath\*" -Recurse -Force
         }
     } else {
+        Write-Host "创建目标目录: $FullTargetPath" -ForegroundColor Yellow
         New-Item -ItemType Directory -Path $FullTargetPath -Force | Out-Null
     }
     
@@ -161,6 +158,16 @@ if ($HasFinalMarkdownModified -and $HasSourceMD) {
         } else {
             Write-Warning "❌ markdownLibFull 中没有找到同名文件夹: $FolderName"
             Write-Host "⚠️  保留源文件夹，需要手动处理" -ForegroundColor Yellow
+        }
+    }
+    
+    # 清理可能创建的空output目录
+    if (Test-Path $FullTargetPath) {
+        $OutputItems = Get-ChildItem -Path $FullTargetPath -Force
+        if ($OutputItems.Count -eq 0) {
+            Write-Host "清理空的output目录..." -ForegroundColor Yellow
+            Remove-Item -Path $FullTargetPath -Force
+            Write-Host "✅ 已清理空的output目录" -ForegroundColor Green
         }
     }
     
