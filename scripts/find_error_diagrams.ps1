@@ -12,8 +12,6 @@ $maxJobs = 1 # 减少到1，便于调试问题
 
 # 启用详细调试模式
 $debugMode = $true
-$logFile = Join-Path -Path $rootPath -ChildPath "diagram_detection_log.txt"
-"开始处理时间: $(Get-Date)" | Out-File -FilePath $logFile -Encoding UTF8
 
 Write-Host "开始处理，启用详细调试输出..."
 
@@ -34,7 +32,6 @@ $totalDirs = $subDirs.Count
 $currentDir = 0
 
 Write-Host "找到 $totalDirs 个子文件夹需要处理"
-"找到 $totalDirs 个子文件夹需要处理" | Out-File -FilePath $logFile -Append
 
 # 创建临时批处理文件，加速Python调用
 $batchScript = @"
@@ -49,7 +46,6 @@ foreach ($dir in $subDirs) {
     $currentDir++
     $dirInfo = "正在处理文件夹 [$currentDir/$totalDirs]: $($dir.Name)"
     Write-Host $dirInfo
-    $dirInfo | Out-File -FilePath $logFile -Append
     
     $imageWaterPath = Join-Path -Path $dir.FullName -ChildPath "image_water"
     $shouldMove = $false
@@ -62,43 +58,36 @@ foreach ($dir in $subDirs) {
             # 如果没有找到PNG文件，也应该移动
             $emptyMsg = "  文件夹 $($dir.Name)\image_water 中没有找到PNG文件，将移动文件夹"
             Write-Host $emptyMsg
-            $emptyMsg | Out-File -FilePath $logFile -Append
             $shouldMove = $true
         } else {
             # 检测PNG文件
             $pngCountMsg = "  检测 $($pngFiles.Count) 个PNG文件..."
             Write-Host $pngCountMsg
-            $pngCountMsg | Out-File -FilePath $logFile -Append
             
             $foundDiagram = $false
             
             foreach ($pngFile in $pngFiles) {
                 $pngMsg = "  正在检测文件: $($pngFile.Name)"
                 Write-Host $pngMsg
-                $pngMsg | Out-File -FilePath $logFile -Append
                 
                 # 直接调用Python脚本而不使用作业，以便更好地调试
                 $pngFullPath = $pngFile.FullName
                 $pngDetectionCmd = "python $diagramDetector `"$pngFullPath`""
-                $pngDetectionMsg = "  执行命令: $pngDetectionCmd"
-                $pngDetectionMsg | Out-File -FilePath $logFile -Append
+
                 
                 try {
                     $result = (& python $diagramDetector $pngFile.FullName)
-                    $resultMsg = "  检测结果: $result for $($pngFile.Name)"
-                    $resultMsg | Out-File -FilePath $logFile -Append
+
                     
                     if ($result -eq "true") {
                         $trueMsg = "  检测到符合条件的图像: $($pngFile.Name)"
                         Write-Host $trueMsg -ForegroundColor Yellow
-                        $trueMsg | Out-File -FilePath $logFile -Append
                         $foundDiagram = $true
                         break
                     }
                 } catch {
                     $errorMsg = "  检测发生错误: $_"
                     Write-Host $errorMsg -ForegroundColor Red
-                    $errorMsg | Out-File -FilePath $logFile -Append
                 }
             }
             
@@ -111,7 +100,6 @@ foreach ($dir in $subDirs) {
             if (-not $foundDiagram) {
                 $checkMDMsg = "  所有图像检测结果均为false，检查finalMarkdownModified文件夹"
                 Write-Host $checkMDMsg
-                $checkMDMsg | Out-File -FilePath $logFile -Append
                 
                 $markdownPath = Join-Path -Path $dir.FullName -ChildPath "finalMarkdownModified"
                 
@@ -119,7 +107,6 @@ foreach ($dir in $subDirs) {
                 if (-not (Test-Path $markdownPath)) {
                     $noMDFolderMsg = "  未找到finalMarkdownModified文件夹，将移动文件夹"
                     Write-Host $noMDFolderMsg
-                    $noMDFolderMsg | Out-File -FilePath $logFile -Append
                     $shouldMove = $true
                 } else {
                     # 检查是否存在markdown文件
@@ -128,7 +115,6 @@ foreach ($dir in $subDirs) {
                     if ($mdFiles.Count -eq 0) {
                         $noMDFileMsg = "  finalMarkdownModified文件夹中未找到markdown文件，将移动文件夹"
                         Write-Host $noMDFileMsg
-                        $noMDFileMsg | Out-File -FilePath $logFile -Append
                         $shouldMove = $true
                     } else {
                         # 检查markdown文件大小是否大于3KB
@@ -138,7 +124,6 @@ foreach ($dir in $subDirs) {
                                 $validMdFile = $true
                                 $validMDMsg = "  找到大于3KB的markdown文件: $($mdFile.Name)"
                                 Write-Host $validMDMsg
-                                $validMDMsg | Out-File -FilePath $logFile -Append
                                 break
                             }
                         }
@@ -146,7 +131,6 @@ foreach ($dir in $subDirs) {
                         if (-not $validMdFile) {
                             $smallMDMsg = "  所有markdown文件都小于等于3KB，将移动文件夹"
                             Write-Host $smallMDMsg
-                            $smallMDMsg | Out-File -FilePath $logFile -Append
                             $shouldMove = $true
                         }
                     }
@@ -156,7 +140,6 @@ foreach ($dir in $subDirs) {
     } else {
         $noImageWaterMsg = "  文件夹 $($dir.Name) 中没有找到image_water子文件夹"
         Write-Host $noImageWaterMsg
-        $noImageWaterMsg | Out-File -FilePath $logFile -Append
         
         # 直接检查finalMarkdownModified文件夹
         $markdownPath = Join-Path -Path $dir.FullName -ChildPath "finalMarkdownModified"
@@ -165,7 +148,6 @@ foreach ($dir in $subDirs) {
         if (-not (Test-Path $markdownPath)) {
             $noMDFolderMsg = "  未找到finalMarkdownModified文件夹，将移动文件夹"
             Write-Host $noMDFolderMsg
-            $noMDFolderMsg | Out-File -FilePath $logFile -Append
             $shouldMove = $true
         } else {
             # 检查是否存在markdown文件
@@ -174,7 +156,6 @@ foreach ($dir in $subDirs) {
             if ($mdFiles.Count -eq 0) {
                 $noMDFileMsg = "  finalMarkdownModified文件夹中未找到markdown文件，将移动文件夹"
                 Write-Host $noMDFileMsg
-                $noMDFileMsg | Out-File -FilePath $logFile -Append
                 $shouldMove = $true
             } else {
                 # 检查markdown文件大小是否大于3KB
@@ -184,7 +165,7 @@ foreach ($dir in $subDirs) {
                         $validMdFile = $true
                         $validMDMsg = "  找到大于3KB的markdown文件: $($mdFile.Name)"
                         Write-Host $validMDMsg
-                        $validMDMsg | Out-File -FilePath $logFile -Append
+
                         break
                     }
                 }
@@ -192,7 +173,7 @@ foreach ($dir in $subDirs) {
                 if (-not $validMdFile) {
                     $smallMDMsg = "  所有markdown文件都小于等于3KB，将移动文件夹"
                     Write-Host $smallMDMsg
-                    $smallMDMsg | Out-File -FilePath $logFile -Append
+
                     $shouldMove = $true
                 }
             }
@@ -215,17 +196,17 @@ foreach ($dir in $subDirs) {
         try {
             $moveMsg = "  正在移动文件夹: $($dir.Name) 到 $($targetDir.Split('\')[-1])"
             Write-Host $moveMsg -ForegroundColor Yellow
-            $moveMsg | Out-File -FilePath $logFile -Append
+
             Move-Item -Path $dir.FullName -Destination $targetDir -ErrorAction Stop
         } catch {
             $errorMsg = "  无法移动文件夹 $($dir.Name): $_"
             Write-Host $errorMsg -ForegroundColor Red
-            $errorMsg | Out-File -FilePath $logFile -Append
+
         }
     } else {
         $noMoveMsg = "  文件夹 $($dir.Name) 不需要移动"
         Write-Host $noMoveMsg -ForegroundColor Green
-        $noMoveMsg | Out-File -FilePath $logFile -Append
+
     }
     
     Write-Host ""
@@ -235,6 +216,4 @@ foreach ($dir in $subDirs) {
 Remove-Item -Path $batchFile -Force -ErrorAction SilentlyContinue
 
 $completeMsg = "处理完成！"
-Write-Host $completeMsg -ForegroundColor Cyan
-$completeMsg | Out-File -FilePath $logFile -Append
-"完成时间: $(Get-Date)" | Out-File -FilePath $logFile -Append 
+Write-Host $completeMsg -ForegroundColor Cyan 

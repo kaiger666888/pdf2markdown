@@ -4,12 +4,12 @@
 $scriptPath = Split-Path -Parent $MyInvocation.MyCommand.Path
 $rootPath = Split-Path -Parent (Split-Path -Parent $scriptPath)
 $imagesPath = Join-Path -Path $rootPath -ChildPath "output\images"
+$pumlPath = Join-Path -Path $rootPath -ChildPath "output\puml"
+$toFixPumlPath = Join-Path -Path $rootPath -ChildPath "output\toFixPuml"
 $diagramDetector = Join-Path -Path (Split-Path -Parent $scriptPath) -ChildPath "diagram_detector.py"
 
 # 启用详细调试模式
 $debugMode = $true
-$logFile = Join-Path -Path $rootPath -ChildPath "images_detection_log.txt"
-"开始检测 output/images 目录时间: $(Get-Date)" | Out-File -FilePath $logFile -Encoding UTF8
 
 Write-Host "开始检测 output/images 目录中的PNG文件..." -ForegroundColor Cyan
 
@@ -17,19 +17,35 @@ Write-Host "开始检测 output/images 目录中的PNG文件..." -ForegroundColo
 if (-not (Test-Path $imagesPath)) {
     $errorMsg = "images目录不存在: $imagesPath"
     Write-Host $errorMsg -ForegroundColor Red
-    $errorMsg | Out-File -FilePath $logFile -Append
+
     exit 1
+}
+
+# 检查puml目录是否存在
+if (-not (Test-Path $pumlPath)) {
+    $errorMsg = "puml目录不存在: $pumlPath"
+    Write-Host $errorMsg -ForegroundColor Red
+
+    exit 1
+}
+
+# 确保toFixPuml目录存在
+if (-not (Test-Path $toFixPumlPath)) {
+    New-Item -ItemType Directory -Path $toFixPumlPath -Force | Out-Null
+    Write-Host "已创建toFixPuml目录: $toFixPumlPath" -ForegroundColor Green
 }
 
 # 检查Python脚本是否存在
 if (-not (Test-Path $diagramDetector)) {
     $errorMsg = "diagram_detector.py 脚本不存在: $diagramDetector"
     Write-Host $errorMsg -ForegroundColor Red
-    $errorMsg | Out-File -FilePath $logFile -Append
+
     exit 1
 }
 
 Write-Host "images目录路径: $imagesPath" -ForegroundColor Green
+Write-Host "puml目录路径: $pumlPath" -ForegroundColor Green
+Write-Host "toFixPuml目录路径: $toFixPumlPath" -ForegroundColor Green
 Write-Host "检测脚本路径: $diagramDetector" -ForegroundColor Green
 
 # 获取images目录中的所有PNG文件
@@ -38,7 +54,7 @@ $pngFiles = Get-ChildItem -Path $imagesPath -Filter "*.png"
 if ($pngFiles.Count -eq 0) {
     $noFilesMsg = "images目录中没有找到PNG文件"
     Write-Host $noFilesMsg -ForegroundColor Yellow
-    $noFilesMsg | Out-File -FilePath $logFile -Append
+
     exit 0
 }
 
@@ -46,9 +62,10 @@ $totalFiles = $pngFiles.Count
 $currentFile = 0
 $detectedFiles = @()
 $nonDetectedFiles = @()
+$copiedPumlFiles = @()
 
 Write-Host "找到 $totalFiles 个PNG文件需要检测" -ForegroundColor Cyan
-"找到 $totalFiles 个PNG文件需要检测" | Out-File -FilePath $logFile -Append
+
 
 Write-Host "`n=== 开始检测 ===" -ForegroundColor Yellow
 
@@ -56,7 +73,7 @@ foreach ($pngFile in $pngFiles) {
     $currentFile++
     $progressMsg = "[$currentFile/$totalFiles] 检测文件: $($pngFile.Name)"
     Write-Host $progressMsg -ForegroundColor White
-    $progressMsg | Out-File -FilePath $logFile -Append
+
     
     try {
         $result = (& python $diagramDetector $pngFile.FullName)
@@ -67,21 +84,45 @@ foreach ($pngFile in $pngFiles) {
             $detectedFiles += $pngFile.Name
             $detectedMsg = "  ✅ 检测到符合条件的图像: $($pngFile.Name)"
             Write-Host $detectedMsg -ForegroundColor Green
-            $detectedMsg | Out-File -FilePath $logFile -Append
+
+            
+            # 查找并拷贝对应的PUML文件
+            $pngBaseName = [System.IO.Path]::GetFileNameWithoutExtension($pngFile.Name)
+            $pumlFileName = "$pngBaseName.puml"
+            $sourcePumlPath = Join-Path -Path $pumlPath -ChildPath $pumlFileName
+            
+            if (Test-Path $sourcePumlPath) {
+                $destPumlPath = Join-Path -Path $toFixPumlPath -ChildPath $pumlFileName
+                try {
+                    Copy-Item -Path $sourcePumlPath -Destination $destPumlPath -Force
+                    $copiedPumlFiles += $pumlFileName
+                    $copyMsg = "    📋 已拷贝对应PUML文件: $pumlFileName"
+                    Write-Host $copyMsg -ForegroundColor Cyan
+
+                } catch {
+                    $copyErrorMsg = "    ❌ 拷贝PUML文件失败: $pumlFileName - $_"
+                    Write-Host $copyErrorMsg -ForegroundColor Red
+
+                }
+            } else {
+                $noPumlMsg = "    ⚠️  未找到对应的PUML文件: $pumlFileName"
+                Write-Host $noPumlMsg -ForegroundColor Yellow
+
+            }
         } else {
             Write-Host $resultMsg -ForegroundColor Red
             $nonDetectedFiles += $pngFile.Name
             $notDetectedMsg = "  ❌ 图像不符合条件: $($pngFile.Name)"
             Write-Host $notDetectedMsg -ForegroundColor Red
-            $notDetectedMsg | Out-File -FilePath $logFile -Append
+
         }
         
-        $resultMsg | Out-File -FilePath $logFile -Append
+
         
     } catch {
         $errorMsg = "  检测发生错误: $_"
         Write-Host $errorMsg -ForegroundColor Red
-        $errorMsg | Out-File -FilePath $logFile -Append
+    
         $nonDetectedFiles += $pngFile.Name
     }
     
@@ -94,10 +135,11 @@ $summaryMsg = @"
 总文件数: $totalFiles
 符合条件: $($detectedFiles.Count)
 不符合条件: $($nonDetectedFiles.Count)
+已拷贝PUML文件: $($copiedPumlFiles.Count)
 "@
 
 Write-Host $summaryMsg -ForegroundColor White
-$summaryMsg | Out-File -FilePath $logFile -Append
+
 
 if ($detectedFiles.Count -gt 0) {
     Write-Host "`n✅ 符合条件的文件:" -ForegroundColor Green
@@ -106,7 +148,7 @@ if ($detectedFiles.Count -gt 0) {
         Write-Host "  - $file" -ForegroundColor Green
         $detectedList += "`n  - $file"
     }
-    $detectedList | Out-File -FilePath $logFile -Append
+
 }
 
 if ($nonDetectedFiles.Count -gt 0) {
@@ -116,12 +158,21 @@ if ($nonDetectedFiles.Count -gt 0) {
         Write-Host "  - $file" -ForegroundColor Red
         $nonDetectedList += "`n  - $file"
     }
-    $nonDetectedList | Out-File -FilePath $logFile -Append
+
 }
 
-$completeMsg = "`n检测完成！详细日志已保存到: $logFile"
+if ($copiedPumlFiles.Count -gt 0) {
+    Write-Host "`n📋 已拷贝的PUML文件:" -ForegroundColor Cyan
+    $copiedList = "已拷贝的PUML文件:"
+    foreach ($file in $copiedPumlFiles) {
+        Write-Host "  - $file" -ForegroundColor Cyan
+        $copiedList += "`n  - $file"
+    }
+
+}
+
+$completeMsg = "`n检测完成！"
 Write-Host $completeMsg -ForegroundColor Cyan
-"完成时间: $(Get-Date)" | Out-File -FilePath $logFile -Append
 
 # 如果有符合条件的文件，返回退出代码1，否则返回0
 if ($detectedFiles.Count -gt 0) {
