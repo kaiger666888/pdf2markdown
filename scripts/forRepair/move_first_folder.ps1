@@ -72,16 +72,34 @@ if ($HasFinalMarkdownModified -and $HasSourceMD) {
         New-Item -ItemType Directory -Path $FullTargetPath -Force | Out-Null
     }
     
-    # 移动第一个文件夹到目标目录
+    # 移动文件夹内容到目标目录
     try {
-        Write-Host "移动文件夹: $($FirstFolder.Name) 到 output 目录..." -ForegroundColor Cyan
-        Move-Item -Path $FirstFolder.FullName -Destination $FullTargetPath -Force
-        Write-Host "移动完成！" -ForegroundColor Green
+        Write-Host "移动文件夹内容: $($FirstFolder.Name) 到 output 目录..." -ForegroundColor Cyan
         
-        # 显示移动后的结果
-        $MovedItems = Get-ChildItem -Path $FullTargetPath -Recurse | Measure-Object
-        Write-Host "已移动 $($MovedItems.Count) 个项目到 output 目录" -ForegroundColor Green
-        Write-Host "`n✅ 操作完成！第一个文件夹已从 AsToFix 移动到 output 目录。" -ForegroundColor Green
+        # 获取源文件夹中的所有内容
+        $SourceItems = Get-ChildItem -Path $FirstFolder.FullName -Force
+        
+        if ($SourceItems.Count -gt 0) {
+            # 移动所有内容到目标目录
+            foreach ($Item in $SourceItems) {
+                $DestinationPath = Join-Path $FullTargetPath $Item.Name
+                Write-Host "  移动: $($Item.Name)" -ForegroundColor DarkCyan
+                Move-Item -Path $Item.FullName -Destination $DestinationPath -Force
+            }
+            
+            # 删除空的源文件夹
+            Remove-Item -Path $FirstFolder.FullName -Force
+            Write-Host "✅ 移动完成！" -ForegroundColor Green
+            
+            # 显示移动后的结果
+            $MovedItems = Get-ChildItem -Path $FullTargetPath -Recurse | Measure-Object
+            Write-Host "已移动 $($MovedItems.Count) 个项目到 output 目录" -ForegroundColor Green
+        } else {
+            Write-Warning "源文件夹为空，删除空文件夹"
+            Remove-Item -Path $FirstFolder.FullName -Force
+        }
+        
+        Write-Host "`n✅ 操作完成！文件夹内容已从 AsToFix 移动到 output 目录。" -ForegroundColor Green
     }
     catch {
         Write-Error "移动失败: $_"
