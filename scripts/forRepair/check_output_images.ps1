@@ -200,9 +200,28 @@ if ($copiedPumlFiles.Count -gt 0) {
 $completeMsg = "`n检测完成！"
 Write-Host $completeMsg -ForegroundColor Cyan
 
-# 如果有符合条件的文件，返回退出代码1，否则返回0
+# 如果有符合条件的文件，返回退出代码1，否则删除目录并返回0
 if ($detectedFiles.Count -gt 0) {
     exit 1
 } else {
+    # 没有符合条件的图片，删除toFixImages和toFixPuml目录
+    if (Test-Path $toFixImagesPath) {
+        try {
+            Remove-Item -Path $toFixImagesPath -Recurse -Force
+            Write-Host "已删除toFixImages目录: $toFixImagesPath" -ForegroundColor Yellow
+        } catch {
+            Write-Host "删除toFixImages目录失败: $_" -ForegroundColor Red
+        }
+    }
+    
+    if (Test-Path $toFixPumlPath) {
+        try {
+            Remove-Item -Path $toFixPumlPath -Recurse -Force
+            Write-Host "已删除toFixPuml目录: $toFixPumlPath" -ForegroundColor Yellow
+        } catch {
+            Write-Host "删除toFixPuml目录失败: $_" -ForegroundColor Red
+        }
+    }
+    
     exit 0
 }
