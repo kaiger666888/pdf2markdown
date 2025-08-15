@@ -6,10 +6,8 @@ $rootPath = Split-Path -Parent (Split-Path -Parent $scriptPath)
 $imagesPath = Join-Path -Path $rootPath -ChildPath "output\images"
 $pumlPath = Join-Path -Path $rootPath -ChildPath "output\puml"
 $toFixPumlPath = Join-Path -Path $rootPath -ChildPath "output\toFixPuml"
+$toFixImagesPath = Join-Path -Path $rootPath -ChildPath "output\toFixImages"
 $diagramDetector = Join-Path -Path (Split-Path -Parent $scriptPath) -ChildPath "diagram_detector.py"
-
-# 启用详细调试模式
-$debugMode = $true
 
 Write-Host "开始检测 output/images 目录中的PNG文件..." -ForegroundColor Cyan
 
@@ -35,6 +33,12 @@ if (-not (Test-Path $toFixPumlPath)) {
     Write-Host "已创建toFixPuml目录: $toFixPumlPath" -ForegroundColor Green
 }
 
+# 确保toFixImages目录存在
+if (-not (Test-Path $toFixImagesPath)) {
+    New-Item -ItemType Directory -Path $toFixImagesPath -Force | Out-Null
+    Write-Host "已创建toFixImages目录: $toFixImagesPath" -ForegroundColor Green
+}
+
 # 检查Python脚本是否存在
 if (-not (Test-Path $diagramDetector)) {
     $errorMsg = "diagram_detector.py 脚本不存在: $diagramDetector"
@@ -46,6 +50,7 @@ if (-not (Test-Path $diagramDetector)) {
 Write-Host "images目录路径: $imagesPath" -ForegroundColor Green
 Write-Host "puml目录路径: $pumlPath" -ForegroundColor Green
 Write-Host "toFixPuml目录路径: $toFixPumlPath" -ForegroundColor Green
+Write-Host "toFixImages目录路径: $toFixImagesPath" -ForegroundColor Green
 Write-Host "检测脚本路径: $diagramDetector" -ForegroundColor Green
 
 # 获取images目录中的所有PNG文件
@@ -63,6 +68,7 @@ $currentFile = 0
 $detectedFiles = @()
 $nonDetectedFiles = @()
 $copiedPumlFiles = @()
+$copiedImageFiles = @()
 
 Write-Host "找到 $totalFiles 个PNG文件需要检测" -ForegroundColor Cyan
 
@@ -85,6 +91,17 @@ foreach ($pngFile in $pngFiles) {
             $detectedMsg = "  ✅ 检测到符合条件的图像: $($pngFile.Name)"
             Write-Host $detectedMsg -ForegroundColor Green
 
+            # 拷贝符合条件的图片文件到toFixImages目录
+            $destImagePath = Join-Path -Path $toFixImagesPath -ChildPath $pngFile.Name
+            try {
+                Copy-Item -Path $pngFile.FullName -Destination $destImagePath -Force
+                $copiedImageFiles += $pngFile.Name
+                $copyImageMsg = "    🖼️  已拷贝图片文件: $($pngFile.Name)"
+                Write-Host $copyImageMsg -ForegroundColor Magenta
+            } catch {
+                $copyImageErrorMsg = "    ❌ 拷贝图片文件失败: $($pngFile.Name) - $_"
+                Write-Host $copyImageErrorMsg -ForegroundColor Red
+            }
             
             # 查找并拷贝对应的PUML文件
             $pngBaseName = [System.IO.Path]::GetFileNameWithoutExtension($pngFile.Name)
@@ -135,6 +152,7 @@ $summaryMsg = @"
 总文件数: $totalFiles
 符合条件: $($detectedFiles.Count)
 不符合条件: $($nonDetectedFiles.Count)
+已拷贝图片文件: $($copiedImageFiles.Count)
 已拷贝PUML文件: $($copiedPumlFiles.Count)
 "@
 
@@ -161,6 +179,15 @@ if ($nonDetectedFiles.Count -gt 0) {
 
 }
 
+if ($copiedImageFiles.Count -gt 0) {
+    Write-Host "`n🖼️  已拷贝的图片文件:" -ForegroundColor Magenta
+    $copiedImageList = "已拷贝的图片文件:"
+    foreach ($file in $copiedImageFiles) {
+        Write-Host "  - $file" -ForegroundColor Magenta
+        $copiedImageList += "`n  - $file"
+    }
+}
+
 if ($copiedPumlFiles.Count -gt 0) {
     Write-Host "`n📋 已拷贝的PUML文件:" -ForegroundColor Cyan
     $copiedList = "已拷贝的PUML文件:"
@@ -168,7 +195,6 @@ if ($copiedPumlFiles.Count -gt 0) {
         Write-Host "  - $file" -ForegroundColor Cyan
         $copiedList += "`n  - $file"
     }
-
 }
 
 $completeMsg = "`n检测完成！"
