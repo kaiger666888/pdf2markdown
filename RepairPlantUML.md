@@ -1,1 +1,1 @@
-依次,不通过任何脚本,直接识别[toFixImages](./output/toFixImages)中的同名图片中展现的plantuml的错误类型,不通过任何脚本,直接修复[toFixPuml](./output/toFixPuml)中的同名plantuml.之后将修复好的puml文件复制到[puml](./output/puml)中覆盖原来的文件.
+依次,不通过任何脚本,直接识别[toFixImages](./output/toFixImages)中的同名图片中展现的plantuml的错误类型,不通过任何脚本,直接修复[toFixPuml](./output/toFixPuml)中的同名plantuml.之后不需要测试修复后的文件,直接将修复好的puml文件复制到[puml](./output/puml)中覆盖原来的文件.
