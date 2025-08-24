@@ -1,5 +1,20 @@
 $scriptPath = Split-Path -Parent $MyInvocation.MyCommand.Path
 $rootPath = Split-Path -Parent $scriptPath
+
+# 激活虚拟环境
+Write-Host "正在激活虚拟环境..."
+$venvPath = Join-Path -Path $rootPath -ChildPath ".venv"
+$venvScriptsPath = Join-Path -Path $venvPath -ChildPath "Scripts"
+$activateScript = Join-Path -Path $venvScriptsPath -ChildPath "Activate.ps1"
+
+if (Test-Path $activateScript) {
+    & $activateScript
+    Write-Host "虚拟环境已激活: $venvPath" -ForegroundColor Green
+} else {
+    Write-Host "警告: 未找到虚拟环境激活脚本: $activateScript" -ForegroundColor Yellow
+    Write-Host "将使用系统Python环境" -ForegroundColor Yellow
+}
+
 $genOutputsPath = Join-Path -Path $rootPath -ChildPath "GenOutputs"
 $destinationPath = Join-Path -Path $genOutputsPath -ChildPath "AsToFix"
 $diagramDetector = Join-Path -Path $scriptPath -ChildPath "diagram_detector.py"
