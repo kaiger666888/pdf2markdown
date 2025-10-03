@@ -2,6 +2,15 @@
 $scriptPath = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $scriptPath
 
+# 激活虚拟环境
+$venvPath = ".venv\Scripts\Activate.ps1"
+if (Test-Path $venvPath) {
+    Write-Host "正在激活虚拟环境..."
+    & $venvPath
+} else {
+    Write-Host "警告: 未找到虚拟环境 (.venv)，使用系统Python"
+}
+
 # 检查Python是否安装
 try {
     python --version
@@ -11,12 +20,15 @@ try {
 }
 
 # 检查必要的Python包
-$requiredPackages = @("Pillow", "piexif")
-foreach ($package in $requiredPackages) {
-    python -c "import $package" 2>$null
+$requiredPackages = @(
+    @{Package="Pillow"; Import="PIL"},
+    @{Package="piexif"; Import="piexif"}
+)
+foreach ($pkg in $requiredPackages) {
+    python -c "import $($pkg.Import)" 2>$null
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "正在安装必要的Python包: $package"
-        python -m pip install $package
+        Write-Host "正在安装必要的Python包: $($pkg.Package)"
+        python -m pip install $($pkg.Package)
     }
 }
 # 创建必要的目录
