@@ -1,3 +1,4 @@
+marker ./input/CP/R24-11 --output_dir ./markdown_R24_11 --workers 4
 Options:
   --chunk_idx INTEGER             Chunk index to convert
   --num_chunks INTEGER            Number of chunks being processed in parallel    
