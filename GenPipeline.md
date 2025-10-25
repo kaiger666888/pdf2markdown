@@ -1,4 +1,4 @@
-将[源markdown](./sourceMarkdownFull/AUTOSAR_CP_ASWS_TransformerGeneral.md)作为 [源markdown]
+将[源markdown](./sourceMarkdownFull/TO_REPLACE_NAME.md)作为 [源markdown]
 不要创建脚本,不要让我手动执行,按照以下步骤全自动执行:
 第一步: 按照 [GenPrepare](./GenPrepare.md)运行
 第二步: 按照 [GenCreatePlantUML](./GenCreatePlantUML.md)执行
