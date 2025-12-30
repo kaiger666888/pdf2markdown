@@ -1,0 +1,117 @@
+' =============================================================================
+' AUTOSAR 状态图(State Diagram)示例
+' =============================================================================
+' 用途:展示生命周期/可用性/模式对行为的影响
+' =============================================================================
+
+@startuml AUTOSAR_State_Diagram_Example
+!pragma encoding utf8
+
+' 全局样式配置
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 12
+
+' 中文字体支持
+skinparam ArrowFontName Microsoft YaHei
+skinparam NoteFontName Microsoft YaHei
+skinparam TitleFontName Microsoft YaHei
+skinparam defaultTextAlignment center
+
+' 状态图样式
+skinparam state {
+  BackgroundColor<<Active>> #BBDEFB
+  BorderColor<<Active>> #64B5F6
+  BackgroundColor<<Sleep>> #F5F5F5
+  BorderColor<<Sleep>> #9E9E9E
+  BackgroundColor #BBDEFB
+  BorderColor #64B5F6
+}
+
+' 注释样式
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #FFD54F
+}
+
+' 标题样式
+skinparam title {
+  BorderRoundCorner 15
+  BorderThickness 2
+  BorderColor black
+  BackgroundColor #90CAF9
+}
+
+' 箭头样式
+skinparam arrowColor #616161
+
+title AUTOSAR 状态图示例
+
+' 定义状态转换
+[*] --> INIT : 上电/复位
+
+state INIT <<Active>> {
+  [*] -->初始化硬件
+  初始化硬件 -->初始化软件
+  初始化软件 --> [*]
+}
+
+INIT --> RUNNING : 初始化完成
+
+state RUNNING <<Active>> {
+  [*] -->正常运行
+  正常运行 --> [*]
+}
+
+RUNNING --> SHUTDOWN : 关机请求
+
+state SHUTDOWN <<Sleep>> {
+  [*] -->保存上下文
+  保存上下文 --> [*]
+}
+
+SHUTDOWN --> SLEEP : 关机完成
+
+state SLEEP <<Sleep>> {
+  [*] -->低功耗模式
+  低功耗模式 --> [*]
+}
+
+SLEEP --> RUNNING : 唤醒请求
+
+' 注释
+note right of RUNNING #FFF8E1
+  **运行状态特征**
+  - 所有BSW模块正常运行
+  - RTE调度器激活
+  - SWC可执行
+end note
+
+note left of SLEEP #FFF8E1
+  **睡眠状态特征**
+  - 大部分模块关闭
+  - 保持RAM数据
+  - 可被唤醒源唤醒
+end note
+
+' 图例
+legend right
+  <b>状态转换说明</b>
+  ——— 正常转换
+endlegend
+
+@enduml
+
+' =============================================================================
+' 对应 Article.md 中的示例模板:
+' =============================================================================
+' 状态 [状态名]:
+' - 含义: [状态含义]
+' - 进入条件: [条件说明]
+' - 退出条件: [条件说明]
+' - 允许操作: [操作列表]
+'
+' 转换 [源状态]->[目标状态]:
+' - 触发条件: [条件说明]
+' - 执行动作: [动作描述]
+' =============================================================================

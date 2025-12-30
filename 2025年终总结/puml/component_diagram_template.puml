@@ -1,0 +1,105 @@
+' =============================================================================
+' AUTOSAR 组件图(Component Diagram)示例
+' =============================================================================
+' 用途:展示 CP/AP 各层模块的分工和边界
+' =============================================================================
+
+@startuml AUTOSAR_Component_Diagram_Example
+!pragma encoding utf8
+
+' 全局样式配置
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 12
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+' 中文字体支持
+skinparam ArrowFontName Microsoft YaHei
+skinparam NoteFontName Microsoft YaHei
+skinparam TitleFontName Microsoft YaHei
+skinparam defaultTextAlignment center
+
+' 组件样式
+skinparam component {
+  BackgroundColor #BBDEFB
+  BorderColor #64B5F6
+}
+
+' 包样式
+skinparam package {
+  BackgroundColor #E3F2FD
+  BorderColor #90CAF9
+}
+
+' 注释样式
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #FFD54F
+}
+
+' 标题样式
+skinparam title {
+  BorderRoundCorner 15
+  BorderThickness 2
+  BorderColor black
+  BackgroundColor #90CAF9
+}
+
+' 箭头样式
+skinparam arrowColor #616161
+skinparam ArrowThickness 1.5
+
+title AUTOSAR 组件图示例
+
+' 定义分层架构
+package "应用层" #FFF9C4 {
+  component "SWC_A" as SWC1 #BBDEFB
+  component "SWC_B" as SWC2 #BBDEFB
+}
+
+package "中间层" #C8E6C9 {
+  component "RTE" as RTE #BBDEFB
+}
+
+package "基础层" #C8E6C9 {
+  component "COM" as COM #BBDEFB
+  component "PduR" as PduR #BBDEFB
+}
+
+' 数据流向
+SWC1 -down-> RTE : 数据发送
+SWC2 -down-> RTE : 服务调用
+RTE -down-> COM : 通信请求
+COM -down-> PduR : 路由转发
+
+' 注释
+note right of RTE #FFF8E1
+  **RTE 职责**
+  - 提供SWC间通信
+  - 屏蔽底层差异
+  - 统一数据映射
+end note
+
+' 图例
+legend right
+  <b>组件架构说明</b>
+  ——— 数据流向
+  ——— 依赖关系
+endlegend
+
+@enduml
+
+' =============================================================================
+' 对应 Article.md 中的示例模板:
+' =============================================================================
+' 组件 [组件名]:
+' - 职责: [功能描述]
+' - 提供接口: [接口列表]
+' - 依赖组件: [依赖关系]
+'
+' 层 [层名称]:
+' - 范围: [层次范围]
+' - 包含模块: [模块列表]
+' =============================================================================

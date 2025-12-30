@@ -1,0 +1,95 @@
+' =============================================================================
+' AUTOSAR 序列图(Sequence Diagram)示例
+' =============================================================================
+' 用途:展示数据/诊断请求的流转路径
+' =============================================================================
+
+@startuml AUTOSAR_Sequence_Diagram_Example
+!pragma encoding utf8
+
+' 全局样式配置
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 12
+skinparam maxMessageSize 150
+
+' 中文字体支持
+skinparam ArrowFontName Microsoft YaHei
+skinparam NoteFontName Microsoft YaHei
+skinparam TitleFontName Microsoft YaHei
+skinparam defaultTextAlignment center
+
+' 序列图样式
+skinparam sequence {
+  ArrowColor #616161
+  LifeLineBorderColor #9E9E9E
+  ParticipantBackgroundColor #BBDEFB
+  ParticipantBorderColor #455A64
+}
+
+' 注释样式
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #FFD54F
+}
+
+' 标题样式
+skinparam title {
+  BorderRoundCorner 15
+  BorderThickness 2
+  BorderColor black
+  BackgroundColor #90CAF9
+}
+
+title AUTOSAR 序列图示例
+
+' 定义参与者
+participant "Application" as App
+participant "RTE" as RTE
+participant "COM" as COM
+participant "PduR" as PduR
+
+' 数据发送流程
+App -> RTE : RTE_Write_DataPort(data)
+note right #FFF8E1
+  **目的**:应用层发送数据
+  **参数**: data - 要发送的数据
+  **返回**: RTE_E_OK / RTE_E_NOT_OK
+end note
+
+activate RTE
+RTE -> COM : COM_SendSignal(SignalId, data)
+deactivate RTE
+
+activate COM
+COM -> PduR : PduR_ComTransmit(PduId, &PduInfo)
+deactivate COM
+
+activate PduR
+PduR --> COM : 返回结果
+deactivate PduR
+
+COM --> RTE : 返回结果
+RTE --> App : 返回结果
+
+' 图例
+legend right
+  <b>序列图说明</b>
+  ——> 同步调用
+  ---> 返回/回调
+endlegend
+
+@enduml
+
+' =============================================================================
+' 对应 Article.md 中的示例模板:
+' =============================================================================
+' 参与者 [参与者名]:
+' - 角色: [角色描述]
+' - 职责: [职责列表]
+'
+' 消息 [发送方]->[接收方]:
+' - 目的: [消息目的]
+' - 参数: [关键参数]
+' - 返回: [返回值说明]
+' =============================================================================

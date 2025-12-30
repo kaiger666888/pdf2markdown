@@ -1,0 +1,100 @@
+' =============================================================================
+' AUTOSAR 类图(Class Diagram)示例
+' =============================================================================
+' 用途:展示概念之间的关系(依赖/引用/包含)
+' =============================================================================
+
+@startuml AUTOSAR_Class_Diagram_Example
+!pragma encoding utf8
+
+' 全局样式配置
+skinparam backgroundColor white
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+
+' 中文字体支持
+skinparam ArrowFontName Microsoft YaHei
+skinparam NoteFontName Microsoft YaHei
+skinparam TitleFontName Microsoft YaHei
+skinparam defaultTextAlignment center
+
+' 类图样式
+skinparam class {
+  BackgroundColor #BBDEFB
+  BorderColor #64B5F6
+  FontStyle bold
+}
+
+' 注释样式
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #FFD54F
+}
+
+' 标题样式
+skinparam title {
+  BorderRoundCorner 15
+  BorderThickness 2
+  BorderColor black
+  BackgroundColor #90CAF9
+}
+
+' 箭头样式
+skinparam arrowColor #616161
+
+title AUTOSAR 类图示例
+
+' 定义模块类
+class "COM Module" as COM {
+  - Module_Id: uint16
+  - Module_Enabled: boolean
+  - Max_Instances: uint8
+  - ConfigPtr: ConfigType*
+  + Init()
+  + SendSignal()
+}
+
+class "PduR Module" as PduR {
+  - Module_Id: uint16
+  - RoutingTable: RoutingTableType
+  + ComTransmit()
+  + Route()
+}
+
+' 关系
+COM ..> PduR : 依赖(调用)
+COM --> "Config Class" : 包含
+
+' 注释
+note right of COM #FFF8E1
+  **职责说明**
+  - 通信信号的数据映射
+  - 提供应用层接口
+
+  **关键配置**
+  - Module_Id: 模块标识
+  - Module_Enabled: 启用状态
+end note
+
+' 图例
+legend right
+  <b>类图关系说明</b>
+  ..> 依赖关系
+  --> 包含关系
+endlegend
+
+@enduml
+
+' =============================================================================
+' 对应 Article.md 中的示例模板:
+' =============================================================================
+' 类 [模块名]:
+' - 职责: [功能描述]
+' - 关键属性:
+'   - [属性1]: [描述]
+'   - [属性2]: [描述]
+' - 关系:
+'   - 依赖: [依赖的模块]
+'   - 包含: [包含的子模块]
+' =============================================================================
