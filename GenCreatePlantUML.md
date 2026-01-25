@@ -4,6 +4,17 @@
     仔细阅读 [PlantUML_Template_Guide.md](./PlantUML_Template_Guide.md) 文件，理解目标图表的标准格式和样式要求
 
 第二步：分析 [源Markdown]
+**大文件处理方法**（当源 Markdown 超过 25000 tokens 时）：
+1. 先使用 Grep 搜索所有标题获取文件结构：
+   ```
+   Grep(pattern="^#+", path="[源Markdown]", output_mode="content")
+   ```
+2. 根据标题结构，分段读取相关部分：
+   ```
+   Read(file_path="[源Markdown]", offset=起始行, limit=行数)
+   ```
+3. 按需分析每个部分，避免一次性加载整个文件
+
 1. 深入分析 [源Markdown] 文件
 2. 识别文档中的关键结构和组件：
    - 模块架构和层次结构
