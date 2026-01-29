@@ -178,3 +178,6 @@ AutoSar4.4/
 GenOutputs/
 sourceMarkdownFull/
 input/
+
+# Windows 意外生成的 nul 文件
+nul

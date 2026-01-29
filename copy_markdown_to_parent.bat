@@ -38,7 +38,7 @@ for /R "%folder_path%" %%F in (*.md) do (
     set "parent_dir=!parent_dir:~0,-1!"
     
     echo 正在复制: %%~nxF 到 !parent_dir!\
-    copy "%%F" "!parent_dir!\" > nul
+    copy "%%F" "!parent_dir!\" >nul 2>&1
     if !errorlevel! equ 0 (
         set /a copied+=1
     ) else (
